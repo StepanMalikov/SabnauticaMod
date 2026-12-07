@@ -193,6 +193,15 @@ public final class SubnauticaMod {
             if (!subnautica.getBlockState(seaCrownPos).getFluidState().is(Fluids.WATER)) {
                 throw new IllegalStateException("Sea Crown patch must remain waterlogged at " + seaCrownPos);
             }
+            int dockleafX = 429;
+            int dockleafZ = -621;
+            int dockleafY = CraterTerrain.floorHeight(dockleafX, dockleafZ) + 1;
+            BlockPos dockleafPos = new BlockPos(dockleafX, dockleafY, dockleafZ);
+            assertGeneratedBlock(subnautica, dockleafPos,
+                    ModBlocks.SPOTTED_DOCKLEAF.get(), "Primary Containment Facility Spotted Dockleaf patch");
+            if (!subnautica.getBlockState(dockleafPos).getFluidState().is(Fluids.WATER)) {
+                throw new IllegalStateException("Spotted Dockleaf patch must remain waterlogged at " + dockleafPos);
+            }
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
             assertGeneratedBlock(subnautica, new BlockPos(1_038, auroraBase, -163),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
@@ -201,7 +210,7 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 37 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
-                    + "50 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
+                    + "50 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
