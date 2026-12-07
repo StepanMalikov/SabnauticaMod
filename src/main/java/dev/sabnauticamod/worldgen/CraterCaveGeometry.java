@@ -3,126 +3,116 @@ package dev.sabnauticamod.worldgen;
 import java.util.List;
 
 /**
- * Pure deterministic cave geometry for the 4546B world.
- *
- * <p>This class deliberately has no Minecraft runtime dependencies, allowing
- * the cave shapes and their chunk intersections to be tested with plain Java.</p>
+ * Deterministic chamber and passage geometry, anchored to mapped 4546B
+ * landmarks. This class has no Minecraft runtime dependencies.
  */
 public final class CraterCaveGeometry {
     private static final List<CaveVolume> VOLUMES = List.of(
-            // Jellyshroom cave: two connected chambers and a seabed entrance.
-            new Ellipsoid(1_000, -100, 0, 170, 54, 135),
-            new Ellipsoid(1_210, -115, 160, 112, 36, 96),
-            new Tunnel(1_085, -105, 65, 1_145, -110, 110, 17),
-            new Tunnel(1_000, -10, 0, 1_000, -82, 0, 9),
-            new Tunnel(1_210, -26, 160, 1_210, -86, 160, 8),
+            // Jellyshroom Caves beneath the central-western plateaus.
+            new Ellipsoid(110, -132, -370, 150, 28, 132),
+            new Ellipsoid(265, -140, -455, 106, 23, 90),
+            new Ellipsoid(-35, -126, -255, 78, 20, 72),
+            new Tunnel(145, -135, -390, 225, -139, -440, 17),
+            new Tunnel(110, 62, -370, 110, -112, -370, 9),
+            new Tunnel(265, 55, -455, 265, -118, -455, 8),
+            new Tunnel(-35, 38, -255, -35, -107, -255, 8),
 
-            // Lost River: a broad lower cavern with a branching chamber.
-            new Ellipsoid(2_050, -155, 400, 132, 23, 112),
-            new Ellipsoid(2_080, -158, 600, 94, 19, 82),
-            new Tunnel(2_060, -155, 485, 2_075, -158, 545, 15),
-            new Tunnel(2_050, -82, 400, 2_050, -145, 400, 8),
+            // Lost River: connected deep corridors from the northern junction
+            // toward the western ghost canyon and the lower tree-cove branch.
+            new Ellipsoid(-264, -138, 281, 112, 25, 100),
+            new Ellipsoid(-610, -148, -165, 128, 23, 112),
+            new Ellipsoid(-1_112, -155, -696, 150, 25, 128),
+            new Ellipsoid(-900, -160, -1_020, 150, 23, 128),
+            new Tunnel(-340, -140, 180, -560, -147, -85, 18),
+            new Tunnel(-650, -150, -220, -900, -154, -480, 19),
+            new Tunnel(-920, -154, -500, -1_080, -156, -660, 18),
+            new Tunnel(-1_100, -157, -710, -980, -160, -920, 18),
+            new Tunnel(-264, 48, 281, -264, -116, 281, 9),
+            new Tunnel(-1_112, -76, -696, -1_112, -145, -696, 9),
 
-            // Lava zone: deep inner chambers and a long access shaft.
-            new Ellipsoid(350, -165, -350, 138, 23, 118),
-            new Ellipsoid(520, -172, -420, 88, 16, 72),
-            new Tunnel(435, -168, -382, 500, -171, -410, 13),
-            new Tunnel(520, 7, -420, 520, -151, -420, 9),
+            // Inactive Lava Zone beneath the central thermal-plant area.
+            new Ellipsoid(-50, -164, 110, 170, 24, 145),
+            new Ellipsoid(110, -170, -90, 100, 18, 88),
+            new Tunnel(-10, -166, 80, 75, -169, 5, 15),
+            new Tunnel(-50, 62, 110, -50, -148, 110, 10),
+            new Tunnel(110, -130, -90, 110, -160, -90, 8),
 
-            // Additional Jellyshroom branches and side chambers.
-            new Ellipsoid(1_095, -118, -72, 58, 24, 64),
-            new Ellipsoid(1_275, -126, 238, 66, 27, 58),
-            new Tunnel(1_120, -113, 24, 1_230, -122, 205, 13),
-            new Tunnel(1_205, -120, 176, 1_275, -126, 238, 11),
+            // Lava Lakes below the Inactive Lava Zone, with two broad halls.
+            new Ellipsoid(190, -185, -386, 150, 10, 132),
+            new Ellipsoid(-15, -184, -315, 88, 9, 75),
+            new Tunnel(130, -184, -360, 45, -184, -330, 13),
+            new Tunnel(190, -165, -386, 190, -181, -386, 8),
 
-            // Lost River branches, side caverns and a longer river corridor.
-            new Ellipsoid(1_920, -150, 300, 82, 20, 74),
-            new Ellipsoid(2_210, -160, 530, 105, 22, 96),
-            new Ellipsoid(2_250, -158, 690, 70, 18, 68),
-            new Tunnel(1_980, -151, 340, 2_040, -154, 410, 13),
-            new Tunnel(2_120, -157, 465, 2_205, -160, 565, 14),
-            new Tunnel(2_210, -160, 610, 2_250, -158, 690, 12),
+            // Deep Grand Reef caverns and the approach beneath the Floating Island.
+            new Ellipsoid(-680, -132, -950, 118, 24, 112),
+            new Ellipsoid(-830, -145, -1_180, 95, 20, 88),
+            new Tunnel(-720, -137, -1_020, -805, -143, -1_145, 15),
+            new Tunnel(-680, -78, -950, -680, -118, -950, 9),
 
-            // Lava Castle perimeter caverns and connecting magma galleries.
-            new Ellipsoid(250, -166, -470, 76, 20, 68),
-            new Ellipsoid(650, -174, -500, 94, 17, 82),
-            new Ellipsoid(455, -170, -620, 66, 15, 72),
-            new Tunnel(310, -167, -455, 390, -169, -390, 12),
-            new Tunnel(520, -172, -440, 625, -174, -490, 14),
-            new Tunnel(490, -170, -500, 460, -170, -605, 11),
+            // Deep Sparse Reef trenches.
+            new Ellipsoid(-900, -126, -760, 105, 22, 98),
+            new Ellipsoid(-1_020, -135, -865, 78, 18, 72),
+            new Tunnel(-930, -129, -790, -995, -133, -845, 12),
 
-            // Deep Grand Reef cave pockets and blood-kelp trench chambers.
-            new Ellipsoid(-760, -132, -1_030, 92, 26, 88),
-            new Ellipsoid(-900, -145, -1_260, 74, 22, 78),
-            new Tunnel(-800, -136, -1_090, -875, -143, -1_205, 13),
-            new Ellipsoid(-1_260, -145, 760, 82, 24, 70),
-            new Ellipsoid(-1_390, -154, 930, 68, 20, 62),
-            new Tunnel(-1_290, -148, 805, -1_370, -153, 900, 12),
+            // Blood Kelp trench and its lower side chambers.
+            new Ellipsoid(-1_050, -135, -470, 86, 23, 175),
+            new Ellipsoid(-1_145, -149, -620, 72, 18, 92),
+            new Tunnel(-1_060, -139, -520, -1_130, -147, -600, 12),
+            new Tunnel(-1_050, -55, -470, -1_050, -118, -470, 8),
 
-            // Smaller sub-biome caves distributed around the crater.
-            // Kelp Forest cave pockets.
-            new Ellipsoid(690, -92, 80, 46, 17, 42),
-            new Ellipsoid(745, -98, -65, 34, 15, 31),
-            new Tunnel(690, -30, 80, 690, -82, 80, 7),
+            // Kelp Forest caves.
+            new Ellipsoid(-300, -92, 250, 54, 17, 48),
+            new Ellipsoid(-110, -98, 390, 42, 16, 38),
+            new Tunnel(-300, 50, 250, -300, -78, 250, 7),
 
-            // Grassy Plateaus cave pocket and entrance.
-            new Ellipsoid(1_080, -105, 620, 52, 18, 46),
-            new Tunnel(1_080, -34, 620, 1_080, -91, 620, 8),
+            // Grassy Plateau cave pockets.
+            new Ellipsoid(330, -108, 40, 62, 18, 55),
+            new Ellipsoid(-430, -112, -240, 58, 18, 52),
+            new Tunnel(330, 52, 40, 330, -93, 40, 8),
 
-            // Mushroom Forest caves.
-            new Ellipsoid(-1_150, -108, -820, 58, 19, 51),
-            new Ellipsoid(-1_270, -114, -900, 42, 16, 39),
-            new Tunnel(-1_160, -35, -820, -1_160, -92, -820, 8),
-            new Tunnel(-1_190, -109, -840, -1_250, -112, -885, 10),
+            // Mushroom Forest caves around the giant tree and outer fissures.
+            new Ellipsoid(-870, -112, 580, 92, 22, 85),
+            new Ellipsoid(-990, -120, 710, 70, 18, 64),
+            new Tunnel(-900, 45, 600, -900, -95, 600, 9),
+            new Tunnel(-900, -113, 610, -980, -118, 690, 12),
 
-            // Bulb Zone and Underwater Islands cave pockets.
-            new Ellipsoid(1_260, -122, 930, 62, 20, 55),
-            new Ellipsoid(-205, -105, 930, 48, 18, 43),
-            new Tunnel(1_260, -42, 930, 1_260, -105, 930, 8),
-            new Tunnel(-205, -34, 930, -205, -88, 930, 7),
+            // Caves inside the Underwater Islands.
+            new Ellipsoid(-120, -125, 850, 62, 20, 58),
+            new Ellipsoid(-300, -132, 970, 48, 17, 44),
+            new Tunnel(-120, 45, 850, -120, -111, 850, 8),
 
-            // Dunes and Mountains cave pockets.
-            new Ellipsoid(1_900, -115, -250, 54, 18, 50),
-            new Ellipsoid(700, -110, 1_300, 49, 18, 45),
-            new Tunnel(1_900, -35, -250, 1_900, -98, -250, 8),
-            new Tunnel(700, -34, 1_300, 700, -93, 1_300, 8),
+            // Mountain and Bulb Zone caverns.
+            new Ellipsoid(1_050, -126, 1_240, 90, 23, 82),
+            new Ellipsoid(1_270, -135, 1_390, 74, 20, 68),
+            new Ellipsoid(1_150, -130, 750, 88, 22, 80),
+            new Tunnel(1_050, 45, 1_240, 1_050, -105, 1_240, 9),
+            new Tunnel(1_180, -130, 1_300, 1_250, -134, 1_375, 12),
 
-            // Crag Field and Sea Treader's Path cave pockets.
-            new Ellipsoid(-220, -125, 1_520, 55, 20, 50),
-            new Ellipsoid(-1_450, -136, 250, 66, 22, 58),
-            new Tunnel(-220, -38, 1_520, -220, -105, 1_520, 8),
-            new Tunnel(-1_450, -45, 250, -1_450, -110, 250, 9),
+            // Dunes sinkhole caves and Sea Treader's tunnel.
+            new Ellipsoid(-1_400, -126, 100, 100, 22, 92),
+            new Tunnel(-1_400, 45, 100, -1_400, -105, 100, 9),
+            new Ellipsoid(-1_150, -145, -780, 120, 23, 105),
+            new Tunnel(-1_150, -110, -780, -1_150, -137, -780, 11),
 
-            // Safe Shallows cave pocket and entrance.
-            new Ellipsoid(250, -62, 200, 54, 15, 48),
-            new Tunnel(250, -12, 200, 250, -54, 200, 7),
-
-            // Grand Reef cave and a deeper side branch.
-            new Ellipsoid(-1_700, -132, 550, 76, 22, 68),
-            new Tunnel(-1_690, -92, 545, -1_700, -122, 550, 9),
-
-            // A lower Lava Lakes pocket beneath the Inactive Lava Zone.
-            new Ellipsoid(455, -184, -620, 78, 8, 72),
-            new Tunnel(455, -164, -620, 455, -182, -620, 7)
+            // Grand Reef cave pockets and small Safe Shallows caverns.
+            new Ellipsoid(-800, -132, -1_250, 76, 20, 70),
+            new Tunnel(-800, -95, -1_250, -800, -121, -1_250, 8),
+            new Ellipsoid(-50, -58, 10, 42, 13, 38),
+            new Tunnel(-50, 48, 10, -50, -45, 10, 7)
     );
 
     private CraterCaveGeometry() {
     }
 
-    /** Returns true when the supplied block coordinate lies inside a cave volume. */
+    /** Returns true when the supplied block coordinate lies inside any cave volume. */
     public static boolean contains(int x, int y, int z) {
         for (CaveVolume volume : VOLUMES) {
-            if (volume.contains(x, y, z)) {
-                return true;
-            }
+            if (volume.contains(x, y, z)) return true;
         }
         return false;
     }
 
-    /**
-     * Visits cave cells in a chunk after clipping the geometry to its X/Z
-     * bounds and the seabed height at each column.
-     */
+    /** Visits only cave cells inside a chunk, clipped to its local seabed height. */
     public static void forEachCaveCellInChunk(
             int chunkMinX,
             int chunkMinZ,
@@ -139,26 +129,18 @@ public final class CraterCaveGeometry {
             int toX = Math.min(chunkMaxX, volume.maxX());
             int fromZ = Math.max(chunkMinZ, volume.minZ());
             int toZ = Math.min(chunkMaxZ, volume.maxZ());
-
-            if (fromX > toX || fromZ > toZ) {
-                continue;
-            }
+            if (fromX > toX || fromZ > toZ) continue;
 
             int fromY = Math.max(minY + 1, volume.minY());
             int toY = Math.min(generationMaxY, volume.maxY());
-            if (fromY > toY) {
-                continue;
-            }
+            if (fromY > toY) continue;
 
             for (int x = fromX; x <= toX; x++) {
                 for (int z = fromZ; z <= toZ; z++) {
                     int floorY = CraterTerrain.floorHeight(x, z);
                     int columnTop = Math.min(toY, floorY);
-
                     for (int y = fromY; y <= columnTop; y++) {
-                        if (volume.contains(x, y, z)) {
-                            consumer.accept(x, y, z);
-                        }
+                        if (volume.contains(x, y, z)) consumer.accept(x, y, z);
                     }
                 }
             }
@@ -193,9 +175,9 @@ public final class CraterCaveGeometry {
 
         @Override
         public boolean contains(int x, int y, int z) {
-            double dx = (x - centerX) / (double) radiusX;
-            double dy = (y - centerY) / (double) radiusY;
-            double dz = (z - centerZ) / (double) radiusZ;
+            double dx = (double) (x - centerX) / radiusX;
+            double dy = (double) (y - centerY) / radiusY;
+            double dz = (double) (z - centerZ) / radiusZ;
             return dx * dx + dy * dy + dz * dz <= 1.0;
         }
     }
@@ -218,17 +200,15 @@ public final class CraterCaveGeometry {
             double vy = endY - startY;
             double vz = endZ - startZ;
             double lengthSquared = vx * vx + vy * vy + vz * vz;
-
-            double t = lengthSquared == 0.0 ? 0.0 :
-                    ((x - startX) * vx + (y - startY) * vy + (z - startZ) * vz) / lengthSquared;
+            double t = lengthSquared == 0.0 ? 0.0
+                    : ((x - startX) * vx + (y - startY) * vy + (z - startZ) * vz) / lengthSquared;
             t = Math.max(0.0, Math.min(1.0, t));
-
-            double nearestX = startX + t * vx;
-            double nearestY = startY + t * vy;
-            double nearestZ = startZ + t * vz;
-            double dx = x - nearestX;
-            double dy = y - nearestY;
-            double dz = z - nearestZ;
+            double px = startX + t * vx;
+            double py = startY + t * vy;
+            double pz = startZ + t * vz;
+            double dx = x - px;
+            double dy = y - py;
+            double dz = z - pz;
             return dx * dx + dy * dy + dz * dz <= radius * radius;
         }
     }

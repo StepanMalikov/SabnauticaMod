@@ -1,6 +1,11 @@
 package dev.sabnauticamod.worldgen;
 
-/** Coordinate-based biome regions for the Subnautica 4546B crater. */
+/**
+ * Coordinate-based approximation of the original 4546B crater map.
+ *
+ * Coordinates use the same X/Z convention as the Subnautica community maps:
+ * Lifepod 5 is at (0, 0), positive X points east and positive Z north.
+ */
 public final class CraterBiomeLayout {
     public enum Region {
         SAFE_SHALLOWS, KELP_FOREST, GRASSY_PLATEAUS, MUSHROOM_FOREST,
@@ -13,58 +18,128 @@ public final class CraterBiomeLayout {
         SEA_TREADERS_TUNNEL_CAVES, UNDERWATER_ISLANDS_CAVES, MOUNTAINS_CAVES,
         BULB_ZONE_CAVES, GRAND_REEF_CAVES, DUNES_CAVES, BLOOD_KELP_CAVES, LAVA_LAKES
     }
-    private CraterBiomeLayout() {}
 
+    private CraterBiomeLayout() {
+    }
+
+    /** Selects a biome at a block coordinate, including deep and cave layers. */
     public static Region at(int x, int y, int z) {
-        double radius = Math.hypot((double)x, (double)z);
+        // Deep systems are tested before surface regions so their cave volumes
+        // retain their own biome even when directly beneath another region.
+        if (y < -180 && near(x, z, 190, -386, 190, 170)) {
+            return Region.LAVA_LAKES;
+        }
+        if (y < -145 && near(x, z, -50, 110, 340, 300)) {
+            return Region.INACTIVE_LAVA_ZONE;
+        }
+        if (y < -115 && (near(x, z, -1_112, -696, 420, 350)
+                || near(x, z, -264, 281, 300, 280)
+                || near(x, z, -900, -1_020, 300, 260))) {
+            return Region.LOST_RIVER;
+        }
+        if (y < -90 && near(x, z, -680, -950, 340, 320)) {
+            return Region.DEEP_GRAND_REEF;
+        }
+        if (y < -65 && near(x, z, -900, -760, 270, 250)) {
+            return Region.DEEP_SPARSE_REEF;
+        }
 
-        if (y < -180 && near(x,z,455,-620,105,100)) return Region.LAVA_LAKES;
-        if (y < -90 && near(x,z,-720,-1080,260,260)) return Region.DEEP_GRAND_REEF;
-        if (y < -65 && near(x,z,-880,-790,190,180)) return Region.DEEP_SPARSE_REEF;
-        if (y < -75 && near(x,z,1000,0,230,205)) return Region.JELLYSHROOM_CAVES;
-        if (y < -65 && near(x,z,250,200,115,105)) return Region.SAFE_SHALLOWS_CAVES;
-        if (y < -70 && near(x,z,710,5,125,120)) return Region.KELP_FOREST_CAVES;
-        if (y < -70 && near(x,z,1080,620,115,105)) return Region.GRASSY_PLATEAUS_CAVES;
-        if (y < -70 && near(x,z,-1200,-860,170,150)) return Region.MUSHROOM_FOREST_CAVES;
-        if (y < -70 && near(x,z,-1450,250,125,115)) return Region.SEA_TREADERS_TUNNEL_CAVES;
-        if (y < -70 && near(x,z,-205,930,110,100)) return Region.UNDERWATER_ISLANDS_CAVES;
-        if (y < -70 && near(x,z,700,1300,115,105)) return Region.MOUNTAINS_CAVES;
-        if (y < -70 && near(x,z,1260,930,135,120)) return Region.BULB_ZONE_CAVES;
-        if (y < -70 && near(x,z,-1700,550,135,125)) return Region.GRAND_REEF_CAVES;
-        if (y < -70 && near(x,z,1900,-250,125,110)) return Region.DUNES_CAVES;
-        if (y < -70 && near(x,z,-1260,760,150,135)) return Region.BLOOD_KELP_CAVES;
+        if (y < -85 && near(x, z, 110, -370, 310, 245)) {
+            return Region.JELLYSHROOM_CAVES;
+        }
+        if (y < -75 && near(x, z, -50, 10, 300, 290)) {
+            return Region.SAFE_SHALLOWS_CAVES;
+        }
+        if (y < -75 && near(x, z, -300, 250, 260, 260)) {
+            return Region.KELP_FOREST_CAVES;
+        }
+        if (y < -75 && near(x, z, 330, 40, 320, 280)) {
+            return Region.GRASSY_PLATEAUS_CAVES;
+        }
+        if (y < -80 && near(x, z, -950, 620, 280, 250)) {
+            return Region.MUSHROOM_FOREST_CAVES;
+        }
+        if (y < -85 && near(x, z, -1_150, -780, 330, 260)) {
+            return Region.SEA_TREADERS_TUNNEL_CAVES;
+        }
+        if (y < -80 && near(x, z, -120, 850, 260, 280)) {
+            return Region.UNDERWATER_ISLANDS_CAVES;
+        }
+        if (y < -80 && near(x, z, 1_050, 1_240, 430, 390)) {
+            return Region.MOUNTAINS_CAVES;
+        }
+        if (y < -80 && near(x, z, 1_150, 750, 360, 320)) {
+            return Region.BULB_ZONE_CAVES;
+        }
+        if (y < -80 && near(x, z, -800, -1_250, 350, 300)) {
+            return Region.GRAND_REEF_CAVES;
+        }
+        if (y < -80 && near(x, z, -1_400, 100, 330, 330)) {
+            return Region.DUNES_CAVES;
+        }
+        if (y < -80 && near(x, z, -1_050, -470, 300, 320)) {
+            return Region.BLOOD_KELP_CAVES;
+        }
 
-        if (y < -150 && radius < 700.0) return Region.INACTIVE_LAVA_ZONE;
-        if (y < -110 && radius >= 1400.0 && radius < 2200.0) return Region.LOST_RIVER;
+        return surfaceAt(x, z);
+    }
 
-        if (y > -65 && near(x,z,-732,-1096,170,170)) return Region.FLOATING_ISLAND;
-        if (y > -65 && near(x,z,359,1037,225,225)) return Region.MOUNTAIN_ISLAND;
-        if (y > -65 && near(x,z,560,-1080,380,190)) return Region.CRASH_ZONE_MESAS;
-        if (y > -65 && near(x,z,-639,1187,380,410)) return Region.NORTHERN_BLOOD_KELP;
-        if (y > -65 && near(x,z,-1150,-445,250,285)) return Region.BLOOD_KELP_TRENCH;
-        if (y > -65 && near(x,z,900,500,330,270)) return Region.NORTHEASTERN_MUSHROOM_FOREST;
-        if (near(x,z,1180,760,330,260)) return Region.BULB_ZONE;
-        if (near(x,z,690,1310,340,330)) return Region.MOUNTAINS;
-        if (near(x,z,-100,1030,330,280)) return Region.UNDERWATER_ISLANDS;
-        if (near(x,z,-1250,-1050,390,300)) return Region.SEA_TREADERS_PATH;
-        if (near(x,z,-100,1550,360,250)) return Region.CRAG_FIELD;
+    /**
+     * Surface biome layout. The major regions are placed around map landmarks
+     * rather than being arranged in artificial concentric rings.
+     */
+    public static Region surfaceAt(int x, int z) {
+        double radius = Math.hypot((double) x, (double) z);
 
-        if (radius >= 2200.0) return Region.CRATER_EDGE;
-        if (radius < 520.0) return Region.SAFE_SHALLOWS;
-        if (radius < 950.0) return Region.KELP_FOREST;
-        if (radius < 1320.0) return Region.GRASSY_PLATEAUS;
-        if (radius < 1720.0) {
-            if (near(x,z,-870,580,430,360) || (x < 0 && z < 0)) return Region.MUSHROOM_FOREST;
-            if (x < 0) return Region.SPARSE_REEF;
+        if (radius > 2_220.0) return Region.CRATER_EDGE;
+
+        // The two exposed islands are fixed landmarks in the crater.
+        if (near(x, z, -732, -1_096, 185, 190)) return Region.FLOATING_ISLAND;
+        if (near(x, z, 359, 1_037, 245, 245)) return Region.MOUNTAIN_ISLAND;
+
+        // Named outer and transition biomes.
+        if (near(x, z, 650, -1_000, 430, 245)) return Region.CRASH_ZONE_MESAS;
+        if (near(x, z, -870, 580, 420, 360)) return Region.MUSHROOM_FOREST;
+        if (near(x, z, 650, 480, 360, 285)) return Region.NORTHEASTERN_MUSHROOM_FOREST;
+        if (near(x, z, 1_180, 760, 480, 390)) return Region.BULB_ZONE;
+        if (near(x, z, 1_050, 1_330, 520, 460)) return Region.MOUNTAINS;
+        if (near(x, z, -100, 850, 330, 390)) return Region.UNDERWATER_ISLANDS;
+        if (near(x, z, -570, 1_390, 540, 390)) return Region.NORTHERN_BLOOD_KELP;
+        if (near(x, z, -1_050, -470, 330, 500)) return Region.BLOOD_KELP_TRENCH;
+        if (near(x, z, -1_150, -780, 480, 300)) return Region.SEA_TREADERS_PATH;
+        if (near(x, z, -50, -1_300, 460, 310)) return Region.CRAG_FIELD;
+        if (near(x, z, -800, -1_270, 570, 420)) return Region.GRAND_REEF;
+        if (near(x, z, -800, -710, 370, 330)) return Region.SPARSE_REEF;
+        if (near(x, z, -1_400, 100, 540, 620)) return Region.DUNES;
+        if (near(x, z, 1_100, 80, 760, 940)) return Region.CRASH_ZONE;
+
+        // Four separated grassy plateaus and several kelp forest patches.
+        if (near(x, z, 350, 80, 390, 300)
+                || near(x, z, -450, -240, 380, 300)
+                || near(x, z, -430, 480, 300, 235)
+                || near(x, z, 240, -500, 330, 250)) {
             return Region.GRASSY_PLATEAUS;
         }
-        if (x >= 0 && z >= 0) return Region.CRASH_ZONE;
-        if (x >= 0) return Region.DUNES;
-        if (z >= 0) return Region.GRAND_REEF;
-        return Region.NORTHERN_BLOOD_KELP;
+        if (radius < 340.0) return Region.SAFE_SHALLOWS;
+        if (near(x, z, -300, 250, 245, 260)
+                || near(x, z, -250, -400, 300, 260)
+                || near(x, z, 100, 480, 250, 250)
+                || near(x, z, 440, 250, 230, 250)) {
+            return Region.KELP_FOREST;
+        }
+
+        // Fill small gaps between mapped patches without creating circular rings.
+        if (x < -1_050) return Region.DUNES;
+        if (z < -1_050 && x < 450) return Region.GRAND_REEF;
+        if (z > 1_000) return Region.MOUNTAINS;
+        if (x > 700) return Region.CRASH_ZONE;
+        if (radius < 560.0) return Region.SAFE_SHALLOWS;
+        return Region.KELP_FOREST;
     }
-    private static boolean near(int x,int z,int cx,int cz,int rx,int rz) {
-        double dx=(double)(x-cx)/rx, dz=(double)(z-cz)/rz;
-        return dx*dx+dz*dz<=1.0;
+
+    private static boolean near(int x, int z, int centerX, int centerZ, int radiusX, int radiusZ) {
+        double dx = (double) (x - centerX) / radiusX;
+        double dz = (double) (z - centerZ) / radiusZ;
+        return dx * dx + dz * dz <= 1.0;
     }
 }

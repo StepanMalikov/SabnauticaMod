@@ -447,7 +447,7 @@ public final class CraterWorldFeatures {
 
         // Aurora is large enough to cross many chunks; each chunk writes only
         // the part of the same deterministic hull that belongs to it.
-        buildAurora(chunk, 1_038, -163);
+        buildAurora(chunk, 1_155, 86);
     }
 
     private static void populateSeabed(ChunkAccess chunk, int minX, int minZ) {
