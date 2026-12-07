@@ -295,7 +295,7 @@ public final class CraterWorldFeatures {
     );
 
     private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE, SEA_CROWN_PATCH }
-    private record Site(String id, int x, int z, SiteKind kind) {}
+    private record Site(String id, int x, int z, SiteKind kind, int baseY) {}
 
     /*
      * Coordinate catalogue:
@@ -365,8 +365,8 @@ public final class CraterWorldFeatures {
             site("degasi_floating_main", -752, -1109, SiteKind.DEGASI),
             site("degasi_floating_observatory_a", -800, -1055, SiteKind.DEGASI),
             site("degasi_floating_observatory_b", -705, -1165, SiteKind.DEGASI),
-            site("degasi_jellyshroom", 113, -360, SiteKind.DEGASI),
-            site("degasi_deep_grand_reef", -647, -948, SiteKind.DEGASI),
+            deepSite("degasi_jellyshroom", 113, -360, SiteKind.DEGASI, -150),
+            deepSite("degasi_deep_grand_reef", -647, -948, SiteKind.DEGASI, -148),
 
             // Alien facilities, arches, caches and thermal vents.
             site("quarantine_enforcement_platform", 409, 1094, SiteKind.FACILITY),
@@ -392,19 +392,19 @@ public final class CraterWorldFeatures {
             site("northern_blood_kelp_cache", -643, 1486, SiteKind.ARCH),
             site("ghost_forest_arch_cache", -931, 991, SiteKind.ARCH),
             site("ghost_forest_auxiliary_arch", -886, 1040, SiteKind.ARCH),
-            site("lost_river_laboratory_cache", -1111, -655, SiteKind.FACILITY),
-            site("disease_research_facility", -264, 281, SiteKind.FACILITY),
-            site("alien_thermal_plant", -50, 110, SiteKind.FACILITY),
-            site("thermal_plant_principal_arch", -35, 112, SiteKind.ARCH),
-            site("pcf_ghost_forest_arch", 189, -405, SiteKind.ARCH),
-            site("pcf_bulb_zone_arch", 327, -279, SiteKind.ARCH),
-            site("pcf_mushroom_arch", 357, -313, SiteKind.ARCH),
-            site("pcf_crag_field_arch", 169, -367, SiteKind.ARCH),
-            site("pcf_moonpool_arch", 336, -478, SiteKind.ARCH),
-            site("primary_containment_facility", 190, -386, SiteKind.FACILITY),
-            site("pcf_aquarium_arch", 421, -628, SiteKind.ARCH),
-            site("pcf_mountains_arch", 273, -360, SiteKind.ARCH),
-            site("sea_crown_pcf_aquarium", 433, -623, SiteKind.SEA_CROWN_PATCH),
+            deepSite("lost_river_laboratory_cache", -1111, -655, SiteKind.FACILITY, -150),
+            deepSite("disease_research_facility", -264, 281, SiteKind.FACILITY, -139),
+            deepSite("alien_thermal_plant", -50, 110, SiteKind.FACILITY, -162),
+            deepSite("thermal_plant_principal_arch", -35, 112, SiteKind.ARCH, -160),
+            deepSite("pcf_ghost_forest_arch", 189, -405, SiteKind.ARCH, -182),
+            deepSite("pcf_bulb_zone_arch", 327, -279, SiteKind.ARCH, -182),
+            deepSite("pcf_mushroom_arch", 357, -313, SiteKind.ARCH, -182),
+            deepSite("pcf_crag_field_arch", 169, -367, SiteKind.ARCH, -182),
+            deepSite("pcf_moonpool_arch", 336, -478, SiteKind.ARCH, -182),
+            deepSite("primary_containment_facility", 190, -386, SiteKind.FACILITY, -184),
+            deepSite("pcf_aquarium_arch", 421, -628, SiteKind.ARCH, -182),
+            deepSite("pcf_mountains_arch", 273, -360, SiteKind.ARCH, -182),
+            deepSite("sea_crown_pcf_aquarium", 433, -623, SiteKind.SEA_CROWN_PATCH, -183),
             // The dominant giant mushroom in the north-western Mushroom Forest.
             site("northwestern_giant_mushroom", -870, 580, SiteKind.MUSHROOM_TREE)
     );
@@ -432,7 +432,9 @@ public final class CraterWorldFeatures {
                 continue;
             }
 
-            int baseY = CraterTerrain.floorHeight(site.x(), site.z()) + 1;
+            int baseY = site.baseY() == Integer.MIN_VALUE
+                    ? CraterTerrain.floorHeight(site.x(), site.z()) + 1
+                    : site.baseY();
             switch (site.kind()) {
                 case POD -> buildLifepod(chunk, site, baseY);
                 case WRECK -> buildWreck(chunk, site, baseY);
@@ -958,7 +960,11 @@ public final class CraterWorldFeatures {
     }
 
     private static Site site(String id, int x, int z, SiteKind kind) {
-        return new Site(id, x, z, kind);
+        return new Site(id, x, z, kind, Integer.MIN_VALUE);
+    }
+
+    private static Site deepSite(String id, int x, int z, SiteKind kind, int baseY) {
+        return new Site(id, x, z, kind, baseY);
     }
 
     private static BlockState[] states(net.minecraft.world.level.block.Block... blocks) {
