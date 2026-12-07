@@ -69,9 +69,9 @@ The catalogue contains 36 harvestable species, 6 non-harvestable species, 4 haza
 
 ## Implemented block assets
 
-There are now **50 separately registered flora blocks and matching inventory items**. Every species has its own resource ID, blockstate with waterlogged variants, block model, 16×16 PNG texture, item model and loot table. All flora items are included in the Natural Blocks creative tab. Each of the 37 biomes also has its own block tag and item tag listing exactly the custom flora selected by that biome's active generation palette. Empty lists are intentional for Crater Edge and Lava Lakes.
+There are now **50 separately registered flora blocks and matching inventory items**. Every species has its own resource ID, blockstate with waterlogged variants, block model, 32×32 PNG texture, item model and loot table. All flora items are included in the Natural Blocks creative tab. Each of the 37 biomes also has its own block tag and item tag listing exactly the custom flora selected by that biome's active generation palette. Empty lists are intentional for Crater Edge and Lava Lakes.
 
-The first 15 textures were made in the earlier custom-flora pass. The additional 35 species now also have unique original pixel textures. All 50 currently use a simple crossed plant block model; these are distinct textured blocks, not detailed Subnautica meshes. Tree-like flora are still decorative single-block plants rather than multi-block trees.
+All 50 species now have their own custom 32×32 pixel-art sprite textures with transparent backgrounds. All 50 still use the crossed plant block model, but the texture silhouettes, color families and pixel detailing are now species-specific. They remain 2D Minecraft plant sprites, not original Subnautica 3D meshes. Tree-like flora are still decorative single-block plants rather than multi-block trees.
 
 ## Biome placement
 

@@ -69,7 +69,7 @@ This does not yet prove every generated cave block stays continuous across every
 
 The current pass creates:
 
-- Biome-dependent seabed palettes and 50 dedicated custom flora blocks. Every species has its own registered block and item, a 16×16 original texture, waterlogged blockstate, crossed block model, item model and loot table.
+- Biome-dependent seabed palettes and 50 dedicated custom flora blocks. Every species has its own registered block and item, a 32×32 original texture, waterlogged blockstate, crossed block model, item model and loot table.
 - Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
 - Sparse cave-floor accents selected from dedicated palettes for the named cave biomes.
@@ -80,7 +80,7 @@ The current pass creates:
 
 The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform surface structure is anchored at X=375, Z=1106, with its separate underwater section at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the Giant Tree Mushroom top landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
 
-The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). All 50 catalogue species now have their own block IDs, item IDs, original 16×16 textures, waterlogged blockstates, models and loot tables. The current model is a simple crossed plant sprite, not a bespoke 3D Subnautica mesh. Knife harvesting, species-specific growth, seed/fruit behavior, animations and hazard effects remain future work.
+The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). All 50 catalogue species now have their own block IDs, item IDs, original 32×32 textures, waterlogged blockstates, models and loot tables. The current model is a simple crossed plant sprite, not a bespoke 3D Subnautica mesh. Knife harvesting, species-specific growth, seed/fruit behavior, animations and hazard effects remain future work.
 
 ## Biome resources
 
@@ -108,7 +108,7 @@ Each of the 37 Subnautica map entries has its own registered biome resource and 
 
 ## Verification
 
-The dedicated-server smoke test confirms registration of all 50 flora blocks and corresponding items, checks all 37 biome selections, and checks the Giant Tree Mushroom cap and Primary Containment Facility Sea Crown patch. The Python validator verifies that each flora block has its own waterlogged blockstate, model, unique 16×16 texture, item model and loot table.
+The dedicated-server smoke test confirms registration of all 50 flora blocks and corresponding items, checks all 37 biome selections, and checks the Giant Tree Mushroom cap and Primary Containment Facility Sea Crown patch. The Python validator verifies that each flora block has its own waterlogged blockstate, model, unique 32×32 texture, item model and loot table.
 
 The Gradle `check` task runs smoke tests for:
 - The crater height profile and deterministic sampling.
@@ -134,6 +134,6 @@ This verifies the server-side dimension registry, sampled biome selection and re
 
 ## Dedicated biome substrate blocks
 
-Every one of the 37 registered regions now has its own full-cube floor block and inventory item. The block IDs are mapped one-to-one from `CraterBiomeLayout.Region` through `CraterWorldFeatures.substrateFor`; each has a unique original 16×16 pixel texture, blockstate, cube model, item model, loot table, English/Russian name, and block/item tags.
+Every one of the 37 registered regions now has its own full-cube floor block and inventory item. The block IDs are mapped one-to-one from `CraterBiomeLayout.Region` through `CraterWorldFeatures.substrateFor`; each has a unique original 32×32 pixel texture, blockstate, cube model, item model, loot table, English/Russian name, and block/item tags.
 
 The generator replaces the exposed floor in underwater regions, island tops, and the floor surface of carved cave volumes with the region's matching material. These are separate decorative/gameplay materials, not a claim that the crater's geology is already a 1:1 copy of Subnautica. The server smoke test checks the complete substrate registry, while the datapack validator checks every resource and the region-to-block mapping.

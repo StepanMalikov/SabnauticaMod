@@ -350,8 +350,8 @@ def main() -> None:
         if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
             fail(f"{texture_path.name}: texture is not a valid PNG file")
         texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
-        if (texture_width, texture_height) != (16, 16):
-            fail(f"{texture_path.name}: flora textures must be 16x16 pixels")
+        if (texture_width, texture_height) != (32, 32):
+            fail(f"{texture_path.name}: flora textures must be 32x32 pixels")
         cross_texture = model.get("textures", {}).get("cross")
         if cross_texture != f"{NAMESPACE}:block/{plant_id}":
             fail(f"{block_model_path.name}: unique flora texture reference is invalid")
@@ -394,8 +394,8 @@ def main() -> None:
         if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
             fail(f"{texture_path.name}: substrate texture is not a valid PNG file")
         texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
-        if (texture_width, texture_height) != (16, 16):
-            fail(f"{texture_path.name}: biome substrate textures must be 16x16 pixels")
+        if (texture_width, texture_height) != (32, 32):
+            fail(f"{texture_path.name}: biome substrate textures must be 32x32 pixels")
 
     language_root = asset_root / "lang"
     expected_translation_keys = {f"block.{NAMESPACE}.{plant_id}" for plant_id in FLORA_IDS}
