@@ -374,6 +374,230 @@ tasks.register('generateFaunaTextures') {
     }
 }
 
+
+def floraTextureIds = [
+    'creepvine','acid_mushroom','jellyshroom','bulb_bush','bloodvine','gel_sack',
+    'ghost_weed','sea_crown','purple_pinecone','deep_shroom','bloodroot','eye_stalk',
+    'membrain_tree','writhing_weed','pygmy_fan','blue_palm','bulbo_tree','cave_bush',
+    'chinese_potato_plant','fern_palm','furled_papyrus','gabes_feather','grub_basket',
+    'jaffa_cup','lantern_tree','marblemelon_plant','ming_plant','pink_cap','redwort',
+    'regress_shell','rouge_cradle','speckled_rattler','spiked_horn_grass',
+    'spotted_dockleaf','sulfur_plant','veined_nettle','violet_beau','voxel_shrub',
+    'anchor_pods','blood_grass','brine_lily','crab_claw_kelp','giant_cove_tree',
+    'tree_leech','drooping_stingers','tiger_plant','grue_cluster','jordis_tung',
+    'spotted_reeds','treespawn'
+]
+def floraTextureOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/block')
+def floraModelOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/models/block')
+
+tasks.register('generateFloraTextures') {
+    group = 'subnautica'
+    description = 'Generates individual flora textures and 3D block models for all 50 species.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def textureDir = floraTextureOutputDir.asFile
+        def modelDir = floraModelOutputDir.asFile
+        textureDir.mkdirs()
+        modelDir.mkdirs()
+
+        def palettes = [
+            creepvine:[0x4A9A42,0xB9D65C,0x244D3C], acid_mushroom:[0xC94D3C,0xF09A63,0x612F43],
+            jellyshroom:[0xA94E98,0xE2A3D2,0x51395E], bulb_bush:[0x548FA6,0xA7D6D6,0x315A70],
+            bloodvine:[0x72374C,0xC75C70,0x39283F], gel_sack:[0x618D8A,0xB4D3B0,0x38575C],
+            ghost_weed:[0x6CB7A6,0xC5E7CB,0x386E72], sea_crown:[0xB75A89,0xF0B0CB,0x633C72],
+            purple_pinecone:[0x68539D,0xB4A0D1,0x342B5B], deep_shroom:[0x963D55,0xD57C8F,0x49283F],
+            bloodroot:[0xA63848,0xE26B6E,0x462B3E], eye_stalk:[0x5D9C81,0xC3D98A,0x355D56],
+            membrain_tree:[0x879D75,0xD0D6A0,0x485D4B], writhing_weed:[0x5D7E70,0xB6CE9C,0x344D4C],
+            pygmy_fan:[0xC47A4F,0xE5C18A,0x5D4C43], blue_palm:[0x467CA8,0x91C7D5,0x2D4B74],
+            bulbo_tree:[0x718C4E,0xC8D18A,0x3D543A], cave_bush:[0x426F5B,0x9CC19A,0x293F3C],
+            chinese_potato_plant:[0x5B8E48,0xBED17C,0x334E35], fern_palm:[0x4D9864,0xB7D18A,0x2B604B],
+            furled_papyrus:[0xB68D49,0xE9D28A,0x5A4A35], gabes_feather:[0x779B4C,0xC9D77F,0x3A5A36],
+            grub_basket:[0x8C5666,0xD5A1A6,0x493849], jaffa_cup:[0xB56F43,0xE9B16D,0x5A4639],
+            lantern_tree:[0xB89A38,0xF1D96E,0x62502C], marblemelon_plant:[0xA84C4A,0xE6A17D,0x51343D],
+            ming_plant:[0x6C5A9B,0xBBA5D9,0x39365E], pink_cap:[0xC86C9C,0xF2BBD2,0x68435F],
+            redwort:[0xA64A42,0xE49B70,0x57343C], regress_shell:[0x829A9C,0xD6E4DC,0x435A68],
+            rouge_cradle:[0xA75474,0xE6A6B4,0x51364D], speckled_rattler:[0xB99A43,0xE7D27C,0x51452F],
+            spiked_horn_grass:[0x768C4B,0xC9C77A,0x394F37], spotted_dockleaf:[0x65945D,0xC5D79B,0x3D5A42],
+            sulfur_plant:[0xB6A33E,0xEADD76,0x5C4E2D], veined_nettle:[0x4F9B8C,0xB7E0C0,0x315A59],
+            violet_beau:[0x7763A8,0xC1A9DA,0x44385F], voxel_shrub:[0x788D58,0xC2D08C,0x3A513F],
+            anchor_pods:[0x8A6B4A,0xC9A97B,0x4D4138], blood_grass:[0x713C50,0xB96C79,0x3E2C42],
+            brine_lily:[0x579BAF,0xB6DCE0,0x31586E], crab_claw_kelp:[0x4E8B54,0xA7C46A,0x2E513A],
+            giant_cove_tree:[0x6B7651,0xB3C18A,0x3D4D3B], tree_leech:[0x4A735D,0xA4C28C,0x2B4B43],
+            drooping_stingers:[0x766EAE,0xC5B9E0,0x453A6A], tiger_plant:[0x8D9645,0xD5C76A,0x4C4D32],
+            grue_cluster:[0x514B7F,0xA7A2CB,0x2E304E], jordis_tung:[0x63865A,0xB1C987,0x354F3E],
+            spotted_reeds:[0x558F72,0xB8D49B,0x36594A], treespawn:[0x6B9E91,0xC8E1C5,0x3C5E59]
+        ]
+
+        def mushroomIds = ['acid_mushroom','deep_shroom','jellyshroom','pink_cap'] as Set
+        def treeIds = ['membrain_tree','bulbo_tree','chinese_potato_plant','fern_palm','lantern_tree','marblemelon_plant','ming_plant','giant_cove_tree','treespawn'] as Set
+        def fanIds = ['pygmy_fan','blue_palm','furled_papyrus','gabes_feather','eye_stalk','spotted_dockleaf','violet_beau','sulfur_plant'] as Set
+        def podIds = ['bulb_bush','gel_sack','sea_crown','purple_pinecone','grub_basket','jaffa_cup','regress_shell','rouge_cradle','anchor_pods','speckled_rattler'] as Set
+        def vineIds = ['creepvine','bloodvine','bloodroot','ghost_weed','writhing_weed','brine_lily','crab_claw_kelp','veined_nettle','spotted_reeds','tree_leech','drooping_stingers','blood_grass','spiked_horn_grass'] as Set
+
+        floraTextureIds.each { id ->
+            def p = palettes[id]
+            def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = image.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            g.setStroke(new java.awt.BasicStroke(2.0F, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND))
+            g.setColor(new java.awt.Color(p[2] as int))
+            g.drawLine(15, 30, 15, 13)
+            g.setColor(new java.awt.Color(p[0] as int))
+            if (mushroomIds.contains(id)) {
+                g.fillRect(13, 14, 6, 14)
+                g.fillOval(4, 7, 24, 11)
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 6; i++) g.fillRect(6 + i * 4, 9 + (i % 2), 2, 2)
+            } else if (podIds.contains(id)) {
+                for (int i = 0; i < 5; i++) g.fillOval(4 + i * 5, 7 + (i % 3) * 4, 7, 8)
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 5; i++) g.fillRect(6 + i * 5, 10 + (i % 3) * 4, 2, 2)
+            } else if (treeIds.contains(id)) {
+                g.fillRect(12, 14, 8, 16)
+                for (int i = 0; i < 4; i++) g.fillOval(3 + i * 6, 4 + (i % 2) * 3, 9, 8)
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 5; i++) g.fillOval(6 + i * 4, 7 + (i % 2) * 5, 3, 3)
+            } else if (vineIds.contains(id)) {
+                for (int i = 0; i < 5; i++) {
+                    int x = 5 + i * 5
+                    g.drawLine(x, 30, 8 + i * 4, 4 + (i % 2) * 4)
+                    g.drawLine(x, 20, 2 + i * 6, 16 + (i % 3) * 2)
+                }
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 6; i++) g.fillOval(4 + i * 4, 7 + (i % 3) * 5, 3, 3)
+            } else {
+                for (int i = 0; i < 5; i++) {
+                    int x = 4 + i * 5
+                    g.fillPolygon([x, x + 3, x + 7] as int[], [27, 8 + (i % 3) * 3, 27] as int[], 3)
+                }
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 7; i++) g.fillRect(3 + i * 4, 5 + (i % 3) * 5, 2, 2)
+            }
+            g.setColor(new java.awt.Color(p[1] as int))
+            g.fillRect(14, 3, 3, 3)
+            g.dispose()
+            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, id + '.png'))
+
+            def elements = []
+            def addBox = { x1, y1, z1, x2, y2, z2, rotation ->
+                def from = [Math.max(0.0d, Math.min(16.0d, x1 as double)),
+                            Math.max(0.0d, Math.min(16.0d, y1 as double)),
+                            Math.max(0.0d, Math.min(16.0d, z1 as double))]
+                def to = [Math.max(0.0d, Math.min(16.0d, x2 as double)),
+                          Math.max(0.0d, Math.min(16.0d, y2 as double)),
+                          Math.max(0.0d, Math.min(16.0d, z2 as double))]
+                if (to[0] - from[0] < 0.8d || to[1] - from[1] < 0.8d || to[2] - from[2] < 0.8d) return
+                def element = [from:from, to:to, faces:['north','south','east','west','up','down'].collectEntries { n -> [n,[texture:'#plant']] }]
+                if (rotation != null) element.rotation = rotation
+                elements << element
+            }
+            def box = { x1,y1,z1,x2,y2,z2 -> addBox(x1,y1,z1,x2,y2,z2,null) }
+            def leaf = { x,y,z,length,width,axis,angle,direction ->
+                def rotation = [origin:[x as double,y as double,z as double], axis:axis, angle:(angle * direction)]
+                if (axis == 'z') box(x-width/2,y,z-0.65,x+width/2,Math.min(15,y+length),z+0.65)
+                else box(x-0.65,y,z-width/2,x+0.65,Math.min(15,y+length),z+width/2)
+                if (elements.size() > 0) elements[elements.size()-1].rotation = rotation
+            }
+            def bulb = { x,y,z,size -> box(x-size/2,y-size/2,z-size/2,x+size/2,y+size/2,z+size/2) }
+            int seed = id.hashCode() & 0x7fffffff
+            int height = 9 + (seed % 5)
+
+            if (mushroomIds.contains(id)) {
+                int sw = 2 + (seed % 2)
+                box(8-sw/2,0,8-sw/2,8+sw/2,10+(seed%3),8+sw/2)
+                box(4,8,4,12,10,12)
+                box(2+(seed%2),10,2+(seed%2),14-(seed%2),13,14-(seed%2))
+                box(5,13,5,11,14+(seed%2),11)
+                for (int i=0;i<4;i++) box(5+i*2,9,4,6+i*2,10,5)
+            } else if (treeIds.contains(id)) {
+                int trunk = 2 + (seed % 3)
+                box(8-trunk/2,0,8-trunk/2,8+trunk/2,10+(seed%3),8+trunk/2)
+                for (int i=0;i<4;i++) {
+                    int x = i==0?4:(i==1?12:8)
+                    int z = i==2?4:(i==3?12:8)
+                    box(8-trunk/2,5+(i%2),8-trunk/2,x,7+(i%2),z)
+                    box(Math.max(0,x-1),7+(i%2),Math.max(0,z-1),Math.min(16,x+2),10+(i%2),Math.min(16,z+2))
+                }
+                for (int i=0;i<5;i++) {
+                    int x = 3 + i*2 + (seed%2)
+                    int z = 3 + ((i*5+seed)%9)
+                    box(Math.max(0,x-1),9+(i%2),Math.max(0,z-1),Math.min(16,x+3),Math.min(16,12+(i%3)),Math.min(16,z+3))
+                }
+                if (['lantern_tree','marblemelon_plant','bulbo_tree'].contains(id)) {
+                    for (int i=0;i<3;i++) bulb(4+i*4,5+(i%2)*2,4+(i*3)%8,2)
+                }
+            } else if (fanIds.contains(id)) {
+                box(7,0,7,9,5,9)
+                def angles=[-45,-22.5,0,22.5,45]
+                for (int i=0;i<angles.size();i++) {
+                    int side=i-2
+                    leaf(8,3+(Math.abs(side)%2),8,height-2,2,(side%2==0?'z':'x'),angles[i],(side<0?-1:1))
+                }
+                bulb(8,10,8,3)
+                if (id=='eye_stalk') {
+                    box(7,11,7,9,15,9)
+                    bulb(8,14,8,4)
+                }
+            } else if (podIds.contains(id)) {
+                box(6,0,6,10,4,10)
+                for (int i=0;i<5;i++) {
+                    int x=3+(i*2)+(seed%2)
+                    int z=4+((i*3+seed)%8)
+                    int y=7+(i%3)
+                    if (['regress_shell','rouge_cradle','grub_basket','jaffa_cup'].contains(id))
+                        box(Math.max(1,x-2),y,Math.max(1,z-2),Math.min(15,x+2),Math.min(15,y+3),Math.min(15,z+2))
+                    else {
+                        bulb(x,y,z,3+(i%2))
+                        if (id=='sea_crown') leaf(x,y,z,5,2,'z',22.5,(i%2==0?1:-1))
+                    }
+                }
+                if (id=='purple_pinecone') {
+                    for (int y=5;y<14;y+=2) box(5,y,5,11,Math.min(16,y+2),11)
+                    box(7,13,7,9,16,9)
+                }
+            } else if (vineIds.contains(id)) {
+                box(7,0,7,9,15,9)
+                for (int i=0;i<5;i++) {
+                    int y=3+i*2
+                    int side=i%2==0?1:-1
+                    leaf(8,y,8,7-(i%2),2,(i%2==0?'z':'x'),22.5,side)
+                }
+                if (['creepvine','bloodvine','crab_claw_kelp'].contains(id))
+                    for (int i=0;i<4;i++) bulb(4+i*3,11+(i%2)*2,5+(i*3)%7,2)
+                if (id=='drooping_stingers')
+                    for (int i=0;i<5;i++) box(4+i*2,3,7,5+i*2,13,9)
+            } else {
+                box(6,0,6,10,5,10)
+                for (int i=0;i<6;i++) {
+                    int x=3+(i*2)+(seed%2)
+                    int z=3+((i*5+seed)%10)
+                    int y=5+(i%3)
+                    box(Math.max(0,x-1),y,Math.max(0,z-1),Math.min(16,x+2),Math.min(16,y+5+(seed%2)),Math.min(16,z+2))
+                }
+                bulb(8,11,8,3)
+            }
+            if (elements.size() < 5) {
+                for (int i=0;i<5;i++) box(3+i*2,2+(i%2),6,4+i*2,5+(i%3),10)
+            }
+            if (['creepvine','bloodvine','ghost_weed','writhing_weed'].contains(id)) {
+                box(5,2,5,6,15,6)
+                box(10,4,10,11,14,11)
+            }
+
+            def model = [
+                parent:'minecraft:block/block',
+                render_type:'minecraft:cutout',
+                ambientocclusion:false,
+                textures:[plant:("sabnauticamod:block/" + id), particle:("sabnauticamod:block/" + id)],
+                elements:elements
+            ]
+            new File(modelDir, id + '.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + System.lineSeparator()
+        }
+        println("Generated " + floraTextureIds.size() + " individual flora textures and 3D models.")
+    }
+}
+
 tasks.named('processResources') {
     dependsOn tasks.named('generateFaunaTextures')
+    dependsOn tasks.named('generateFloraTextures')
 }
