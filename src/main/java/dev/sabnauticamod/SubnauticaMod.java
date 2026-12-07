@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -41,8 +42,6 @@ public final class SubnauticaMod {
             Registries.DIMENSION,
             ResourceLocation.fromNamespaceAndPath(MOD_ID, "4546b")
     );
-    private static final ResourceLocation SAFE_SHALLOWS_ID =
-            ResourceLocation.fromNamespaceAndPath(MOD_ID, "safe_shallows");
 
     public static final DeferredRegister<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(BuiltInRegistries.CHUNK_GENERATOR, MOD_ID);
@@ -58,14 +57,14 @@ public final class SubnauticaMod {
         CHUNK_GENERATORS.register(modEventBus);
         BIOME_SOURCES.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
-        LOGGER.info("Subnautica Mod loaded: 4546B crater generator and radial biome source registered.");
+        LOGGER.info("Subnautica Mod loaded: 4546B crater generator and coordinate biome source registered.");
     }
 
     /**
      * Optional headless integration check used by CI. It verifies that the
-     * custom dimension and its Safe Shallows biome were loaded by Minecraft's
-     * datapack registries and that the generated center column has seabed,
-     * water and air at the expected heights.
+     * custom dimension was loaded by Minecraft's datapack registries, that
+     * the center chunk has the expected seabed/water/air blocks, and that
+     * all 11 biome definitions are selected at representative coordinates.
      */
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
@@ -103,16 +102,20 @@ public final class SubnauticaMod {
                         + subnautica.getBlockState(airPos));
             }
 
-            ResourceLocation actualBiome = subnautica.registryAccess()
-                    .registryOrThrow(Registries.BIOME)
-                    .getKey(subnautica.getBiome(waterPos).value());
-            if (!SAFE_SHALLOWS_ID.equals(actualBiome)) {
-                throw new IllegalStateException("Expected biome " + SAFE_SHALLOWS_ID + " at the crater center, found "
-                        + actualBiome);
-            }
+            assertBiome(subnautica, new BlockPos(0, 40, 0), "safe_shallows");
+            assertBiome(subnautica, new BlockPos(800, 40, 0), "kelp_forest");
+            assertBiome(subnautica, new BlockPos(1_100, 40, 0), "grassy_plateaus");
+            assertBiome(subnautica, new BlockPos(-1_450, 40, -300), "mushroom_forest");
+            assertBiome(subnautica, new BlockPos(-1_450, 40, 300), "sparse_reef");
+            assertBiome(subnautica, new BlockPos(-1_900, 40, 500), "grand_reef");
+            assertBiome(subnautica, new BlockPos(-1_900, 40, -500), "blood_kelp");
+            assertBiome(subnautica, new BlockPos(1_900, 40, 500), "crash_zone");
+            assertBiome(subnautica, new BlockPos(2_200, 40, -200), "dunes");
+            assertBiome(subnautica, new BlockPos(300, -120, 300), "lost_river");
+            assertBiome(subnautica, new BlockPos(300, -160, 300), "lava_zone");
 
             result = "PASS: dimension loaded; center floor Y=" + floorY
-                    + "; sand, water, air and Safe Shallows biome checks passed.";
+                    + "; sand, water and air checks passed; all 11 biome selections passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
             result = "FAIL: " + exception.getClass().getSimpleName() + ": " + exception.getMessage();
@@ -121,6 +124,16 @@ public final class SubnauticaMod {
 
         writeSmokeResult(result);
         server.halt(false);
+    }
+
+    private static void assertBiome(ServerLevel level, BlockPos pos, String biomeId) {
+        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(MOD_ID, biomeId);
+        ResourceLocation actual = level.registryAccess()
+                .registryOrThrow(Registries.BIOME)
+                .getKey(level.getBiome(pos).value());
+        if (!expected.equals(actual)) {
+            throw new IllegalStateException("Expected biome " + expected + " at " + pos + ", found " + actual);
+        }
     }
 
     private static void writeSmokeResult(String result) {
