@@ -3,5 +3,14 @@
   "mod.sabnauticamod.description": "Приключение с исследованием подводного мира.",
   "item.sabnauticamod.scanner": "Сканер",
   "message.sabnauticamod.scan.new": "Просканировано: %1$s. Открытий: %2$d",
-  "message.sabnauticamod.scan.repeat": "Уже просканировано: %1$s. Открытий: %2$d"
+  "message.sabnauticamod.scan.repeat": "Уже просканировано: %1$s. Открытий: %2$d",
+  "block.sabnauticamod.creepvine": "Ползучая лоза",
+  "block.sabnauticamod.acid_mushroom": "Кислотный гриб",
+  "block.sabnauticamod.jellyshroom": "Желейный гриб",
+  "block.sabnauticamod.bulb_bush": "Луковичный куст",
+  "block.sabnauticamod.bloodvine": "Кровавая лоза",
+  "block.sabnauticamod.gel_sack": "Мешок с гелем",
+  "block.sabnauticamod.ghost_weed": "Призрачный сорняк",
+  "block.sabnauticamod.sea_crown": "Морская корона",
+  "block.sabnauticamod.purple_pinecone": "Фиолетовая шишка"
 }
