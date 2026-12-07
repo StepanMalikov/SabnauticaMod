@@ -25,7 +25,11 @@ public final class CraterBiomeLayout {
         UNDERWATER_ISLANDS,
         SEA_TREADERS_PATH,
         CRAG_FIELD,
-        DEEP_GRAND_REEF
+        DEEP_GRAND_REEF,
+        NORTHERN_BLOOD_KELP,
+        BLOOD_KELP_TRENCH,
+        DEEP_SPARSE_REEF,
+        CRASH_ZONE_MESAS
     }
 
     private CraterBiomeLayout() {
@@ -37,6 +41,10 @@ public final class CraterBiomeLayout {
         // Named outer biomes are selected by localized map regions before the
         // broad radial fallback. Coordinates are first-pass map anchors and
         // will be tightened against the full surveyed map.
+        if (near(blockX, blockZ, 560, -1_080, 380, 190)) return Region.CRASH_ZONE_MESAS;
+        if (blockY < -65 && near(blockX, blockZ, -880, -790, 260, 260)) return Region.DEEP_SPARSE_REEF;
+        if (blockY < -65 && near(blockX, blockZ, -1_150, -445, 250, 285)) return Region.BLOOD_KELP_TRENCH;
+        if (near(blockX, blockZ, -639, 1_187, 380, 410)) return Region.NORTHERN_BLOOD_KELP;
         if (near(blockX, blockZ, 1_180, 760, 330, 260)) return Region.BULB_ZONE;
         if (near(blockX, blockZ, 690, 1_310, 340, 330)) return Region.MOUNTAINS;
         if (near(blockX, blockZ, -100, 1_030, 330, 280)) return Region.UNDERWATER_ISLANDS;
