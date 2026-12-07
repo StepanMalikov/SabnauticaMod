@@ -61,6 +61,23 @@ The chamber and tunnel dimensions are first-pass gameplay geometry. The dedicate
 
 This does not yet prove every generated cave block stays continuous across every chunk boundary, or that each route has correct visual headroom. A full client inspection of shaft mouths, passage continuity and overall appearance remains outstanding. Branches, pillars, mineral deposits, river channels, lava pools and map-accurate shapes remain future work.
 
+## First-pass flora and landmark placement
+
+`CraterWorldFeatures` runs after the AIR cave-carving pass. It uses absolute-coordinate hashing, and every placement is clipped to the current chunk so the result does not depend on chunk-generation order.
+
+The current pass creates:
+
+- Biome-dependent seabed palettes and scattered coral, kelp, mushroom and glow-like growths.
+- Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
+- Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
+- Sparse cave-floor accents in the three currently carved cave systems.
+- Coordinate-anchored block reconstructions for 10 lifepods, 37 wreck sites, 5 Degasi habitats and 35 alien structures/caches/vents.
+- A large Aurora hull silhouette reconstructed from Minecraft blocks.
+
+The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
+
+The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The current placement pass uses vanilla Minecraft blocks as visual stand-ins. It is not yet a full implementation of every flora species, model, texture, animation, harvest rule or growth cycle.
+
 ## Biome resources
 
 The datapack defines 12 biomes:
