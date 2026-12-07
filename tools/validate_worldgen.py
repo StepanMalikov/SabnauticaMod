@@ -27,6 +27,12 @@ BIOME_IDS = (
     "crash_zone",
     "lost_river",
     "lava_zone",
+    "bulb_zone",
+    "mountains",
+    "underwater_islands",
+    "sea_treaders_path",
+    "crag_field",
+    "deep_grand_reef",
 )
 
 
