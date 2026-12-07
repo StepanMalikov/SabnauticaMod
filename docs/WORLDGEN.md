@@ -45,7 +45,9 @@ The region boundaries are a first layout, not a surveyed recreation of the origi
 
 ## First-pass cave volumes
 
-Caves are carved during the AIR carver stage after the generator has built the terrain columns. Their geometry is deterministic in absolute world coordinates; each chunk evaluates only the cave volumes whose horizontal bounds intersect it.
+Cave geometry is defined in `CraterCaveGeometry` using deterministic ellipsoids and capsule-shaped tunnels in absolute block coordinates. `CraterCaveProfile` adapts that geometry to Minecraft chunks. The custom chunk generator applies this adapter during the AIR carver stage after base terrain has been generated.
+
+For each chunk, the cave adapter first clips the cave primitives to the chunk's X/Z bounds and the local seabed height, then visits only matching cave cells. This keeps carved geometry identical on neighboring chunk borders and avoids scanning the entire crater for every chunk. Carved cells are replaced with source water; bedrock is preserved.
 
 The first cave pass contains:
 
@@ -55,7 +57,7 @@ The first cave pass contains:
 | Lost River | (2050,-155,400) and (2080,-158,600) | Deep chambers, a connecting tunnel and an access shaft |
 | Lava Zone | (350,-165,-350) and (520,-172,-420) | Deep inner chambers, a connector and a long access shaft |
 
-The chamber and tunnel dimensions are first-pass gameplay geometry. Every carved cell is replaced with source water, while bedrock is protected. These are not yet a full cave network; branches, pillars, mineral deposits, river channels, lava pools and map-accurate shapes remain future work.
+The chamber and tunnel dimensions are first-pass gameplay geometry. They have been tested at representative chamber centers on a dedicated server. A full client inspection of shaft mouths, passage continuity, headroom and the overall appearance remains outstanding. These are not yet a full cave network; branches, pillars, mineral deposits, river channels, lava pools and map-accurate shapes remain future work.
 
 ## Biome resources
 
@@ -91,15 +93,18 @@ The Gradle `check` task runs smoke tests for:
 - The crater height profile and deterministic sampling.
 - All 12 biome-region classifications.
 - The representative Jellyshroom, Lost River and Lava cave volumes.
+- A negative sample outside the cave volumes.
 
 The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all 12 biome resources.
 
-The dedicated-server CI test generates the central column and the three cave chambers, then checks the dimension/biome IDs and verifies that cave-center blocks are water. The new cave-generation test is pending its first CI run.
+GitHub Actions run `47783194526` completed successfully on a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 12 biome IDs, generated the three cave-region chunks and confirmed water at the Jellyshroom, Lost River and Lava Zone chamber centers. It then saved the dimensions and stopped cleanly.
+
+This verifies the server-side dimension registry, sampled biome selection and representative cave-center carving. It does **not** verify every tunnel voxel, client rendering, the visual appearance of biome borders, or exact Subnautica map fidelity.
 
 ## Next world-generation work
 
-1. Confirm all 12 biome definitions and cave water carving on a dedicated server.
-2. Inspect cave entrances and chambers in a NeoForge client.
-3. Expand cave geometry into a continuous network and add custom cave materials.
+1. Inspect cave entrances and passages visually in a NeoForge client.
+2. Add cave-boundary and neighboring-chunk continuity tests.
+3. Expand cave geometry into a larger connected network and add custom cave materials.
 4. Replace approximate radii and cave coordinates with a documented map reference.
 5. Add major islands, Aurora, wrecks and other landmarks after terrain and cave shapes are stable.

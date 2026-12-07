@@ -2,7 +2,7 @@
 
 ## Current state
 
-The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, and deterministic cave volumes for the first 4546B world-generation pass.
+The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, a deterministic crater terrain profile and the first deterministic underwater cave volumes.
 
 ## Runtime boundaries
 
@@ -15,19 +15,11 @@ Current implementation:
 - `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height/base-column lookup and cave-carver integration.
 - `worldgen.CraterBiomeLayout`: deterministic coordinate-to-region mapping.
 - `worldgen.CraterBiomeSource`: registry-codec-backed biome source using datapack biome holders.
-- `worldgen.CraterCaveProfile`: fixed world-coordinate ellipsoids and tunnel capsules for the first underwater cave chambers.
+- `worldgen.CraterCaveGeometry`: pure Java ellipsoid and tunnel-capsule definitions, plus chunk-clipped cave-cell enumeration.
+- `worldgen.CraterCaveProfile`: Minecraft chunk adapter that replaces cave cells with source water and preserves bedrock.
+- `SubnauticaMod`: registry bootstrap and optional dedicated-server smoke test.
 
-Planned packages:
-
-- `registry`: deferred registries and bootstrap.
-- `world`: dimension and world-generation definitions.
-- `entity`: creature types, attributes, navigation and shared entity state.
-- `item`: tools, resources, equipment and recipes.
-- `survival`: oxygen, pressure, temperature and player state.
-- `vehicle`: vehicle entities, controls, modules and persistence.
-- `habitat`: build pieces, connections and power networks.
-- `scan`: scan definitions, progress and discovery data.
-- `network`: versioned client/server messages and validation.
+The dedicated-server test verifies the dimension, central terrain column, all 12 biome IDs and representative water-filled cave chamber centers. The geometry smoke test runs without Minecraft runtime dependencies; it checks the terrain profile, biome classifications and representative cave-volume membership.
 
 ### Client-only code
 
@@ -52,6 +44,7 @@ Planned package: `client`.
 - Preserve dimension and generator settings in world data to protect save compatibility.
 - The current crater profile, biome regions and cave volumes are coordinate-deterministic approximations; they are not yet a reference-accurate map.
 - Cave carving runs during the AIR carver stage and replaces cave cells with source water. Bedrock is preserved.
+- Cave-cell enumeration clips each cave primitive to the current chunk and local seabed bounds rather than scanning the whole dimension.
 - Lost River and Lava biome selection is tied to the current deep cave volumes; expanding those areas requires coordinated changes to the cave geometry and biome layout.
 
 ## Data and persistence
@@ -71,7 +64,7 @@ Planned package: `client`.
 ## Performance targets
 
 - Profile before optimizing.
-- Cave carving checks only fixed cave primitive bounds intersecting the current chunk.
+- Cave carving only checks fixed primitive bounds intersecting the current chunk.
 - Avoid unbounded entity scans and per-tick allocations.
 - Use chunk-aware and distance-aware AI updates.
 - Cache expensive static world samples.

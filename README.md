@@ -6,13 +6,15 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 ## Current development status
 
-The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator, a coordinate-based biome source with 12 data-driven biome definitions, and the first water-filled cave chambers.
+The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator, a coordinate-based biome source with 12 data-driven biome definitions, and the first water-filled cave chambers and access shafts.
 
 The custom `sabnauticamod:4546b` dimension creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial approximation, **not a verified recreation of Subnautica's original map**.
 
-The biome source maps the surface regions and reserves deep areas for Jellyshroom Caves, Lost River and Lava Zone. The cave generator carves deterministic chamber ellipsoids and connecting tunnels into the seabed and replaces carved blocks with water. The current cave set is a first pass, not a complete recreation of the original cave network. The new cave tests are being checked by the next CI run.
+The biome source maps the surface regions and reserves deep areas for Jellyshroom Caves, Lost River and Lava Zone. The cave generator carves deterministic chamber ellipsoids and capsule-shaped connecting passages during the AIR carver stage, replacing carved terrain blocks with source water.
 
-The previous dedicated-server check passed for the dimension and all 11 prior biome selections. The new commit expands this to 12 biomes and adds runtime checks for water-filled cave chambers. Accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
+**Verified in CI:** a real NeoForge 1.21.1 dedicated server loaded the dimension, generated the central seabed, selected all 12 expected biome IDs, generated the three cave regions and confirmed water at each chamber center. This does not yet verify the full visual appearance or every cave passage in a client.
+
+The current caves are a first pass, not a complete recreation of the original cave network. Accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
 
 ## Requirements
 
@@ -27,7 +29,7 @@ java -version
 .\gradlew.bat build
 ```
 
-The build validates datapack JSON and runs smoke tests for the crater's terrain, cave volumes and biome regions. The mod JAR is written to `build/libs/`.
+The build validates datapack JSON and runs smoke tests for the crater's terrain, cave volumes and biome regions. GitHub Actions also launches a dedicated server and checks the dimension, all 12 biome IDs and water-filled cave chambers. The mod JAR is written to `build/libs/`.
 
 ## Run a development client or server
 

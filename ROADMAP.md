@@ -13,7 +13,8 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Verify dimension registry loading on a NeoForge dedicated server.
 - [x] Verify the crater center-chunk generation and seabed/water/air column.
 - [x] Register a coordinate-based biome source and pass the initial 11-biome server test.
-- [ ] Verify the new Jellyshroom biome and three water-filled cave chambers in dedicated-server CI.
+- [x] Add Jellyshroom biome data and all 12 biome region selections.
+- [x] Verify 12 biome selections and three water-filled cave chambers on a dedicated server.
 - [ ] Verify dimension rendering, cave entrances and teleport flow in a NeoForge client.
 - [ ] Define world/save migration policy.
 - [ ] Replace the approximate crater profile with a reference-coordinate map.
@@ -22,22 +23,23 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 - [x] Implement a first-pass central basin, raised rim and outer abyss.
 - [x] Fill low terrain with water to a fixed sea level.
-- [x] Add first deterministic Jellyshroom, Lost River and Lava Zone cave chambers.
+- [x] Add deterministic Jellyshroom, Lost River and Lava Zone cave chambers.
 - [x] Add connecting cave passages and seabed access shafts to the initial cave volumes.
-- [ ] Verify cave carving across chunk boundaries and on a dedicated server.
+- [x] Carve cave volumes during the AIR carver stage and fill them with source water.
+- [ ] Verify every passage and entrance in a NeoForge client.
+- [ ] Add chunk-boundary continuity and seed-repeatability tests for cave carving.
 - [ ] Establish verified reference coordinate system and scale.
 - [ ] Implement more detailed shelves, ridges and trenches from reference geography.
 - [ ] Expand cave geometry into a continuous, map-accurate network.
 - [ ] Implement biome-dependent seabed materials and decoration.
 - [ ] Place major landmarks and wreck sites through deterministic world features.
-- [ ] Add chunk-boundary and seed-repeatability tests.
 - [ ] Profile chunk generation and server performance.
 
 ## 3. Biomes and environment
 
 - [x] Add 12 data-driven biome definitions.
 - [x] Implement coordinate-based biome classification for surface and deep regions.
-- [ ] Verify the 12th biome and cave-region classifications in dedicated-server CI.
+- [x] Verify the 12 biome IDs through the dedicated server.
 - [ ] Verify visual biome boundaries in a client.
 - [ ] Add biome-specific seabed materials and decoration.
 - [ ] Add cave flora, crystals, river vegetation and lava-zone materials.
