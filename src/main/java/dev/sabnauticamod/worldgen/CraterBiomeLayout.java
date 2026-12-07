@@ -39,7 +39,7 @@ public final class CraterBiomeLayout {
         // This prevents a cave entrance at the edge of a named deep system
         // from being relabelled as a neighbouring sub-biome.
         if (y < -115 && (
-                near(x, z, -1_111, -655, 190, 190)       // Laboratory Cache
+                near(x, z, -1_111, -655, 130, 160)       // Laboratory Cache
                 || near(x, z, -252, 316, 300, 280)      // Disease Research Facility
                 || near(x, z, -775, -350, 300, 240)    // western corridor
                 || near(x, z, 243, 744, 310, 300)       // northern junction
@@ -50,7 +50,8 @@ public final class CraterBiomeLayout {
                 || near(x, z, -1_070, -568, 180, 150)   // Ancient Skeleton
                 || near(x, z, -931, 991, 220, 180)      // Ghost Forest arch
                 || near(x, z, 712, 965, 250, 210)       // Mountains Corridor fossil
-                || near(x, z, 1_166, 889, 180, 160)     // Mountains Corridor entrance
+                || near(x, z, 1_166, 889, 80, 80)       // Mountains Corridor entrance
+                || near(x, z, 1_060, 920, 90, 90)       // Bulb Zone alternate entrance
                 || near(x, z, 270, 688, 170, 150)       // Mountains Corridor ILZ pit
                 || near(x, z, -705, 1_090, 180, 150)    // Northern Blood Kelp entrance
                 || near(x, z, -1_220, -325, 160, 140)  // Blood Kelp Trench entrance
@@ -75,7 +76,11 @@ public final class CraterBiomeLayout {
             return Region.MOUNTAINS_CAVES;
         }
 
-        if (y < -85 && near(x, z, 110, -370, 310, 245)) {
+        if (y < -85 && (
+                near(x, z, 110, -370, 310, 245)
+                || near(x, z, -725, 0, 130, 110)
+                || near(x, z, -495, 15, 120, 105)
+                || near(x, z, -360, -225, 130, 115))) {
             return Region.JELLYSHROOM_CAVES;
         }
         if (y < -45 && near(x, z, -50, 10, 280, 260)) {

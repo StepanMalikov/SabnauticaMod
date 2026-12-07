@@ -49,7 +49,7 @@ Cave geometry is defined in `CraterCaveGeometry` using deterministic ellipsoids 
 
 For each chunk, the cave adapter first clips cave primitives to the chunk's X/Z bounds and the local seabed height, then visits only matching cave cells. This keeps carved geometry deterministic on neighboring chunk borders and avoids scanning the entire crater for every chunk. Carved cells are replaced with source water; bedrock is preserved.
 
-The cave network now has an expanded first pass:
+The cave network now has an expanded first pass. The revised pass uses the published map coordinates for all four Jellyshroom entrances and the Lost River Junction, Tree Cove, Bone Fields, Ancient Skeleton, Ghost Forest, Mountains Corridor, Blood Kelp Trench and Ghost Canyon approaches:
 
 | System | Approximate chamber centers | Added geometry |
 |---|---|---|

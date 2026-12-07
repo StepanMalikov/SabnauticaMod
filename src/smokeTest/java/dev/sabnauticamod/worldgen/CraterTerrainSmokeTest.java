@@ -106,7 +106,8 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, -725, -118, 0);
         expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, -495, -123, 15);
         expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, -360, -130, -225);
-        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1_303, -145, -401);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1_260, -145, -680);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1_200, -145, -830);
         expect(CraterBiomeLayout.Region.DUNES_CAVES, -1_500, -120, 500);
 
         System.out.println("Crater biome-layout smoke test passed for all 37 regions.");
@@ -120,7 +121,31 @@ public final class CraterTerrainSmokeTest {
         require(CraterCaveGeometry.contains(110, -50, -370),
                 "Jellyshroom access shaft is missing");
         require(CraterCaveGeometry.contains(-1_111, -150, -655),
-                "Lost River chamber is missing");
+                "Lost River laboratory region is missing");
+        require(CraterCaveGeometry.contains(-625, -150, 285),
+                "Lost River Junction is missing");
+        require(CraterCaveGeometry.contains(-920, -150, 425),
+                "Lost River Tree Cove is missing");
+        require(CraterCaveGeometry.contains(-705, -152, -260),
+                "Lost River Bone Fields are missing");
+        require(CraterCaveGeometry.contains(-1_070, -150, -568),
+                "Lost River Ancient Skeleton branch is missing");
+        require(CraterCaveGeometry.contains(-931, -148, 991),
+                "Lost River Ghost Forest is missing");
+        require(CraterCaveGeometry.contains(712, -145, 965),
+                "Lost River Mountains Corridor is missing");
+        require(CraterCaveGeometry.contains(-1_220, -145, -325),
+                "Lost River Blood Kelp Trench entrance is missing");
+        require(CraterCaveGeometry.contains(-1_137, -145, -446),
+                "Lost River Ghost Canyon entrance is missing");
+        require(CraterCaveGeometry.contains(-1_230, -150, -755),
+                "Sea Treader's Tunnel Caves chamber is missing");
+        require(CraterCaveGeometry.contains(-1_530, -165, 620),
+                "Dunes sinkhole cave chamber is missing");
+        require(CraterCaveGeometry.contains(-725, -118, 0)
+                        && CraterCaveGeometry.contains(-495, -123, 15)
+                        && CraterCaveGeometry.contains(-360, -130, -225),
+                "One or more additional Jellyshroom entrances are missing");
         require(CraterCaveGeometry.contains(-775, -152, -350),
                 "Lost River connecting tunnel is missing");
         require(CraterCaveGeometry.contains(-1_111, -105, -655),

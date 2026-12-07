@@ -16,6 +16,16 @@ public final class CraterCaveGeometry {
             new Tunnel(110, 62, -370, 110, -112, -370, 9),
             new Tunnel(265, 55, -455, 265, -118, -455, 8),
             new Tunnel(-35, 38, -255, -35, -107, -255, 8),
+            // Three further Jellyshroom mouths from the crater map.
+            new Ellipsoid(-725, -118, 0, 82, 18, 74),
+            new Ellipsoid(-495, -123, 15, 78, 18, 70),
+            new Ellipsoid(-360, -130, -225, 92, 20, 84),
+            new Tunnel(-725, -118, 0, -495, -123, 15, 14),
+            new Tunnel(-495, -123, 15, -360, -130, -225, 14),
+            new Tunnel(-360, -130, -225, 110, -132, -370, 16),
+            mappedEntrance(-725, -105, 0, -725, -118, 0, 8),
+            mappedEntrance(-495, -90, 15, -495, -123, 15, 8),
+            mappedEntrance(-360, -110, -225, -360, -130, -225, 8),
 
             // Lost River: connected deep corridors from the northern junction
             // toward the western ghost canyon and the lower tree-cove branch.
@@ -34,6 +44,42 @@ public final class CraterCaveGeometry {
             new Tunnel(-1_100, -157, -710, -980, -160, -920, 18),
             new Tunnel(-252, 48, 316, -252, -116, 316, 9),
             new Tunnel(-1_111, -76, -655, -1_111, -140, -655, 9),
+            // Map-anchored Lost River: Junction, Tree Cove, Bone Fields,
+            // Ancient Skeleton, Ghost Forest and Mountains Corridor.
+            new Ellipsoid(-625, -150, 285, 155, 25, 135),
+            new Ellipsoid(-920, -150, 425, 145, 23, 125),
+            new Ellipsoid(-705, -152, -260, 145, 22, 130),
+            new Ellipsoid(-1_070, -150, -568, 115, 21, 100),
+            new Ellipsoid(-931, -148, 991, 150, 23, 130),
+            new Ellipsoid(712, -145, 965, 145, 22, 125),
+            new Ellipsoid(1_166, -142, 889, 100, 20, 90),
+            new Ellipsoid(270, -143, 688, 95, 20, 85),
+            new Ellipsoid(-705, -140, 1_090, 95, 20, 85),
+            new Ellipsoid(-1_220, -145, -325, 100, 20, 90),
+            new Ellipsoid(-1_137, -145, -446, 90, 20, 80),
+            // Connected passage network between the major Lost River sub-areas.
+            new Tunnel(-625, -150, 285, -920, -150, 425, 16),
+            new Tunnel(-625, -150, 285, -705, -152, -260, 18),
+            new Tunnel(-705, -152, -260, -1_070, -150, -568, 18),
+            new Tunnel(-1_070, -150, -568, -1_111, -150, -655, 16),
+            new Tunnel(-920, -150, 425, -931, -148, 991, 17),
+            new Tunnel(-931, -148, 991, 712, -145, 965, 18),
+            new Tunnel(712, -145, 965, 1_166, -142, 889, 16),
+            new Tunnel(-920, -150, 425, -1_280, -150, 400, 15),
+            new Tunnel(712, -145, 965, 270, -143, 688, 15),
+            new Tunnel(-705, -140, 1_090, -931, -148, 991, 15),
+            new Tunnel(-1_220, -145, -325, -1_137, -145, -446, 13),
+            new Tunnel(-1_137, -145, -446, -1_070, -150, -568, 13),
+            // Vertical route connections from the mapped surface entrances.
+            mappedEntrance(-1_280, -970, 400, -920, -150, 425, 10),
+            mappedEntrance(270, -909, 688, 270, -143, 688, 9),
+            mappedEntrance(-705, -565, 1_090, -931, -148, 991, 9),
+            mappedEntrance(1_166, -410, 889, 1_166, -142, 889, 9),
+            mappedEntrance(1_060, -520, 920, 1_166, -142, 889, 9),
+            mappedEntrance(-1_220, -610, -325, -1_220, -145, -325, 9),
+            mappedEntrance(-1_137, -613, -446, -1_137, -145, -446, 9),
+            // Keep the dedicated-server laboratory shaft away from the structure.
+            new Tunnel(-1_200, -76, -655, -1_200, -140, -655, 9),
 
             // Inactive Lava Zone beneath the central thermal-plant area.
             new Ellipsoid(-75, -162, 5, 170, 24, 145),

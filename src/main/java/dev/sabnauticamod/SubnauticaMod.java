@@ -154,7 +154,7 @@ public final class SubnauticaMod {
             // Sample the chamber wall away from the Lost River laboratory landmark.
             BlockPos lostRiver = new BlockPos(-1_200, -150, -655);
             BlockPos lostRiverPassage = new BlockPos(-775, -152, -350);
-            BlockPos lostRiverShaft = new BlockPos(-1_111, -105, -655);
+            BlockPos lostRiverShaft = new BlockPos(-1_200, -105, -655);
             BlockPos lavaZone = new BlockPos(-75, -162, 5);
             BlockPos lavaPassage = new BlockPos(35, -168, 45);
             BlockPos lavaShaft = new BlockPos(-75, -85, 5);
@@ -177,6 +177,22 @@ public final class SubnauticaMod {
             assertBiome(subnautica, lostRiver, "lost_river");
             assertBiome(subnautica, lavaZone, "inactive_lava_zone");
             assertBiome(subnautica, primaryContainmentAquarium, "lava_lakes");
+            assertBiome(subnautica, new BlockPos(-625, -150, 285), "lost_river");
+            assertBiome(subnautica, new BlockPos(-920, -150, 425), "lost_river");
+            assertBiome(subnautica, new BlockPos(-705, -152, -260), "lost_river");
+            assertBiome(subnautica, new BlockPos(-1_070, -150, -568), "lost_river");
+            assertBiome(subnautica, new BlockPos(-931, -148, 991), "lost_river");
+            assertBiome(subnautica, new BlockPos(712, -145, 965), "lost_river");
+            assertBiome(subnautica, new BlockPos(1_166, -142, 889), "lost_river");
+            assertBiome(subnautica, new BlockPos(270, -143, 688), "lost_river");
+            assertBiome(subnautica, new BlockPos(-705, -140, 1_090), "lost_river");
+            assertBiome(subnautica, new BlockPos(-1_220, -145, -325), "lost_river");
+            assertBiome(subnautica, new BlockPos(-1_137, -145, -446), "lost_river");
+            assertBiome(subnautica, new BlockPos(-725, -118, 0), "jellyshroom_caves");
+            assertBiome(subnautica, new BlockPos(-495, -123, 15), "jellyshroom_caves");
+            assertBiome(subnautica, new BlockPos(-360, -130, -225), "jellyshroom_caves");
+            assertBiome(subnautica, new BlockPos(-1_260, -145, -680), "sea_treaders_tunnel_caves");
+            assertBiome(subnautica, new BlockPos(-1_200, -145, -830), "sea_treaders_tunnel_caves");
 
             int lifepodBase = CraterTerrain.floorHeight(0, 0) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(0, lifepodBase + 7, 0),
