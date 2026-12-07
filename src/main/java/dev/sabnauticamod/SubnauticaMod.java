@@ -113,6 +113,12 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(-1_900, 40, -500), "blood_kelp");
             assertBiome(subnautica, new BlockPos(1_900, 40, 500), "crash_zone");
             assertBiome(subnautica, new BlockPos(2_200, 40, -200), "dunes");
+            assertBiome(subnautica, new BlockPos(1_180, 40, 760), "bulb_zone");
+            assertBiome(subnautica, new BlockPos(690, 40, 1_310), "mountains");
+            assertBiome(subnautica, new BlockPos(-100, 40, 1_030), "underwater_islands");
+            assertBiome(subnautica, new BlockPos(-1_250, 40, -1_050), "sea_treaders_path");
+            assertBiome(subnautica, new BlockPos(-100, 40, 1_550), "crag_field");
+            assertBiome(subnautica, new BlockPos(-720, -120, -1_080), "deep_grand_reef");
 
             BlockPos jellyshroom = new BlockPos(1_000, -100, 0);
             BlockPos jellyshroomPassage = new BlockPos(1_115, -107, 87);
