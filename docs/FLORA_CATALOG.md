@@ -65,7 +65,7 @@ The list includes plants that are not normally harvested, plus species with haza
 - **Hazardous:** Acid Mushroom, Deep Shroom, Drooping Stingers and Tiger Plant. Drooping Stingers are placed in Jellyshroom Degasi Base area, Dunes Caves, Grassy Plateaus Caves, Kelp Forest Caves, Mountains Caves and Underwater Islands Caves.
 - **Minor flora:** Grue Cluster, Jordi's Tung, Spotted Reeds and Treespawn.
 
-These categories overlap with habitat groups above. They are all represented as separately registered blocks so the world generator and future interaction systems can distinguish each species.
+The catalogue contains 36 harvestable species, 6 non-harvestable species, 4 hazardous species and 4 minor-flora species. These groups are mutually exclusive in the category tags. All 50 species are separately registered so the generator and future interaction systems can distinguish them.
 
 ## Implemented block assets
 
