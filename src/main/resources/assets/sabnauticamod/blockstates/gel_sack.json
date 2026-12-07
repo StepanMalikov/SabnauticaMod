@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/gel_sack"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/gel_sack"
     }
   }
