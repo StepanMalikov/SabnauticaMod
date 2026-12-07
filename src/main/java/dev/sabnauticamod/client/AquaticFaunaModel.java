@@ -96,45 +96,45 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         float hl = Math.max(2, l * 0.34F);
 
         PartDefinition head = body.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(0, 24).addBox(-hw / 2, -hh / 2, -hl, hw, hh, hl),
+                CubeListBuilder.create().texOffs(0, 32).addBox(-hw / 2, -hh / 2, -hl, hw, hh, hl),
                 PartPose.offset(0, 0, -l / 2 + 1));
         // Large, readable voxel eyes and a separate jaw make fish faces visible at game distance.
         head.addOrReplaceChild("eye_left",
-                CubeListBuilder.create().texOffs(48, 0).addBox(-0.5F, -0.5F, -0.5F, 1, 1, 1),
+                CubeListBuilder.create().texOffs(112, 0).addBox(-0.5F, -0.5F, -0.5F, 1, 1, 1),
                 PartPose.offset(-hw * 0.28F, -hh * 0.12F, -hl + 0.25F));
         head.addOrReplaceChild("eye_right",
-                CubeListBuilder.create().texOffs(48, 0).mirror().addBox(-0.5F, -0.5F, -0.5F, 1, 1, 1).mirror(false),
+                CubeListBuilder.create().texOffs(112, 0).mirror().addBox(-0.5F, -0.5F, -0.5F, 1, 1, 1).mirror(false),
                 PartPose.offset(hw * 0.28F, -hh * 0.12F, -hl + 0.25F));
         head.addOrReplaceChild("jaw",
-                CubeListBuilder.create().texOffs(48, 8).addBox(-hw * 0.28F, 0, -hl * 0.42F,
+                CubeListBuilder.create().texOffs(112, 12).addBox(-hw * 0.28F, 0, -hl * 0.42F,
                         hw * 0.56F, Math.max(1, hh * 0.2F), Math.max(1, hl * 0.55F)),
                 PartPose.offset(0, hh * 0.28F, 0));
 
         PartDefinition tail = body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(32, 0).addBox(-Math.max(1, w * 0.18F), -h * 0.2F, 0,
+                CubeListBuilder.create().texOffs(40, 0).addBox(-Math.max(1, w * 0.18F), -h * 0.2F, 0,
                         Math.max(2, w * 0.36F), Math.max(2, h * 0.4F), Math.max(3, l * 0.48F)),
                 PartPose.offset(0, 0, l / 2 - 1));
         tail.addOrReplaceChild("tail_fin",
-                CubeListBuilder.create().texOffs(42, 24).addBox(-w * 0.35F, -h * 0.55F,
+                CubeListBuilder.create().texOffs(64, 24).addBox(-w * 0.35F, -h * 0.55F,
                         Math.max(2, l * 0.38F), w * 0.7F, h * 1.1F, 1.5F), PartPose.ZERO);
 
         float fw = species.shape() == FaunaSpecies.Shape.RAY ? w * 0.95F : w * 0.45F;
         float fh = species.shape() == FaunaSpecies.Shape.RAY ? 1.2F : Math.max(1, h * 0.24F);
         float fl = species.shape() == FaunaSpecies.Shape.RAY ? l * 0.48F : Math.max(2, l * 0.28F);
         body.addOrReplaceChild("left_fin",
-                CubeListBuilder.create().texOffs(0, 42).addBox(0, -fh / 2, -fl / 2, fw, fh, fl),
+                CubeListBuilder.create().texOffs(0, 72).addBox(0, -fh / 2, -fl / 2, fw, fh, fl),
                 PartPose.offset(w / 2 - 0.5F, 0, 0));
         body.addOrReplaceChild("right_fin",
-                CubeListBuilder.create().texOffs(0, 42).mirror().addBox(-fw, -fh / 2, -fl / 2, fw, fh, fl).mirror(false),
+                CubeListBuilder.create().texOffs(0, 72).mirror().addBox(-fw, -fh / 2, -fl / 2, fw, fh, fl).mirror(false),
                 PartPose.offset(-w / 2 + 0.5F, 0, 0));
         body.addOrReplaceChild("dorsal",
-                CubeListBuilder.create().texOffs(24, 42).addBox(-0.8F, -h * 0.95F, -l * 0.12F,
+                CubeListBuilder.create().texOffs(32, 72).addBox(-0.8F, -h * 0.95F, -l * 0.12F,
                         1.6F, Math.max(1.5F, h * 0.65F), Math.max(2, l * 0.22F)), PartPose.ZERO);
         body.addOrReplaceChild("gill_left",
-                CubeListBuilder.create().texOffs(48, 16).addBox(-0.5F, -h * 0.22F, -1, 1, Math.max(1, h * 0.42F), 2),
+                CubeListBuilder.create().texOffs(80, 0).addBox(-0.5F, -h * 0.22F, -1, 1, Math.max(1, h * 0.42F), 2),
                 PartPose.offset(w * 0.42F, 0, -l * 0.12F));
         body.addOrReplaceChild("gill_right",
-                CubeListBuilder.create().texOffs(48, 16).mirror().addBox(-0.5F, -h * 0.22F, -1, 1, Math.max(1, h * 0.42F), 2).mirror(false),
+                CubeListBuilder.create().texOffs(80, 0).mirror().addBox(-0.5F, -h * 0.22F, -1, 1, Math.max(1, h * 0.42F), 2).mirror(false),
                 PartPose.offset(-w * 0.42F, 0, -l * 0.12F));
 
         // Crests distinguish leviathans and dragon-like species; claws give squid-like fauna a silhouette.
@@ -142,17 +142,17 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
                 : species.shape() == FaunaSpecies.Shape.EMPEROR ? 3.0F
                 : species.shape() == FaunaSpecies.Shape.LEVIATHAN ? 2.2F : 0.8F;
         body.addOrReplaceChild("crest_left",
-                CubeListBuilder.create().texOffs(40, 48).addBox(0, -crestHeight, -1, 1.4F, crestHeight, 3),
+                CubeListBuilder.create().texOffs(80, 48).addBox(0, -crestHeight, -1, 1.4F, crestHeight, 3),
                 PartPose.offset(w * 0.28F, -h * 0.2F, -l * 0.12F));
         body.addOrReplaceChild("crest_right",
-                CubeListBuilder.create().texOffs(40, 48).mirror().addBox(-1.4F, -crestHeight, -1, 1.4F, crestHeight, 3).mirror(false),
+                CubeListBuilder.create().texOffs(80, 48).mirror().addBox(-1.4F, -crestHeight, -1, 1.4F, crestHeight, 3).mirror(false),
                 PartPose.offset(-w * 0.28F, -h * 0.2F, -l * 0.12F));
         float clawLength = species.shape() == FaunaSpecies.Shape.SQUID ? l * 0.65F : 1.0F;
         body.addOrReplaceChild("claw_left",
-                CubeListBuilder.create().texOffs(48, 24).addBox(-0.6F, 0, 0, 1.2F, 1.2F, clawLength),
+                CubeListBuilder.create().texOffs(104, 48).addBox(-0.6F, 0, 0, 1.2F, 1.2F, clawLength),
                 PartPose.offset(w * 0.34F, h * 0.25F, -l * 0.1F));
         body.addOrReplaceChild("claw_right",
-                CubeListBuilder.create().texOffs(48, 24).mirror().addBox(-0.6F, 0, 0, 1.2F, 1.2F, clawLength).mirror(false),
+                CubeListBuilder.create().texOffs(104, 48).mirror().addBox(-0.6F, 0, 0, 1.2F, 1.2F, clawLength).mirror(false),
                 PartPose.offset(-w * 0.34F, h * 0.25F, -l * 0.1F));
 
         int limbCount = switch (species.shape()) {
@@ -167,9 +167,9 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
             if (i < limbCount) {
                 if (species.shape() == FaunaSpecies.Shape.CRAWLER || species.shape() == FaunaSpecies.Shape.LIZARD
                         || species.shape() == FaunaSpecies.Shape.DRAGON || species.shape() == FaunaSpecies.Shape.EMPEROR) {
-                    limb.texOffs(32, 44).addBox(-0.65F, 0, -0.65F, 1.3F, Math.max(2, h * 0.75F), 1.3F);
+                    limb.texOffs(0, 96).addBox(-0.65F, 0, -0.65F, 1.3F, Math.max(2, h * 0.75F), 1.3F);
                 } else {
-                    limb.texOffs(42, 44).addBox(-0.65F, 0, -0.65F, 1.3F, Math.max(4, l * 0.62F), 1.3F);
+                    limb.texOffs(20, 96).addBox(-0.65F, 0, -0.65F, 1.3F, Math.max(4, l * 0.62F), 1.3F);
                 }
             }
             float side = i % 2 == 0 ? -1 : 1;
@@ -184,7 +184,7 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
                     || species.shape() == FaunaSpecies.Shape.DRAGON || species.shape() == FaunaSpecies.Shape.EMPEROR) {
                 float sw = w * (0.78F - i * 0.13F);
                 float sh = h * (0.78F - i * 0.13F);
-                segment.texOffs(24, 52).addBox(-sw / 2, -sh / 2, 0, sw, sh, Math.max(2, l * 0.22F));
+                segment.texOffs(40, 96).addBox(-sw / 2, -sh / 2, 0, sw, sh, Math.max(2, l * 0.22F));
             }
             body.addOrReplaceChild("segment_" + i, segment,
                     PartPose.offset(0, 0, l * 0.18F + i * l * 0.22F));
