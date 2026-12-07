@@ -16,6 +16,11 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 | Chinese Potato Plant | Floating Island |
 | Creepvine | Kelp Forest |
 | Deep Shroom | Blood Kelp Zone, Lost River, Sea Treader's Path and Inactive Lava Zone |
+| Bloodroot | Blood Kelp Caves |
+| Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field and selected caves |
+| Membrain Tree | Grand Reef, Grand Reef Caves and Sea Treader's Path |
+| Writhing Weed | Safe Shallows, Grassy Plateaus, Mushroom Forest and caves |
+| Pygmy Fan | Bulb Zone and Mushroom Forest |
 | Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field and selected caves |
 | Fern Palm | Land/island environments |
 | Furled Papyrus | Land/island environments |
@@ -70,7 +75,7 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 
 ## Implemented in this branch
 
-The first dedicated custom-flora batch now contains nine registered Minecraft blocks, each with an original 16×16 pixel texture, crossed plant model, blockstate, item model, drop table and matching inventory item in the Natural Blocks creative tab:
+The first dedicated custom-flora batches now contain fifteen registered Minecraft blocks, each with an original 16×16 pixel texture, crossed plant model, blockstate, item model, drop table and matching inventory item in the Natural Blocks creative tab:
 
 | Mod block | Intended habitat / placement |
 |---|---|
@@ -83,6 +88,12 @@ The first dedicated custom-flora batch now contains nine registered Minecraft bl
 | Ghost Weed | Lost River and Deep Grand Reef |
 | Sea Crown | Dedicated patch in the Primary Containment Facility aquarium |
 | Purple Pinecone | Mushroom Forest |
+| Deep Shroom | Blood Kelp, Lost River, Lava Zone and deep caves |
+| Bloodroot | Blood Kelp trench and cave floors |
+| Eye Stalk | Kelp Forest, Sparse Reef and selected rocky reefs |
+| Membrain Tree | Grand Reef, Deep Grand Reef and Sea Treader's Path |
+| Writhing Weed | Safe Shallows, Grassy Plateaus and Mushroom Forest |
+| Pygmy Fan | Bulb Zone and Mushroom Forest |
 
 The textures and models are original pixel art made for this mod. They are not extracted from Subnautica. These are first-pass decorative blocks: harvesting with a knife, species-specific growth, seed clusters, planter behavior, animations and hazard effects are not implemented yet.
 
