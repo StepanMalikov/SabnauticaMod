@@ -46,28 +46,43 @@ public final class CraterTerrainSmokeTest {
     private static void verifyBiomeLayout() {
         expect(CraterBiomeLayout.Region.SAFE_SHALLOWS, 0, 40, 0);
         expect(CraterBiomeLayout.Region.KELP_FOREST, 800, 40, 0);
-        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS, 1_100, 40, 0);
-        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST, -1_450, 40, -300);
-        expect(CraterBiomeLayout.Region.SPARSE_REEF, -1_450, 40, 300);
-        expect(CraterBiomeLayout.Region.GRAND_REEF, -1_900, 40, 500);
-        expect(CraterBiomeLayout.Region.BLOOD_KELP, -1_900, 40, -500);
-        expect(CraterBiomeLayout.Region.CRASH_ZONE, 1_900, 40, 500);
-        expect(CraterBiomeLayout.Region.DUNES, 2_200, 40, -200);
-        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 1_000, -100, 0);
-        expect(CraterBiomeLayout.Region.LOST_RIVER, 2_050, -155, 400);
-        expect(CraterBiomeLayout.Region.LAVA_ZONE, 350, -165, -350);
-        expect(CraterBiomeLayout.Region.BULB_ZONE, 1_180, 40, 760);
-        expect(CraterBiomeLayout.Region.MOUNTAINS, 690, 40, 1_310);
-        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 1_030);
-        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1_250, 40, -1_050);
-        expect(CraterBiomeLayout.Region.CRAG_FIELD, -100, 40, 1_550);
-        expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -720, -120, -1_080);
-        expect(CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP, -639, 40, 1_187);
-        expect(CraterBiomeLayout.Region.BLOOD_KELP_TRENCH, -1_150, -100, -445);
+        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS, 1100, 40, 0);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST, -1450, 40, -300);
+        expect(CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST, 900, 40, 500);
+        expect(CraterBiomeLayout.Region.SPARSE_REEF, -1450, 40, 300);
+        expect(CraterBiomeLayout.Region.GRAND_REEF, -1900, 40, 500);
+        expect(CraterBiomeLayout.Region.DUNES, 1950, 40, -200);
+        expect(CraterBiomeLayout.Region.CRASH_ZONE, 1900, 40, 500);
+        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 1000, -100, 0);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, 2050, -155, 400);
+        expect(CraterBiomeLayout.Region.INACTIVE_LAVA_ZONE, 350, -165, -350);
+        expect(CraterBiomeLayout.Region.BULB_ZONE, 1180, 40, 760);
+        expect(CraterBiomeLayout.Region.MOUNTAINS, 690, 40, 1310);
+        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 1030);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1250, 40, -1050);
+        expect(CraterBiomeLayout.Region.CRAG_FIELD, -100, 40, 1550);
+        expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -720, -120, -1080);
+        expect(CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP, -639, 40, 1187);
+        expect(CraterBiomeLayout.Region.BLOOD_KELP_TRENCH, -1150, 40, -445);
         expect(CraterBiomeLayout.Region.DEEP_SPARSE_REEF, -880, -100, -790);
-        expect(CraterBiomeLayout.Region.CRASH_ZONE_MESAS, 560, 40, -1_080);
+        expect(CraterBiomeLayout.Region.CRASH_ZONE_MESAS, 560, 40, -1080);
+        expect(CraterBiomeLayout.Region.FLOATING_ISLAND, -732, 70, -1096);
+        expect(CraterBiomeLayout.Region.MOUNTAIN_ISLAND, 359, 70, 1037);
+        expect(CraterBiomeLayout.Region.CRATER_EDGE, 2400, 40, 0);
+        expect(CraterBiomeLayout.Region.KELP_FOREST_CAVES, 690, -92, 80);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST_CAVES, -1150, -108, -820);
+        expect(CraterBiomeLayout.Region.SAFE_SHALLOWS_CAVES, 250, -70, 200);
+        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS_CAVES, 1080, -105, 620);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1450, -136, 250);
+        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS_CAVES, -205, -105, 930);
+        expect(CraterBiomeLayout.Region.MOUNTAINS_CAVES, 700, -110, 1300);
+        expect(CraterBiomeLayout.Region.BULB_ZONE_CAVES, 1260, -122, 930);
+        expect(CraterBiomeLayout.Region.GRAND_REEF_CAVES, -1700, -120, 550);
+        expect(CraterBiomeLayout.Region.DUNES_CAVES, 1900, -115, -250);
+        expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1260, -145, 760);
+        expect(CraterBiomeLayout.Region.LAVA_LAKES, 455, -185, -620);
 
-        System.out.println("Crater biome-layout smoke test passed for all 22 regions.");
+        System.out.println("Crater biome-layout smoke test passed for all 37 regions.");
     }
 
     private static void verifyCaveVolumes() {
