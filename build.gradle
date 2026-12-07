@@ -22,6 +22,15 @@ sourceSets.main.resources {
     exclude("src/generated/**/.cache")
 }
 
+// A lightweight executable smoke-test source set avoids a dependency on a test framework.
+sourceSets {
+    smokeTest {
+        java.srcDir('src/smokeTest/java')
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
 repositories {
     // Add third-party repositories here only when required.
 }
@@ -102,8 +111,8 @@ neoForge.ideSyncTask generateModMetadata
 tasks.register('verifyCraterProfile', JavaExec) {
     group = 'verification'
     description = 'Checks the deterministic 4546B crater height profile.'
-    dependsOn tasks.named('testClasses')
-    classpath = sourceSets.test.runtimeClasspath
+    dependsOn tasks.named('smokeTestClasses')
+    classpath = sourceSets.smokeTest.runtimeClasspath
     mainClass = 'dev.sabnauticamod.worldgen.CraterTerrainSmokeTest'
 }
 
