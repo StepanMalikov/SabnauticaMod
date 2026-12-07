@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "sabnauticamod:anchor_pods",
+    "sabnauticamod:blood_grass",
+    "sabnauticamod:brine_lily",
+    "sabnauticamod:crab_claw_kelp",
+    "sabnauticamod:giant_cove_tree",
+    "sabnauticamod:tree_leech"
+  ]
+}
