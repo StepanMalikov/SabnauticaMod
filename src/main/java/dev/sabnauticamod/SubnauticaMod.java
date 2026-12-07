@@ -104,7 +104,7 @@ public final class SubnauticaMod {
                         + ", found " + subnautica.getBlockState(floorPos));
             }
 
-            BlockPos waterPos = new BlockPos(20, 40, 0);
+            BlockPos waterPos = new BlockPos(25, CraterTerrain.floorHeight(25, 0) + 4, 0);
             if (!subnautica.getBlockState(waterPos).is(Blocks.WATER)) {
                 throw new IllegalStateException("Expected water at Y=40 in the central basin away from Lifepod 5, found "
                         + subnautica.getBlockState(waterPos));
@@ -119,6 +119,7 @@ public final class SubnauticaMod {
             }
 
             assertBiome(subnautica, new BlockPos(0, 40, 0), "safe_shallows");
+            assertSafeShallowsStartGeneration(subnautica);
             assertBiome(subnautica, new BlockPos(-300, 40, 250), "kelp_forest");
             assertKelpForestGeneration(subnautica);
             assertBiome(subnautica, new BlockPos(350, 40, 80), "grassy_plateaus");
@@ -297,7 +298,8 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 37 biome selections and 37 custom substrate blocks; "
                     + "water checks in 4 cave chambers, 4 connecting passages and 3 access shafts; "
-                    + "50 custom flora blocks and items; dense Kelp Forest Creepvine stalk/frond/glowing seed-cluster checks; "
+                    + "50 custom flora blocks and items; shallow Safe Shallows Lifepod 5 basin and coral reef checks; "
+                    + "dense Kelp Forest Creepvine stalk/frond/glowing seed-cluster checks; "
                     + "53 fauna entity types and attributes; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
@@ -397,6 +399,52 @@ public final class SubnauticaMod {
             }
             if (!BuiltInRegistries.ITEM.containsKey(key)) {
                 throw new IllegalStateException("Missing registered flora item " + key);
+            }
+        }
+    }
+
+    private static void assertSafeShallowsStartGeneration(ServerLevel level) {
+        int centreFloor = CraterTerrain.floorHeight(0, 0);
+        if (centreFloor < 40 || centreFloor > 54) {
+            throw new IllegalStateException("Safe Shallows start basin should remain shallow; floor Y=" + centreFloor);
+        }
+        int coralBlocks = 0;
+        int coralFans = 0;
+        int[][] reefSamples = {{-60, -30}, {52, 48}, {-115, 60}, {140, -30}};
+        for (int[] sample : reefSamples) {
+            for (int x = sample[0] - 16; x <= sample[0] + 16; x++) {
+                for (int z = sample[1] - 16; z <= sample[1] + 16; z++) {
+                    int floorY = CraterTerrain.floorHeight(x, z);
+                    for (int y = floorY + 1; y <= Math.min(CraterTerrain.SEA_LEVEL - 1, floorY + 10); y++) {
+                        var state = level.getBlockState(new BlockPos(x, y, z));
+                        if (state.is(Blocks.TUBE_CORAL_BLOCK) || state.is(Blocks.BRAIN_CORAL_BLOCK)
+                                || state.is(Blocks.FIRE_CORAL_BLOCK) || state.is(Blocks.HORN_CORAL_BLOCK)
+                                || state.is(Blocks.BUBBLE_CORAL_BLOCK)) coralBlocks++;
+                        if (state.is(Blocks.TUBE_CORAL_FAN) || state.is(Blocks.BRAIN_CORAL_FAN)
+                                || state.is(Blocks.FIRE_CORAL_FAN) || state.is(Blocks.HORN_CORAL_FAN)
+                                || state.is(Blocks.BUBBLE_CORAL_FAN)) coralFans++;
+                    }
+                }
+            }
+        }
+        if (coralBlocks < 70 || coralFans < 8) {
+            throw new IllegalStateException("Safe Shallows should generate coral outcrops and attached fans; "
+                    + "found coral blocks=" + coralBlocks + ", fans=" + coralFans);
+        }
+        // Keep the immediate player landing zone open, sandy and free of reef structures.
+        for (int x = -18; x <= 18; x++) {
+            for (int z = -18; z <= 18; z++) {
+                int floorY = CraterTerrain.floorHeight(x, z);
+                for (int y = floorY + 1; y <= Math.min(CraterTerrain.SEA_LEVEL - 1, floorY + 8); y++) {
+                    var state = level.getBlockState(new BlockPos(x, y, z));
+                    if (state.is(Blocks.TUBE_CORAL_BLOCK) || state.is(Blocks.BRAIN_CORAL_BLOCK)
+                            || state.is(Blocks.FIRE_CORAL_BLOCK) || state.is(Blocks.HORN_CORAL_BLOCK)
+                            || state.is(Blocks.BUBBLE_CORAL_BLOCK) || state.is(Blocks.TUBE_CORAL_FAN)
+                            || state.is(Blocks.BRAIN_CORAL_FAN) || state.is(Blocks.FIRE_CORAL_FAN)
+                            || state.is(Blocks.HORN_CORAL_FAN) || state.is(Blocks.BUBBLE_CORAL_FAN)) {
+                        throw new IllegalStateException("Lifepod 5 landing basin must remain open at " + new BlockPos(x, y, z));
+                    }
+                }
             }
         }
     }
