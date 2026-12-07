@@ -8,60 +8,74 @@ The generator creates each column from a deterministic function of world X/Z coo
 
 The current vertical build range is Y=-192 through Y=255 (448 blocks). Sea level is Y=63. Low terrain is filled with water; elevated rim terrain remains above the waterline. The additional headroom allows Mountain Island to reach its mapped 155 m peak above sea level without being clipped by the dimension ceiling.
 
-## First-pass radial terrain profile
+## Biome-aware procedural terrain
 
-The center of the map is at (0, 0). The current profile is intentionally simple and serves as a procedural foundation:
+The floor height is selected from the named surface region, not from concentric rings. The current base elevations are approximate Minecraft Y values before local relief and noise:
 
-| Region | Approximate radius from center | Intended result |
-|---|---:|---|
-| Central shelf | 0-250 blocks | Shallow central seabed around Y=24 |
-| Main basin slope | 250-1,680 blocks | Seabed descends toward roughly Y=-54 |
-| Outer basin shelf | 1,450-1,750 blocks | Deeper floor, around Y=-78 |
-| Raised crater rim | Centered near 1,840 blocks | High circular ridge, with peak near Y=150 |
-| Outer drop-off | 1,980-2,450 blocks | Rapid descent into deep water, clamped near Y=-190 |
+| Region | Base floor Y |
+|---|---:|
+| Safe Shallows | 27 |
+| Kelp Forest | 8 |
+| Grassy Plateaus | -19 |
+| Mushroom Forest | -24 |
+| Northeastern Mushroom Forest | -31 |
+| Sparse Reef | -34 |
+| Grand Reef | -70 |
+| Dunes | -52 |
+| Crash Zone | -48 |
+| Crash Zone Mesas | -37 |
+| Bulb Zone | -68 |
+| Mountains | -57 |
+| Underwater Islands | -56 |
+| Sea Treader's Path | -65 |
+| Crag Field | -51 |
+| Northern Blood Kelp | -73 |
+| Blood Kelp Trench | -88 |
+| Crater Edge | -150 |
 
-Three scales of deterministic value noise add small surface variation. These radii are a first gameplay-oriented approximation. They are **not measured coordinates from the original Subnautica world**.
+The two surface islands use dedicated raised profiles. Floating Island is centered at X=-732, Z=-1096 and reaches 85 m above sea level; Mountain Island is centered at X=359, Z=1037 and reaches 155 m above sea level. The underwater QEP bay is cut into the east side of Mountain Island.
 
-## Coordinate-based biome map
+Multi-scale deterministic value noise adds seabed detail. Local relief functions create mesa ridges, mountain ridges, dunes depressions, trench cuts and reef undulations. A jagged crater wall is calculated from angle-dependent radial bands instead of a perfect circle. The nearest biome boundary is blended over a short transition zone so two neighboring base-height values do not create an abrupt vertical step.
 
-The biome source evaluates Minecraft quart coordinates as block coordinates, then selects a biome from this deterministic layout:
+The map remains a procedural reconstruction. Its horizontal biome footprints use community-map anchor coordinates and elliptical regions; those footprints are not a surveyed original heightmap, and the generated terrain is not a block-for-block copy of the game.
 
-| Region | Approximate area | Biome |
-|---|---|---|
-| Central shelf | Radius below 520 | Safe Shallows |
-| Inner ring | Radius 520-950 | Kelp Forest |
-| Mid basin | Radius 950-1,320 | Grassy Plateaus |
-| Northwest mid ring | Radius 1,320-1,720 | Mushroom Forest |
-| Western mid ring | Radius 1,320-1,720 | Sparse Reef |
-| Southwest outer ring | Radius 1,720-2,200 | Grand Reef |
-| Northwest outer ring | Radius 1,720-2,200 | Blood Kelp |
-| Eastern outer ring | Radius 1,720-2,200 | Dunes |
-| Southeast outer ring | Radius 1,720-2,200 | Crash Zone |
-| Deep cave volume | Below Y=-85 and radius 700-1,400 | Jellyshroom Caves |
-| Deep outer caves | Below Y=-110 and radius 1,400-2,450 | Lost River |
-| Deep inner caves | Below Y=-150 and radius below 700 | Lava Zone |
+## Map-aligned biome regions
 
-Twenty-five localized first-pass regions now supplement the twelve core biomes. The additions separate the north-eastern Mushroom Forest, both islands, Crater Edge, the northern Blood Kelp and Blood Kelp Trench, Crash Zone Mesas, Deep Sparse Reef, and named cave regions such as Kelp Forest Caves, Mushroom Forest Caves, Safe Shallows Caves, Grassy Plateaus Caves, Sea Treader's Tunnel Caves, Underwater Islands Caves, Mountains Caves, Bulb Zone Caves, Grand Reef Caves, Dunes Caves, Blood Kelp Caves and Lava Lakes. Coordinates use community-map anchors where available; the ellipses and vertical thresholds remain approximations, not surveyed boundaries.
+The biome source selects among 37 separate registered regions. The coordinate convention follows the Subnautica community map: X/Z are horizontal map coordinates, with Lifepod 5 at (0,0); the source game's depth axis is converted to the mod's Minecraft Y scale.
 
-## First-pass cave volumes
+Surface regions are placed as distinct geographic patches around named landmarks rather than as an artificial set of rings:
+
+| Region group | Map anchors / placement |
+|---|---|
+| Central biomes | Safe Shallows around Lifepod 5; several Kelp Forest and Grassy Plateaus patches around the central basin |
+| Mushroom Forests | Northwestern Mushroom Forest near (-870,580); Northeastern Mushroom Forest near (650,480) |
+| Western reefs | Sparse Reef near (-800,-710); Grand Reef around (-270,-780) and (-800,-1270) |
+| Eastern and southern zones | Bulb Zone near (1180,760); Mountains near (1050,1330); Crash Zone around (1100,80); Crash Zone Mesas near (650,-1000) |
+| Outer and trench zones | Dunes near (-1400,100); Sea Treader's Path near (-1400,-780); Crag Field near (-50,-1300); Blood Kelp Trench near (-1100,-470); Northern Blood Kelp near (-570,1390) |
+| Islands | Floating Island (-732,-1096); Mountain Island (359,1037) |
+| Deep zones and caves | Lost River, Inactive Lava Zone, Lava Lakes, Deep Grand Reef, Deep Sparse Reef and named regional cave biomes use depth-aware selectors and local cave volumes |
+
+Each region has its own biome resource, fog/water palette, flora palette and dedicated substrate block. The biome boundaries are still ellipse-based first-pass approximations; they have not been compared voxel-by-voxel against an imported original map image or game heightmap.
+
+## Mapped cave volumes
 
 Cave geometry is defined in `CraterCaveGeometry` using deterministic ellipsoids and capsule-shaped tunnels in absolute block coordinates. `CraterCaveProfile` adapts that geometry to Minecraft chunks. The custom chunk generator applies this adapter during the AIR carver stage after base terrain has been generated.
 
-For each chunk, the cave adapter first clips cave primitives to the chunk's X/Z bounds and the local seabed height, then visits only matching cave cells. This keeps carved geometry deterministic on neighboring chunk borders and avoids scanning the entire crater for every chunk. Carved cells are replaced with source water; bedrock is preserved.
+For each chunk, the cave adapter clips cave primitives to the chunk's X/Z bounds and local seabed height, then visits only matching cave cells. This keeps placement deterministic across neighboring chunk borders. Carved cells are replaced with source water; bedrock is preserved. The X/Z values below are horizontal community-map coordinates. The Y values inside the geometry are compressed Minecraft coordinates, not the original game's depth values.
 
-The cave network now has an expanded first pass. The revised pass uses the published map coordinates for all four Jellyshroom entrances and the Lost River Junction, Tree Cove, Bone Fields, Ancient Skeleton, Ghost Forest, Mountains Corridor, Blood Kelp Trench and Ghost Canyon approaches:
-
-| System | Approximate chamber centers | Added geometry |
+| Cave system | Main horizontal anchors (X,Z) | Implemented geometry |
 |---|---|---|
-| Jellyshroom Caves | (1000,-100,0), (1210,-115,160), (1095,-118,-72), (1275,-126,238) | Four chambers, side rooms, branching tunnels and two access shafts |
-| Lost River | (1920,-150,300), (2050,-155,400), (2080,-158,600), (2210,-160,530), (2250,-158,690) | Five chambers, a longer river corridor, side tunnels and access shaft |
-| Lava Zone | (250,-166,-470), (350,-165,-350), (520,-172,-420), (650,-174,-500), (455,-170,-620) | Five chambers, perimeter galleries, magma tunnels and long access shaft |
-| Deep Grand Reef | (-760,-132,-1030), (-900,-145,-1260) | Two deep pockets and a connecting tunnel |
-| Blood Kelp trench | (-1260,-145,760), (-1390,-154,930) | Two trench chambers and a connecting tunnel |
+| Jellyshroom Caves | (110,-370), (-725,0), (-495,15), (-360,-225) | Main chamber, three secondary chamber/entrance pockets, branching connectors and vertical shafts |
+| Lost River | Junction (-625,285); Tree Cove (-920,425); Bone Fields (-705,-260); Ancient Skeleton (-1070,-568); Laboratory Cache (-1111,-655); Ghost Forest (-931,991); Mountains Corridor (712,965) | Multiple chambers and connecting tunnel branches, with access routes from the Blood Kelp, Ghost Canyon, Bulb Zone and northern approaches |
+| Inactive Lava Zone | Thermal Plant region near (-75,5), with a secondary cavern near (110,-90) | Main caverns, perimeter connectors and access shafts |
+| Lava Lakes | (162,-159), (65,-190), (200,-222) | Lower chambers, a connecting tunnel and an access shaft beneath the Inactive Lava Zone |
+| Deep Grand Reef | (-680,-950), (-830,-1180), (-840,-1335) | Deep pockets, side chambers and connecting tunnels |
+| Deep Sparse Reef | (-900,-760), (-1020,-865), (-929,-760) | Trench chambers and a lower side branch |
+| Blood Kelp trench | (-1050,-470), (-1145,-620), plus Ghost Canyon approaches near (-1137,-446) | Lower cave pockets, connecting passages and vertical entrances |
+| Sea Treader's Tunnel Caves | (-1230,-755), (-1550,-780) | Tunnel chambers and access shafts |
+| Regional small caves | Kelp Forest, Grassy Plateaus, Mushroom Forest, Bulb Zone, Underwater Islands, Mountains, Dunes, Crag Field and Grand Reef patches | Smaller ellipsoid pockets and short access shafts, each using its own cave biome and flora palette |
 
-The chamber and tunnel dimensions are first-pass gameplay geometry. The dedicated-server test confirms actual water blocks at representative points in all three chamber centers, all three connectors and all three access shafts. The geometry smoke test also confirms that the cave-cell enumerator finds cells at X=1007 and X=1008 on opposite sides of the chunk boundary between chunks 62 and 63.
-
-This does not yet prove every generated cave block stays continuous across every chunk boundary, or that each route has correct visual headroom. A full client inspection of shaft mouths, passage continuity and overall appearance remains outstanding. The latest expansion adds side chambers and connecting tunnels in Jellyshroom Caves, Lost River and the Lava Zone, plus first-pass pockets in the Deep Grand Reef and Blood Kelp trench. Additional small cave pockets and access shafts are distributed around the Kelp Forest, Grassy Plateaus, Mushroom Forest, Bulb Zone, Underwater Islands, Dunes, Mountains, Crag Field and Sea Treader's Path regions. These first-pass cave regions now have separate registered biome IDs and cave-specific vegetation palettes. Their entrances and shapes are still approximations, not verified map-accurate routes. Branches beyond these volumes, pillars, mineral deposits, proper river channels, lava pools and map-accurate shapes remain future work.
+The current smoke tests check all 37 biome-region classifications, representative chamber volumes, several connectors and shafts, chunk-boundary cell enumeration, and actual water blocks in the dedicated-server test. These checks cover named samples, not every cave voxel or every possible surface entrance. The chamber radii, floor height, vertical headroom and branching geometry remain gameplay-scale approximations; a full client inspection of all entrances and route continuity is still outstanding.
 
 ## First-pass flora and landmark placement
 
