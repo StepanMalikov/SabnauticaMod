@@ -74,9 +74,9 @@ The current pass creates:
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
 - Sparse cave-floor accents in the three currently carved cave systems.
 - Coordinate-anchored block reconstructions for 10 lifepods, 37 wreck sites, 5 Degasi habitats and 35 alien structures/caches/vents.
-- A large Aurora hull silhouette reconstructed from Minecraft blocks.
+- A large Aurora hull silhouette reconstructed from Minecraft blocks.\n- A dedicated giant mushroom landmark at the north-western Mushroom Forest reference position.
 
-The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
+The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform is anchored at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the giant mushroom landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
 
 The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The current placement pass uses vanilla Minecraft blocks as visual stand-ins. It is not yet a full implementation of every flora species, model, texture, animation, harvest rule or growth cycle.
 
@@ -123,9 +123,9 @@ The Gradle `check` task runs smoke tests for:
 - Cave connector and access-shaft membership.
 - Cave-cell enumeration in two adjacent chunks at X=1007 and X=1008.
 
-The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all 12 biome resources.
+The Python validator checks JSON syntax, dimension references, biome-source registry references, the six-entry supplemental biome list and the presence/shape of all 18 biome resources.
 
-GitHub Actions run `47783963399` completed successfully on a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 18 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
+GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 18 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
 
 This verifies the server-side dimension registry, sampled biome selection and representative chamber/passage/shaft carving. It does **not** verify every tunnel voxel, actual block continuity at all chunk borders, client rendering, biome visuals, or exact Subnautica map fidelity.
 
