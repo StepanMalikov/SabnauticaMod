@@ -52,6 +52,7 @@ public final class OceanVisualEvents {
             case "safe_shallows" -> 118.0F;
             case "kelp_forest" -> 72.0F;
             case "kelp_forest_caves" -> 32.0F;
+            case "jellyshroom_caves" -> 28.0F;
             case "grassy_plateaus" -> 88.0F;
             case "grassy_plateaus_caves" -> 30.0F;
             case "mushroom_forest", "northeastern_mushroom_forest" -> 68.0F;
