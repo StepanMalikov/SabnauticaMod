@@ -124,7 +124,6 @@ public final class CraterWorldFeatures {
             ModBlocks.VIOLET_BEAU.get(),
             ModBlocks.WRITHING_WEED.get(),
             ModBlocks.SPOTTED_REEDS.get(),
-            ModBlocks.SPIKED_HORN_GRASS.get(),
             ModBlocks.VOXEL_SHRUB.get(),
             ModBlocks.TREESPAWN.get()
     );
@@ -246,6 +245,7 @@ public final class CraterWorldFeatures {
             ModBlocks.EYE_STALK.get(),
             ModBlocks.FURLED_PAPYRUS.get(),
             ModBlocks.REGRESS_SHELL.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get(),
             ModBlocks.SPOTTED_DOCKLEAF.get(),
             ModBlocks.SPOTTED_REEDS.get(),
             ModBlocks.TREE_LEECH.get(),
