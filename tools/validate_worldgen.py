@@ -83,6 +83,62 @@ FLORA_IDS = (
     "spotted_reeds",
     "treespawn",
 )
+FAUNA_IDS = (
+    "skyray",
+    "peeper",
+    "bladderfish",
+    "boomerang",
+    "garryfish",
+    "holefish",
+    "rabbit_ray",
+    "floater",
+    "crashfish",
+    "gasopod",
+    "stalker",
+    "sand_shark",
+    "reaper_leviathan",
+    "cave_crawler",
+    "bleeder",
+    "hoverfish",
+    "eyeye",
+    "hoopfish",
+    "mesmer",
+    "biter",
+    "spadefish",
+    "reginald",
+    "reefback_leviathan",
+    "rockgrub",
+    "warper",
+    "shuttlebug",
+    "boneshark",
+    "jellyray",
+    "crabsnake",
+    "oculus",
+    "ampeel",
+    "ancient_floater",
+    "reefback_juvenile",
+    "sea_treader",
+    "crabsquid",
+    "ghost_leviathan",
+    "blighter",
+    "blood_crawler",
+    "spinefish",
+    "ghostray",
+    "amoeboid",
+    "river_prowler",
+    "ghost_leviathan_juvenile",
+    "lava_larva",
+    "crimson_ray",
+    "red_eyeye",
+    "magmarang",
+    "lava_lizard",
+    "sea_dragon_leviathan",
+    "sea_emperor_leviathan",
+    "sea_emperor_baby",
+    "sea_emperor_juvenile",
+    "cuddlefish",
+)
+
 CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
 
 BIOME_SUBSTRATE_IDS = (
@@ -246,7 +302,7 @@ def load_json(path: Path):
 
 
 
-def validate_texture(path: Path, expected_size: int, require_transparency: bool) -> None:
+def validate_texture(path: Path, expected_size: int, require_transparency: bool = False, require_opaque: bool = False) -> None:
     data = path.read_bytes()
     if len(data) < 33 or data[:8] != b"\x89PNG\r\n\x1a\n":
         fail(f"{path.name}: texture is not a valid PNG file")
@@ -289,8 +345,8 @@ def validate_texture(path: Path, expected_size: int, require_transparency: bool)
 
     if require_transparency and not ({0, 255} <= alpha_values):
         fail(f"{path.name}: flora sprite must have transparent background and opaque pixels")
-    if not require_transparency and alpha_values != {255}:
-        fail(f"{path.name}: biome floor texture must be fully opaque")
+    if require_opaque and alpha_values != {255}:
+        fail(f"{path.name}: texture must be fully opaque")
 
 def validate_feature_steps(path: Path, biome: dict) -> None:
     features = biome.get("features")
@@ -372,6 +428,26 @@ def main() -> None:
 
     asset_root = ROOT / "src" / "main" / "resources" / "assets" / NAMESPACE
     loot_root = DATA_ROOT / NAMESPACE / "loot_table" / "blocks"
+    fauna_source = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "fauna" / "FaunaSpecies.java"
+    if not fauna_source.is_file():
+        fail("Missing FaunaSpecies.java")
+    source_text = fauna_source.read_text(encoding="utf-8")
+    source_fauna_ids = tuple(re.findall(r'^\s*[A-Z][A-Z0-9_]*\("([a-z0-9_]+)"', source_text, re.MULTILINE))
+    if source_fauna_ids != FAUNA_IDS:
+        fail("FAUNA_IDS must exactly match the FaunaSpecies enum order and IDs")
+
+    fauna_model_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "client" / "AquaticFaunaModel.java"
+    model_text = fauna_model_path.read_text(encoding="utf-8").replace(" ", "")
+    if "textures/entity/" not in source_text or "LayerDefinition.create(mesh,64,64)" not in model_text:
+        fail("Fauna texture path or 64x64 model layer is not configured")
+
+    entity_texture_root = asset_root / "textures" / "entity"
+    for species_id in FAUNA_IDS:
+        texture_path = entity_texture_root / f"{species_id}.png"
+        if not texture_path.is_file():
+            fail(f"Missing fauna skin: {texture_path.relative_to(ROOT)}")
+        validate_texture(texture_path, 64)
+
     for plant_id in FLORA_IDS:
         blockstate_path = asset_root / "blockstates" / f"{plant_id}.json"
         block_model_path = asset_root / "models" / "block" / f"{plant_id}.json"
@@ -435,7 +511,7 @@ def main() -> None:
         if loot.get("type") != "minecraft:block" or not loot.get("pools"):
             fail(f"{loot_path.name}: biome substrate block loot table is missing its pool")
 
-        validate_texture(texture_path, 32, require_transparency=False)
+        validate_texture(texture_path, 32, require_opaque=True)
 
     language_root = asset_root / "lang"
     expected_translation_keys = {f"block.{NAMESPACE}.{plant_id}" for plant_id in FLORA_IDS}
