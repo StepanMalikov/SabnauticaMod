@@ -16,30 +16,18 @@ DIMENSION_TYPE_ID = "subnautica"
 GENERATOR_ID = f"{NAMESPACE}:crater"
 BIOME_SOURCE_ID = f"{NAMESPACE}:crater"
 BIOME_IDS = (
-    "safe_shallows",
-    "kelp_forest",
-    "grassy_plateaus",
-    "jellyshroom_caves",
-    "mushroom_forest",
-    "sparse_reef",
-    "grand_reef",
-    "blood_kelp",
-    "dunes",
-    "crash_zone",
-    "lost_river",
-    "lava_zone",
+    "safe_shallows", "kelp_forest", "grassy_plateaus", "jellyshroom_caves",
+    "mushroom_forest", "sparse_reef", "grand_reef", "northeastern_mushroom_forest",
+    "dunes", "crash_zone", "lost_river", "inactive_lava_zone",
 )
 ADDITIONAL_BIOME_IDS = (
-    "bulb_zone",
-    "mountains",
-    "underwater_islands",
-    "sea_treaders_path",
-    "crag_field",
-    "deep_grand_reef",
-    "northern_blood_kelp",
-    "blood_kelp_trench",
-    "deep_sparse_reef",
-    "crash_zone_mesas",
+    "bulb_zone", "mountains", "underwater_islands", "sea_treaders_path", "crag_field",
+    "deep_grand_reef", "northern_blood_kelp", "blood_kelp_trench", "deep_sparse_reef",
+    "crash_zone_mesas", "floating_island", "mountain_island", "crater_edge",
+    "kelp_forest_caves", "mushroom_forest_caves", "safe_shallows_caves",
+    "grassy_plateaus_caves", "sea_treaders_tunnel_caves", "underwater_islands_caves",
+    "mountains_caves", "bulb_zone_caves", "grand_reef_caves", "dunes_caves",
+    "blood_kelp_caves", "lava_lakes",
 )
 FLORA_IDS = (
     "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush", "bloodvine",
@@ -113,7 +101,7 @@ def main() -> None:
 
     additional = biome_source.get("additional_biomes")
     if not isinstance(additional, list) or len(additional) != len(ADDITIONAL_BIOME_IDS):
-        fail("Biome source additional_biomes must contain exactly ten biome IDs")
+        fail("Biome source additional_biomes must contain exactly 25 biome IDs")
 
     for index, biome_id in enumerate(BIOME_IDS + ADDITIONAL_BIOME_IDS):
         expected_biome = f"{NAMESPACE}:{biome_id}"
@@ -181,7 +169,7 @@ def main() -> None:
     print(f"Dimension: {NAMESPACE}:{DIMENSION_ID}")
     print(f"Generator: {GENERATOR_ID}")
     print(f"Biome source: {BIOME_SOURCE_ID}")
-    print(f"Biome definitions: {len(BIOME_IDS)}")
+    print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
     print(f"Custom flora blocks: {len(FLORA_IDS)} with blockstates, models, textures, item models and loot tables.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
