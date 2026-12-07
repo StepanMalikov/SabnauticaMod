@@ -69,16 +69,17 @@ This does not yet prove every generated cave block stays continuous across every
 
 The current pass creates:
 
-- Biome-dependent seabed palettes and scattered coral, kelp, mushroom and glow-like growths.
+- Biome-dependent seabed palettes and nine dedicated custom flora blocks: Creepvine, Acid Mushroom, Jellyshroom, Bulb Bush, Bloodvine, Gel Sack, Ghost Weed, Sea Crown and Purple Pinecone, each with an original pixel texture, block model, item model and loot table.
 - Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
 - Sparse cave-floor accents in the three currently carved cave systems.
 - Coordinate-anchored block reconstructions for 10 lifepods, 37 wreck sites, 5 Degasi habitats and 35 alien structures/caches/vents.
-- A large Aurora hull silhouette reconstructed from Minecraft blocks.\n- A dedicated giant mushroom landmark at the north-western Mushroom Forest reference position.
+- A large Aurora hull silhouette reconstructed from Minecraft blocks.
+- A dedicated giant mushroom landmark at the north-western Mushroom Forest reference position.
 
-The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform is anchored at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the giant mushroom landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
+The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform surface structure is anchored at X=375, Z=1106, with its separate underwater section at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the Giant Tree Mushroom top landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
 
-The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The current placement pass uses vanilla Minecraft blocks as visual stand-ins. It is not yet a full implementation of every flora species, model, texture, animation, harvest rule or growth cycle.
+The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The custom-flora batch uses original mod textures and simple crossed block models for nine species. Remaining catalogue species still use vanilla visual stand-ins or are not yet generated; species-specific harvesting, growth stages, seeds, animations and hazard behavior remain future work.
 
 ## Biome resources
 
@@ -116,6 +117,8 @@ The current definitions reuse vanilla underwater feature references and ambient 
 
 ## Verification
 
+The dedicated-server smoke test also confirms that all nine custom flora block and item registry entries are present, and checks the Giant Tree Mushroom landmark. The Python validator verifies that each custom flora block has its blockstate, model, texture, item model and loot table.
+
 The Gradle `check` task runs smoke tests for:
 - The crater height profile and deterministic sampling.
 - All 12 biome-region classifications.
@@ -125,7 +128,7 @@ The Gradle `check` task runs smoke tests for:
 
 The Python validator checks JSON syntax, dimension references, biome-source registry references, the six-entry supplemental biome list and the presence/shape of all 18 biome resources.
 
-GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 18 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
+GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server before the latest landmark and custom-flora commits; those newer commits are being checked separately. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 18 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
 
 This verifies the server-side dimension registry, sampled biome selection and representative chamber/passage/shaft carving. It does **not** verify every tunnel voxel, actual block continuity at all chunk borders, client rendering, biome visuals, or exact Subnautica map fidelity.
 

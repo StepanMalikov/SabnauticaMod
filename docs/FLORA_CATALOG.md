@@ -1,6 +1,6 @@
 # Crater flora catalogue
 
-This catalogue follows the flora entries in the Subnautica community wiki. It is the reference list for the 4546B world-generation pass; it is not a claim that every species already has a unique model, texture, harvesting rule or growth cycle in this mod.
+This catalogue follows the flora entries in the Subnautica community wiki. It is the reference list for the 4546B world-generation pass; implementation status is tracked separately from the reference catalogue.
 
 ## Harvestable flora
 
@@ -68,17 +68,27 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 - Spotted Reeds
 - Treespawn
 
-## Current implementation status
+## Implemented in this branch
 
-The current world-generation pass selects biome-themed vanilla block palettes for underwater vegetation, adds kelp-like vertical growths, mushroom-tree silhouettes, island trees and sparse cave-floor growths. This gives the first map pass visible biome differentiation without bundling extracted Subnautica assets.
+The first dedicated custom-flora batch now contains nine registered Minecraft blocks, each with an original 16×16 pixel texture, crossed plant model, blockstate, item model, drop table and matching inventory item:
 
-The following work is still required before the catalogue can be called fully implemented:
+| Mod block | Intended habitat / placement |
+|---|---|
+| Creepvine | Kelp Forest, including vertical frond-like growth |
+| Acid Mushroom | Safe Shallows, Grassy Plateaus and Mushroom Forest |
+| Jellyshroom | Jellyshroom Caves |
+| Bulb Bush | Bulb Zone |
+| Bloodvine | Blood Kelp Zone, including vertical growth |
+| Gel Sack | Reef and deep-water areas |
+| Ghost Weed | Lost River and Deep Grand Reef |
+| Sea Crown | Reef and Deep Grand Reef |
+| Purple Pinecone | Mushroom Forest |
 
-1. Register a distinct mod block or plant entity for every listed species.
-2. Create original species-specific block models, textures and animations.
-3. Add correct placement rules, harvesting, seeds, growth stages and planter support.
-4. Add hazard behavior to Acid Mushroom, Deep Shroom, Drooping Stingers and Tiger Plant.
-5. Verify the full habitat distribution in a generated client world.
+The textures and models are original pixel art made for this mod. They are not extracted from Subnautica. These are first-pass decorative blocks: harvesting with a knife, species-specific growth, seed clusters, planter behavior, animations and hazard effects are not implemented yet.
+
+## Remaining catalogue work
+
+The full reference list above is not yet implemented. The next flora batches still need dedicated blocks/models/textures and placement rules, including island crops and trees, deep cave plants, aquatic shrubs, coral-like flora and hazardous species. Placement coverage and density also need to be checked in a rendered client world.
 
 ## References
 

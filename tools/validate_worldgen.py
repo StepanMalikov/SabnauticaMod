@@ -36,6 +36,10 @@ ADDITIONAL_BIOME_IDS = (
     "crag_field",
     "deep_grand_reef",
 )
+FLORA_IDS = (
+    "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush", "bloodvine",
+    "gel_sack", "ghost_weed", "sea_crown", "purple_pinecone",
+)
 
 
 def fail(message: str) -> None:
@@ -116,6 +120,32 @@ def main() -> None:
             fail(f"Missing biome resource: {biome_path.relative_to(ROOT)}")
         validate_feature_steps(biome_path, parsed[biome_path])
 
+    asset_root = ROOT / "src" / "main" / "resources" / "assets" / NAMESPACE
+    loot_root = DATA_ROOT / NAMESPACE / "loot_table" / "blocks"
+    for plant_id in FLORA_IDS:
+        blockstate_path = asset_root / "blockstates" / f"{plant_id}.json"
+        block_model_path = asset_root / "models" / "block" / f"{plant_id}.json"
+        item_model_path = asset_root / "models" / "item" / f"{plant_id}.json"
+        texture_path = asset_root / "textures" / "block" / f"{plant_id}.png"
+        loot_path = loot_root / f"{plant_id}.json"
+        for required in (blockstate_path, block_model_path, item_model_path, texture_path, loot_path):
+            if not required.is_file():
+                fail(f"Missing flora resource: {required.relative_to(ROOT)}")
+        blockstate = load_json(blockstate_path)
+        model = load_json(block_model_path)
+        item_model = load_json(item_model_path)
+        loot = load_json(loot_path)
+        if blockstate.get("variants", {}).get("", {}).get("model") != f"{NAMESPACE}:block/{plant_id}":
+            fail(f"{blockstate_path.name}: blockstate must point to its block model")
+        if model.get("parent") != "minecraft:block/cross":
+            fail(f"{block_model_path.name}: flora model must use the crossed plant parent")
+        if model.get("textures", {}).get("cross") != f"{NAMESPACE}:block/{plant_id}":
+            fail(f"{block_model_path.name}: flora texture reference is invalid")
+        if item_model.get("parent") != f"{NAMESPACE}:block/{plant_id}":
+            fail(f"{item_model_path.name}: item model must inherit its block model")
+        if loot.get("type") != "minecraft:block" or not loot.get("pools"):
+            fail(f"{loot_path.name}: block loot table is missing its pool")
+
     height = dimension_type.get("height")
     min_y = dimension_type.get("min_y")
     logical_height = dimension_type.get("logical_height")
@@ -135,7 +165,8 @@ def main() -> None:
     print(f"Generator: {GENERATOR_ID}")
     print(f"Biome source: {BIOME_SOURCE_ID}")
     print(f"Biome definitions: {len(BIOME_IDS)}")
-    print("JSON syntax and dimension/generator/biome references are valid.")
+    print(f"Custom flora blocks: {len(FLORA_IDS)} with blockstates, models, textures, item models and loot tables.")
+    print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
 
 

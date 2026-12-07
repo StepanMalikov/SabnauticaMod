@@ -2,6 +2,7 @@ package dev.sabnauticamod;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
+import dev.sabnauticamod.registry.ModBlocks;
 import dev.sabnauticamod.registry.ModItems;
 import dev.sabnauticamod.scan.ScanLedger;
 import dev.sabnauticamod.worldgen.CraterBiomeSource;
@@ -58,6 +59,7 @@ public final class SubnauticaMod {
     public SubnauticaMod(IEventBus modEventBus) {
         CHUNK_GENERATORS.register(modEventBus);
         BIOME_SOURCES.register(modEventBus);
+        ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
         LOGGER.info("Subnautica Mod loaded: 4546B crater, regional biomes, cave network and scanner registered.");
@@ -78,6 +80,8 @@ public final class SubnauticaMod {
         String result;
 
         try {
+            assertFloraRegistrations();
+
             ServerLevel subnautica = server.getLevel(SUBNAUTICA_LEVEL);
             if (subnautica == null) {
                 throw new IllegalStateException("Dimension sabnauticamod:4546b was not registered by the server.");
@@ -156,6 +160,9 @@ public final class SubnauticaMod {
             int qepBase = CraterTerrain.floorHeight(375, 1106) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(375, qepBase + 17, 1106),
                     Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform tower");
+            int mushroomBase = CraterTerrain.floorHeight(-870, 580) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(-870, mushroomBase + 39, 580),
+                    Blocks.BROWN_MUSHROOM_BLOCK, "Northwestern Giant Tree Mushroom cap");
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
             assertGeneratedBlock(subnautica, new BlockPos(1_038, auroraBase, -163),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
@@ -164,7 +171,7 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 18 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
-                    + "Lifepod 5, wreck, alien arch, QEP tower and Aurora hull block checks; "
+                    + "9 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
@@ -174,6 +181,22 @@ public final class SubnauticaMod {
 
         writeSmokeResult(result);
         server.halt(false);
+    }
+
+
+    private static void assertFloraRegistrations() {
+        for (String plantId : java.util.List.of(
+                "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush",
+                "bloodvine", "gel_sack", "ghost_weed", "sea_crown", "purple_pinecone"
+        )) {
+            ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, plantId);
+            if (!BuiltInRegistries.BLOCK.containsKey(key)) {
+                throw new IllegalStateException("Missing registered flora block " + key);
+            }
+            if (!BuiltInRegistries.ITEM.containsKey(key)) {
+                throw new IllegalStateException("Missing registered flora item " + key);
+            }
+        }
     }
 
     private static void verifyScanLedger() {

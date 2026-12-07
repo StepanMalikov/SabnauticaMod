@@ -1,5 +1,6 @@
 package dev.sabnauticamod.worldgen;
 
+import dev.sabnauticamod.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -35,34 +36,37 @@ public final class CraterWorldFeatures {
             Blocks.SEAGRASS, Blocks.KELP
     );
     private static final BlockState[] KELP_FLORA = states(
-            Blocks.KELP, Blocks.KELP, Blocks.KELP,
-            Blocks.SEAGRASS, Blocks.SEA_PICKLE
+            ModBlocks.CREEPVINE.get(), ModBlocks.CREEPVINE.get(),
+            Blocks.KELP, Blocks.SEAGRASS, Blocks.SEA_PICKLE
     );
     private static final BlockState[] GRASSY_FLORA = states(
             Blocks.SEAGRASS, Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL,
             Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE
     );
     private static final BlockState[] MUSHROOM_FLORA = states(
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.PURPLE_PINECONE.get(),
             Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM,
             Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK
     );
     private static final BlockState[] REEF_FLORA = states(
             Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.HORN_CORAL,
-            Blocks.SEA_PICKLE, Blocks.GLOWSTONE
+            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get(), ModBlocks.SEA_CROWN.get()
     );
     private static final BlockState[] BLOOD_KELP_FLORA = states(
-            Blocks.KELP, Blocks.KELP, Blocks.GLOWSTONE,
-            Blocks.CRIMSON_ROOTS
+            Blocks.KELP, ModBlocks.BLOODVINE.get(), ModBlocks.BLOODVINE.get(),
+            Blocks.GLOWSTONE, Blocks.CRIMSON_ROOTS
     );
     private static final BlockState[] LOST_RIVER_FLORA = states(
-            Blocks.MOSS_BLOCK, Blocks.GLOWSTONE, Blocks.CLAY,
+            Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
+            ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE, Blocks.CLAY,
             Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
     private static final BlockState[] LAVA_FLORA = states(
             Blocks.MAGMA_BLOCK, Blocks.BLACKSTONE, Blocks.GLOWSTONE,
-            Blocks.CRIMSON_ROOTS, Blocks.OBSIDIAN
+            ModBlocks.BLOODVINE.get(), Blocks.CRIMSON_ROOTS, Blocks.OBSIDIAN
     );
     private static final BlockState[] BULB_FLORA = states(
+            ModBlocks.BULB_BUSH.get(), ModBlocks.BULB_BUSH.get(),
             Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
     );
     private static final BlockState[] MOUNTAIN_FLORA = states(
@@ -78,7 +82,9 @@ public final class CraterWorldFeatures {
             Blocks.GRAVEL, Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE, Blocks.HORN_CORAL
     );
     private static final BlockState[] DEEP_GRAND_REEF_FLORA = states(
-            Blocks.MOSS_BLOCK, Blocks.GLOWSTONE, Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
+            Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
+            ModBlocks.GEL_SACK.get(), ModBlocks.SEA_CROWN.get(),
+            Blocks.GLOWSTONE, Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
 
     private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE }
@@ -156,7 +162,7 @@ public final class CraterWorldFeatures {
             site("degasi_deep_grand_reef", -680, -941, SiteKind.DEGASI),
 
             // Alien facilities, arches, caches and thermal vents.
-            site("quarantine_enforcement_platform", 430, 1190, SiteKind.FACILITY),
+            site("quarantine_enforcement_platform", 375, 1106, SiteKind.FACILITY),
             site("mountain_island_principal_arch", 340, 903, SiteKind.ARCH),
             site("floating_island_arch_cache", -662, -1050, SiteKind.ARCH),
             site("underwater_islands_vent", -465, 870, SiteKind.VENT),
@@ -274,8 +280,8 @@ public final class CraterWorldFeatures {
                         || region == CraterBiomeLayout.Region.BLOOD_KELP) {
                     int height = 3 + (int) Math.floorMod(hash(x, z, 0xB10D1L), 7);
                     BlockState stalk = region == CraterBiomeLayout.Region.BLOOD_KELP
-                            ? Blocks.CRIMSON_STEM.defaultBlockState()
-                            : Blocks.KELP.defaultBlockState();
+                            ? ModBlocks.BLOODVINE.get().defaultBlockState()
+                            : ModBlocks.CREEPVINE.get().defaultBlockState();
                     for (int dy = 1; dy <= height; dy++) {
                         if (plantY + dy > CraterTerrain.SEA_LEVEL) break;
                         putReplaceable(chunk, x, plantY + dy, z, stalk);
@@ -306,8 +312,8 @@ public final class CraterWorldFeatures {
 
         CraterBiomeLayout.Region region = CraterBiomeLayout.at(x, y, z);
         BlockState caveFlora = switch (region) {
-            case JELLYSHROOM_CAVES -> Blocks.RED_MUSHROOM_BLOCK.defaultBlockState();
-            case LOST_RIVER -> Blocks.GLOWSTONE.defaultBlockState();
+            case JELLYSHROOM_CAVES -> ModBlocks.JELLYSHROOM.get().defaultBlockState();
+            case LOST_RIVER -> ModBlocks.GHOST_WEED.get().defaultBlockState();
             case LAVA_ZONE -> Blocks.MAGMA_BLOCK.defaultBlockState();
             default -> Blocks.MOSS_BLOCK.defaultBlockState();
         };
