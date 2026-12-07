@@ -22,7 +22,7 @@ public final class CraterTerrain {
         double radius = Math.hypot((double) x, (double) z);
 
         double base = switch (region) {
-            case SAFE_SHALLOWS -> 29.0;
+            case SAFE_SHALLOWS -> 27.0;
             case KELP_FOREST -> 8.0;
             case GRASSY_PLATEAUS -> -19.0;
             case MUSHROOM_FOREST -> -24.0;
@@ -78,7 +78,7 @@ public final class CraterTerrain {
                 + 62.0 * Math.sin(angle * 7.0 - 0.7)
                 + valueNoise(x, z, 520) * 28.0;
         double edgeDistance = radius - boundary;
-        double rim = 78.0 * Math.exp(-(edgeDistance * edgeDistance) / (2.0 * 120.0 * 120.0));
+        double rim = 180.0 * Math.exp(-(edgeDistance * edgeDistance) / (2.0 * 120.0 * 120.0));
         double outerDrop = Math.max(0.0, edgeDistance - 70.0) * 0.62;
 
         double height = base + detail + relief + rim - outerDrop;

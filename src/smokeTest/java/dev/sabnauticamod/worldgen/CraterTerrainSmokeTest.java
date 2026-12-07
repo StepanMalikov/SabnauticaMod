@@ -15,8 +15,8 @@ public final class CraterTerrainSmokeTest {
 
     private static void verifyTerrainProfile() {
         int center = CraterTerrain.floorHeight(0, 0);
-        int trench = CraterTerrain.floorHeight(0, 1_400);
-        int rim = CraterTerrain.floorHeight(1_840, 0);
+        int trench = CraterTerrain.floorHeight(-1_050, -470);
+        int rim = CraterTerrain.floorHeight(2_020, 0);
         int abyss = CraterTerrain.floorHeight(2_500, 0);
         int repeated = CraterTerrain.floorHeight(1_234, -876);
         int floatingIsland = CraterTerrain.floorHeight(-732, -1_096);
@@ -24,7 +24,7 @@ public final class CraterTerrainSmokeTest {
         int underwaterIsland = CraterTerrain.floorHeight(-102, 860);
 
         require(center >= 15 && center <= 33, "Safe Shallows center is outside its expected shallow shelf: " + center);
-        require(trench >= -70 && trench <= -20, "Outer basin is not deep enough: " + trench);
+        require(trench <= -85, "Blood Kelp trench is not deep enough: " + trench);
         require(rim > CraterTerrain.SEA_LEVEL + 30, "Crater rim must rise above the waterline: " + rim);
         require(abyss <= -175, "Outer abyss must be substantially deeper than the basin: " + abyss);
         require(repeated == CraterTerrain.floorHeight(1_234, -876), "Terrain profile is not deterministic");
@@ -38,83 +38,81 @@ public final class CraterTerrainSmokeTest {
                 "Terrain detail is unexpectedly flat");
 
         System.out.println("Crater terrain smoke test passed.");
-        System.out.println("Center=" + center + ", basin=" + trench + ", rim=" + rim + ", abyss=" + abyss
+        System.out.println("Center=" + center + ", trench=" + trench + ", rim=" + rim + ", abyss=" + abyss
                 + ", Floating Island=" + floatingIsland + ", Mountain Island=" + mountainIsland
                 + ", Underwater Islands=" + underwaterIsland);
     }
 
     private static void verifyBiomeLayout() {
         expect(CraterBiomeLayout.Region.SAFE_SHALLOWS, 0, 40, 0);
-        expect(CraterBiomeLayout.Region.KELP_FOREST, 800, 40, 0);
-        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS, 1100, 40, 0);
-        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST, -1450, 40, -300);
-        expect(CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST, 900, 40, 500);
-        expect(CraterBiomeLayout.Region.SPARSE_REEF, -1450, 40, 300);
-        expect(CraterBiomeLayout.Region.GRAND_REEF, -1900, 40, 500);
-        expect(CraterBiomeLayout.Region.DUNES, 1950, 40, -200);
-        expect(CraterBiomeLayout.Region.CRASH_ZONE, 1900, 40, 500);
-        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 1000, -100, 0);
-        expect(CraterBiomeLayout.Region.LOST_RIVER, 2050, -155, 400);
-        expect(CraterBiomeLayout.Region.INACTIVE_LAVA_ZONE, 350, -165, -350);
+        expect(CraterBiomeLayout.Region.KELP_FOREST, -300, 40, 250);
+        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS, 350, 40, 80);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST, -870, 40, 580);
+        expect(CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST, 650, 40, 480);
+        expect(CraterBiomeLayout.Region.SPARSE_REEF, -730, 40, -770);
+        expect(CraterBiomeLayout.Region.GRAND_REEF, -800, 40, -1270);
+        expect(CraterBiomeLayout.Region.DUNES, -1400, 40, 100);
+        expect(CraterBiomeLayout.Region.CRASH_ZONE, 1100, 40, 80);
+        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 110, -135, -370);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -1112, -155, -696);
+        expect(CraterBiomeLayout.Region.INACTIVE_LAVA_ZONE, -50, -165, 110);
         expect(CraterBiomeLayout.Region.BULB_ZONE, 1180, 40, 760);
-        expect(CraterBiomeLayout.Region.MOUNTAINS, 690, 40, 1310);
-        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 1030);
-        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1250, 40, -1050);
-        expect(CraterBiomeLayout.Region.CRAG_FIELD, -100, 40, 1550);
-        expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -720, -120, -1080);
-        expect(CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP, -639, 40, 1187);
-        expect(CraterBiomeLayout.Region.BLOOD_KELP_TRENCH, -1150, 40, -445);
-        expect(CraterBiomeLayout.Region.DEEP_SPARSE_REEF, -880, -100, -790);
-        expect(CraterBiomeLayout.Region.CRASH_ZONE_MESAS, 560, 40, -1080);
+        expect(CraterBiomeLayout.Region.MOUNTAINS, 1050, 40, 1330);
+        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 850);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1150, 40, -780);
+        expect(CraterBiomeLayout.Region.CRAG_FIELD, -50, 40, -1300);
+        expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -680, -120, -950);
+        expect(CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP, -570, 40, 1390);
+        expect(CraterBiomeLayout.Region.BLOOD_KELP_TRENCH, -1050, 40, -470);
+        expect(CraterBiomeLayout.Region.DEEP_SPARSE_REEF, -900, -100, -760);
+        expect(CraterBiomeLayout.Region.CRASH_ZONE_MESAS, 650, 40, -1000);
         expect(CraterBiomeLayout.Region.FLOATING_ISLAND, -732, 70, -1096);
         expect(CraterBiomeLayout.Region.MOUNTAIN_ISLAND, 359, 70, 1037);
         expect(CraterBiomeLayout.Region.CRATER_EDGE, 2400, 40, 0);
-        expect(CraterBiomeLayout.Region.KELP_FOREST_CAVES, 690, -92, 80);
-        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST_CAVES, -1150, -108, -820);
-        expect(CraterBiomeLayout.Region.SAFE_SHALLOWS_CAVES, 250, -70, 200);
-        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS_CAVES, 1080, -105, 620);
-        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1450, -136, 250);
-        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS_CAVES, -205, -105, 930);
-        expect(CraterBiomeLayout.Region.MOUNTAINS_CAVES, 700, -110, 1300);
-        expect(CraterBiomeLayout.Region.BULB_ZONE_CAVES, 1260, -122, 930);
-        expect(CraterBiomeLayout.Region.GRAND_REEF_CAVES, -1700, -120, 550);
-        expect(CraterBiomeLayout.Region.DUNES_CAVES, 1900, -115, -250);
-        expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1260, -145, 760);
-        expect(CraterBiomeLayout.Region.LAVA_LAKES, 455, -185, -620);
+        expect(CraterBiomeLayout.Region.KELP_FOREST_CAVES, -300, -92, 250);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST_CAVES, -870, -112, 580);
+        expect(CraterBiomeLayout.Region.SAFE_SHALLOWS_CAVES, -50, -58, 10);
+        expect(CraterBiomeLayout.Region.GRASSY_PLATEAUS_CAVES, 330, -108, 40);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1550, -145, -780);
+        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS_CAVES, -120, -125, 850);
+        expect(CraterBiomeLayout.Region.MOUNTAINS_CAVES, 1050, -126, 1240);
+        expect(CraterBiomeLayout.Region.BULB_ZONE_CAVES, 1150, -130, 750);
+        expect(CraterBiomeLayout.Region.GRAND_REEF_CAVES, -800, -132, -1250);
+        expect(CraterBiomeLayout.Region.DUNES_CAVES, -1400, -126, 100);
+        expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1050, -135, -470);
+        expect(CraterBiomeLayout.Region.LAVA_LAKES, 190, -185, -386);
 
         System.out.println("Crater biome-layout smoke test passed for all 37 regions.");
     }
 
     private static void verifyCaveVolumes() {
-        require(CraterCaveGeometry.contains(1_000, -100, 0),
+        require(CraterCaveGeometry.contains(110, -132, -370),
                 "Jellyshroom main chamber is missing");
-        require(CraterCaveGeometry.contains(1_115, -107, 87),
+        require(CraterCaveGeometry.contains(185, -136, -415),
                 "Jellyshroom connecting tunnel is missing");
-        require(CraterCaveGeometry.contains(1_000, -40, 0),
+        require(CraterCaveGeometry.contains(110, -50, -370),
                 "Jellyshroom access shaft is missing");
-        require(CraterCaveGeometry.contains(2_050, -155, 400),
+        require(CraterCaveGeometry.contains(-1_112, -155, -696),
                 "Lost River chamber is missing");
-        require(CraterCaveGeometry.contains(2_067, -156, 515),
+        require(CraterCaveGeometry.contains(-775, -152, -350),
                 "Lost River connecting tunnel is missing");
-        require(CraterCaveGeometry.contains(2_050, -110, 400),
+        require(CraterCaveGeometry.contains(-1_112, -105, -696),
                 "Lost River access shaft is missing");
-        require(CraterCaveGeometry.contains(350, -165, -350),
+        require(CraterCaveGeometry.contains(-50, -164, 110),
                 "Lava Zone chamber is missing");
-        require(CraterCaveGeometry.contains(467, -169, -396),
+        require(CraterCaveGeometry.contains(35, -168, 45),
                 "Lava Zone connecting tunnel is missing");
-        require(CraterCaveGeometry.contains(520, -80, -420),
+        require(CraterCaveGeometry.contains(-50, -85, 110),
                 "Lava Zone access shaft is missing");
         require(!CraterCaveGeometry.contains(0, -100, 0),
                 "Cave profile unexpectedly carves the crater center");
-        require(!CraterCaveGeometry.contains(1_000, -100, 300),
-                "Jellyshroom chamber extends beyond its expected boundary");
+        require(!CraterCaveGeometry.contains(1_000, -100, 0),
+                "Legacy Jellyshroom chamber should not remain in the wrong quadrant");
 
-        // The Jellyshroom chamber crosses the X=1024 chunk boundary.
-        // Confirm that both adjacent chunks enumerate the cave cells that
-        // touch their respective sides of the border.
-        require(chunkContainsCaveCell(992, 0, 1_007, -100, 0),
+        // The Jellyshroom chamber crosses the X=128 chunk boundary.
+        require(chunkContainsCaveCell(112, -384, 127, -132, -370),
                 "Cave cells are missing at the east edge of the western chunk");
-        require(chunkContainsCaveCell(1_008, 0, 1_008, -100, 0),
+        require(chunkContainsCaveCell(128, -384, 128, -132, -370),
                 "Cave cells are missing at the west edge of the eastern chunk");
 
         System.out.println("Crater cave-volume, shaft and chunk-boundary smoke tests passed.");

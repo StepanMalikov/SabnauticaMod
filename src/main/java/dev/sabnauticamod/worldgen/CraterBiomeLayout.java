@@ -36,7 +36,7 @@ public final class CraterBiomeLayout {
                 || near(x, z, -264, 281, 300, 280))) {
             return Region.LOST_RIVER;
         }
-        if (y < -90 && near(x, z, -680, -950, 330, 300)) {
+        if (y < -90 && near(x, z, -680, -950, 250, 230)) {
             return Region.DEEP_GRAND_REEF;
         }
         if (y < -65 && near(x, z, -900, -760, 270, 250)) {
@@ -58,7 +58,7 @@ public final class CraterBiomeLayout {
         if (y < -80 && near(x, z, -950, 620, 280, 250)) {
             return Region.MUSHROOM_FOREST_CAVES;
         }
-        if (y < -85 && near(x, z, -1_150, -780, 330, 260)) {
+        if (y < -85 && near(x, z, -1_550, -780, 260, 220)) {
             return Region.SEA_TREADERS_TUNNEL_CAVES;
         }
         if (y < -80 && near(x, z, -120, 850, 260, 280)) {
@@ -113,7 +113,7 @@ public final class CraterBiomeLayout {
         if (near(x, z, 1_100, 80, 650, 860)) return Region.CRASH_ZONE;
 
         // Four separated grassy plateaus and several kelp forest patches.
-        if (near(x, z, 350, 80, 390, 300)
+        if (near(x, z, 350, 80, 260, 220)
                 || near(x, z, -450, -240, 380, 300)
                 || near(x, z, -430, 480, 300, 235)
                 || near(x, z, 240, -500, 330, 250)) {

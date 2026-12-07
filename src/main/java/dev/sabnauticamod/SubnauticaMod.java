@@ -139,7 +139,7 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(-870, -112, 580), "mushroom_forest_caves");
             assertBiome(subnautica, new BlockPos(-50, -58, 10), "safe_shallows_caves");
             assertBiome(subnautica, new BlockPos(330, -108, 40), "grassy_plateaus_caves");
-            assertBiome(subnautica, new BlockPos(-1150, -145, -780), "sea_treaders_tunnel_caves");
+            assertBiome(subnautica, new BlockPos(-1550, -145, -780), "sea_treaders_tunnel_caves");
             assertBiome(subnautica, new BlockPos(-120, -125, 850), "underwater_islands_caves");
             assertBiome(subnautica, new BlockPos(1050, -126, 1240), "mountains_caves");
             assertBiome(subnautica, new BlockPos(1150, -130, 750), "bulb_zone_caves");

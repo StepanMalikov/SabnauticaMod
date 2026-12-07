@@ -91,8 +91,8 @@ public final class CraterCaveGeometry {
             // Dunes sinkhole caves and Sea Treader's tunnel.
             new Ellipsoid(-1_400, -126, 100, 100, 22, 92),
             new Tunnel(-1_400, 45, 100, -1_400, -105, 100, 9),
-            new Ellipsoid(-1_150, -145, -780, 120, 23, 105),
-            new Tunnel(-1_150, -110, -780, -1_150, -137, -780, 11),
+            new Ellipsoid(-1_550, -145, -780, 120, 23, 105),
+            new Tunnel(-1_550, -110, -780, -1_550, -137, -780, 11),
 
             // Grand Reef cave pockets and small Safe Shallows caverns.
             new Ellipsoid(-800, -132, -1_250, 76, 20, 70),
