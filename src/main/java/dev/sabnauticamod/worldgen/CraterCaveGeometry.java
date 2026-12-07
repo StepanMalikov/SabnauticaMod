@@ -57,7 +57,41 @@ public final class CraterCaveGeometry {
             new Tunnel(-800, -136, -1_090, -875, -143, -1_205, 13),
             new Ellipsoid(-1_260, -145, 760, 82, 24, 70),
             new Ellipsoid(-1_390, -154, 930, 68, 20, 62),
-            new Tunnel(-1_290, -148, 805, -1_370, -153, 900, 12)
+            new Tunnel(-1_290, -148, 805, -1_370, -153, 900, 12),
+
+            // Smaller sub-biome caves distributed around the crater.
+            // Kelp Forest cave pockets.
+            new Ellipsoid(690, -92, 80, 46, 17, 42),
+            new Ellipsoid(745, -98, -65, 34, 15, 31),
+            new Tunnel(690, -30, 80, 690, -82, 80, 7),
+
+            // Grassy Plateaus cave pocket and entrance.
+            new Ellipsoid(1_080, -105, 620, 52, 18, 46),
+            new Tunnel(1_080, -34, 620, 1_080, -91, 620, 8),
+
+            // Mushroom Forest caves.
+            new Ellipsoid(-1_150, -108, -820, 58, 19, 51),
+            new Ellipsoid(-1_270, -114, -900, 42, 16, 39),
+            new Tunnel(-1_160, -35, -820, -1_160, -92, -820, 8),
+            new Tunnel(-1_190, -109, -840, -1_250, -112, -885, 10),
+
+            // Bulb Zone and Underwater Islands cave pockets.
+            new Ellipsoid(1_260, -122, 930, 62, 20, 55),
+            new Ellipsoid(-205, -105, 930, 48, 18, 43),
+            new Tunnel(1_260, -42, 930, 1_260, -105, 930, 8),
+            new Tunnel(-205, -34, 930, -205, -88, 930, 7),
+
+            // Dunes and Mountains cave pockets.
+            new Ellipsoid(1_900, -115, -250, 54, 18, 50),
+            new Ellipsoid(700, -110, 1_300, 49, 18, 45),
+            new Tunnel(1_900, -35, -250, 1_900, -98, -250, 8),
+            new Tunnel(700, -34, 1_300, 700, -93, 1_300, 8),
+
+            // Crag Field and Sea Treader's Path cave pockets.
+            new Ellipsoid(-220, -125, 1_520, 55, 20, 50),
+            new Ellipsoid(-1_450, -136, 250, 66, 22, 58),
+            new Tunnel(-220, -38, 1_520, -220, -105, 1_520, 8),
+            new Tunnel(-1_450, -45, 250, -1_450, -110, 250, 9)
     );
 
     private CraterCaveGeometry() {
