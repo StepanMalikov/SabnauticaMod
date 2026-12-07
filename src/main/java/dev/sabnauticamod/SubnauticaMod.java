@@ -270,8 +270,9 @@ public final class SubnauticaMod {
 
             // Check the interior medium of major structures, not only their outer shells.
             assertInteriorAir(subnautica, new BlockPos(0, lifepodBase + 2, 0), "Lifepod 5 cabin");
+            // Sample the free volume above the habitat's interior support walkway.
             assertInteriorAir(subnautica,
-                    new BlockPos(-800, CraterTerrain.floorHeight(-800, -1055) + 3, -1055),
+                    new BlockPos(-800, CraterTerrain.floorHeight(-800, -1055) + 4, -1055),
                     "Floating Island Degasi main habitat");
             assertInteriorAir(subnautica, new BlockPos(367, qepBase + 4, 1106),
                     "Quarantine Platform upper foyer");
