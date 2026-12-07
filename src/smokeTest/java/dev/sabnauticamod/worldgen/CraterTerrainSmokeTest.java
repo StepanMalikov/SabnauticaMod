@@ -19,17 +19,28 @@ public final class CraterTerrainSmokeTest {
         int rim = CraterTerrain.floorHeight(1_840, 0);
         int abyss = CraterTerrain.floorHeight(2_500, 0);
         int repeated = CraterTerrain.floorHeight(1_234, -876);
+        int floatingIsland = CraterTerrain.floorHeight(-732, -1_096);
+        int mountainIsland = CraterTerrain.floorHeight(359, 1_037);
+        int underwaterIsland = CraterTerrain.floorHeight(-102, 860);
 
         require(center >= 15 && center <= 33, "Safe Shallows center is outside its expected shallow shelf: " + center);
         require(trench >= -70 && trench <= -20, "Outer basin is not deep enough: " + trench);
         require(rim > CraterTerrain.SEA_LEVEL + 30, "Crater rim must rise above the waterline: " + rim);
         require(abyss <= -175, "Outer abyss must be substantially deeper than the basin: " + abyss);
         require(repeated == CraterTerrain.floorHeight(1_234, -876), "Terrain profile is not deterministic");
+        require(floatingIsland > CraterTerrain.SEA_LEVEL,
+                "Floating Island should rise above the waterline: " + floatingIsland);
+        require(mountainIsland > floatingIsland,
+                "Mountain Island should be higher than Floating Island: " + mountainIsland);
+        require(underwaterIsland < CraterTerrain.SEA_LEVEL,
+                "Underwater Islands must remain submerged: " + underwaterIsland);
         require(CraterTerrain.floorHeight(0, 0) != CraterTerrain.floorHeight(384, 0),
                 "Terrain detail is unexpectedly flat");
 
         System.out.println("Crater terrain smoke test passed.");
-        System.out.println("Center=" + center + ", basin=" + trench + ", rim=" + rim + ", abyss=" + abyss);
+        System.out.println("Center=" + center + ", basin=" + trench + ", rim=" + rim + ", abyss=" + abyss
+                + ", Floating Island=" + floatingIsland + ", Mountain Island=" + mountainIsland
+                + ", Underwater Islands=" + underwaterIsland);
     }
 
     private static void verifyBiomeLayout() {
