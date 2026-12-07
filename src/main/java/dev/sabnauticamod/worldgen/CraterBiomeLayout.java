@@ -105,7 +105,7 @@ public final class CraterBiomeLayout {
         if (near(x, z, -100, 850, 330, 390)) return Region.UNDERWATER_ISLANDS;
         if (near(x, z, -570, 1_390, 540, 390)) return Region.NORTHERN_BLOOD_KELP;
         if (near(x, z, -1_100, -470, 280, 390)) return Region.BLOOD_KELP_TRENCH;
-        if (near(x, z, -1_150, -780, 480, 300)) return Region.SEA_TREADERS_PATH;
+        if (near(x, z, -1_150, -780, 360, 300)) return Region.SEA_TREADERS_PATH;
         if (near(x, z, -50, -1_300, 460, 310)) return Region.CRAG_FIELD;
         if (near(x, z, -800, -1_270, 570, 420)) return Region.GRAND_REEF;
         if (near(x, z, -800, -710, 370, 330)) return Region.SPARSE_REEF;
