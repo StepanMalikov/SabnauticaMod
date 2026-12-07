@@ -310,7 +310,7 @@ public final class CraterWorldFeatures {
      */
     private static final List<Site> SITES = List.of(
             // Lifepods.
-            site("lifepod_5", 0, 0, SiteKind.POD),
+            deepSite("lifepod_5", 0, 0, SiteKind.POD, CraterTerrain.SEA_LEVEL - 2),
             site("lifepod_4", 717, 161, SiteKind.POD),
             site("lifepod_3", -33, 408, SiteKind.POD),
             site("lifepod_17", -510, -45, SiteKind.POD),
@@ -362,10 +362,10 @@ public final class CraterWorldFeatures {
 
             // Degasi bases: three on the Floating Island, one in Jellyshroom,
             // and the final deep base in the Deep Grand Reef.
-            site("degasi_floating_main", -760, -1115, SiteKind.DEGASI),
-            site("degasi_floating_observatory_a", -800, -1055, SiteKind.DEGASI),
+            site("degasi_floating_main", -800, -1055, SiteKind.DEGASI),
+            site("degasi_floating_observatory_a", -760, -1115, SiteKind.DEGASI),
             site("degasi_floating_observatory_b", -705, -1165, SiteKind.DEGASI),
-            deepSite("degasi_jellyshroom", 89, -371, SiteKind.DEGASI, -150),
+            deepSite("degasi_jellyshroom", 113, -360, SiteKind.DEGASI, -150),
             deepSite("degasi_deep_grand_reef", -647, -948, SiteKind.DEGASI, -148),
 
             // Alien facilities, arches, caches and thermal vents.
@@ -763,6 +763,71 @@ public final class CraterWorldFeatures {
     private static void buildLifepod(ChunkAccess chunk, Site site, int baseY) {
         int cx = site.x();
         int cz = site.z();
+        boolean intact = site.id().equals("lifepod_5");
+        BlockState hull = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        BlockState orange = Blocks.ORANGE_CONCRETE.defaultBlockState();
+        BlockState dark = Blocks.GRAY_CONCRETE.defaultBlockState();
+        BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+
+        // Tapered, circular pressure hull with a raised orange crown.
+        for (int dy = 0; dy <= 6; dy++) {
+            double radius = dy <= 1 ? 4.4D : dy <= 4 ? 4.0D : dy == 5 ? 3.2D : 2.0D;
+            double innerRadius = Math.max(0.0D, radius - 1.15D);
+            for (int dx = -5; dx <= 5; dx++) {
+                for (int dz = -5; dz <= 5; dz++) {
+                    double distance = Math.sqrt(dx * dx + dz * dz);
+                    if (distance > radius) continue;
+                    boolean floorOrRoof = dy == 0 || dy == 6;
+                    boolean wall = distance >= innerRadius;
+                    if (floorOrRoof || wall) {
+                        BlockState part = (dy == 5 || (dy == 6 && distance < 1.5D))
+                                ? orange : hull;
+                        if (!intact && ((dx + dz + dy) % 7 == 0)) part = dark;
+                        if (dy == 3 && Math.abs(dx) == 3 && Math.abs(dz) <= 1) part = glass;
+                        putHard(chunk, cx + dx, baseY + dy, cz + dz, part);
+                    } else if (intact) {
+                        putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                    }
+                }
+            }
+        }
+
+        // Intact Lifepod 5 has an air-filled cabin, a seat, control panel and storage.
+        // Destroyed pods deliberately retain the water generated inside their hulls.
+        if (intact) {
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    for (int dy = 1; dy <= 4; dy++) {
+                        if (dx * dx + dz * dz <= 7) putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                    }
+                }
+            }
+            putHard(chunk, cx - 1, baseY + 1, cz - 1, Blocks.IRON_BLOCK.defaultBlockState());
+            putHard(chunk, cx + 1, baseY + 1, cz + 1, Blocks.BARREL.defaultBlockState());
+            putHard(chunk, cx + 2, baseY + 1, cz, Blocks.CRAFTING_TABLE.defaultBlockState());
+            putHard(chunk, cx - 2, baseY + 1, cz + 1, Blocks.LANTERN.defaultBlockState());
+            putHard(chunk, cx, baseY + 2, cz - 2, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+            putHard(chunk, cx, baseY + 7, cz, Blocks.LANTERN.defaultBlockState());
+        } else {
+            // Different breach locations make each abandoned pod visibly distinct.
+            long seed = hash(cx, cz, site.id().hashCode());
+            int breachSide = (int) Math.floorMod(seed, 4);
+            for (int dy = 2; dy <= 4; dy++) {
+                for (int offset = -1; offset <= 1; offset++) {
+                    int dx = breachSide == 0 ? 4 : breachSide == 1 ? -4 : offset;
+                    int dz = breachSide == 2 ? 4 : breachSide == 3 ? -4 : offset;
+                    putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                }
+            }
+            putHard(chunk, cx + 4, baseY + 1, cz + 2, dark);
+            putHard(chunk, cx - 4, baseY + 2, cz - 2, orange);
+            putHard(chunk, cx + 5, baseY + 1, cz - 1, hull);
+        }
+    }
+
+
+        int cx = site.x();
+        int cz = site.z();
         BlockState hull = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
         BlockState orange = Blocks.ORANGE_CONCRETE.defaultBlockState();
         BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
@@ -791,6 +856,82 @@ public final class CraterWorldFeatures {
     }
 
     private static void buildWreck(ChunkAccess chunk, Site site, int baseY) {
+        int cx = site.x();
+        int cz = site.z();
+        long seed = hash(cx, cz, site.id().hashCode());
+        boolean small = site.id().contains("scatter") || site.id().contains("small");
+        int length = small ? 5 + (int) Math.floorMod(seed, 4)
+                : 10 + (int) Math.floorMod(seed, 6);
+        int width = small ? 3 + (int) Math.floorMod(seed >>> 5, 3)
+                : 5 + (int) Math.floorMod(seed >>> 7, 4);
+        int height = small ? 3 + (int) Math.floorMod(seed >>> 11, 3)
+                : 4 + (int) Math.floorMod(seed >>> 13, 3);
+        double angle = Math.floorMod(seed >>> 17, 6283) / 1000.0D;
+        double cos = Math.cos(angle);
+        double sin = Math.sin(angle);
+
+        BlockState hull = Blocks.GRAY_CONCRETE.defaultBlockState();
+        BlockState darkHull = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        BlockState rib = Blocks.IRON_BLOCK.defaultBlockState();
+        BlockState accent = Blocks.ORANGE_TERRACOTTA.defaultBlockState();
+        BlockState window = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+        BlockState hazard = Blocks.YELLOW_CONCRETE.defaultBlockState();
+
+        // Each wreck gets a deterministic multi-section silhouette. Scatter pieces
+        // are short and torn apart; large wrecks have two or three connected modules.
+        int moduleLength = small ? 4 : 7 + (int) Math.floorMod(seed >>> 21, 4);
+        for (int u = -length; u <= length; u++) {
+            int module = Math.floorDiv(u + length, moduleLength);
+            for (int v = -width; v <= width; v++) {
+                int x = cx + (int) Math.round(u * cos - v * sin);
+                int z = cz + (int) Math.round(u * sin + v * cos);
+                boolean sideWall = Math.abs(v) == width;
+                boolean endWall = Math.abs(u) == length;
+                boolean ribLine = Math.floorMod(u + length, moduleLength) == 0;
+
+                // Deck plating is interrupted by impact holes and missing panels.
+                if (Math.floorMod((int) hash(x, z, seed + 0xD3C0L), small ? 7 : 13) != 0) {
+                    putHard(chunk, x, baseY, z,
+                            u == 0 && v == 0 ? rib : (ribLine ? rib : hull));
+                }
+
+                for (int dy = 1; dy <= height; dy++) {
+                    boolean bulkhead = ribLine && dy < height;
+                    boolean damagedOpening = !small
+                            && sideWall
+                            && Math.floorMod((int) hash(x, z, seed + dy * 71L), 11) < 3;
+                    boolean brokenRoof = dy == height
+                            && Math.floorMod((int) hash(x, z, seed + 0xA551L), small ? 3 : 5) != 0;
+                    if ((sideWall || endWall || bulkhead) && !damagedOpening) {
+                        BlockState part = (dy == 2 && Math.floorMod(u + v, 4) == 0)
+                                ? window : ((bulkhead || Math.abs(v) == width) ? darkHull : hull);
+                        if (dy == height - 1 && Math.floorMod(u * 3 + v, 9) == 0) part = accent;
+                        putHard(chunk, x, baseY + dy, z, part);
+                    }
+                    if (brokenRoof && (sideWall || ribLine || Math.floorMod(u * 7 + v, 5) == 0)) {
+                        putHard(chunk, x, baseY + dy, z, rib);
+                    }
+                }
+
+                // Hazard markings around access hatches and bent deck plates.
+                if ((Math.abs(u) == length - 1 || ribLine)
+                        && Math.floorMod(u + v, 5) == 0) {
+                    putHard(chunk, x, baseY + 1, z, hazard);
+                }
+            }
+        }
+
+        // Interior cargo, broken pipes, a tilted support and a branching hull fragment.
+        int crateU = (int) Math.floorMod(seed >>> 27, Math.max(1, length - 2)) - length / 2;
+        putRotated(chunk, cx, cz, cos, sin, crateU, 0, baseY + 1, Blocks.BARREL.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, crateU + 2, 1, baseY + 2, Blocks.IRON_BLOCK.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, -length + 1, width + 2, baseY + 1, darkHull);
+        putRotated(chunk, cx, cz, cos, sin, -length + 2, width + 3, baseY + 2, rib);
+        putRotated(chunk, cx, cz, cos, sin, length - 2, -width - 2, baseY + 1, accent);
+        putRotated(chunk, cx, cz, cos, sin, length - 1, -width - 3, baseY + 2, rib);
+    }
+
+
         int length = 5 + (int) Math.floorMod(hash(site.x(), site.z(), 0xAE71L), 5);
         int width = 3 + (int) Math.floorMod(hash(site.x(), site.z(), 0xBEEFL), 3);
         int height = 3 + (int) Math.floorMod(hash(site.x(), site.z(), 0xC0DEL), 3);
@@ -832,6 +973,94 @@ public final class CraterWorldFeatures {
     private static void buildDegasiBase(ChunkAccess chunk, Site site, int baseY) {
         int cx = site.x();
         int cz = site.z();
+        boolean surface = site.id().startsWith("degasi_floating");
+        boolean observatory = site.id().contains("observatory");
+        BlockState frame = Blocks.IRON_BLOCK.defaultBlockState();
+        BlockState shell = Blocks.QUARTZ_BLOCK.defaultBlockState();
+        BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+        BlockState floor = Blocks.SMOOTH_STONE.defaultBlockState();
+
+        if (surface && observatory) {
+            // Small geodesic glass observatories sit on separate island peaks.
+            for (int dy = 0; dy <= 7; dy++) {
+                double radius = dy <= 2 ? 4.2D : Math.max(1.0D, 4.2D - (dy - 2) * 0.62D);
+                for (int dx = -5; dx <= 5; dx++) {
+                    for (int dz = -5; dz <= 5; dz++) {
+                        double distance = Math.sqrt(dx * dx + dz * dz);
+                        if (distance > radius) continue;
+                        boolean surfaceLayer = dy == 0 || distance >= radius - 0.9D || dy == 7;
+                        if (surfaceLayer) {
+                            BlockState part = (dy == 0 || Math.floorMod(dx + dz, 4) == 0)
+                                    ? frame : glass;
+                            putHard(chunk, cx + dx, baseY + dy, cz + dz, part);
+                        } else {
+                            putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                        }
+                    }
+                }
+            }
+            for (int dx : new int[]{-3, 3}) {
+                for (int dz : new int[]{-3, 3}) {
+                    for (int dy = -3; dy < 0; dy++) {
+                        putHard(chunk, cx + dx, baseY + dy, cz + dz, frame);
+                    }
+                }
+            }
+            putHard(chunk, cx, baseY + 1, cz, Blocks.BARREL.defaultBlockState());
+            putHard(chunk, cx + 1, baseY + 1, cz, Blocks.LANTERN.defaultBlockState());
+            putHard(chunk, cx - 1, baseY + 1, cz, Blocks.COMPOSTER.defaultBlockState());
+            return;
+        }
+
+        if (surface) {
+            // Main Floating Island base: a broad two-storey habitat with a glazed
+            // observatory wing, a service pod and a raised exterior walkway.
+            buildCylinderRoom(chunk, cx, baseY, cz, 7, 6, shell, floor, frame, true);
+            buildCylinderRoom(chunk, cx + 10, baseY + 1, cz + 1, 4, 5, glass, floor, frame, true);
+            for (int dx = -2; dx <= 10; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx >= 6 && dx <= 8) continue;
+                    putHard(chunk, cx + dx, baseY + 2, cz + dz, frame);
+                }
+            }
+            for (int dx = -4; dx <= 4; dx++) {
+                putHard(chunk, cx + dx, baseY + 7, cz - 7, frame);
+            }
+            putAir(chunk, cx + 2, baseY + 3, cz, Blocks.AIR.defaultBlockState());
+            putHard(chunk, cx - 3, baseY + 1, cz - 2, Blocks.BARREL.defaultBlockState());
+            putHard(chunk, cx - 2, baseY + 1, cz - 2, Blocks.CRAFTING_TABLE.defaultBlockState());
+            putHard(chunk, cx + 3, baseY + 1, cz + 2, Blocks.COMPOSTER.defaultBlockState());
+            putHard(chunk, cx + 10, baseY + 1, cz, Blocks.LANTERN.defaultBlockState());
+            return;
+        }
+
+        // The two submerged Degasi bases are deliberately not air-filled:
+        // their damaged habitats are flooded and retain the generated water volume.
+        int length = site.id().contains("jellyshroom") ? 8 : 10;
+        int radius = site.id().contains("jellyshroom") ? 5 : 6;
+        buildCylinderRoom(chunk, cx - 5, baseY, cz, radius, 6, frame, floor, glass, false);
+        buildCylinderRoom(chunk, cx + 5, baseY + 1, cz + 2, radius, 5, frame, floor, glass, false);
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (Math.abs(dx) < 4 && Math.abs(dz) < 2) {
+                    putHard(chunk, cx + dx, baseY + 2, cz + dz, glass);
+                }
+            }
+        }
+        // Open a broken access collar between the modules; water is continuous.
+        for (int dy = 2; dy <= 4; dy++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                putAir(chunk, cx, baseY + dy, cz + dz);
+            }
+        }
+        putHard(chunk, cx - 2, baseY + 1, cz + 1, Blocks.BARREL.defaultBlockState());
+        putHard(chunk, cx + 7, baseY + 1, cz + 2, Blocks.IRON_BLOCK.defaultBlockState());
+        putHard(chunk, cx - 9, baseY + 1, cz - 2, Blocks.SEA_LANTERN.defaultBlockState());
+    }
+
+
+        int cx = site.x();
+        int cz = site.z();
         BlockState frame = Blocks.IRON_BLOCK.defaultBlockState();
         BlockState glass = Blocks.GLASS.defaultBlockState();
         BlockState floor = Blocks.SMOOTH_STONE.defaultBlockState();
@@ -862,6 +1091,68 @@ public final class CraterWorldFeatures {
     private static void buildAlienArch(ChunkAccess chunk, Site site, int baseY) {
         int cx = site.x();
         int cz = site.z();
+        boolean principal = site.id().contains("principal") || site.id().contains("pcf");
+        int halfWidth = principal ? 9 : 7;
+        int height = principal ? 16 : 13;
+        BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState dark = Blocks.DARK_PRISMARINE.defaultBlockState();
+        BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+        BlockState accent = Blocks.CYAN_CONCRETE.defaultBlockState();
+
+        // Wide stepped landing pad.
+        for (int dx = -halfWidth - 3; dx <= halfWidth + 3; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                if (Math.abs(dx) <= halfWidth + 3 - Math.abs(dz) / 2) {
+                    putHard(chunk, cx + dx, baseY, cz + dz,
+                            Math.floorMod(dx + dz, 7) == 0 ? dark : brick);
+                }
+            }
+        }
+
+        // Paired uprights taper toward a ribbed, segmented crown.
+        for (int side : new int[]{-1, 1}) {
+            for (int dy = 1; dy <= height; dy++) {
+                int inset = dy > height - 4 ? (dy - (height - 4)) / 2 : 0;
+                for (int dz = -2; dz <= 2; dz++) {
+                    int x = cx + side * (halfWidth - inset);
+                    BlockState part = (dy % 4 == 0 || Math.abs(dz) == 2) ? dark : brick;
+                    putHard(chunk, x, baseY + dy, cz + dz, part);
+                    if (Math.abs(dz) == 2 && dy % 3 == 0) {
+                        putHard(chunk, x + side, baseY + dy, cz + dz, light);
+                    }
+                }
+                // Side buttresses lean inward with height.
+                if (dy % 2 == 0) {
+                    putHard(chunk, cx + side * (halfWidth - dy / 6), baseY + dy, cz - 3, accent);
+                    putHard(chunk, cx + side * (halfWidth - dy / 6), baseY + dy, cz + 3, accent);
+                }
+            }
+        }
+
+        for (int dx = -halfWidth; dx <= halfWidth; dx++) {
+            int archY = height - (int) Math.round(Math.abs(dx) * 0.52D);
+            for (int dz = -2; dz <= 2; dz++) {
+                BlockState part = (Math.floorMod(dx + dz, 5) == 0) ? light : brick;
+                putHard(chunk, cx + dx, baseY + archY, cz + dz, part);
+                if (Math.abs(dz) == 2 && dx % 3 == 0) {
+                    putHard(chunk, cx + dx, baseY + archY - 1, cz + dz, dark);
+                }
+            }
+        }
+
+        // Inner portal ring and the characteristic green-blue energy nodes.
+        for (int dy = 3; dy <= height - 2; dy++) {
+            putHard(chunk, cx - 1, baseY + dy, cz - 1, light);
+            putHard(chunk, cx + 1, baseY + dy, cz + 1, light);
+        }
+        putHard(chunk, cx, baseY + height + 1, cz, light);
+        putHard(chunk, cx, baseY + height + 2, cz, accent);
+        putHard(chunk, cx, baseY - 1, cz, dark);
+    }
+
+
+        int cx = site.x();
+        int cz = site.z();
         BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
         BlockState dark = Blocks.DARK_PRISMARINE.defaultBlockState();
         BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
@@ -888,6 +1179,340 @@ public final class CraterWorldFeatures {
     }
 
     private static void buildAlienFacility(ChunkAccess chunk, Site site, int baseY) {
+        switch (site.id()) {
+            case "quarantine_enforcement_platform" -> buildQuarantinePlatform(chunk, site.x(), site.z(), baseY);
+            case "qep_underwater_section" -> buildQepUnderwaterSection(chunk, site.x(), site.z(), baseY);
+            case "disease_research_facility" -> buildDiseaseResearchFacility(chunk, site.x(), site.z(), baseY);
+            case "alien_thermal_plant" -> buildAlienThermalPlant(chunk, site.x(), site.z(), baseY);
+            case "primary_containment_facility" -> buildPrimaryContainmentFacility(chunk, site.x(), site.z(), baseY);
+            default -> buildAlienSanctuaryCache(chunk, site.x(), site.z(), baseY, site.id());
+        }
+    }
+
+    private static void buildQuarantinePlatform(ChunkAccess chunk, int cx, int cz, int baseY) {
+        BlockState brick = Blocks.DARK_PRISMARINE.defaultBlockState();
+        BlockState trim = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState glass = Blocks.CYAN_STAINED_GLASS.defaultBlockState();
+        BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+
+        // Mountain Island platform: stepped square foundation and central tower.
+        for (int layer = 0; layer < 7; layer++) {
+            int radius = 15 - layer * 2;
+            int y = baseY + layer * 2;
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (Math.abs(dx) == radius || Math.abs(dz) == radius || layer == 0) {
+                        putHard(chunk, cx + dx, y, cz + dz,
+                                layer % 2 == 0 ? brick : trim);
+                    }
+                }
+            }
+        }
+        for (int dy = 1; dy <= 29; dy++) {
+            int radius = dy < 18 ? 6 : dy < 24 ? 4 : 3;
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (Math.abs(dx) == radius || Math.abs(dz) == radius) {
+                        BlockState part = (dy % 4 == 0) ? light : brick;
+                        if (dy == 8 || dy == 15 || dy == 22) part = glass;
+                        putHard(chunk, cx + dx, baseY + dy, cz + dz, part);
+                    }
+                }
+            }
+        }
+
+        // Tower spine, gun barrel and the crown that raises during the firing sequence.
+        for (int dy = 12; dy <= 39; dy++) {
+            putHard(chunk, cx, baseY + dy, cz, dy % 4 == 0 ? light : brick);
+            if (dy >= 25) {
+                putHard(chunk, cx + 1, baseY + dy, cz, trim);
+                putHard(chunk, cx - 1, baseY + dy, cz, trim);
+                putHard(chunk, cx, baseY + dy, cz + 1, trim);
+                putHard(chunk, cx, baseY + dy, cz - 1, trim);
+            }
+        }
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                if (dx * dx + dz * dz <= 25) {
+                    putHard(chunk, cx + dx, baseY + 40, cz + dz,
+                            Math.abs(dx) == 5 || Math.abs(dz) == 5 ? light : brick);
+                }
+            }
+        }
+
+        // Dry entrance foyer and a separate control room, each sealed from the sea.
+        buildRectangularRoom(chunk, cx - 8, baseY + 2, cz, 5, 5, 8,
+                trim, brick, brick, true);
+        buildRectangularRoom(chunk, cx + 8, baseY + 14, cz, 4, 4, 7,
+                trim, brick, brick, true);
+        putHard(chunk, cx - 8, baseY + 3, cz, Blocks.BARREL.defaultBlockState());
+        putHard(chunk, cx - 8, baseY + 3, cz + 2, light);
+        putHard(chunk, cx + 8, baseY + 15, cz, Blocks.IRON_BLOCK.defaultBlockState());
+
+        // External pylons and suspended support ribs.
+        for (int side : new int[]{-1, 1}) {
+            for (int dz : new int[]{-10, 10}) {
+                for (int dy = -2; dy <= 7; dy++) {
+                    putHard(chunk, cx + side * 18, baseY + dy, cz + dz, brick);
+                }
+                putHard(chunk, cx + side * 17, baseY + 8, cz + dz, light);
+            }
+        }
+    }
+
+    private static void buildQepUnderwaterSection(ChunkAccess chunk, int cx, int cz, int baseY) {
+        BlockState dark = Blocks.DARK_PRISMARINE.defaultBlockState();
+        BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState glass = Blocks.CYAN_STAINED_GLASS.defaultBlockState();
+        // Lower dock / moonpool neck. The inner airlock is on the west side;
+        // the point east of the dock remains open sea.
+        buildRectangularRoom(chunk, cx - 5, baseY, cz, 8, 6, 7,
+                brick, dark, dark, true);
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -7; dz <= 7; dz++) {
+                if (Math.abs(dx) == 12 || Math.abs(dz) == 7) {
+                    putHard(chunk, cx + dx, baseY + 1, cz + dz, dark);
+                }
+            }
+        }
+        for (int dy = 0; dy <= 6; dy++) {
+            putHard(chunk, cx + 10, baseY + dy, cz, dy == 3 ? glass : dark);
+        }
+        putHard(chunk, cx + 10, baseY, cz, dark);
+        putHard(chunk, cx + 10, baseY + 6, cz, brick);
+        putHard(chunk, cx - 5, baseY + 8, cz, Blocks.SEA_LANTERN.defaultBlockState());
+    }
+
+    private static void buildDiseaseResearchFacility(ChunkAccess chunk, int cx, int cz, int baseY) {
+        BlockState dark = Blocks.DARK_PRISMARINE.defaultBlockState();
+        BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState glass = Blocks.CYAN_STAINED_GLASS.defaultBlockState();
+        BlockState accent = Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
+        // This facility is flooded in the original: do not carve air from its rooms.
+        buildRectangularRoom(chunk, cx, baseY, cz, 13, 9, 9,
+                dark, brick, dark, false);
+        buildRectangularRoom(chunk, cx - 15, baseY + 1, cz - 4, 5, 5, 7,
+                brick, dark, dark, false);
+        buildRectangularRoom(chunk, cx + 15, baseY + 1, cz + 4, 5, 5, 7,
+                brick, dark, dark, false);
+
+        // A straight, partially collapsed main passage links the entrance to the labs.
+        for (int u = -19; u <= 19; u++) {
+            for (int dy = 1; dy <= 5; dy++) {
+                if (Math.floorMod(u * 7 + dy * 3, 17) != 0) {
+                    putHard(chunk, cx + u, baseY + dy, cz - 10,
+                            dy == 1 ? brick : dark);
+                    putHard(chunk, cx + u, baseY + dy, cz - 12,
+                            dy == 1 ? brick : dark);
+                }
+            }
+        }
+        // Specimen aquariums, force-field laboratory, and the Warper work bay.
+        for (int tank : new int[]{-8, 0, 8}) {
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    for (int dy = 2; dy <= 5; dy++) {
+                        if (Math.abs(dx) == 2 || Math.abs(dz) == 2 || dy == 5) {
+                            putHard(chunk, cx + tank + dx, baseY + dy, cz + dz, glass);
+                        }
+                    }
+                }
+            }
+        }
+        for (int dy = 1; dy <= 5; dy++) {
+            putHard(chunk, cx - 10, baseY + dy, cz + 6, accent);
+            putHard(chunk, cx + 10, baseY + dy, cz - 6, accent);
+        }
+        putHard(chunk, cx + 5, baseY + 2, cz + 5, Blocks.BARREL.defaultBlockState());
+        putHard(chunk, cx + 6, baseY + 2, cz + 5, Blocks.IRON_BLOCK.defaultBlockState());
+        putHard(chunk, cx - 5, baseY + 2, cz - 5, Blocks.SEA_LANTERN.defaultBlockState());
+    }
+
+    private static void buildAlienThermalPlant(ChunkAccess chunk, int cx, int cz, int baseY) {
+        BlockState dark = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+        BlockState alloy = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState gold = Blocks.GOLD_BLOCK.defaultBlockState();
+        BlockState green = Blocks.LIME_STAINED_GLASS.defaultBlockState();
+        BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+        // The Lava Castle plant is dry inside, with a central thermal generator hall.
+        buildRectangularRoom(chunk, cx, baseY, cz, 12, 10, 14,
+                alloy, dark, dark, true);
+
+        // Reinforced exterior buttresses and glowing control strips.
+        for (int side : new int[]{-1, 1}) {
+            for (int dz : new int[]{-8, 8}) {
+                for (int dy = 1; dy <= 12; dy++) {
+                    putHard(chunk, cx + side * 12, baseY + dy, cz + dz,
+                            dy % 3 == 0 ? light : dark);
+                }
+            }
+        }
+        for (int dx = -9; dx <= 9; dx++) {
+            if (dx % 3 == 0) putHard(chunk, cx + dx, baseY + 11, cz - 10, green);
+        }
+
+        // Three-tier generator pedestal, central ion column and suspended ring.
+        for (int radius = 5; radius >= 2; radius--) {
+            int y = baseY + (6 - radius);
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (Math.abs(dx) == radius || Math.abs(dz) == radius) {
+                        putHard(chunk, cx + dx, y, cz + dz, radius % 2 == 0 ? gold : dark);
+                    }
+                }
+            }
+        }
+        for (int dy = 2; dy <= 12; dy++) {
+            putHard(chunk, cx, baseY + dy, cz, dy % 3 == 0 ? light : gold);
+            putHard(chunk, cx + 1, baseY + dy, cz, dark);
+            putHard(chunk, cx - 1, baseY + dy, cz, dark);
+        }
+        for (int dx = -6; dx <= 6; dx++) {
+            for (int dz = -6; dz <= 6; dz++) {
+                if (dx * dx + dz * dz >= 25 && dx * dx + dz * dz <= 36) {
+                    putHard(chunk, cx + dx, baseY + 13, cz + dz, green);
+                }
+            }
+        }
+        putHard(chunk, cx + 6, baseY + 2, cz, Blocks.BARREL.defaultBlockState());
+        putHard(chunk, cx - 6, baseY + 2, cz, Blocks.IRON_BLOCK.defaultBlockState());
+        putHard(chunk, cx, baseY + 14, cz, light);
+    }
+
+    private static void buildPrimaryContainmentFacility(ChunkAccess chunk, int cx, int cz, int baseY) {
+        BlockState dark = Blocks.DARK_PRISMARINE.defaultBlockState();
+        BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState glass = Blocks.CYAN_STAINED_GLASS.defaultBlockState();
+        BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+        BlockState accent = Blocks.PURPUR_BLOCK.defaultBlockState();
+
+        // The main Antechamber is an octagonal dry hall with six lateral doorways.
+        for (int dx = -22; dx <= 22; dx++) {
+            for (int dz = -22; dz <= 22; dz++) {
+                double distance = Math.sqrt(dx * dx + dz * dz);
+                if (distance > 22.0D) continue;
+                putHard(chunk, cx + dx, baseY, cz + dz, dark);
+                if (distance >= 20.4D || dx == -22 || dz == -22) {
+                    for (int dy = 1; dy <= 12; dy++) {
+                        putHard(chunk, cx + dx, baseY + dy, cz + dz,
+                                dy % 4 == 0 ? brick : dark);
+                    }
+                } else {
+                    for (int dy = 1; dy <= 11; dy++) putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                }
+                if (distance >= 20.5D) {
+                    putHard(chunk, cx + dx, baseY + 13, cz + dz, brick);
+                }
+            }
+        }
+
+        // Central Ion Cube Fabricator pillar and surrounding display plinths.
+        for (int dy = 1; dy <= 9; dy++) {
+            putHard(chunk, cx, baseY + dy, cz, dy % 3 == 0 ? light : dark);
+            putHard(chunk, cx + 1, baseY + dy, cz, brick);
+            putHard(chunk, cx - 1, baseY + dy, cz, brick);
+        }
+        for (int side = -1; side <= 1; side += 2) {
+            for (int offset = -1; offset <= 1; offset += 2) {
+                putHard(chunk, cx + side * 6, baseY + 1, cz + offset * 6, accent);
+                putHard(chunk, cx + side * 6, baseY + 2, cz + offset * 6, light);
+            }
+        }
+
+        // Side chambers: pipe room, dissection lab, and a dry equipment vestibule.
+        buildRectangularRoom(chunk, cx - 15, baseY + 1, cz, 5, 5, 8,
+                brick, dark, dark, true);
+        buildRectangularRoom(chunk, cx + 15, baseY + 1, cz, 5, 5, 8,
+                brick, dark, dark, true);
+        buildRectangularRoom(chunk, cx, baseY + 1, cz - 15, 5, 5, 8,
+                brick, dark, dark, true);
+
+        // Aquarium wing: a glass enclosure remains water-filled, unlike the dry Antechamber.
+        int tankX = cx + 15;
+        int tankZ = cz + 15;
+        for (int dx = -6; dx <= 6; dx++) {
+            for (int dz = -6; dz <= 6; dz++) {
+                for (int dy = 1; dy <= 9; dy++) {
+                    boolean shell = Math.abs(dx) == 6 || Math.abs(dz) == 6 || dy == 9;
+                    if (shell) putHard(chunk, tankX + dx, baseY + dy, tankZ + dz, glass);
+                    else putWater(chunk, tankX + dx, baseY + dy, tankZ + dz);
+                }
+            }
+        }
+        // Five egg plinths in the water-filled habitat.
+        int[][] eggOffsets = {{-3, -2}, {-1, 2}, {2, -2}, {3, 2}, {0, 0}};
+        for (int[] offset : eggOffsets) {
+            putHard(chunk, tankX + offset[0], baseY + 2, tankZ + offset[1], accent);
+            putHard(chunk, tankX + offset[0], baseY + 3, tankZ + offset[1], light);
+        }
+        putHard(chunk, tankX, baseY + 10, tankZ, light);
+    }
+
+    private static void buildAlienSanctuaryCache(
+            ChunkAccess chunk, int cx, int cz, int baseY, String id
+    ) {
+        BlockState dark = Blocks.DARK_PRISMARINE.defaultBlockState();
+        BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
+        BlockState glass = Blocks.CYAN_STAINED_GLASS.defaultBlockState();
+        BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+        int radius = id.contains("laboratory") ? 10 : 7;
+        int height = id.contains("laboratory") ? 9 : 7;
+        buildRectangularRoom(chunk, cx, baseY, cz, radius, radius, height,
+                brick, dark, dark, true);
+        for (int dx = -radius - 2; dx <= radius + 2; dx++) {
+            if (Math.abs(dx) % 3 == 0) {
+                putHard(chunk, cx + dx, baseY + height + 1, cz - radius - 2, light);
+                putHard(chunk, cx + dx, baseY + height + 1, cz + radius + 2, light);
+            }
+        }
+        for (int dy = 1; dy <= height - 1; dy++) {
+            putHard(chunk, cx, baseY + dy, cz, dy % 2 == 0 ? light : dark);
+        }
+        putHard(chunk, cx, baseY + 1, cz + 3, Blocks.BARREL.defaultBlockState());
+        putHard(chunk, cx + 2, baseY + 1, cz - 3, glass);
+    }
+
+    private static void buildRectangularRoom(
+            ChunkAccess chunk, int cx, int baseY, int cz,
+            int radiusX, int radiusZ, int height,
+            BlockState wall, BlockState floor, BlockState roof, boolean dry
+    ) {
+        for (int dx = -radiusX; dx <= radiusX; dx++) {
+            for (int dz = -radiusZ; dz <= radiusZ; dz++) {
+                boolean boundary = Math.abs(dx) == radiusX || Math.abs(dz) == radiusZ;
+                putHard(chunk, cx + dx, baseY, cz + dz, floor);
+                putHard(chunk, cx + dx, baseY + height, cz + dz, roof);
+                for (int dy = 1; dy < height; dy++) {
+                    if (boundary) putHard(chunk, cx + dx, baseY + dy, cz + dz, wall);
+                    else if (dry) putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                }
+            }
+        }
+    }
+
+    private static void buildCylinderRoom(
+            ChunkAccess chunk, int cx, int baseY, int cz,
+            int radius, int height, BlockState wall, BlockState floor, BlockState roof, boolean dry
+    ) {
+        for (int dy = 0; dy <= height; dy++) {
+            double layerRadius = dy <= height - 2 ? radius : Math.max(1.0D, radius - (dy - (height - 2)) * 0.75D);
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    double distance = Math.sqrt(dx * dx + dz * dz);
+                    if (distance > layerRadius) continue;
+                    boolean shell = dy == 0 || dy == height || distance >= layerRadius - 1.0D;
+                    if (shell) {
+                        BlockState part = dy == 0 ? floor : (dy == height ? roof : wall);
+                        putHard(chunk, cx + dx, baseY + dy, cz + dz, part);
+                    } else if (dry) {
+                        putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                    }
+                }
+            }
+        }
+    }
+
+
         int cx = site.x();
         int cz = site.z();
         BlockState brick = Blocks.PRISMARINE_BRICKS.defaultBlockState();
@@ -944,6 +1569,154 @@ public final class CraterWorldFeatures {
         ChunkPos pos = chunk.getPos();
         int minX = pos.getMinBlockX();
         int minZ = pos.getMinBlockZ();
+        double angle = 0.48D;
+        double cos = Math.cos(angle);
+        double sin = Math.sin(angle);
+        int baseY = CraterTerrain.SEA_LEVEL - 9;
+
+        BlockState hull = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        BlockState dark = Blocks.GRAY_CONCRETE.defaultBlockState();
+        BlockState red = Blocks.RED_CONCRETE.defaultBlockState();
+        BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+        BlockState orange = Blocks.ORANGE_CONCRETE.defaultBlockState();
+
+        for (int x = minX; x < minX + 16; x++) {
+            for (int z = minZ; z < minZ + 16; z++) {
+                double dx = x - cx;
+                double dz = z - cz;
+                double along = dx * cos + dz * sin;
+                double side = -dx * sin + dz * cos;
+                if (Math.abs(along) > 82.0D || Math.abs(side) > 17.0D) continue;
+
+                double taper = Math.max(0.28D, 1.0D - Math.abs(along) / 110.0D);
+                double halfWidth = 4.0D + 13.0D * taper;
+                if (Math.abs(side) > halfWidth) continue;
+
+                for (int dy = 0; dy <= 17; dy++) {
+                    boolean outerWall = Math.abs(side) > halfWidth - 2.0D;
+                    boolean deck = dy == 0 || dy == 5 || dy == 10 || dy == 17;
+                    if (outerWall || deck) {
+                        BlockState part = hull;
+                        if (dy == 5 && Math.floorMod((int) along, 11) == 0) part = glass;
+                        if (outerWall && Math.abs(side) > halfWidth - 1.0D && dy % 6 == 0) part = dark;
+                        if (outerWall && dy == 4) part = red;
+                        if (outerWall && dy == 8 && Math.floorMod((int) along, 5) == 0) part = orange;
+                        putHard(chunk, x, baseY + dy, z, part);
+                    }
+                }
+
+                // Raised forward bridge/control tower.
+                if (along < -30.0D && along > -70.0D && Math.abs(side) < 7.0D) {
+                    for (int dy = 18; dy <= 27; dy++) {
+                        if (Math.abs(side) > 5.0D || dy == 27) {
+                            putHard(chunk, x, baseY + dy, z,
+                                    dy % 3 == 0 ? glass : hull);
+                        }
+                    }
+                }
+                // Broken stern plating and exposed structural ribs.
+                if (along > 60.0D && Math.abs(side) > 8.0D
+                        && Math.floorMod((int) (along * 3 + side * 7), 13) == 0) {
+                    putHard(chunk, x, baseY + 11, z, dark);
+                    putHard(chunk, x, baseY + 12, z, red);
+                }
+            }
+        }
+
+        buildAuroraInterior(chunk, cx, cz, cos, sin, baseY);
+    }
+
+    private static void buildAuroraInterior(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin, int baseY
+    ) {
+        BlockState wall = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        BlockState floor = Blocks.GRAY_CONCRETE.defaultBlockState();
+        BlockState ceiling = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+        BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
+        BlockState trim = Blocks.IRON_BLOCK.defaultBlockState();
+
+        // Long connecting hallways on both decks.
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -70, 76, -2, 2,
+                baseY, baseY + 4, wall, floor, ceiling, true, false);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -64, 72, -2, 2,
+                baseY + 5, baseY + 9, wall, floor, ceiling, true, false);
+
+        // Lower deck: crew cabins, canteen, locker block, Prawn bay and cargo bay.
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -63, -49, -13, -4,
+                baseY, baseY + 4, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -47, -30, -13, -4,
+                baseY, baseY + 4, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -26, -14, 4, 13,
+                baseY, baseY + 4, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -10, 13, -13, -4,
+                baseY, baseY + 4, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, 15, 34, 4, 13,
+                baseY, baseY + 4, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, 36, 49, -13, -4,
+                baseY, baseY + 4, wall, floor, ceiling, true, true);
+
+        // Upper deck: laboratory, administration, black-box room and bridge access.
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -58, -43, 4, 13,
+                baseY + 5, baseY + 9, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -40, -25, 4, 13,
+                baseY + 5, baseY + 9, wall, floor, ceiling, true, true);
+        buildRotatedRoom(chunk, cx, cz, cos, sin, 39, 55, 4, 13,
+                baseY + 5, baseY + 9, wall, floor, ceiling, true, true);
+
+        // Drive-room machinery bay is sealed but flooded at the lower level.
+        buildRotatedRoom(chunk, cx, cz, cos, sin, 59, 78, -13, 13,
+                baseY + 5, baseY + 9, wall, floor, ceiling, false, true);
+
+        // Readable interior landmarks: beds, lockers, cargo crates, work benches and reactor coils.
+        putRotated(chunk, cx, cz, cos, sin, -55, -8, baseY + 1, Blocks.RED_BED.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, -34, -8, baseY + 1, Blocks.BARREL.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, -20, 8, baseY + 1, Blocks.BARREL.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, 0, -8, baseY + 1, Blocks.IRON_BLOCK.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, 22, 8, baseY + 1, Blocks.CHEST.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, 27, 8, baseY + 1, Blocks.BARREL.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, 45, 8, baseY + 6, Blocks.BREWING_STAND.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, 50, 8, baseY + 6, Blocks.BARREL.defaultBlockState());
+        for (int u = 63; u <= 75; u += 4) {
+            putRotated(chunk, cx, cz, cos, sin, u, -8, baseY + 6, trim);
+            putRotated(chunk, cx, cz, cos, sin, u, 8, baseY + 6, trim);
+        }
+        putRotated(chunk, cx, cz, cos, sin, -47, 8, baseY + 6, glass);
+        putRotated(chunk, cx, cz, cos, sin, -31, 8, baseY + 6, glass);
+    }
+
+    private static void buildRotatedRoom(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin,
+            int uMin, int uMax, int vMin, int vMax,
+            int floorY, int ceilingY, BlockState wall, BlockState floor, BlockState roof,
+            boolean dry, boolean doorwayToSpine
+    ) {
+        int midU = (uMin + uMax) / 2;
+        int innerSide = vMin > 0 ? vMin : vMax;
+        for (int u = uMin; u <= uMax; u++) {
+            for (int v = vMin; v <= vMax; v++) {
+                putRotated(chunk, cx, cz, cos, sin, u, v, floorY, floor);
+                putRotated(chunk, cx, cz, cos, sin, u, v, ceilingY, roof);
+                boolean sideWall = v == vMin || v == vMax;
+                boolean endWall = u == uMin || u == uMax;
+                for (int y = floorY + 1; y < ceilingY; y++) {
+                    boolean doorway = doorwayToSpine && sideWall && v == innerSide
+                            && Math.abs(u - midU) <= 1 && y <= floorY + 3;
+                    if (doorway) {
+                        putRotatedAir(chunk, cx, cz, cos, sin, u, v, y);
+                    } else if (sideWall || endWall) {
+                        putRotated(chunk, cx, cz, cos, sin, u, v, y, wall);
+                    } else if (dry) {
+                        putRotatedAir(chunk, cx, cz, cos, sin, u, v, y);
+                    }
+                }
+            }
+        }
+    }
+
+
+        ChunkPos pos = chunk.getPos();
+        int minX = pos.getMinBlockX();
+        int minZ = pos.getMinBlockZ();
         double angle = 0.48;
         double cos = Math.cos(angle);
         double sin = Math.sin(angle);
@@ -993,11 +1766,11 @@ public final class CraterWorldFeatures {
 
     private static int structureRadius(SiteKind kind) {
         return switch (kind) {
-            case POD -> 8;
-            case WRECK -> 12;
-            case DEGASI -> 8;
-            case ARCH -> 10;
-            case FACILITY -> 15;
+            case POD -> 10;
+            case WRECK -> 20;
+            case DEGASI -> 18;
+            case ARCH -> 15;
+            case FACILITY -> 32;
             case VENT -> 6;
             case MUSHROOM_TREE -> 12;
             case SEA_CROWN_PATCH -> 8;
@@ -1044,6 +1817,40 @@ public final class CraterWorldFeatures {
             return state.setValue(BlockStateProperties.WATERLOGGED, waterPresent);
         }
         return state;
+    }
+
+    private static void putAir(ChunkAccess chunk, int x, int y, int z) {
+        if (!insideChunk(chunk, x, y, z) || y <= CraterTerrain.MIN_Y) return;
+        BlockPos pos = new BlockPos(x, y, z);
+        if (!chunk.getBlockState(pos).is(Blocks.BEDROCK)) {
+            chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
+        }
+    }
+
+    private static void putWater(ChunkAccess chunk, int x, int y, int z) {
+        if (!insideChunk(chunk, x, y, z) || y <= CraterTerrain.MIN_Y) return;
+        BlockPos pos = new BlockPos(x, y, z);
+        if (!chunk.getBlockState(pos).is(Blocks.BEDROCK)) {
+            chunk.setBlockState(pos, WATER, false);
+        }
+    }
+
+    private static void putRotated(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin,
+            int u, int v, int y, BlockState state
+    ) {
+        int x = cx + (int) Math.round(u * cos - v * sin);
+        int z = cz + (int) Math.round(u * sin + v * cos);
+        putHard(chunk, x, y, z, state);
+    }
+
+    private static void putRotatedAir(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin,
+            int u, int v, int y
+    ) {
+        int x = cx + (int) Math.round(u * cos - v * sin);
+        int z = cz + (int) Math.round(u * sin + v * cos);
+        putAir(chunk, x, y, z);
     }
 
     private static boolean insideChunk(ChunkAccess chunk, int x, int y, int z) {
