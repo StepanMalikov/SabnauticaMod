@@ -13,7 +13,7 @@ This file records verified functionality only. A planned feature is not an imple
 | Mod entry point | Added | `SubnauticaMod.java` |
 | Mod metadata | Added | Generated from the template TOML |
 | Gradle wrapper | Added | Gradle 9.2.1 wrapper files |
-| Gradle build | Passed | GitHub Actions run `47783963399`, commit `026cbf6` |
+| Gradle build | Passed | GitHub Actions run `47785142432`, commit `7f9d773` |
 | Datapack JSON validation | Passed | Same CI run |
 | Dedicated-server smoke test | Passed | Same CI run |
 
@@ -48,22 +48,26 @@ This file records verified functionality only. A planned feature is not an imple
 | Full game-map fidelity | Not implemented | Current radial profile and cave coordinates are not a surveyed original map |
 | Aurora, islands and wreck structures | Not implemented | Landmark generation is planned |
 
-## Cave geometry currently in the world
+## Items and scanning
 
-| System | Main chamber center(s) | Current shape |
+| Component | Status | Notes |
 |---|---|---|
-| Jellyshroom Caves | (1000,-100,0), (1210,-115,160) | Two ellipsoid rooms, a connector and two vertical access shafts |
-| Lost River | (2050,-155,400), (2080,-158,600) | Deep chambers, tunnel and access shaft |
-| Lava Zone | (350,-165,-350), (520,-172,-420) | Deep chambers, connector and long shaft |
-
-The dedicated-server smoke test checks actual water blocks at representative chamber, passage and shaft positions and verifies all 12 biome IDs. The pure geometry smoke test checks cave membership and enumeration at two adjacent chunk edges. It does not yet prove every passage voxel is connected or inspect the caves visually.
+| Scanner item registration | Implemented | `sabnauticamod:scanner` |
+| Scanner icon and model | Added | Custom 32x32 pixel-art texture |
+| Scanner crafting recipe | Added | Copper, iron, redstone and glass |
+| Block scanning | Implemented and server-compiled | Right-click records the block registry ID |
+| Living entity scanning | Implemented and server-compiled | Right-click records the entity-type registry ID |
+| Duplicate prevention | Tested | Existing ID does not increase discovery count |
+| Discovery count | Tested | Ledger reports the number of unique discoveries |
+| Per-player persistent NBT ledger | Tested | Scan entries survive an NBT copy/reload check |
+| PDA journal UI and scan animation | Not implemented | The current scanner records IDs and displays an action-bar message |
+| Blueprint unlock progression | Not implemented | Scan entries do not unlock recipes yet |
 
 ## Gameplay
 
 | System | Status |
 |---|---|
 | Creatures, models, animations and AI | Not implemented |
-| Items, resources, scanner and blueprints | Not implemented |
 | Oxygen, depth, pressure and temperature | Not implemented |
 | Seamoth, Prawn Suit, Cyclops and rocket | Not implemented |
 | Habitat construction and power | Not implemented |

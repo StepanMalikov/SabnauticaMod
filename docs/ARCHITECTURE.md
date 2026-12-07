@@ -2,7 +2,7 @@
 
 ## Current state
 
-The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, a deterministic crater terrain profile and the first deterministic underwater cave volumes.
+The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, a deterministic crater terrain profile, first-pass underwater cave volumes and a server-authoritative handheld scanner.
 
 ## Runtime boundaries
 
@@ -17,11 +17,14 @@ Current implementation:
 - `worldgen.CraterBiomeSource`: registry-codec-backed biome source using datapack biome holders.
 - `worldgen.CraterCaveGeometry`: pure Java ellipsoid and tunnel-capsule definitions, plus chunk-clipped cave-cell enumeration.
 - `worldgen.CraterCaveProfile`: Minecraft chunk adapter that replaces cave cells with source water and preserves bedrock.
-- `SubnauticaMod`: registry bootstrap and optional dedicated-server smoke test.
+- `item.ScannerItem`: logical-server block/entity interaction handlers for scanning.
+- `scan.ScanLedger`: per-player persistent NBT registry-ID ledger with duplicate prevention.
+- `registry.ModItems`: deferred item registration and creative-tab integration.
+- `SubnauticaMod`: registry bootstrap and dedicated-server smoke tests.
 
-The dedicated-server test verifies the dimension, central terrain column, all 12 biome IDs, and actual water blocks at representative chamber, passage and access-shaft positions for Jellyshroom, Lost River and Lava Zone.
+The scanner does not trust client-side scan results. Block/entity interactions are handled on the logical server; only the target registry ID and discovery category are persisted. The player's persistent entity data holds the unique discovery set. The current feedback is an action-bar translation message; a PDA screen and scan animation are planned separately.
 
-The dependency-free geometry smoke test checks terrain and biome classification, cave membership at chamber/passages/shafts, and cave-cell enumeration at X=1007 and X=1008 on opposite sides of a chunk boundary. Actual generated-block continuity across every cave boundary still requires runtime tests.
+The dedicated-server test verifies the dimension, central terrain column, all 12 biome IDs, actual water blocks at representative chamber/passage/shaft positions, and add/duplicate/count/NBT-copy behavior of the scanner ledger.
 
 ### Client-only code
 
@@ -31,8 +34,8 @@ Planned package: `client`.
 
 ## Authority and synchronization
 
-- The logical server is authoritative for terrain, cave carving, oxygen, damage, resource extraction, creature AI, vehicle state, habitat placement and persistent progression.
-- Clients send intent, not trusted results. The server validates range, permissions, inventory, cooldowns and world state.
+- The logical server is authoritative for terrain, cave carving, scanning, oxygen, damage, resource extraction, creature AI, vehicle state, habitat placement and persistent progression.
+- Clients send interaction intent, not trusted scan results. The server resolves the target registry ID and updates the player's persistent discovery set.
 - Synchronize only the state needed for rendering and interaction.
 - Keep packet payloads bounded and versioned.
 - Dedicated-server startup must never load client renderer or screen classes.
@@ -53,6 +56,7 @@ Planned package: `client`.
 
 - Use registries and data files for content definitions where appropriate.
 - Use explicit codecs or saved data for persistent world state.
+- Player discovery data is stored in the player's persistent entity NBT under the scanner ledger key.
 - Version serialized data and provide migration paths before changing formats.
 - Do not store mutable per-world state in static fields.
 

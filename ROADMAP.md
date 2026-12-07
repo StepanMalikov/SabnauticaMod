@@ -58,12 +58,19 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 ## 5. Items, resources and technology
 
+- [x] Add a handheld scanner item and creative-tab registration.
+- [x] Add an original scanner icon, item model and crafting recipe.
+- [x] Scan blocks and living entity types by registry ID on the logical server.
+- [x] Persist unique discoveries in the player's NBT data.
+- [x] Prevent duplicate discoveries from increasing the ledger count.
+- [x] Verify the scan ledger's add/duplicate/count/persistence behavior on the dedicated server.
+- [ ] Add a PDA/discovery journal screen and scan progress animation.
+- [ ] Add scan-time, range and equipment upgrade rules.
+- [ ] Connect discovered entries to blueprint unlock progression.
 - [ ] Resource nodes and harvesting.
 - [ ] Raw materials and processed materials.
-- [ ] Scanner and scan database.
-- [ ] Blueprints and unlock progression.
 - [ ] Tools, batteries, fins, tanks and suits.
-- [ ] Fabricator and crafting recipes.
+- [ ] Fabricator and crafting recipes for the remaining equipment.
 - [ ] Upgrade modules and equipment slots.
 
 ## 6. Vehicles
@@ -97,7 +104,7 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 - [ ] Underwater ambience and creature audio.
 - [ ] Bubbles, particles, light scattering and water effects.
-- [ ] Scanner and PDA interfaces.
+- [ ] PDA and scanner discovery journal interface.
 - [ ] Vehicle HUDs and cockpit interaction.
 - [ ] Accessibility, controls and configuration.
 

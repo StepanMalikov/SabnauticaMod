@@ -6,15 +6,17 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 ## Current development status
 
-The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator, a coordinate-based biome source with 12 data-driven biome definitions, and the first water-filled cave chambers, connecting passages and access shafts.
+The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator, a coordinate-based biome source with 12 data-driven biome definitions, the first water-filled cave chambers/passages/access shafts, and a working handheld scanner.
 
 The custom `sabnauticamod:4546b` dimension creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial approximation, **not a verified recreation of Subnautica's original map**.
 
 The biome source maps the surface regions and reserves deep areas for Jellyshroom Caves, Lost River and Lava Zone. The cave generator carves deterministic chamber ellipsoids and capsule-shaped connecting passages during the AIR carver stage, replacing carved terrain blocks with source water.
 
-**Verified in CI:** a real NeoForge 1.21.1 dedicated server loaded the dimension, generated the central seabed, selected all 12 expected biome IDs, and confirmed water in three cave chambers, three connecting passages and three access shafts. The geometry smoke-test also checks that cave cells are enumerated on both sides of a chunk boundary at X=1024.
+The scanner can scan blocks and living creatures with right-click. It records their registry IDs in the player's persistent NBT, ignores duplicate discoveries and displays the total number of discoveries. It has a custom icon and a crafting recipe using copper, iron, redstone and glass.
 
-This is a first cave pass, not a complete recreation of the original cave network. The visual appearance, every tunnel voxel and runtime chunk-boundary continuity still need client/server inspection. Accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work.
+**Verified in CI:** a real NeoForge 1.21.1 dedicated server loaded the dimension, generated the central seabed, selected all 12 expected biome IDs, and confirmed water in three cave chambers, three connecting passages and three access shafts. The same server test verifies scanner ledger behavior for block/entity IDs, duplicate prevention, discovery counts and NBT copy/reload.
+
+This is still an early gameplay foundation. The PDA/discovery journal screen, scanner progress animations, blueprint unlock progression, visual client testing, accurate cave/map layout, fauna models/AI, Aurora/wreck structures, vehicles, oxygen/depth/pressure systems and base construction remain future work.
 
 See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
 
@@ -31,7 +33,7 @@ java -version
 .\gradlew.bat build
 ```
 
-The build validates datapack JSON and runs smoke tests for the crater's terrain, cave volumes, cave passages, chunk-edge geometry and biome regions. GitHub Actions also launches a dedicated server and checks the dimension, all 12 biome IDs and water-filled cave chambers, passages and access shafts. The mod JAR is written to `build/libs/`.
+The build validates datapack JSON and runs smoke tests for the crater's terrain, cave volumes, cave passages, chunk-edge geometry, biome regions and scanner ledger. GitHub Actions also launches a dedicated server and checks the dimension, all 12 biome IDs, water-filled cave chambers/passages/access shafts and persistent scanner data. The mod JAR is written to `build/libs/`.
 
 ## Run a development client or server
 
@@ -56,12 +58,16 @@ Return to the Overworld with:
 /execute in minecraft:overworld run tp @s 0 80 0
 ```
 
-The custom dimension currently contains the first radial terrain profile, 12 coordinate-based biome regions and an initial cave pass. It does not yet contain the complete Subnautica map, major structures, fauna or gameplay systems.
+## Scanner
+
+Craft the scanner with a shaped recipe using copper ingot, iron ingots, redstone and a glass pane. Hold it and right-click a block or a living creature to record that registry ID in your personal discovery ledger. The action-bar message tells you whether it is a new discovery and shows your total.
+
+The ledger is saved in the player's persistent entity data. The scanner records identifiers only; the full PDA interface, scan-time bar, unlock progression and detailed creature research are not implemented yet.
 
 ## Latest verified build
 
-- [GitHub Actions build and dedicated-server tests](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47783963399)
-- [Download the built JAR artifact](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47783963399/artifacts/16044356136)
+- [GitHub Actions build and dedicated-server tests](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47785142432)
+- [Download the built JAR artifact](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47785142432/artifacts/16044756434)
 
 ## Project rules
 
