@@ -21,7 +21,7 @@ This catalogue uses the Subnautica community Flora reference and its habitat not
 | Writhing Weed | Safe Shallows, Grassy Plateaus and Mushroom Forest |
 | Pygmy Fan | Bulb Zone and Mushroom Forest |
 | Fern Palm | Island and mountain biomes |
-| Furled Papyrus | Island and mountain biomes |
+| Furled Papyrus | Dunes, Dunes Caves, Grassy Plateaus Caves, Deep Sparse Reef and Mountains Caves |
 | Gabe's Feather | Blood Kelp Zones and Caves, Sparse Reef, Sea Treader's Path and Caves, and Lost River |
 | Gel Sack | Blood Kelp, Deep Grand Reef, Deep Sparse Reef, Dunes, Grand Reef, Lost River, Mountains and Northwestern Mushroom Forest |
 | Ghost Weed | Blood Kelp Zone, Bulb Zone, Lost River and Mountains |
@@ -50,12 +50,12 @@ This catalogue uses the Subnautica community Flora reference and its habitat not
 | Crab Claw Kelp | Lost River Bone Fields and Ghost Canyon |
 | Giant Cove Tree | Lost River |
 | Tree Leech | Bulb Zone Caves, Crash Zone Mesas, Grassy Plateaus, Kelp Forest Caves, Mountains Caves, Mushroom Forest and Mushroom Forest Caves |
-| Drooping Stingers | Jellyshroom, Bulb Zone caves and deep lava caves |
+| Drooping Stingers | Jellyshroom Caves, Kelp Forest Caves, Grassy Plateaus Caves, Dunes Caves, Mountains Caves, Bulb Zone Caves and Underwater Islands Caves |
 | Tiger Plant | Crag Field, Deep Sparse Reef, Grassy Plateaus and Grassy Plateaus Caves |
 | Grue Cluster | Mushroom Forest and Mushroom Forest Caves |
 | Jordi's Tung | Mushroom Forest and Mushroom Forest Caves |
-| Spotted Reeds | Kelp Forest and Sea Treader's Path |
-| Treespawn | Floating Island and Lost River regions |
+| Spotted Reeds | Safe Shallows, Mushroom Forest, Bulb Zone, Mountains, Mountains Caves and Crash Zone Mesas |
+| Treespawn | Grassy Plateaus, Mushroom Forest, Bulb Zone, Northern Blood Kelp Zone, Mountains and Lost River |
 
 ## Non-harvestable, hazardous and minor flora
 
@@ -75,36 +75,49 @@ The first 15 textures were made in the earlier custom-flora pass. The additional
 
 ## Biome placement
 
-The generator selects species from habitat-specific palettes. Cave biomes have their own cave palettes rather than sharing a single generic cave list.
+This table mirrors the current `CraterWorldFeatures.floraFor` mapping. Placement uses deterministic palettes and density rolls, so each list defines eligible species rather than guaranteeing every plant in every chunk. Crater Edge and Lava Lakes intentionally have no flora.
 
-| Biome | Main custom flora placed by the first-pass generator |
+| Biome | Flora palette |
 |---|---|
-| Safe Shallows | Acid Mushroom, Redwort, Regress Shell, Rouge Cradle, Speckled Rattler, Spotted Dockleaf, Veined Nettle, Violet Beau |
-| Kelp Forest | Creepvine, Eye Stalk, Blue Palm, Crab Claw Kelp, Blood Grass, Spotted Reeds |
-| Grassy Plateaus | Acid Mushroom, Writhing Weed, Redwort, Tiger Plant and crater grasses |
-| Mushroom Forests | Acid Mushroom, Purple Pinecone, Pygmy Fan, Blue Palm, Pink Cap, Cave Bush and minor flora |
-| Sparse Reef / Grand Reef | Gel Sack, Membrain Tree, Eye Stalk, Anchor Pods, Crab Claw Kelp and reef species |
-| Dunes | Acid Mushroom, Sea Crown, Spiked Horn Grass, Redwort, Spotted Dockleaf and shell flora |
-| Crash Zone / Mesas | Eye Stalk, Acid Mushroom, Tiger Plant and rocky flora |
-| Jellyshroom Caves | Jellyshroom, Cave Bush, Sulfur Plant, Drooping Stingers and Acid Mushroom |
-| Kelp Forest Caves | Eye Stalk, Cave Bush, Blue Palm, Sulfur Plant and Tree Leech |
-| Mushroom Forest Caves | Cave Bush, Pygmy Fan, Blue Palm, Grue Cluster and Jordi's Tung |
-| Safe Shallows Caves | Cave Bush, Sulfur Plant, Blue Palm, Acid Mushroom and Writhing Weed |
-| Grassy Plateaus Caves | Acid Mushroom, Writhing Weed, Eye Stalk, Cave Bush, Sulfur Plant and Tiger Plant |
-| Sea Treader's Path / Tunnel | Deep Shroom, Membrain Tree, Gabe's Feather, Brine Lily, Cave Bush and Spotted Reeds |
-| Underwater Islands / Caves | Cave Bush, Gel Sack, Eye Stalk, Anchor Pods and reef species |
-| Mountains / Caves | Blue Palm, Pink Cap, Fern Palm, Furled Papyrus, Sulfur Plant and Voxel Shrub |
-| Bulb Zone / Caves | Bulb Bush, Pygmy Fan, Cave Bush, Drooping Stingers and Speckled Rattler |
-| Grand Reef Caves | Membrain Tree, Anchor Pods, Gel Sack, Brine Lily, Crab Claw Kelp and Ghost Weed |
-| Dunes Caves | Acid Mushroom, Sea Crown, Speckled Rattler, Cave Bush and Spiked Horn Grass |
-| Blood Kelp / Caves | Bloodroot, Bloodvine, Deep Shroom, Ghost Weed, Gel Sack, Blood Grass and Tree Leech |
-| Lost River | Ghost Weed, Deep Shroom, Membrain Tree, Gel Sack, Brine Lily, Cave Bush, Sulfur Plant, Giant Cove Tree and Tree Leech |
-| Inactive Lava Zone / Lava Lakes | Deep Shroom, Bloodroot, Bloodvine, Sulfur Plant, Drooping Stingers and Tree Leech |
-| Deep Grand Reef / Deep Sparse Reef | Ghost Weed, Membrain Tree, Bloodroot, Gel Sack, Anchor Pods, Crab Claw Kelp and Brine Lily |
-| Floating Island / Mountain Island | Bulbo Tree, Chinese Potato Plant, Fern Palm, Furled Papyrus, Gabe's Feather, Grub Basket, Jaffa Cup, Lantern Tree, Marblemelon, Ming Plant, Pink Cap and Voxel Shrub |
-| Crater Edge | Regress Shell, Rouge Cradle, Speckled Rattler, Spotted Dockleaf, Veined Nettle, Violet Beau and Anchor Pods |
+| Safe Shallows | Acid Mushroom, Blue Palm, Redwort, Veined Nettle, Violet Beau, Spotted Reeds, Writhing Weed |
+| Kelp Forest | Creepvine |
+| Grassy Plateaus | Acid Mushroom, Blood Grass, Tiger Plant, Veined Nettle, Furled Papyrus, Jordi's Tung, Treespawn, Tree Leech, Redwort, Violet Beau |
+| Northwestern Mushroom Forest | Acid Mushroom, Blue Palm, Gel Sack, Purple Pinecone, Pygmy Fan, Writhing Weed, Tree Leech, Grue Cluster, Jordi's Tung, Spotted Reeds, Treespawn |
+| Northeastern Mushroom Forest | Acid Mushroom, Blue Palm, Pygmy Fan, Writhing Weed, Tree Leech, Grue Cluster, Jordi's Tung, Spotted Reeds, Treespawn |
+| Sparse Reef | Eye Stalk, Gabe's Feather, Spiked Horn Grass, Redwort |
+| Grand Reef | Anchor Pods, Gel Sack, Membrain Tree |
+| Dunes | Acid Mushroom, Furled Papyrus, Gel Sack, Redwort, Regress Shell, Rouge Cradle, Sea Crown, Writhing Weed, Violet Beau |
+| Crash Zone | Acid Mushroom |
+| Crash Zone Mesas | Spotted Reeds, Tree Leech, Spiked Horn Grass |
+| Bulb Zone | Bulb Bush, Cave Bush, Ghost Weed, Pygmy Fan, Redwort, Rouge Cradle, Sea Crown, Spotted Dockleaf, Violet Beau, Writhing Weed, Spotted Reeds, Spiked Horn Grass, Voxel Shrub, Treespawn |
+| Mountains | Gel Sack, Ghost Weed, Treespawn, Spotted Reeds |
+| Underwater Islands | Redwort, Violet Beau |
+| Sea Treader's Path | Cave Bush, Deep Shroom, Gabe's Feather, Membrain Tree, Spiked Horn Grass |
+| Crag Field | Eye Stalk, Pink Cap, Voxel Shrub, Tiger Plant |
+| Northern Blood Kelp Zone | Bloodroot, Bloodvine, Deep Shroom, Gel Sack, Ghost Weed, Gabe's Feather, Treespawn |
+| Blood Kelp Trench | Bloodroot, Bloodvine, Deep Shroom, Gel Sack, Ghost Weed, Gabe's Feather |
+| Deep Grand Reef | Anchor Pods, Gel Sack, Membrain Tree |
+| Deep Sparse Reef | Eye Stalk, Furled Papyrus, Gabe's Feather, Gel Sack, Tiger Plant |
+| Floating Island | Bulbo Tree, Chinese Potato Plant, Fern Palm, Grub Basket, Jaffa Cup, Lantern Tree, Marblemelon Plant, Ming Plant, Pink Cap, Speckled Rattler, Voxel Shrub |
+| Mountain Island | Bulbo Tree, Pink Cap, Speckled Rattler |
+| Jellyshroom Caves | Acid Mushroom, Cave Bush, Jellyshroom, Drooping Stingers |
+| Kelp Forest Caves | Eye Stalk, Drooping Stingers, Sulfur Plant, Tree Leech |
+| Mushroom Forest Caves | Cave Bush, Writhing Weed, Tree Leech, Grue Cluster |
+| Safe Shallows Caves | Acid Mushroom, Writhing Weed, Sulfur Plant |
+| Grassy Plateaus Caves | Acid Mushroom, Furled Papyrus, Sea Crown, Drooping Stingers, Writhing Weed, Tiger Plant, Redwort |
+| Sea Treader's Tunnel Caves | Cave Bush, Deep Shroom, Gabe's Feather, Grue Cluster |
+| Underwater Islands Caves | Drooping Stingers, Spotted Dockleaf |
+| Mountains Caves | Blue Palm, Cave Bush, Eye Stalk, Furled Papyrus, Regress Shell, Spotted Dockleaf, Spotted Reeds, Tree Leech, Violet Beau, Drooping Stingers |
+| Bulb Zone Caves | Cave Bush, Eye Stalk, Drooping Stingers, Tree Leech, Spotted Dockleaf, Spiked Horn Grass |
+| Grand Reef Caves | Membrain Tree |
+| Dunes Caves | Acid Mushroom, Drooping Stingers, Furled Papyrus, Sea Crown, Writhing Weed |
+| Blood Kelp Caves | Bloodroot, Bloodvine, Deep Shroom, Gabe's Feather |
+| Lost River | Acid Mushroom, Cave Bush, Deep Shroom, Gel Sack, Ghost Weed, Brine Lily, Crab Claw Kelp, Giant Cove Tree, Gabe's Feather, Jordi's Tung, Treespawn, Spotted Dockleaf |
+| Inactive Lava Zone | Deep Shroom |
+| Lava Lakes | No flora |
+| Crater Edge | No flora |
 
-The table shows the placement palettes, not a guarantee that every listed species appears in every chunk. Some flora is intentionally sparse, and the Sea Crown also has a landmark-specific patch in the Primary Containment Facility aquarium.
+A separate Primary Containment Facility landmark patch adds Sea Crown and Spotted Dockleaf to the aquarium site.
 
 ## Not implemented yet
 
