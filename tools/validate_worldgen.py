@@ -610,6 +610,31 @@ def main() -> None:
     biome_source_text = biome_source_path.read_text(encoding="utf-8")
     if switch_cases(biome_source_text) != region_names:
         fail("CraterBiomeSource does not map every declared biome region exactly once")
+
+    additional_index_pairs = re.findall(
+        r"case\\s+([A-Z_]+)\\s*->\\s*additionalBiomes\\.get\\((\\d+)\\)",
+        biome_source_text,
+    )
+    if len(additional_index_pairs) != len(ADDITIONAL_BIOME_IDS):
+        fail("CraterBiomeSource must map exactly 25 additional biome holders")
+    parsed_additional_map = {
+        int(index): region for region, index in additional_index_pairs
+    }
+    expected_additional_map = {
+        index: biome_id.upper()
+        for index, biome_id in enumerate(ADDITIONAL_BIOME_IDS)
+    }
+    if len(parsed_additional_map) != len(additional_index_pairs):
+        fail("CraterBiomeSource additional_biomes switch contains duplicate indices")
+    if parsed_additional_map != expected_additional_map:
+        mismatches = [
+            f"index {index}: expected {expected_additional_map[index]}, "
+            f"found {parsed_additional_map.get(index, '<missing>')}"
+            for index in range(len(ADDITIONAL_BIOME_IDS))
+            if parsed_additional_map.get(index) != expected_additional_map[index]
+        ]
+        fail("dimension/4546b.json additional_biomes order does not match CraterBiomeSource: "
+             + "; ".join(mismatches))
     if switch_cases(flora_switch_match.group(1)) != region_names:
         fail("CraterWorldFeatures.floraFor does not map every declared biome region exactly once")
     substrate_switch_match = re.search(

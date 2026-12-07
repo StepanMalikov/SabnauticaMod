@@ -93,6 +93,9 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1050, -135, -470);
         expect(CraterBiomeLayout.Region.LAVA_LAKES, 162, -184, -159);
         expect(CraterBiomeLayout.Region.LAVA_LAKES, 200, -183, -222);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST_CAVES, -870, -112, 580);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST_CAVES, -872, -112, 580);
+        expect(CraterBiomeLayout.Region.MUSHROOM_FOREST_CAVES, -876, -116, 584);
         expect(CraterBiomeLayout.Region.LOST_RIVER, -625, -150, 285);
         expect(CraterBiomeLayout.Region.LOST_RIVER, -920, -150, 425);
         expect(CraterBiomeLayout.Region.LOST_RIVER, -705, -152, -260);
