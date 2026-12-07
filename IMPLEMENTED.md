@@ -39,6 +39,12 @@ This file records verified functionality only. A planned feature is not an imple
 | Jellyshroom Caves | Server-tested | Two chambers, connector and two seabed access shafts |
 | Lost River | Server-tested | Deep chamber pair, connector and seabed access shaft |
 | Lava Zone | Server-tested | Deep chamber pair, connector and long access shaft |
+| Floating Island and Mountain Island | First pass implemented | Fixed-coordinate elevated landforms with terrestrial vegetation |
+| Underwater Islands | First pass implemented | Three fixed-coordinate submerged seamounts |
+| Biome flora placement | First pass implemented | Deterministic biome palettes, kelp-like growths, mushroom-tree silhouettes and cave-floor accents |
+| Landmark placement | First pass implemented | 10 lifepods, 37 wreck sites, 5 Degasi habitats, 35 alien sites and an Aurora hull reconstruction |
+| Dedicated Subnautica flora models | Not implemented | Current flora uses vanilla Minecraft block stand-ins |
+| Full structure interiors and original meshes | Not implemented | Current wrecks, pods, bases and alien sites are block reconstructions
 | Passage/shaft water checks | Passed | CI checked actual water blocks in 3 chamber centers, 3 passages and 3 access shafts |
 | Chunk-edge geometry enumeration | Passed | Pure smoke-test verified cave cells at X=1007 and X=1008 in adjacent chunks |
 | Dedicated-server cave checks | Passed | GitHub Actions run `47783963399` |
@@ -46,7 +52,7 @@ This file records verified functionality only. A planned feature is not an imple
 | Client visual test | Pending | Cave entrances, passage continuity and biome visuals need in-game inspection |
 | Complete cave networks | Not implemented | Current volumes are first-pass hand-authored approximations |
 | Full game-map fidelity | Not implemented | Current radial profile and cave coordinates are not a surveyed original map |
-| Aurora, islands and wreck structures | Not implemented | Landmark generation is planned |
+| Full map fidelity | Not implemented | Current world remains a first-pass procedural approximation; surveyed terrain, all cave entrances, custom structure interiors and species-specific models remain future work |
 
 ## Items and scanning
 
