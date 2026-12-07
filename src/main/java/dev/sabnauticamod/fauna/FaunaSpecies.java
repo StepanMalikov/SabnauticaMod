@@ -17,7 +17,7 @@ public enum FaunaSpecies {
     GASOPOD("gasopod", "Газопод", Shape.FISH, 1.2F, 1.05F, 32F, 2F, 0.1D, false, 4, 1, 2, "safe_shallows", "dunes"),
     STALKER("stalker", "Сталкер", Shape.SHARK, 1.7F, 1.15F, 42F, 6F, 0.2D, true, 5, 1, 2, "safe_shallows", "kelp_forest"),
     SAND_SHARK("sand_shark", "Песчаная акула", Shape.SHARK, 2.4F, 1.25F, 55F, 8F, 0.18D, true, 5, 1, 2, "grassy_plateaus", "dunes"),
-    REAPER_LEVIATHAN("reaper_leviathan", "Левиафан-жнец", Shape.LEVIATHAN, 8.5F, 5.5F, 300F, 30F, 0.13D, true, 1, 1, 1, "crash_zone", "dunes", "mountains"),
+    REAPER_LEVIATHAN("reaper_leviathan", "Абиссальный охотник", Shape.LEVIATHAN, 8.5F, 5.5F, 300F, 30F, 0.13D, true, 1, 1, 1, "crash_zone", "dunes", "mountains"),
     CAVE_CRAWLER("cave_crawler", "Пещерный ползун", Shape.CRAWLER, 0.75F, 0.48F, 18F, 4F, 0.2D, true, 5, 1, 3, "crash_zone", "underwater_islands"),
     BLEEDER("bleeder", "Кровосос", Shape.CRAWLER, 0.42F, 0.22F, 8F, 2F, 0.27D, true, 5, 1, 3, "crash_zone", "kelp_forest"),
     HOVERFISH("hoverfish", "Парящая рыба", Shape.FISH, 0.62F, 0.5F, 10F, 0F, 0.2D, false, 10, 1, 3, "kelp_forest"),
