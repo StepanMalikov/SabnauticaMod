@@ -248,7 +248,7 @@ def load_json(path: Path):
 
 def validate_texture(path: Path, expected_size: int, require_transparency: bool) -> None:
     data = path.read_bytes()
-    if len(data) < 33 or data[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+    if len(data) < 33 or data[:8] != b"\x89PNG\r\n\x1a\n":
         fail(f"{path.name}: texture is not a valid PNG file")
 
     width, height, bit_depth, color_type = struct.unpack(">IIBB", data[16:26])
