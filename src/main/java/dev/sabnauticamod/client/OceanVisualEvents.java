@@ -49,7 +49,7 @@ public final class OceanVisualEvents {
         if (!isSubnauticaDimension() || event.getType() != FogType.WATER) return;
         String biome = biomePath(event.getCamera());
         float farPlane = switch (biome) {
-            case "safe_shallows" -> 118.0F;
+            case "safe_shallows" -> 142.0F;
             case "kelp_forest" -> 72.0F;
             case "kelp_forest_caves" -> 32.0F;
             case "jellyshroom_caves" -> 28.0F;
