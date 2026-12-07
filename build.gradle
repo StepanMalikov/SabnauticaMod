@@ -202,6 +202,20 @@ tasks.register('generateFaunaTextures') {
             lava_larva:[0xB34C35,0xE18B54,0x4D302C],
             cuddlefish:[0xD8A6A0,0xF3D6C6,0x75536A]
         ]
+        palettes.putAll([
+            skyray:[0x477EA7,0xB6DDE0,0x243B62], rabbit_ray:[0xA6B9C9,0xE2E9DF,0x526B83],
+            floater:[0x8B9B68,0xD2D7A0,0x4C5E50], cave_crawler:[0x4B879B,0xA7C9C4,0x493E3A],
+            bleeder:[0x9E415D,0xD18A9B,0x412C42], hoverfish:[0xD7A06B,0xF0D8A2,0x74506A],
+            eyeye:[0xD36B4D,0xECA58B,0x623F48], hoopfish:[0x6EAB99,0xC6E0B8,0x355D5A],
+            mesmer:[0x5979A8,0xD6B2B4,0x302E59], biter:[0xB75A50,0xE6A37B,0x52343A],
+            spadefish:[0x6A9E9B,0xC5D8B9,0x344E63], reginald:[0xC28A4D,0xF0D19B,0x60443B],
+            rockgrub:[0x8A7556,0xC3AD7E,0x51483B], shuttlebug:[0xB8793E,0xF0C77C,0x493B3C],
+            jellyray:[0x79B5C9,0xC8E7E5,0x435A80], oculus:[0x9B4A67,0xE5A1B3,0x372E55],
+            blighter:[0x79394D,0xC16A72,0x352C3C], spinefish:[0x536F8A,0xAABCC1,0x2F4257],
+            ghostray:[0x70B9C4,0xD7F2EA,0x365F86], amoeboid:[0x698E83,0xC8D9A5,0x42545B],
+            river_prowler:[0x557A77,0xA8C2A2,0x2D4349], crimson_ray:[0xB84B58,0xE89B8F,0x593348],
+            red_eyeye:[0xB74745,0xE18B70,0x452D3B], magmarang:[0xC66B3B,0xF1B16C,0x513543]
+        ])
         faunaTextureIds.each { id ->
             def p = palettes[id]
             if (p == null) {
@@ -239,6 +253,121 @@ tasks.register('generateFaunaTextures') {
             g.fillRect(49, 9, 1, 1)
             g.fillRect(55, 9, 1, 1)
             g.drawLine(46, 22, 57, 22)
+
+            // Species-specific markings are painted into the atlas, not just tinted noise.
+            switch (id) {
+                case 'peeper':
+                    g.setColor(new java.awt.Color(0xE9B941)); g.fillOval(7, 9, 28, 28)
+                    g.setColor(new java.awt.Color(0xF7E5A0)); g.fillOval(11, 13, 20, 20)
+                    g.setColor(new java.awt.Color(0x477E9B)); g.fillOval(15, 16, 13, 15)
+                    g.setColor(new java.awt.Color(0x17243A)); g.fillOval(19, 18, 7, 10)
+                    g.setColor(new java.awt.Color(0xF9F3CF)); g.fillRect(20, 18, 2, 2)
+                    break
+                case 'stalker':
+                    g.setColor(new java.awt.Color(p[2]))
+                    for (int i = 0; i < 7; i++) g.fillPolygon([74 + i * 6, 79 + i * 6, 84 + i * 6] as int[], [18, 5, 18] as int[], 3)
+                    g.setColor(new java.awt.Color(p[1]))
+                    for (int i = 0; i < 6; i++) g.drawLine(10 + i * 8, 52, 14 + i * 8, 58)
+                    break
+                case 'reaper_leviathan':
+                    g.setColor(new java.awt.Color(0xF3A06C))
+                    for (int i = 0; i < 5; i++) { g.drawLine(8, 18 + i * 10, 52, 14 + i * 10); g.drawLine(72, 14 + i * 10, 119, 18 + i * 10) }
+                    g.setColor(new java.awt.Color(0x432936))
+                    for (int i = 0; i < 4; i++) g.fillPolygon([80 + i * 8, 88 + i * 8, 84 + i * 8] as int[], [64, 87, 88] as int[], 3)
+                    break
+                case 'ghost_leviathan':
+                case 'ghost_leviathan_juvenile':
+                    g.setColor(new java.awt.Color(0xC9FFFF))
+                    for (int i = 0; i < 8; i++) g.drawLine(8, 8 + i * 9, 120, 4 + i * 9)
+                    g.setColor(new java.awt.Color(0x65D9E5))
+                    for (int i = 0; i < 12; i++) g.fillRect(9 + i * 9, 39 + (i % 3) * 3, 3, 3)
+                    break
+                case 'reefback_leviathan':
+                case 'reefback_juvenile':
+                    g.setColor(new java.awt.Color(0x456C7B))
+                    for (int i = 0; i < 24; i++) g.fillOval(4 + (i * 19) % 116, 5 + (i * 31) % 72, 4 + (i % 3), 4 + (i % 3))
+                    g.setColor(new java.awt.Color(0x6AB9A2))
+                    for (int i = 0; i < 8; i++) g.drawLine(6 + i * 15, 8, 12 + i * 15, 24)
+                    g.setColor(new java.awt.Color(0xC6C66E))
+                    for (int i = 0; i < 8; i++) g.fillOval(8 + i * 14, 96, 4, 4)
+                    break
+                case 'crabsquid':
+                    g.setColor(new java.awt.Color(0x302847))
+                    for (int i = 0; i < 10; i++) { g.drawLine(8 + i * 10, 5, 22 + i * 8, 70); g.drawLine(4, 8 + i * 7, 124, 15 + i * 6) }
+                    g.setColor(new java.awt.Color(0x62C9EE))
+                    for (int i = 0; i < 4; i++) g.fillOval(88 + (i % 2) * 11, 83 + (i / 2) * 11, 7, 7)
+                    break
+                case 'warper':
+                    g.setColor(new java.awt.Color(0xD66ACB))
+                    for (int i = 0; i < 12; i++) g.drawLine(6 + i * 9, 6, 18 + i * 8, 75)
+                    g.setColor(new java.awt.Color(0xF2A5D7))
+                    for (int i = 0; i < 7; i++) g.fillOval(10 + i * 15, 84 - (i % 2) * 8, 3, 3)
+                    break
+                case 'sea_dragon_leviathan':
+                case 'lava_lizard':
+                    g.setColor(new java.awt.Color(0x482B2B))
+                    for (int y = 12; y < 78; y += 9) for (int x = 4; x < 124; x += 12) g.drawLine(x, y, x + 5, y + 5)
+                    g.setColor(new java.awt.Color(0xF3B264))
+                    for (int i = 0; i < 8; i++) g.fillRect(8 + i * 14, 7 + (i % 2) * 4, 3, 3)
+                    break
+                case 'sea_emperor_leviathan':
+                case 'sea_emperor_juvenile':
+                case 'sea_emperor_baby':
+                    g.setColor(new java.awt.Color(0xC5E8B4))
+                    for (int i = 0; i < 7; i++) g.drawArc(5 + i * 14, 8, 24, 58, 210, 115)
+                    g.setColor(new java.awt.Color(0x76D7C2))
+                    for (int i = 0; i < 10; i++) g.fillOval(7 + i * 12, 88 + (i % 2) * 6, 3, 3)
+                    break
+                case 'cuddlefish':
+                    g.setColor(new java.awt.Color(0xF5D6C6)); g.fillOval(7, 7, 28, 28)
+                    g.setColor(new java.awt.Color(0x75536A)); g.fillOval(14, 14, 14, 14)
+                    g.setColor(new java.awt.Color(0x26263B)); g.fillOval(19, 17, 7, 9)
+                    g.setColor(new java.awt.Color(0xF8EFE2)); g.fillRect(20, 17, 2, 2)
+                    for (int i = 0; i < 5; i++) g.drawLine(10 + i * 4, 43, 4 + i * 10, 75)
+                    break
+                case 'crashfish':
+                    g.setColor(new java.awt.Color(0xF2D16A))
+                    for (int i = 0; i < 8; i++) g.drawLine(5 + i * 15, 8, 11 + i * 15, 22)
+                    g.setColor(new java.awt.Color(0x732F2A))
+                    for (int i = 0; i < 6; i++) g.drawLine(8 + i * 18, 36, 16 + i * 18, 50)
+                    break
+                case 'gasopod':
+                    g.setColor(new java.awt.Color(0xD9D06C))
+                    for (int i = 0; i < 5; i++) g.fillOval(8 + i * 20, 10 + (i % 2) * 6, 14, 14)
+                    g.setColor(new java.awt.Color(0x45513B))
+                    for (int i = 0; i < 4; i++) g.drawLine(8 + i * 20, 83, 16 + i * 20, 111)
+                    break
+                case 'cave_crawler':
+                case 'blood_crawler':
+                    g.setColor(new java.awt.Color(0xD0D9C5)); g.fillOval(13, 10, 34, 34)
+                    g.setColor(new java.awt.Color(0x263344)); g.fillOval(22, 18, 16, 16)
+                    for (int i = 0; i < 4; i++) { g.drawLine(8, 44 + i * 4, 38, 70 + i * 4); g.drawLine(40, 70 + i * 4, 72, 43 + i * 4) }
+                    break
+                case 'mesmer':
+                    g.setColor(new java.awt.Color(0xD69AAE))
+                    for (int i = 0; i < 8; i++) g.drawArc(10 + i * 12, 7, 24, 36, 0, 270)
+                    g.setColor(new java.awt.Color(0xE7D38D))
+                    g.fillOval(90, 8, 18, 18)
+                    g.setColor(new java.awt.Color(0x32476E))
+                    g.fillOval(96, 12, 8, 10)
+                    break
+                case 'spinefish':
+                    g.setColor(new java.awt.Color(p[2]))
+                    for (int i = 0; i < 12; i++) g.drawLine(5 + i * 10, 43, 8 + i * 10, 23)
+                    break
+                case 'jellyray':
+                case 'ghostray':
+                case 'crimson_ray':
+                case 'rabbit_ray':
+                case 'skyray':
+                    g.setColor(new java.awt.Color(p[1]))
+                    for (int i = 0; i < 12; i++) g.drawLine(8 + i * 9, 15, 4 + i * 9, 72)
+                    break
+                default:
+                    g.setColor(new java.awt.Color(p[2]))
+                    for (int i = 0; i < 12; i++) g.drawLine(5 + i * 10, 18 + (i % 3) * 3, 12 + i * 10, 30 + (i % 3) * 3)
+                    break
+            }
             g.dispose()
             javax.imageio.ImageIO.write(img, 'png', new File(outDir, id + '.png'))
         }

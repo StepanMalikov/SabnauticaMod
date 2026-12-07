@@ -91,6 +91,11 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         PartDefinition body = root.addOrReplaceChild("body",
                 CubeListBuilder.create().texOffs(0, 0).addBox(-w / 2, -h / 2, -l / 2, w, h, l),
                 PartPose.offset(0, 16, 0));
+        float[] anatomyScale = FaunaAppearance.proportions(species);
+        w *= anatomyScale[0];
+        h *= anatomyScale[1];
+        l *= anatomyScale[2];
+
         float hw = w * 0.82F;
         float hh = Math.max(2, h * 0.82F);
         float hl = Math.max(2, l * 0.34F);
@@ -189,6 +194,8 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
             body.addOrReplaceChild("segment_" + i, segment,
                     PartPose.offset(0, 0, l * 0.18F + i * l * 0.22F));
         }
+
+        FaunaAppearance.addSpeciesGeometry(body, species, w, h, l);
 
         return LayerDefinition.create(mesh, 128, 128);
     }
