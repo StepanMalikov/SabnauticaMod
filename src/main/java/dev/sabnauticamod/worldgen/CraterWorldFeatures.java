@@ -632,6 +632,16 @@ public final class CraterWorldFeatures {
             // Landmark flora must replace any random biome palette plant at this site.
             putHard(chunk, x, y, z, crown);
         }
+
+        // The aquarium also contains Spotted Dockleaf in the reference biome catalogue.
+        int[][] dockleafOffsets = {{-4, 2}, {4, 3}, {-1, 4}, {3, 5}};
+        BlockState dockleaf = ModBlocks.SPOTTED_DOCKLEAF.get().defaultBlockState();
+        for (int[] offset : dockleafOffsets) {
+            int x = cx + offset[0];
+            int z = cz + offset[1];
+            int y = CraterTerrain.floorHeight(x, z) + 1;
+            putHard(chunk, x, y, z, dockleaf);
+        }
     }
 
     private static void buildIslandTree(ChunkAccess chunk, int x, int groundY, int z, int height) {
