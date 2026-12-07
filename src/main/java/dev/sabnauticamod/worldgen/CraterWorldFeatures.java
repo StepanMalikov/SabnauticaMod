@@ -404,7 +404,7 @@ public final class CraterWorldFeatures {
             deepSite("primary_containment_facility", 200, -222, SiteKind.FACILITY, -184),
             deepSite("pcf_aquarium_arch", 421, -628, SiteKind.ARCH, -182),
             deepSite("pcf_mountains_arch", 273, -360, SiteKind.ARCH, -182),
-            deepSite("sea_crown_pcf_aquarium", 220, -205, SiteKind.SEA_CROWN_PATCH, -183),
+            deepSite("sea_crown_pcf_aquarium", 433, -623, SiteKind.SEA_CROWN_PATCH, -183),
             // The dominant giant mushroom in the north-western Mushroom Forest.
             site("northwestern_giant_mushroom", -870, 580, SiteKind.MUSHROOM_TREE)
     );
