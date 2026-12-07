@@ -270,27 +270,34 @@ tasks.register('generateFaunaTextures') {
                     for (int i = 0; i < 6; i++) g.drawLine(10 + i * 8, 52, 14 + i * 8, 58)
                     break
                 case 'reaper_leviathan':
-                    // Cool turquoise hide, pale aqua underside and a bold red-orange
-                    // crest/appendage palette, authored for the dedicated long-body rig.
-                    g.setColor(new java.awt.Color(0xB83C35))
-                    g.fillRect(0, 108, 32, 20)
-                    g.setColor(new java.awt.Color(0xE76850))
-                    for (int i = 0; i < 7; i++) {
+                    // Cool turquoise body, pale underside and saturated scarlet-red
+                    // accents. Red atlas tiles are used by the four head horns,
+                    // two ventral blades, dorsal ridge and crown crest.
+                    g.setColor(new java.awt.Color(0x963239))
+                    g.fillRect(0, 104, 64, 24)
+                    g.setColor(new java.awt.Color(0xC74643))
+                    g.fillRect(0, 104, 64, 10)
+                    g.setColor(new java.awt.Color(0xE87568))
+                    for (int i = 0; i < 16; i++) {
                         int x = 2 + i * 4
-                        g.drawLine(x, 124, x + 2, 111 - (i < 2 ? 4 : 0))
+                        g.drawLine(x, 105, x + 1, 113)
+                        g.drawLine(x + 1, 116, x + 3, 125)
                     }
-                    // Front head plate and the four forward jaw appendages.
+                    g.setColor(new java.awt.Color(0x7F2932))
+                    for (int i = 0; i < 8; i++) g.drawLine(1 + i * 8, 120, 6 + i * 8, 127)
+                    // Head plates and dark socket markings.
                     g.setColor(new java.awt.Color(0xC94A3F))
                     g.fillRect(64, 0, 40, 22)
                     g.setColor(new java.awt.Color(0xE77A5D))
                     g.drawLine(65, 4, 102, 2)
                     g.drawLine(67, 8, 100, 6)
-                    g.setColor(new java.awt.Color(0x9E3536))
-                    g.fillRect(0, 88, 30, 12)
-                    g.setColor(new java.awt.Color(0xD95C4B))
-                    g.fillRect(32, 88, 32, 12)
-                    g.fillRect(48, 88, 24, 12)
-                    // Pale underside and darker side bands help define the tapered trunk.
+                    g.setColor(new java.awt.Color(0x263F55))
+                    g.fillRect(104, 0, 16, 12)
+                    g.setColor(new java.awt.Color(0xE8A76D))
+                    g.fillRect(112, 1, 5, 5)
+                    g.setColor(new java.awt.Color(0xD6F4ED))
+                    g.fillRect(120, 0, 4, 4)
+                    // Pale underside and blue-grey armour mottling.
                     g.setColor(new java.awt.Color(0xD6EEE8))
                     g.fillRect(0, 60, 56, 20)
                     g.setColor(new java.awt.Color(0x263F55))
@@ -299,11 +306,8 @@ tasks.register('generateFaunaTextures') {
                         g.drawLine(x, 43, x + 4, 51)
                         g.drawLine(x + 2, 54, x + 6, 60)
                     }
-                    // Small amber-cyan glints along the cheek and tail.
                     g.setColor(new java.awt.Color(0xE8A76D))
-                    for (int i = 0; i < 6; i++) g.fillRect(104 + (i % 3) * 5, 8 + i.intdiv(3) * 8, 2, 2)
-                    g.setColor(new java.awt.Color(0xD6F4ED))
-                    for (int i = 0; i < 10; i++) g.fillRect(3 + i * 12, 82 + (i % 2) * 4, 2, 2)
+                    for (int i = 0; i < 6; i++) g.fillRect(104 + (i % 3) * 5, 16 + i.intdiv(3) * 5, 2, 2)
                     break
                 case 'ghost_leviathan':
                 case 'ghost_leviathan_juvenile':
