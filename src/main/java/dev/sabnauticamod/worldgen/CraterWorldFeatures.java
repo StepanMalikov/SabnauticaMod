@@ -392,7 +392,8 @@ public final class CraterWorldFeatures {
             int x = cx + offset[0];
             int z = cz + offset[1];
             int y = CraterTerrain.floorHeight(x, z) + 1;
-            putReplaceable(chunk, x, y, z, crown);
+            // Landmark flora must replace any random biome palette plant at this site.
+            putHard(chunk, x, y, z, crown);
         }
     }
 
