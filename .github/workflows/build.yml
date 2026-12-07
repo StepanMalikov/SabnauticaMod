@@ -35,6 +35,12 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Generate fauna textures
+        run: ./gradlew --no-daemon generateFaunaTextures
+
+      - name: Validate datapack JSON
+        run: python tools/validate_worldgen.py
+
       - name: Build mod
         run: ./gradlew --no-daemon build
 
