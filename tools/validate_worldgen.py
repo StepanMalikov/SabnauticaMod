@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import struct
+import re
 import sys
 from pathlib import Path
 
@@ -230,6 +231,9 @@ def main() -> None:
 
     language_root = asset_root / "lang"
     expected_translation_keys = {f"block.{NAMESPACE}.{plant_id}" for plant_id in FLORA_IDS}
+    expected_translation_keys.update(
+        f"biome.{NAMESPACE}.{biome_id}" for biome_id in BIOME_IDS + ADDITIONAL_BIOME_IDS
+    )
     for locale in ("en_us", "ru_ru"):
         language_path = language_root / f"{locale}.json"
         if not language_path.is_file():
@@ -237,7 +241,7 @@ def main() -> None:
         language = load_json(language_path)
         missing_translations = expected_translation_keys - set(language)
         if missing_translations:
-            fail(f"{locale}.json is missing flora translations: {', '.join(sorted(missing_translations))}")
+            fail(f"{locale}.json is missing block/biome translations: {', '.join(sorted(missing_translations))}")
 
     tag_root = DATA_ROOT / NAMESPACE / "tags"
     for tag_name, plant_ids in FLORA_TAG_GROUPS.items():
@@ -252,6 +256,25 @@ def main() -> None:
                 fail(f"{tag_path.relative_to(ROOT)}: tag values do not match {tag_name}")
 
     known_flora = set(FLORA_IDS)
+    features_source_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "worldgen" / "CraterWorldFeatures.java"
+    blocks_source_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "registry" / "ModBlocks.java"
+    features_source = features_source_path.read_text(encoding="utf-8")
+    blocks_source = blocks_source_path.read_text(encoding="utf-8")
+    registered_block_ids = {
+        constant.lower()
+        for constant in re.findall(r"DeferredBlock<Block>\s+([A-Z_]+)\s*=", blocks_source)
+    }
+    palette_source = features_source.split("private enum SiteKind", 1)[0]
+    placed_block_ids = {
+        constant.lower()
+        for constant in re.findall(r"ModBlocks\.([A-Z_]+)\.get\(\)", palette_source)
+    }
+    if set(FLORA_IDS) != registered_block_ids:
+        fail("Flora catalogue IDs do not exactly match the registered flora blocks")
+    if set(FLORA_IDS) != placed_block_ids:
+        missing_placements = set(FLORA_IDS) - placed_block_ids
+        fail(f"Flora blocks are missing from biome palettes: {', '.join(sorted(missing_placements))}")
+
     categorized_flora = (
         set(HARVESTABLE_FLORA_IDS)
         | set(NON_HARVESTABLE_FLORA_IDS)
@@ -282,7 +305,8 @@ def main() -> None:
     print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
     print(f"Dedicated flora blocks: {len(FLORA_IDS)} with unique models, textures, item models and loot tables.")
     print("Validated 5 matching block/item flora tag groups: all, harvestable, non-harvestable, hazardous and minor.")
-    print("Validated English and Russian display names for all 50 flora blocks.")
+    print("Validated English and Russian names for all 50 flora blocks and 37 biomes.")
+    print("Validated that every registered flora block is assigned to at least one biome palette.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
 
