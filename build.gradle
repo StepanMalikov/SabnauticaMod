@@ -182,7 +182,7 @@ tasks.register('generateFaunaTextures') {
             boomerang:[0xD85A43,0xF4B06B,0x5D314B], garryfish:[0xC98C49,0xF1D69B,0x65523D],
             crashfish:[0xD94B31,0xF3B44B,0x562D25], gasopod:[0xB4A64A,0xE4D47B,0x46523B],
             stalker:[0x789B75,0xC6C58A,0x394B43], sand_shark:[0xB99B69,0xE1C99A,0x62503D],
-            reaper_leviathan:[0x557F91,0xC6E0E2,0x243E55],
+            reaper_leviathan:[0x70B9BE,0xD6EEE8,0x263F55],
             ghost_leviathan:[0x8ED6D8,0xD5F6ED,0x3E8797],
             ghost_leviathan_juvenile:[0x79C6CE,0xC9E9E3,0x3C788B],
             sea_dragon_leviathan:[0xC85B35,0xF2A45D,0x593D3D],
@@ -270,31 +270,40 @@ tasks.register('generateFaunaTextures') {
                     for (int i = 0; i < 6; i++) g.drawLine(10 + i * 8, 52, 14 + i * 8, 58)
                     break
                 case 'reaper_leviathan':
-                    // Original abyssal-hunter skin: blue-grey flank, pale ventral
-                    // surface, amber dorsal plates and small luminous sensory marks.
-                    g.setColor(new java.awt.Color(0xB98243))
-                    for (int i = 0; i < 6; i++) {
-                        int x = 9 + i * 19
-                        int h = i < 2 ? 24 : i < 4 ? 17 : 10
-                        g.fillPolygon([x, x + 7, x + 14] as int[], [30, 30 - h, 30] as int[], 3)
-                        g.setColor(new java.awt.Color(0xE1B96E))
-                        g.drawLine(x + 6, 27 - h, x + 8, 18)
-                        g.setColor(new java.awt.Color(0xB98243))
+                    // Cool turquoise hide, pale aqua underside and a bold red-orange
+                    // crest/appendage palette, authored for the dedicated long-body rig.
+                    g.setColor(new java.awt.Color(0xB83C35))
+                    g.fillRect(0, 108, 32, 20)
+                    g.setColor(new java.awt.Color(0xE76850))
+                    for (int i = 0; i < 7; i++) {
+                        int x = 2 + i * 4
+                        g.drawLine(x, 124, x + 2, 111 - (i < 2 ? 4 : 0))
                     }
-                    g.setColor(new java.awt.Color(0x25394D))
-                    for (int i = 0; i < 10; i++) {
-                        int x = 7 + i * 12
-                        g.drawLine(x, 48 + (i % 3) * 3, x + 6, 55 + (i % 3) * 3)
-                        g.drawLine(x + 2, 61 + (i % 2) * 3, x + 8, 66 + (i % 2) * 3)
+                    // Front head plate and the four forward jaw appendages.
+                    g.setColor(new java.awt.Color(0xC94A3F))
+                    g.fillRect(64, 0, 40, 22)
+                    g.setColor(new java.awt.Color(0xE77A5D))
+                    g.drawLine(65, 4, 102, 2)
+                    g.drawLine(67, 8, 100, 6)
+                    g.setColor(new java.awt.Color(0x9E3536))
+                    g.fillRect(0, 88, 30, 12)
+                    g.setColor(new java.awt.Color(0xD95C4B))
+                    g.fillRect(32, 88, 32, 12)
+                    g.fillRect(48, 88, 24, 12)
+                    // Pale underside and darker side bands help define the tapered trunk.
+                    g.setColor(new java.awt.Color(0xD6EEE8))
+                    g.fillRect(0, 60, 56, 20)
+                    g.setColor(new java.awt.Color(0x263F55))
+                    for (int i = 0; i < 9; i++) {
+                        int x = 4 + i * 13
+                        g.drawLine(x, 43, x + 4, 51)
+                        g.drawLine(x + 2, 54, x + 6, 60)
                     }
-                    g.setColor(new java.awt.Color(0xE7C77E))
-                    for (int i = 0; i < 6; i++) g.fillRect(12 + i * 19, 84 + (i % 2) * 5, 3, 3)
-                    g.setColor(new java.awt.Color(0x263344))
-                    g.fillOval(18, 13, 14, 11)
-                    g.fillOval(39, 16, 11, 9)
-                    g.setColor(new java.awt.Color(0xE8C77B))
-                    g.fillRect(23, 16, 4, 4)
-                    g.fillRect(43, 18, 3, 3)
+                    // Small amber-cyan glints along the cheek and tail.
+                    g.setColor(new java.awt.Color(0xE8A76D))
+                    for (int i = 0; i < 6; i++) g.fillRect(104 + (i % 3) * 5, 8 + (i / 3) * 8, 2, 2)
+                    g.setColor(new java.awt.Color(0xD6F4ED))
+                    for (int i = 0; i < 10; i++) g.fillRect(3 + i * 12, 82 + (i % 2) * 4, 2, 2)
                     break
                 case 'ghost_leviathan':
                 case 'ghost_leviathan_juvenile':
