@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/pygmy_fan"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/pygmy_fan"
     }
   }
