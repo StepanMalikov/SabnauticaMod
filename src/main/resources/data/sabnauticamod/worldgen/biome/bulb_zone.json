@@ -30,11 +30,7 @@
     ],
     [],
     [],
-    [
-      "minecraft:seagrass_normal",
-      "minecraft:seagrass_simple",
-      "minecraft:kelp_cold"
-    ],
+    [],
     []
   ],
   "has_precipitation": false,
