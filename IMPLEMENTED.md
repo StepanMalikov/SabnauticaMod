@@ -13,7 +13,7 @@ This file records verified functionality only. A planned feature is not an imple
 | Mod entry point | Added | `SubnauticaMod.java` |
 | Mod metadata | Added | Generated from the template TOML |
 | Gradle wrapper | Added | Gradle 9.2.1 wrapper files |
-| Gradle build | Passed | GitHub Actions run `47783194526`, commit `8d634bd` |
+| Gradle build | Passed | GitHub Actions run `47783963399`, commit `026cbf6` |
 | Datapack JSON validation | Passed | Same CI run |
 | Dedicated-server smoke test | Passed | Same CI run |
 
@@ -39,7 +39,10 @@ This file records verified functionality only. A planned feature is not an imple
 | Jellyshroom Caves | Server-tested | Two chambers, connector and two seabed access shafts |
 | Lost River | Server-tested | Deep chamber pair, connector and seabed access shaft |
 | Lava Zone | Server-tested | Deep chamber pair, connector and long access shaft |
-| Dedicated-server cave checks | Passed | CI run `47783194526` confirmed water at all three chamber centers |
+| Passage/shaft water checks | Passed | CI checked actual water blocks in 3 chamber centers, 3 passages and 3 access shafts |
+| Chunk-edge geometry enumeration | Passed | Pure smoke-test verified cave cells at X=1007 and X=1008 in adjacent chunks |
+| Dedicated-server cave checks | Passed | GitHub Actions run `47783963399` |
+| Runtime chunk-border continuity | Pending | Need to inspect generated blocks across chunk boundaries in-game/server |
 | Client visual test | Pending | Cave entrances, passage continuity and biome visuals need in-game inspection |
 | Complete cave networks | Not implemented | Current volumes are first-pass hand-authored approximations |
 | Full game-map fidelity | Not implemented | Current radial profile and cave coordinates are not a surveyed original map |
@@ -49,11 +52,11 @@ This file records verified functionality only. A planned feature is not an imple
 
 | System | Main chamber center(s) | Current shape |
 |---|---|---|
-| Jellyshroom Caves | (1000,-100,0), (1210,-115,160) | Two ellipsoid rooms, connector and two vertical access shafts |
+| Jellyshroom Caves | (1000,-100,0), (1210,-115,160) | Two ellipsoid rooms, a connector and two vertical access shafts |
 | Lost River | (2050,-155,400), (2080,-158,600) | Deep chambers, tunnel and access shaft |
 | Lava Zone | (350,-165,-350), (520,-172,-420) | Deep chambers, connector and long shaft |
 
-The dedicated-server smoke test checks actual water blocks at the representative chamber centers and verifies the corresponding biome IDs. It does not yet prove every passage is walkable/swimmable or inspect the caves visually.
+The dedicated-server smoke test checks actual water blocks at representative chamber, passage and shaft positions and verifies all 12 biome IDs. The pure geometry smoke test checks cave membership and enumeration at two adjacent chunk edges. It does not yet prove every passage voxel is connected or inspect the caves visually.
 
 ## Gameplay
 

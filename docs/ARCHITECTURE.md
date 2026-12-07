@@ -19,7 +19,9 @@ Current implementation:
 - `worldgen.CraterCaveProfile`: Minecraft chunk adapter that replaces cave cells with source water and preserves bedrock.
 - `SubnauticaMod`: registry bootstrap and optional dedicated-server smoke test.
 
-The dedicated-server test verifies the dimension, central terrain column, all 12 biome IDs and representative water-filled cave chamber centers. The geometry smoke test runs without Minecraft runtime dependencies; it checks the terrain profile, biome classifications and representative cave-volume membership.
+The dedicated-server test verifies the dimension, central terrain column, all 12 biome IDs, and actual water blocks at representative chamber, passage and access-shaft positions for Jellyshroom, Lost River and Lava Zone.
+
+The dependency-free geometry smoke test checks terrain and biome classification, cave membership at chamber/passages/shafts, and cave-cell enumeration at X=1007 and X=1008 on opposite sides of a chunk boundary. Actual generated-block continuity across every cave boundary still requires runtime tests.
 
 ### Client-only code
 
