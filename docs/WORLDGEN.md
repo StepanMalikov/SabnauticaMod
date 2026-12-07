@@ -117,7 +117,7 @@ The Gradle `check` task runs smoke tests for:
 - Cave connector and access-shaft membership.
 - Cave-cell enumeration in two adjacent chunks at X=1007 and X=1008.
 
-The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list and all 50 flora assets and the presence/shape of all 37 biome resources.
+The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list, all 50 flora assets, the per-biome block/item flora tags against the active Java palettes, and the presence/shape of all 37 biome resources.
 
 GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server before the latest landmark and custom-flora commits; those newer commits are being checked separately. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 37 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
 
