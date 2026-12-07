@@ -418,6 +418,10 @@ public final class CraterWorldFeatures {
             case SEA_TREADERS_PATH -> SEA_TREADER_FLORA;
             case CRAG_FIELD -> CRAG_FLORA;
             case DEEP_GRAND_REEF -> DEEP_GRAND_REEF_FLORA;
+            case NORTHERN_BLOOD_KELP -> NORTHERN_BLOOD_KELP_FLORA;
+            case BLOOD_KELP_TRENCH -> BLOOD_KELP_TRENCH_FLORA;
+            case DEEP_SPARSE_REEF -> DEEP_SPARSE_REEF_FLORA;
+            case CRASH_ZONE_MESAS -> CRASH_ZONE_MESAS_FLORA;
             case DUNES -> DUNES_FLORA;
             case CRASH_ZONE -> GRASSY_FLORA;
         };
