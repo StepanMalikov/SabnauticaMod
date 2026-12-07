@@ -323,8 +323,8 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
                     CubeListBuilder.create().texOffs(0, 88)
                             .addBox(-w * 0.055F, -0.9F, -length,
                                     w * 0.11F, 1.8F, length),
-                    PartPose.offset(side * w * 0.17F, y, -l * 0.06F)
-                            .withRotation(0.0F, yaw, roll));
+                    PartPose.offsetAndRotation(side * w * 0.17F, y, -l * 0.06F,
+                            0.0F, yaw, roll));
             mandible.addOrReplaceChild("reaper_mandible_tip",
                     CubeListBuilder.create().texOffs(24, 88)
                             .addBox(-w * 0.035F, -0.65F, -length * 0.18F,
