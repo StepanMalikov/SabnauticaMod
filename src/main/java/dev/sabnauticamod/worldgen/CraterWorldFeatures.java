@@ -443,7 +443,7 @@ public final class CraterWorldFeatures {
                 case FACILITY -> buildAlienFacility(chunk, site, baseY);
                 case VENT -> buildThermalVent(chunk, site, baseY);
                 case MUSHROOM_TREE -> buildMushroomTree(chunk, site.x(), baseY, site.z(), 38);
-                case SEA_CROWN_PATCH -> buildSeaCrownPatch(chunk, site.x(), site.z());
+                case SEA_CROWN_PATCH -> buildSeaCrownPatch(chunk, site.x(), site.z(), baseY);
             }
         }
 
@@ -657,13 +657,13 @@ public final class CraterWorldFeatures {
         };
     }
 
-    private static void buildSeaCrownPatch(ChunkAccess chunk, int cx, int cz) {
+    private static void buildSeaCrownPatch(ChunkAccess chunk, int cx, int cz, int baseY) {
         int[][] offsets = {{0, 0}, {2, 1}, {-2, 2}, {1, -3}, {-3, -1}, {3, -2}};
         BlockState crown = ModBlocks.SEA_CROWN.get().defaultBlockState();
         for (int[] offset : offsets) {
             int x = cx + offset[0];
             int z = cz + offset[1];
-            int y = CraterTerrain.floorHeight(x, z) + 1;
+            int y = baseY;
             // Landmark flora must replace any random biome palette plant at this site.
             putHard(chunk, x, y, z, crown);
         }
@@ -674,7 +674,7 @@ public final class CraterWorldFeatures {
         for (int[] offset : dockleafOffsets) {
             int x = cx + offset[0];
             int z = cz + offset[1];
-            int y = CraterTerrain.floorHeight(x, z) + 1;
+            int y = baseY;
             putHard(chunk, x, y, z, dockleaf);
         }
     }

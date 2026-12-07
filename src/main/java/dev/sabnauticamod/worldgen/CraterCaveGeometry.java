@@ -47,6 +47,9 @@ public final class CraterCaveGeometry {
             new Ellipsoid(-15, -184, -315, 88, 9, 75),
             new Tunnel(130, -184, -360, 45, -184, -330, 13),
             new Tunnel(190, -165, -386, 190, -181, -386, 8),
+            // Primary Containment Facility aquarium and its Lava Lakes approach.
+            new Ellipsoid(433, -183, -623, 95, 10, 90),
+            new Tunnel(190, -184, -386, 433, -183, -623, 24),
 
             // Deep Grand Reef caverns and the approach beneath the Floating Island.
             new Ellipsoid(-680, -132, -950, 118, 24, 112),

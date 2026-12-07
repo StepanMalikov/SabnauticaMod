@@ -98,9 +98,9 @@ public final class SubnauticaMod {
                         + ", found " + subnautica.getBlockState(floorPos));
             }
 
-            BlockPos waterPos = new BlockPos(0, 40, 0);
+            BlockPos waterPos = new BlockPos(20, 40, 0);
             if (!subnautica.getBlockState(waterPos).is(Blocks.WATER)) {
-                throw new IllegalStateException("Expected water at Y=40 in the central basin, found "
+                throw new IllegalStateException("Expected water at Y=40 in the central basin away from Lifepod 5, found "
                         + subnautica.getBlockState(waterPos));
             }
 
@@ -181,13 +181,13 @@ public final class SubnauticaMod {
             int archBase = CraterTerrain.floorHeight(340, 903) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(340, archBase + 12, 903),
                     Blocks.SEA_LANTERN, "Mountain Island alien arch");
-            int qepBase = CraterTerrain.floorHeight(375, 1106) + 1;
-            assertGeneratedBlock(subnautica, new BlockPos(375, qepBase + 17, 1106),
+            int qepBase = CraterTerrain.floorHeight(409, 1094) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(409, qepBase + 17, 1094),
                     Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform tower");
             int mushroomBase = CraterTerrain.floorHeight(-870, 580) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(-870, mushroomBase + 39, 580),
                     Blocks.BROWN_MUSHROOM_BLOCK, "Northwestern Giant Tree Mushroom cap");
-            int seaCrownBase = CraterTerrain.floorHeight(433, -623) + 1;
+            int seaCrownBase = -183;
             BlockPos seaCrownPos = new BlockPos(433, seaCrownBase, -623);
             assertGeneratedBlock(subnautica, seaCrownPos,
                     ModBlocks.SEA_CROWN.get(), "Primary Containment Facility Sea Crown patch");
@@ -196,7 +196,7 @@ public final class SubnauticaMod {
             }
             int dockleafX = 429;
             int dockleafZ = -621;
-            int dockleafY = CraterTerrain.floorHeight(dockleafX, dockleafZ) + 1;
+            int dockleafY = seaCrownBase;
             BlockPos dockleafPos = new BlockPos(dockleafX, dockleafY, dockleafZ);
             assertGeneratedBlock(subnautica, dockleafPos,
                     ModBlocks.SPOTTED_DOCKLEAF.get(), "Primary Containment Facility Spotted Dockleaf patch");
@@ -204,7 +204,7 @@ public final class SubnauticaMod {
                 throw new IllegalStateException("Spotted Dockleaf patch must remain waterlogged at " + dockleafPos);
             }
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
-            assertGeneratedBlock(subnautica, new BlockPos(1_038, auroraBase, -163),
+            assertGeneratedBlock(subnautica, new BlockPos(1_155, auroraBase, 86),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
 
             verifyScanLedger();

@@ -26,7 +26,8 @@ public final class CraterBiomeLayout {
     public static Region at(int x, int y, int z) {
         // Deep systems are tested before surface regions so their cave volumes
         // retain their own biome even when directly beneath another region.
-        if (y < -180 && near(x, z, 190, -386, 190, 170)) {
+        if (y < -180 && (near(x, z, 190, -386, 190, 170)
+                || near(x, z, 433, -623, 105, 95))) {
             return Region.LAVA_LAKES;
         }
         if (y < -145 && near(x, z, -50, 110, 340, 300)) {
