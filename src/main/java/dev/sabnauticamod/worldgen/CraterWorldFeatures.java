@@ -221,6 +221,18 @@ public final class CraterWorldFeatures {
                 int z = minZ + localZ;
                 int floorY = CraterTerrain.floorHeight(x, z);
                 if (floorY >= CraterTerrain.SEA_LEVEL - 1) {
+                    if (CraterTerrain.isSurfaceIsland(x, z) && floorY > CraterTerrain.SEA_LEVEL) {
+                        long islandRoll = Math.floorMod(hash(x, z, 0x151A4DL), 100);
+                        if (islandRoll == 0) {
+                            buildIslandTree(chunk, x, floorY + 1, z,
+                                    5 + (int) Math.floorMod(hash(x, z, 0x7AEE1L), 5));
+                        } else if (islandRoll < 7) {
+                            BlockState undergrowth = Math.floorMod(hash(x, z, 0xF3A4L), 2) == 0
+                                    ? Blocks.FERN.defaultBlockState()
+                                    : Blocks.LARGE_FERN.defaultBlockState();
+                            putReplaceable(chunk, x, floorY + 1, z, undergrowth);
+                        }
+                    }
                     continue;
                 }
 
@@ -324,6 +336,25 @@ public final class CraterWorldFeatures {
             case LAVA_ZONE -> LAVA_FLORA;
             case DUNES, CRASH_ZONE -> GRASSY_FLORA;
         };
+    }
+
+    private static void buildIslandTree(ChunkAccess chunk, int x, int groundY, int z, int height) {
+        BlockState trunk = Blocks.JUNGLE_LOG.defaultBlockState();
+        BlockState leaves = Blocks.JUNGLE_LEAVES.defaultBlockState();
+        for (int dy = 0; dy < height; dy++) {
+            putHard(chunk, x, groundY + dy, z, trunk);
+        }
+        int crownY = groundY + height - 1;
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                int distance = dx * dx + dz * dz;
+                if (distance <= 12) {
+                    putHard(chunk, x + dx, crownY, z + dz, leaves);
+                    if (distance <= 5) putHard(chunk, x + dx, crownY + 1, z + dz, leaves);
+                }
+            }
+        }
+        putHard(chunk, x, crownY + 2, z, leaves);
     }
 
     private static void buildMushroomTree(ChunkAccess chunk, int x, int groundY, int z, int height) {
