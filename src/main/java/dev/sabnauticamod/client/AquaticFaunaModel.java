@@ -190,7 +190,7 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
                     PartPose.offset(0, 0, l * 0.18F + i * l * 0.22F));
         }
 
-        return LayerDefinition.create(mesh, 64, 64);
+        return LayerDefinition.create(mesh, 128, 128);
     }
 
     @Override
