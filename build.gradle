@@ -55,6 +55,14 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        serverSmokeTest {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file("$buildDir/server-smoke")
+            systemProperty 'sabnauticamod.smokeTest', 'true'
+            systemProperty 'sabnauticamod.smokeResult', file("$buildDir/server-smoke-result.txt").absolutePath
+        }
+
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id

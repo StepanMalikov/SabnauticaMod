@@ -38,6 +38,14 @@ jobs:
       - name: Build mod
         run: ./gradlew --no-daemon build
 
+      - name: Verify dimension on a dedicated server
+        run: |
+          mkdir -p build/server-smoke
+          printf 'eula=true\n' > build/server-smoke/eula.txt
+          rm -f build/server-smoke-result.txt
+          timeout 240s ./gradlew --no-daemon runServerSmokeTest
+          grep -q '^PASS:' build/server-smoke-result.txt
+
       - name: Upload mod artifact
         uses: actions/upload-artifact@v4
         with:
