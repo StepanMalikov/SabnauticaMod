@@ -103,9 +103,9 @@ public final class SubnauticaMod {
                         + subnautica.getBlockState(airPos));
             }
 
-            ResourceLocation actualBiome = BuiltInRegistries.BIOME.getKey(
-                    subnautica.getBiome(waterPos).value()
-            );
+            ResourceLocation actualBiome = subnautica.registryAccess()
+                    .registryOrThrow(Registries.BIOME)
+                    .getKey(subnautica.getBiome(waterPos).value());
             if (!SAFE_SHALLOWS_ID.equals(actualBiome)) {
                 throw new IllegalStateException("Expected biome " + SAFE_SHALLOWS_ID + " at the crater center, found "
                         + actualBiome);
