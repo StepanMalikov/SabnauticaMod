@@ -85,12 +85,26 @@ public final class CraterTerrain {
 
         // Island plateaus and submerged rock towers are fixed map landmarks.
         height = Math.max(height, islandSurface(x, z, -710, -1_080, 165, 31));
-        height = Math.max(height, islandSurface(x, z, 359, 1_037, 245, 58));
+        boolean quarantineBay = isQuarantineBay(x, z);
+        if (!quarantineBay) {
+            height = Math.max(height, islandSurface(x, z, 359, 1_037, 245, 58));
+        }
         height = Math.max(height, islandSurface(x, z, -102, 860, 115, -36));
         height = Math.max(height, islandSurface(x, z, 65, 1_055, 88, -48));
         height = Math.max(height, islandSurface(x, z, -260, 1_180, 96, -42));
 
+        if (quarantineBay) {
+            double distance = Math.hypot((double) x - 430.0, (double) z - 1_190.0);
+            double blend = smooth(distance / 72.0);
+            height = -38.0 * (1.0 - blend) + height * blend;
+        }
+
         return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, (int) Math.round(height)));
+    }
+
+    /** The underwater QEP access bay is cut into the east side of Mountain Island. */
+    private static boolean isQuarantineBay(int x, int z) {
+        return Math.hypot((double) x - 430.0, (double) z - 1_190.0) < 72.0;
     }
 
     private static double islandSurface(int x, int z, int centerX, int centerZ, int radius, int peakAboveSea) {
@@ -105,6 +119,7 @@ public final class CraterTerrain {
     }
 
     public static boolean isSurfaceIsland(int x, int z) {
+        if (isQuarantineBay(x, z)) return false;
         return Math.hypot((double) x + 710.0, (double) z + 1_080.0) < 165.0
                 || Math.hypot((double) x - 359.0, (double) z - 1_037.0) < 245.0;
     }

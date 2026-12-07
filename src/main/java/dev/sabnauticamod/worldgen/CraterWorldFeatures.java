@@ -369,11 +369,11 @@ public final class CraterWorldFeatures {
             deepSite("degasi_deep_grand_reef", -647, -948, SiteKind.DEGASI, -148),
 
             // Alien facilities, arches, caches and thermal vents.
-            site("quarantine_enforcement_platform", 409, 1094, SiteKind.FACILITY),
+            site("quarantine_enforcement_platform", 375, 1106, SiteKind.FACILITY),
             site("mountain_island_principal_arch", 340, 903, SiteKind.ARCH),
             site("floating_island_arch_cache", -662, -1064, SiteKind.ARCH),
             site("underwater_islands_vent", -465, 870, SiteKind.VENT),
-            site("qep_underwater_section", 409, 1094, SiteKind.FACILITY),
+            deepSite("qep_underwater_section", 430, 1190, SiteKind.FACILITY, -27),
             site("qep_auxiliary_arch", 384, 1137, SiteKind.ARCH),
             site("mountains_arch_platform", 463, 1353, SiteKind.ARCH),
             site("northeastern_mushroom_vent", 650, 480, SiteKind.VENT),
