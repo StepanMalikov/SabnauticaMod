@@ -140,6 +140,7 @@ FAUNA_IDS = (
 )
 
 CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
+AUXILIARY_KELP_BLOCK_IDS = ("creepvine_frond", "creepvine_seed_cluster")
 
 BIOME_SUBSTRATE_IDS = (
     "safe_shallows_floor",
@@ -438,15 +439,15 @@ def main() -> None:
 
     fauna_model_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "client" / "AquaticFaunaModel.java"
     model_text = fauna_model_path.read_text(encoding="utf-8").replace(" ", "")
-    if "textures/entity/" not in source_text or "LayerDefinition.create(mesh,64,64)" not in model_text:
-        fail("Fauna texture path or 64x64 model layer is not configured")
+    if "textures/entity/" not in source_text or "LayerDefinition.create(mesh,128,128)" not in model_text:
+        fail("Fauna texture path or 128x128 model layer is not configured")
 
     entity_texture_root = asset_root / "textures" / "entity"
     for species_id in FAUNA_IDS:
         texture_path = entity_texture_root / f"{species_id}.png"
         if not texture_path.is_file():
             fail(f"Missing fauna skin: {texture_path.relative_to(ROOT)}")
-        validate_texture(texture_path, 64)
+        validate_texture(texture_path, 128, require_opaque=True)
 
     for plant_id in FLORA_IDS:
         blockstate_path = asset_root / "blockstates" / f"{plant_id}.json"
@@ -467,14 +468,23 @@ def main() -> None:
         for state_name in ("waterlogged=false", "waterlogged=true"):
             if variants.get(state_name, {}).get("model") != expected_model:
                 fail(f"{blockstate_path.name}: missing {state_name} model mapping")
-        if model.get("parent") != "minecraft:block/cross":
-            fail(f"{block_model_path.name}: flora model must use the crossed plant parent")
+        if model.get("parent") != "minecraft:block/block":
+            fail(f"{block_model_path.name}: flora model must use the vanilla block base")
         if model.get("render_type") != "minecraft:cutout":
             fail(f"{block_model_path.name}: transparent flora model must use minecraft:cutout")
+        elements = model.get("elements", [])
+        if len(elements) < 5:
+            fail(f"{block_model_path.name}: flora must have at least five 3D model elements")
+        for element in elements:
+            faces = element.get("faces", {})
+            if set(faces) != {"north", "south", "east", "west", "up", "down"}:
+                fail(f"{block_model_path.name}: every flora cuboid must define six faces")
+            if any(face.get("texture") != "#plant" for face in faces.values()):
+                fail(f"{block_model_path.name}: flora faces must use the plant texture")
 
         validate_texture(texture_path, 32, require_transparency=True)
-        cross_texture = model.get("textures", {}).get("cross")
-        if cross_texture != f"{NAMESPACE}:block/{plant_id}":
+        plant_texture = model.get("textures", {}).get("plant")
+        if plant_texture != f"{NAMESPACE}:block/{plant_id}":
             fail(f"{block_model_path.name}: unique flora texture reference is invalid")
 
         if item_model.get("parent") != f"{NAMESPACE}:block/{plant_id}":
@@ -483,6 +493,35 @@ def main() -> None:
             fail(f"{loot_path.name}: block loot table is missing its pool")
 
 
+
+    for part_id in AUXILIARY_KELP_BLOCK_IDS:
+        blockstate_path = asset_root / "blockstates" / f"{part_id}.json"
+        block_model_path = asset_root / "models" / "block" / f"{part_id}.json"
+        texture_path = asset_root / "textures" / "block" / f"{part_id}.png"
+        for required in (blockstate_path, block_model_path, texture_path):
+            if not required.is_file():
+                fail(f"Missing Kelp Forest component resource: {required.relative_to(ROOT)}")
+        blockstate = load_json(blockstate_path)
+        model = load_json(block_model_path)
+        expected_model = f"{NAMESPACE}:block/{part_id}"
+        variants = blockstate.get("variants", {})
+        for state_name in ("waterlogged=false", "waterlogged=true"):
+            if variants.get(state_name, {}).get("model") != expected_model:
+                fail(f"{blockstate_path.name}: missing {state_name} model mapping")
+        if model.get("parent") != "minecraft:block/block" or model.get("render_type") != "minecraft:cutout":
+            fail(f"{block_model_path.name}: Kelp component must use the cutout block model")
+        if model.get("textures", {}).get("plant") != f"{NAMESPACE}:block/{part_id}":
+            fail(f"{block_model_path.name}: Kelp component texture reference is invalid")
+        elements = model.get("elements", [])
+        if len(elements) < 6:
+            fail(f"{block_model_path.name}: Kelp component requires layered 3D geometry")
+        for element in elements:
+            faces = element.get("faces", {})
+            if set(faces) != {"north", "south", "east", "west", "up", "down"}:
+                fail(f"{block_model_path.name}: each cuboid must define six faces")
+            if any(face.get("texture") != "#plant" for face in faces.values()):
+                fail(f"{block_model_path.name}: each face must reference #plant")
+        validate_texture(texture_path, 32, require_transparency=True)
 
     for substrate_id in BIOME_SUBSTRATE_IDS:
         blockstate_path = asset_root / "blockstates" / f"{substrate_id}.json"
@@ -520,6 +559,9 @@ def main() -> None:
     )
     expected_translation_keys.update(
         f"block.{NAMESPACE}.{substrate_id}" for substrate_id in BIOME_SUBSTRATE_IDS
+    )
+    expected_translation_keys.update(
+        f"entity.{NAMESPACE}.{species_id}" for species_id in FAUNA_IDS
     )
     for locale in ("en_us", "ru_ru"):
         language_path = language_root / f"{locale}.json"
@@ -561,7 +603,7 @@ def main() -> None:
         constant.lower()
         for constant in re.findall(r"DeferredBlock<Block>\s+([A-Z_]+)\s*=", blocks_source)
     }
-    if registered_block_ids != set(FLORA_IDS) | set(BIOME_SUBSTRATE_IDS):
+    if registered_block_ids != set(FLORA_IDS) | set(AUXILIARY_KELP_BLOCK_IDS) | set(BIOME_SUBSTRATE_IDS):
         fail("Registered blocks must exactly match the 50 flora and 37 biome substrate IDs")
 
     palette_arrays = {}
@@ -740,11 +782,11 @@ def main() -> None:
     print(f"Generator: {GENERATOR_ID}")
     print(f"Biome source: {BIOME_SOURCE_ID}")
     print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
-    print(f"Dedicated flora blocks: {len(FLORA_IDS)} with unique models, textures, item models and loot tables.")
+    print(f"Dedicated flora blocks: {len(FLORA_IDS)} with individual 3D models, textures, item models and loot tables.")
     print("Validated 5 global block/item flora tag groups.")
     print("Validated per-biome block/item flora tags against the active palettes for all 37 biomes.")
     print("Validated all 37 dedicated substrate blocks, models, textures, loot tables and per-biome tags.")
-    print("Validated English and Russian names for all 50 flora blocks, 37 biome substrate blocks and 37 biomes.")
+    print("Validated English and Russian names for all 53 fauna, 50 flora blocks, 37 biome substrate blocks and 37 biomes.")
     print("Validated that generic vanilla seagrass/kelp generation is disabled in all 37 biomes.")
     print("Validated that every registered flora block is assigned to at least one biome palette.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")

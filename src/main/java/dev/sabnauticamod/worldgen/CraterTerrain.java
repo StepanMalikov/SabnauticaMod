@@ -64,7 +64,18 @@ public final class CraterTerrain {
             height = -38.0 * (1.0 - blend) + height * blend;
         }
 
-        return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, (int) Math.round(height)));
+        int roundedHeight = (int) Math.round(height);
+        // Safe Shallows must remain submerged, with a bright, shallow reef shelf.
+        if (region == CraterBiomeLayout.Region.SAFE_SHALLOWS) {
+            roundedHeight = Math.min(SEA_LEVEL - 5, roundedHeight);
+        }
+        return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, roundedHeight));
+    }
+
+    /** True near a biome edge, where seabed materials should cross-fade instead of forming a hard stripe. */
+    public static boolean isBiomeTransitionBand(int x, int z) {
+        CraterBiomeLayout.Region region = CraterBiomeLayout.surfaceAt(x, z);
+        return nearestBoundaryBlend(x, z, region).amount() > 0.25;
     }
 
     private record BoundaryBlend(CraterBiomeLayout.Region neighbor, double amount) {
@@ -134,7 +145,7 @@ public final class CraterTerrain {
 
     private static double baseHeight(CraterBiomeLayout.Region region) {
         return switch (region) {
-            case SAFE_SHALLOWS -> 27.0;
+            case SAFE_SHALLOWS -> 43.0;
             case KELP_FOREST -> 8.0;
             case GRASSY_PLATEAUS -> -19.0;
             case MUSHROOM_FOREST -> -24.0;
@@ -158,12 +169,41 @@ public final class CraterTerrain {
     }
 
     private static double reliefFor(CraterBiomeLayout.Region region, int x, int z) {
+        if (region == CraterBiomeLayout.Region.SAFE_SHALLOWS) {
+            // Keep a clear sand bowl beneath Lifepod 5, then raise broken reef shelves around it.
+            if (Math.hypot((double) x, (double) z) < 24.0) return -1.5;
+            double shoals = 7.5 * gaussian(x, z, -60, -35, 48, 38)
+                    + 8.5 * gaussian(x, z, 55, 48, 50, 45)
+                    + 9.0 * gaussian(x, z, -120, 70, 44, 55)
+                    + 7.5 * gaussian(x, z, 145, -45, 60, 42)
+                    + 7.0 * gaussian(x, z, -120, -145, 58, 50)
+                    + 8.0 * gaussian(x, z, 210, 110, 65, 58)
+                    + 4.0 * gaussian(x, z, 15, 205, 70, 50)
+                    + 7.0 * gaussian(x, z, -225, 40, 56, 60);
+            double sandyChannels = -3.0 * gaussian(x, z, 4, -86, 26, 75)
+                    - 3.2 * gaussian(x, z, -80, 10, 75, 18)
+                    - 2.8 * gaussian(x, z, 115, 75, 25, 70);
+            return shoals + sandyChannels
+                    + 1.4 * Math.abs(Math.sin(x * 0.018 + z * 0.012));
+        }
+        if (region == CraterBiomeLayout.Region.KELP_FOREST) {
+            return 7.5 * ridgeMask(x, z, 350, 240)
+                    + 2.5 * Math.abs(Math.sin((x - z) * 0.008));
+        }
         if (region == CraterBiomeLayout.Region.GRASSY_PLATEAUS) {
-            return 13.0 * ridgeMask(x, z, 390, 300);
+            return 21.0 * ridgeMask(x, z, 390, 300)
+                    + 4.0 * Math.abs(Math.sin(x * 0.011 + z * 0.006));
+        }
+        if (region == CraterBiomeLayout.Region.MUSHROOM_FOREST
+                || region == CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST) {
+            return 13.0 * ridgeMask(x, z, 420, 280);
+        }
+        if (region == CraterBiomeLayout.Region.SPARSE_REEF) {
+            return 10.0 * ridgeMask(x, z, 300, 240);
         }
         if (region == CraterBiomeLayout.Region.MOUNTAINS) {
-            return 25.0 * Math.abs(Math.sin(x * 0.006 + z * 0.003))
-                    + 12.0 * Math.abs(Math.sin(z * 0.012 - x * 0.004));
+            return 36.0 * Math.abs(Math.sin(x * 0.004 + z * 0.003))
+                    + 18.0 * Math.abs(Math.sin(z * 0.009 - x * 0.004));
         }
         if (region == CraterBiomeLayout.Region.CRASH_ZONE_MESAS) {
             return 19.0 * ridgeMask(x, z, 260, 180);
@@ -182,7 +222,8 @@ public final class CraterTerrain {
             return -22.0 * gaussian(x, z, -1_050, -470, 100, 380);
         }
         if (region == CraterBiomeLayout.Region.GRAND_REEF) {
-            return 10.0 * Math.abs(Math.sin(x * 0.007 + z * 0.005));
+            return 15.0 * Math.abs(Math.sin(x * 0.005 + z * 0.004))
+                    + 6.0 * ridgeMask(x, z, 360, 260);
         }
         return 0.0;
     }

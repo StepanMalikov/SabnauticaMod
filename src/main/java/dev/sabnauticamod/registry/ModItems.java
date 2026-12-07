@@ -2,6 +2,7 @@ package dev.sabnauticamod.registry;
 
 import dev.sabnauticamod.SubnauticaMod;
 import dev.sabnauticamod.item.ScannerItem;
+import dev.sabnauticamod.item.SeamothItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,8 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SubnauticaMod.MOD_ID);
     public static final DeferredItem<ScannerItem> SCANNER = ITEMS.register(
             "scanner", () -> new ScannerItem(new net.minecraft.world.item.Item.Properties()));
+    public static final DeferredItem<SeamothItem> SEAMOTH = ITEMS.register(
+            "seamoth", () -> new SeamothItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> CREEPVINE = ITEMS.registerSimpleBlockItem("creepvine", ModBlocks.CREEPVINE);
     public static final DeferredItem<BlockItem> ACID_MUSHROOM = ITEMS.registerSimpleBlockItem("acid_mushroom", ModBlocks.ACID_MUSHROOM);
     public static final DeferredItem<BlockItem> JELLYSHROOM = ITEMS.registerSimpleBlockItem("jellyshroom", ModBlocks.JELLYSHROOM);
@@ -149,7 +152,10 @@ public final class ModItems {
         modEventBus.addListener(ModItems::addToCreativeTab);
     }
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SCANNER.get());
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(SCANNER.get());
+            event.accept(SEAMOTH.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             for (DeferredItem<BlockItem> item : BIOME_SUBSTRATE_ITEMS) event.accept(item.get());
         }

@@ -23,7 +23,7 @@ public final class CraterTerrainSmokeTest {
         int mountainIsland = CraterTerrain.floorHeight(359, 1_037);
         int underwaterIsland = CraterTerrain.floorHeight(-102, 860);
 
-        require(center >= 15 && center <= 33, "Safe Shallows center is outside its expected shallow shelf: " + center);
+        require(center >= 40 && center <= 54, "Safe Shallows center is outside its new shallow start basin: " + center);
         require(trench <= -85, "Blood Kelp trench is not deep enough: " + trench);
         require(rim > CraterTerrain.SEA_LEVEL + 30, "Crater rim must rise above the waterline: " + rim);
         require(abyss <= -175, "Outer abyss must be substantially deeper than the basin: " + abyss);

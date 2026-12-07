@@ -151,3 +151,682 @@ idea {
         downloadJavadoc = true
     }
 }
+
+
+// Build original 128x128 pixel-art creature atlases instead of shipping checkerboard placeholders.
+// The palettes are deliberately stylized for Minecraft's voxel rendering and are unique per species.
+def faunaTextureIds = [
+    'amoeboid','ampeel','ancient_floater','biter','bladderfish','bleeder','blighter',
+    'blood_crawler','boneshark','boomerang','cave_crawler','crabsnake','crabsquid',
+    'crashfish','crimson_ray','cuddlefish','eyeye','floater','garryfish','gasopod',
+    'ghost_leviathan','ghost_leviathan_juvenile','ghostray','holefish','hoopfish',
+    'hoverfish','jellyray','lava_larva','lava_lizard','magmarang','mesmer','oculus',
+    'peeper','rabbit_ray','reaper_leviathan','red_eyeye','reefback_juvenile',
+    'reefback_leviathan','reginald','river_prowler','rockgrub','sand_shark',
+    'sea_dragon_leviathan','sea_emperor_baby','sea_emperor_juvenile',
+    'sea_emperor_leviathan','sea_treader','shuttlebug','skyray','spadefish',
+    'spinefish','stalker','warper'
+]
+
+def faunaTextureOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/entity')
+
+tasks.register('generateFaunaTextures') {
+    group = 'subnautica'
+    description = 'Generates distinct 128x128 pixel-art atlases for all registered fauna.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def outDir = faunaTextureOutputDir.asFile
+        outDir.mkdirs()
+        def palettes = [
+            peeper:[0xE99A35,0xF5D17A,0x3B7892], bladderfish:[0x6CB7D2,0xD6F1F4,0x376B91],
+            boomerang:[0xD85A43,0xF4B06B,0x5D314B], garryfish:[0xC98C49,0xF1D69B,0x65523D],
+            crashfish:[0xD94B31,0xF3B44B,0x562D25], gasopod:[0xB4A64A,0xE4D47B,0x46523B],
+            stalker:[0x789B75,0xC6C58A,0x394B43], sand_shark:[0xB99B69,0xE1C99A,0x62503D],
+            reaper_leviathan:[0x70B9BE,0xD6EEE8,0x263F55],
+            ghost_leviathan:[0x8ED6D8,0xD5F6ED,0x3E8797],
+            ghost_leviathan_juvenile:[0x79C6CE,0xC9E9E3,0x3C788B],
+            sea_dragon_leviathan:[0xC85B35,0xF2A45D,0x593D3D],
+            sea_emperor_leviathan:[0x6C9E91,0xC5DCC0,0x3E5F6B],
+            sea_emperor_baby:[0x7FB6A1,0xD7E9B9,0x526E65],
+            sea_emperor_juvenile:[0x75AFA0,0xD0E2B8,0x466B68],
+            reefback_leviathan:[0xA56B69,0xD8A79B,0x55516D],
+            reefback_juvenile:[0xB77B72,0xE6B9A5,0x64556A],
+            sea_treader:[0xA28A65,0xD6C59B,0x5B5147],
+            crabsquid:[0x705D9D,0xB9A7D4,0x39324F],
+            crabsnake:[0x9B4F75,0xD88BA0,0x4C354C],
+            boneshark:[0xA7B6B6,0xE0E7DF,0x586B78],
+            warper:[0x765C9B,0xC3A6D8,0x3D365F],
+            ampeel:[0xE1B94D,0xF6E29A,0x65523B],
+            blood_crawler:[0xA53C4D,0xD77A83,0x4A2D3C],
+            lava_lizard:[0xC75B3A,0xE9A15E,0x55372F],
+            lava_larva:[0xB34C35,0xE18B54,0x4D302C],
+            cuddlefish:[0xD8A6A0,0xF3D6C6,0x75536A]
+        ]
+        palettes.putAll([
+            skyray:[0x477EA7,0xB6DDE0,0x243B62], rabbit_ray:[0xA6B9C9,0xE2E9DF,0x526B83],
+            floater:[0x8B9B68,0xD2D7A0,0x4C5E50], cave_crawler:[0x4B879B,0xA7C9C4,0x493E3A],
+            bleeder:[0x9E415D,0xD18A9B,0x412C42], hoverfish:[0xD7A06B,0xF0D8A2,0x74506A],
+            eyeye:[0xD36B4D,0xECA58B,0x623F48], hoopfish:[0x6EAB99,0xC6E0B8,0x355D5A],
+            mesmer:[0x5979A8,0xD6B2B4,0x302E59], biter:[0xB75A50,0xE6A37B,0x52343A],
+            spadefish:[0x6A9E9B,0xC5D8B9,0x344E63], reginald:[0xC28A4D,0xF0D19B,0x60443B],
+            rockgrub:[0x8A7556,0xC3AD7E,0x51483B], shuttlebug:[0xB8793E,0xF0C77C,0x493B3C],
+            jellyray:[0x79B5C9,0xC8E7E5,0x435A80], oculus:[0x9B4A67,0xE5A1B3,0x372E55],
+            blighter:[0x79394D,0xC16A72,0x352C3C], spinefish:[0x536F8A,0xAABCC1,0x2F4257],
+            ghostray:[0x70B9C4,0xD7F2EA,0x365F86], amoeboid:[0x698E83,0xC8D9A5,0x42545B],
+            river_prowler:[0x557A77,0xA8C2A2,0x2D4349], crimson_ray:[0xB84B58,0xE89B8F,0x593348],
+            red_eyeye:[0xB74745,0xE18B70,0x452D3B], magmarang:[0xC66B3B,0xF1B16C,0x513543]
+        ])
+        faunaTextureIds.each { id ->
+            def p = palettes[id]
+            if (p == null) {
+                int hue = (id.hashCode() & 0x7fffffff) % 360
+                float hueFraction = Float.parseFloat(String.valueOf(hue / 360.0f))
+                def base = java.awt.Color.getHSBColor(hueFraction, 0.52f, 0.72f)
+                def belly = java.awt.Color.getHSBColor(hueFraction, 0.25f, 0.94f)
+                def dark = java.awt.Color.getHSBColor(hueFraction, 0.62f, 0.34f)
+                p = [base.getRGB() & 0xffffff, belly.getRGB() & 0xffffff, dark.getRGB() & 0xffffff]
+            }
+            def img = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def seed = id.hashCode()
+            for (int y = 0; y < 128; y++) {
+                for (int x = 0; x < 128; x++) {
+                    int region = y > 87 ? 1 : 0
+                    int rgb = p[region]
+                    int n = (x * 31 + y * 17 + seed) & 15
+                    if (n < 3) rgb = p[2]
+                    else if (n > 12) rgb = region == 0 ? p[1] : p[0]
+                    if (((x + (seed & 7)) % 23 == 0) && y < 42) rgb = p[2]
+                    int pixel = 0xff000000 | (rgb as int)
+                    img.setRGB(x, y, pixel)
+                }
+            }
+            def g = img.createGraphics()
+            g.setColor(new java.awt.Color(p[2]))
+            // gill slashes, dorsal markings and fin rays are crisp at Minecraft's native pixel scale
+            for (int i = 0; i < 4; i++) g.drawLine(5 + i * 3, 25, 8 + i * 3, 34)
+            g.drawLine(35, 7, 42, 17)
+            g.drawLine(38, 7, 45, 17)
+            g.setColor(new java.awt.Color(p[1]))
+            g.fillRect(48, 8, 3, 3)
+            g.fillRect(54, 8, 3, 3)
+            g.setColor(new java.awt.Color(p[2]))
+            g.fillRect(49, 9, 1, 1)
+            g.fillRect(55, 9, 1, 1)
+            g.drawLine(46, 22, 57, 22)
+
+            // Species-specific markings are painted into the atlas, not just tinted noise.
+            switch (id) {
+                case 'peeper':
+                    g.setColor(new java.awt.Color(0xE9B941)); g.fillOval(7, 9, 28, 28)
+                    g.setColor(new java.awt.Color(0xF7E5A0)); g.fillOval(11, 13, 20, 20)
+                    g.setColor(new java.awt.Color(0x477E9B)); g.fillOval(15, 16, 13, 15)
+                    g.setColor(new java.awt.Color(0x17243A)); g.fillOval(19, 18, 7, 10)
+                    g.setColor(new java.awt.Color(0xF9F3CF)); g.fillRect(20, 18, 2, 2)
+                    break
+                case 'stalker':
+                    g.setColor(new java.awt.Color(p[2]))
+                    for (int i = 0; i < 7; i++) g.fillPolygon([74 + i * 6, 79 + i * 6, 84 + i * 6] as int[], [18, 5, 18] as int[], 3)
+                    g.setColor(new java.awt.Color(p[1]))
+                    for (int i = 0; i < 6; i++) g.drawLine(10 + i * 8, 52, 14 + i * 8, 58)
+                    break
+                case 'reaper_leviathan':
+                    // Cool turquoise body, pale underside and saturated scarlet-red
+                    // accents. Red atlas tiles are used by the four head horns,
+                    // two ventral blades, dorsal ridge and crown crest.
+                    g.setColor(new java.awt.Color(0x963239))
+                    g.fillRect(0, 104, 64, 24)
+                    g.setColor(new java.awt.Color(0xC74643))
+                    g.fillRect(0, 104, 64, 10)
+                    g.setColor(new java.awt.Color(0xE87568))
+                    for (int i = 0; i < 16; i++) {
+                        int x = 2 + i * 4
+                        g.drawLine(x, 105, x + 1, 113)
+                        g.drawLine(x + 1, 116, x + 3, 125)
+                    }
+                    g.setColor(new java.awt.Color(0x7F2932))
+                    for (int i = 0; i < 8; i++) g.drawLine(1 + i * 8, 120, 6 + i * 8, 127)
+                    // Head plates and dark socket markings.
+                    g.setColor(new java.awt.Color(0xC94A3F))
+                    g.fillRect(64, 0, 40, 22)
+                    g.setColor(new java.awt.Color(0xE77A5D))
+                    g.drawLine(65, 4, 102, 2)
+                    g.drawLine(67, 8, 100, 6)
+                    g.setColor(new java.awt.Color(0x263F55))
+                    g.fillRect(104, 0, 16, 12)
+                    g.setColor(new java.awt.Color(0xE8A76D))
+                    g.fillRect(112, 1, 5, 5)
+                    g.setColor(new java.awt.Color(0xD6F4ED))
+                    g.fillRect(120, 0, 4, 4)
+                    // Pale underside and blue-grey armour mottling.
+                    g.setColor(new java.awt.Color(0xD6EEE8))
+                    g.fillRect(0, 60, 56, 20)
+                    g.setColor(new java.awt.Color(0x263F55))
+                    for (int i = 0; i < 9; i++) {
+                        int x = 4 + i * 13
+                        g.drawLine(x, 43, x + 4, 51)
+                        g.drawLine(x + 2, 54, x + 6, 60)
+                    }
+                    g.setColor(new java.awt.Color(0xE8A76D))
+                    for (int i = 0; i < 6; i++) g.fillRect(104 + (i % 3) * 5, 16 + i.intdiv(3) * 5, 2, 2)
+                    break
+                case 'ghost_leviathan':
+                case 'ghost_leviathan_juvenile':
+                    g.setColor(new java.awt.Color(0xC9FFFF))
+                    for (int i = 0; i < 8; i++) g.drawLine(8, 8 + i * 9, 120, 4 + i * 9)
+                    g.setColor(new java.awt.Color(0x65D9E5))
+                    for (int i = 0; i < 12; i++) g.fillRect(9 + i * 9, 39 + (i % 3) * 3, 3, 3)
+                    break
+                case 'reefback_leviathan':
+                case 'reefback_juvenile':
+                    g.setColor(new java.awt.Color(0x456C7B))
+                    for (int i = 0; i < 24; i++) g.fillOval(4 + (i * 19) % 116, 5 + (i * 31) % 72, 4 + (i % 3), 4 + (i % 3))
+                    g.setColor(new java.awt.Color(0x6AB9A2))
+                    for (int i = 0; i < 8; i++) g.drawLine(6 + i * 15, 8, 12 + i * 15, 24)
+                    g.setColor(new java.awt.Color(0xC6C66E))
+                    for (int i = 0; i < 8; i++) g.fillOval(8 + i * 14, 96, 4, 4)
+                    break
+                case 'crabsquid':
+                    g.setColor(new java.awt.Color(0x302847))
+                    for (int i = 0; i < 10; i++) { g.drawLine(8 + i * 10, 5, 22 + i * 8, 70); g.drawLine(4, 8 + i * 7, 124, 15 + i * 6) }
+                    g.setColor(new java.awt.Color(0x62C9EE))
+                    for (int i = 0; i < 4; i++) g.fillOval(88 + (i % 2) * 11, 83 + i.intdiv(2) * 11, 7, 7)
+                    break
+                case 'warper':
+                    g.setColor(new java.awt.Color(0xD66ACB))
+                    for (int i = 0; i < 12; i++) g.drawLine(6 + i * 9, 6, 18 + i * 8, 75)
+                    g.setColor(new java.awt.Color(0xF2A5D7))
+                    for (int i = 0; i < 7; i++) g.fillOval(10 + i * 15, 84 - (i % 2) * 8, 3, 3)
+                    break
+                case 'sea_dragon_leviathan':
+                case 'lava_lizard':
+                    g.setColor(new java.awt.Color(0x482B2B))
+                    for (int y = 12; y < 78; y += 9) for (int x = 4; x < 124; x += 12) g.drawLine(x, y, x + 5, y + 5)
+                    g.setColor(new java.awt.Color(0xF3B264))
+                    for (int i = 0; i < 8; i++) g.fillRect(8 + i * 14, 7 + (i % 2) * 4, 3, 3)
+                    break
+                case 'sea_emperor_leviathan':
+                case 'sea_emperor_juvenile':
+                case 'sea_emperor_baby':
+                    g.setColor(new java.awt.Color(0xC5E8B4))
+                    for (int i = 0; i < 7; i++) g.drawArc(5 + i * 14, 8, 24, 58, 210, 115)
+                    g.setColor(new java.awt.Color(0x76D7C2))
+                    for (int i = 0; i < 10; i++) g.fillOval(7 + i * 12, 88 + (i % 2) * 6, 3, 3)
+                    break
+                case 'cuddlefish':
+                    g.setColor(new java.awt.Color(0xF5D6C6)); g.fillOval(7, 7, 28, 28)
+                    g.setColor(new java.awt.Color(0x75536A)); g.fillOval(14, 14, 14, 14)
+                    g.setColor(new java.awt.Color(0x26263B)); g.fillOval(19, 17, 7, 9)
+                    g.setColor(new java.awt.Color(0xF8EFE2)); g.fillRect(20, 17, 2, 2)
+                    for (int i = 0; i < 5; i++) g.drawLine(10 + i * 4, 43, 4 + i * 10, 75)
+                    break
+                case 'crashfish':
+                    g.setColor(new java.awt.Color(0xF2D16A))
+                    for (int i = 0; i < 8; i++) g.drawLine(5 + i * 15, 8, 11 + i * 15, 22)
+                    g.setColor(new java.awt.Color(0x732F2A))
+                    for (int i = 0; i < 6; i++) g.drawLine(8 + i * 18, 36, 16 + i * 18, 50)
+                    break
+                case 'gasopod':
+                    g.setColor(new java.awt.Color(0xD9D06C))
+                    for (int i = 0; i < 5; i++) g.fillOval(8 + i * 20, 10 + (i % 2) * 6, 14, 14)
+                    g.setColor(new java.awt.Color(0x45513B))
+                    for (int i = 0; i < 4; i++) g.drawLine(8 + i * 20, 83, 16 + i * 20, 111)
+                    break
+                case 'cave_crawler':
+                case 'blood_crawler':
+                    g.setColor(new java.awt.Color(0xD0D9C5)); g.fillOval(13, 10, 34, 34)
+                    g.setColor(new java.awt.Color(0x263344)); g.fillOval(22, 18, 16, 16)
+                    for (int i = 0; i < 4; i++) { g.drawLine(8, 44 + i * 4, 38, 70 + i * 4); g.drawLine(40, 70 + i * 4, 72, 43 + i * 4) }
+                    break
+                case 'mesmer':
+                    g.setColor(new java.awt.Color(0xD69AAE))
+                    for (int i = 0; i < 8; i++) g.drawArc(10 + i * 12, 7, 24, 36, 0, 270)
+                    g.setColor(new java.awt.Color(0xE7D38D))
+                    g.fillOval(90, 8, 18, 18)
+                    g.setColor(new java.awt.Color(0x32476E))
+                    g.fillOval(96, 12, 8, 10)
+                    break
+                case 'spinefish':
+                    g.setColor(new java.awt.Color(p[2]))
+                    for (int i = 0; i < 12; i++) g.drawLine(5 + i * 10, 43, 8 + i * 10, 23)
+                    break
+                case 'jellyray':
+                case 'ghostray':
+                case 'crimson_ray':
+                case 'rabbit_ray':
+                case 'skyray':
+                    g.setColor(new java.awt.Color(p[1]))
+                    for (int i = 0; i < 12; i++) g.drawLine(8 + i * 9, 15, 4 + i * 9, 72)
+                    break
+                default:
+                    g.setColor(new java.awt.Color(p[2]))
+                    for (int i = 0; i < 12; i++) g.drawLine(5 + i * 10, 18 + (i % 3) * 3, 12 + i * 10, 30 + (i % 3) * 3)
+                    break
+            }
+            g.dispose()
+            javax.imageio.ImageIO.write(img, 'png', new File(outDir, id + '.png'))
+        }
+    }
+}
+
+
+def floraTextureIds = [
+    'creepvine','acid_mushroom','jellyshroom','bulb_bush','bloodvine','gel_sack',
+    'ghost_weed','sea_crown','purple_pinecone','deep_shroom','bloodroot','eye_stalk',
+    'membrain_tree','writhing_weed','pygmy_fan','blue_palm','bulbo_tree','cave_bush',
+    'chinese_potato_plant','fern_palm','furled_papyrus','gabes_feather','grub_basket',
+    'jaffa_cup','lantern_tree','marblemelon_plant','ming_plant','pink_cap','redwort',
+    'regress_shell','rouge_cradle','speckled_rattler','spiked_horn_grass',
+    'spotted_dockleaf','sulfur_plant','veined_nettle','violet_beau','voxel_shrub',
+    'anchor_pods','blood_grass','brine_lily','crab_claw_kelp','giant_cove_tree',
+    'tree_leech','drooping_stingers','tiger_plant','grue_cluster','jordis_tung',
+    'spotted_reeds','treespawn'
+]
+def floraTextureOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/block')
+def floraModelOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/models/block')
+def floraBiomeResourceDir = layout.projectDirectory.dir('src/main/resources/data/sabnauticamod/worldgen/biome')
+
+tasks.register('generateFloraTextures') {
+    group = 'subnautica'
+    description = 'Generates individual flora textures and 3D block models for all 50 species.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def textureDir = floraTextureOutputDir.asFile
+        def modelDir = floraModelOutputDir.asFile
+        textureDir.mkdirs()
+        modelDir.mkdirs()
+
+        def palettes = [
+            creepvine:[0x4A9A42,0xB9D65C,0x244D3C], acid_mushroom:[0xC94D3C,0xF09A63,0x612F43],
+            jellyshroom:[0xA94E98,0xE2A3D2,0x51395E], bulb_bush:[0x548FA6,0xA7D6D6,0x315A70],
+            bloodvine:[0x72374C,0xC75C70,0x39283F], gel_sack:[0x618D8A,0xB4D3B0,0x38575C],
+            ghost_weed:[0x6CB7A6,0xC5E7CB,0x386E72], sea_crown:[0xB75A89,0xF0B0CB,0x633C72],
+            purple_pinecone:[0x68539D,0xB4A0D1,0x342B5B], deep_shroom:[0x963D55,0xD57C8F,0x49283F],
+            bloodroot:[0xA63848,0xE26B6E,0x462B3E], eye_stalk:[0x5D9C81,0xC3D98A,0x355D56],
+            membrain_tree:[0x879D75,0xD0D6A0,0x485D4B], writhing_weed:[0x5D7E70,0xB6CE9C,0x344D4C],
+            pygmy_fan:[0xC47A4F,0xE5C18A,0x5D4C43], blue_palm:[0x467CA8,0x91C7D5,0x2D4B74],
+            bulbo_tree:[0x718C4E,0xC8D18A,0x3D543A], cave_bush:[0x426F5B,0x9CC19A,0x293F3C],
+            chinese_potato_plant:[0x5B8E48,0xBED17C,0x334E35], fern_palm:[0x4D9864,0xB7D18A,0x2B604B],
+            furled_papyrus:[0xB68D49,0xE9D28A,0x5A4A35], gabes_feather:[0x779B4C,0xC9D77F,0x3A5A36],
+            grub_basket:[0x8C5666,0xD5A1A6,0x493849], jaffa_cup:[0xB56F43,0xE9B16D,0x5A4639],
+            lantern_tree:[0xB89A38,0xF1D96E,0x62502C], marblemelon_plant:[0xA84C4A,0xE6A17D,0x51343D],
+            ming_plant:[0x6C5A9B,0xBBA5D9,0x39365E], pink_cap:[0xC86C9C,0xF2BBD2,0x68435F],
+            redwort:[0xA64A42,0xE49B70,0x57343C], regress_shell:[0x829A9C,0xD6E4DC,0x435A68],
+            rouge_cradle:[0xA75474,0xE6A6B4,0x51364D], speckled_rattler:[0xB99A43,0xE7D27C,0x51452F],
+            spiked_horn_grass:[0x768C4B,0xC9C77A,0x394F37], spotted_dockleaf:[0x65945D,0xC5D79B,0x3D5A42],
+            sulfur_plant:[0xB6A33E,0xEADD76,0x5C4E2D], veined_nettle:[0x4F9B8C,0xB7E0C0,0x315A59],
+            violet_beau:[0x7763A8,0xC1A9DA,0x44385F], voxel_shrub:[0x788D58,0xC2D08C,0x3A513F],
+            anchor_pods:[0x8A6B4A,0xC9A97B,0x4D4138], blood_grass:[0x713C50,0xB96C79,0x3E2C42],
+            brine_lily:[0x579BAF,0xB6DCE0,0x31586E], crab_claw_kelp:[0x4E8B54,0xA7C46A,0x2E513A],
+            giant_cove_tree:[0x6B7651,0xB3C18A,0x3D4D3B], tree_leech:[0x4A735D,0xA4C28C,0x2B4B43],
+            drooping_stingers:[0x766EAE,0xC5B9E0,0x453A6A], tiger_plant:[0x8D9645,0xD5C76A,0x4C4D32],
+            grue_cluster:[0x514B7F,0xA7A2CB,0x2E304E], jordis_tung:[0x63865A,0xB1C987,0x354F3E],
+            spotted_reeds:[0x558F72,0xB8D49B,0x36594A], treespawn:[0x6B9E91,0xC8E1C5,0x3C5E59]
+        ]
+
+        // Subnautica's water is bright and readable; keep regional hues but avoid dark Minecraft ocean tints.
+        def biomeWaterPalette = [
+            safe_shallows:[0x76E1EC,0x4CA3AF], kelp_forest:[0x579D69,0x28583E],
+            grassy_plateaus:[0x55C6C9,0x347F99], jellyshroom_caves:[0x4DAAC6,0x286E8A],
+            mushroom_forest:[0x50B4C9,0x2A728D], sparse_reef:[0x5AC2D1,0x347F9C],
+            grand_reef:[0x399DBD,0x205F7B], northeastern_mushroom_forest:[0x4FB4CA,0x2C728A],
+            dunes:[0x51B2BC,0x2D7180], crash_zone:[0x479EAC,0x285A68],
+            lost_river:[0x49B89A,0x286E64], inactive_lava_zone:[0x9A7868,0x62454A],
+            bulb_zone:[0x53B6C8,0x2F7186], mountains:[0x3F91AD,0x235C76],
+            underwater_islands:[0x5BC8C6,0x347F91], sea_treaders_path:[0x48A8BD,0x286B7D],
+            crag_field:[0x4CA9BB,0x2A687E], deep_grand_reef:[0x328CA9,0x1C526B],
+            northern_blood_kelp:[0x3D9397,0x245E66], blood_kelp_trench:[0x357E89,0x1E4F5C],
+            deep_sparse_reef:[0x368EA5,0x1F566D], crash_zone_mesas:[0x438FA3,0x245767],
+            floating_island:[0x5BC6C2,0x3C8B89], mountain_island:[0x54BAC2,0x337F8D],
+            crater_edge:[0x24758E,0x16465D], kelp_forest_caves:[0x3F9EAB,0x276B7B],
+            mushroom_forest_caves:[0x469FB7,0x286B83], safe_shallows_caves:[0x56BFCB,0x347D8D],
+            grassy_plateaus_caves:[0x4BAEBF,0x2D7184], sea_treaders_tunnel_caves:[0x368B9D,0x20576B],
+            underwater_islands_caves:[0x48AAB3,0x2B6E7C], mountains_caves:[0x347F9B,0x1E5268],
+            bulb_zone_caves:[0x469FB8,0x28697F], grand_reef_caves:[0x2F88A7,0x1B536D],
+            dunes_caves:[0x438D9A,0x255B68], blood_kelp_caves:[0x347F88,0x1D4D5A],
+            lava_lakes:[0x8A6256,0x563A42]
+        ]
+        def biomeResourceDir = floraBiomeResourceDir.asFile
+        biomeResourceDir.listFiles({ dir, name -> name.endsWith('.json') } as java.io.FilenameFilter).each { biomeFile ->
+            def biomeId = biomeFile.name.substring(0, biomeFile.name.length() - 5)
+            def biomeData = new groovy.json.JsonSlurper().parse(biomeFile)
+            def colors = biomeWaterPalette[biomeId] ?: [0x50AEC1,0x2B6D81]
+            biomeData.effects.water_color = colors[0]
+            biomeData.effects.water_fog_color = colors[1]
+            biomeData.effects.fog_color = 0x8ADBE2
+            biomeFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(biomeData)) + System.lineSeparator()
+        }
+
+        def mushroomIds = ['acid_mushroom','deep_shroom','jellyshroom','pink_cap'] as Set
+        def treeIds = ['membrain_tree','bulbo_tree','chinese_potato_plant','fern_palm','lantern_tree','marblemelon_plant','ming_plant','giant_cove_tree','treespawn'] as Set
+        def fanIds = ['pygmy_fan','blue_palm','furled_papyrus','gabes_feather','eye_stalk','spotted_dockleaf','violet_beau','sulfur_plant'] as Set
+        def podIds = ['bulb_bush','gel_sack','sea_crown','purple_pinecone','grub_basket','jaffa_cup','regress_shell','rouge_cradle','anchor_pods','speckled_rattler'] as Set
+        def vineIds = ['creepvine','bloodvine','bloodroot','ghost_weed','writhing_weed','brine_lily','crab_claw_kelp','veined_nettle','spotted_reeds','tree_leech','drooping_stingers','blood_grass','spiked_horn_grass'] as Set
+
+        floraTextureIds.each { id ->
+            def p = palettes[id]
+            def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = image.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            g.setStroke(new java.awt.BasicStroke(2.0F, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND))
+            g.setColor(new java.awt.Color(p[2] as int))
+            g.drawLine(15, 30, 15, 13)
+            g.setColor(new java.awt.Color(p[0] as int))
+            if (id == 'creepvine') {
+                g.setColor(new java.awt.Color(p[2] as int))
+                g.fillRoundRect(13, 0, 6, 32, 4, 4)
+                for (int i = 0; i < 6; i++) {
+                    int y = 3 + i * 5
+                    int side = i % 2 == 0 ? -1 : 1
+                    g.setColor(new java.awt.Color(p[0] as int))
+                    g.fillPolygon([15, 15 + side * 4, 15 + side * 14, 15 + side * 8] as int[], [y + 3, y, y - 2, y + 5] as int[], 4)
+                    g.setColor(new java.awt.Color(p[1] as int))
+                    g.drawLine(15, y + 2, 15 + side * 10, y)
+                }
+            } else if (mushroomIds.contains(id)) {
+                g.fillRect(13, 14, 6, 14)
+                g.fillOval(4, 7, 24, 11)
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 6; i++) g.fillRect(6 + i * 4, 9 + (i % 2), 2, 2)
+            } else if (podIds.contains(id)) {
+                for (int i = 0; i < 5; i++) g.fillOval(4 + i * 5, 7 + (i % 3) * 4, 7, 8)
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 5; i++) g.fillRect(6 + i * 5, 10 + (i % 3) * 4, 2, 2)
+            } else if (treeIds.contains(id)) {
+                g.fillRect(12, 14, 8, 16)
+                for (int i = 0; i < 4; i++) g.fillOval(3 + i * 6, 4 + (i % 2) * 3, 9, 8)
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 5; i++) g.fillOval(6 + i * 4, 7 + (i % 2) * 5, 3, 3)
+            } else if (vineIds.contains(id)) {
+                for (int i = 0; i < 5; i++) {
+                    int x = 5 + i * 5
+                    g.drawLine(x, 30, 8 + i * 4, 4 + (i % 2) * 4)
+                    g.drawLine(x, 20, 2 + i * 6, 16 + (i % 3) * 2)
+                }
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 6; i++) g.fillOval(4 + i * 4, 7 + (i % 3) * 5, 3, 3)
+            } else {
+                for (int i = 0; i < 5; i++) {
+                    int x = 4 + i * 5
+                    g.fillPolygon([x, x + 3, x + 7] as int[], [27, 8 + (i % 3) * 3, 27] as int[], 3)
+                }
+                g.setColor(new java.awt.Color(p[1] as int))
+                for (int i = 0; i < 7; i++) g.fillRect(3 + i * 4, 5 + (i % 3) * 5, 2, 2)
+            }
+            g.setColor(new java.awt.Color(p[1] as int))
+            g.fillRect(14, 3, 3, 3)
+            g.dispose()
+            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, id + '.png'))
+
+            def elements = []
+            def addBox = { x1, y1, z1, x2, y2, z2, rotation ->
+                def from = [Math.max(0.0d, Math.min(16.0d, x1 as double)),
+                            Math.max(0.0d, Math.min(16.0d, y1 as double)),
+                            Math.max(0.0d, Math.min(16.0d, z1 as double))]
+                def to = [Math.max(0.0d, Math.min(16.0d, x2 as double)),
+                          Math.max(0.0d, Math.min(16.0d, y2 as double)),
+                          Math.max(0.0d, Math.min(16.0d, z2 as double))]
+                if (to[0] - from[0] < 0.8d || to[1] - from[1] < 0.8d || to[2] - from[2] < 0.8d) return
+                def element = [from:from, to:to, faces:['north','south','east','west','up','down'].collectEntries { n -> [n,[texture:'#plant']] }]
+                if (rotation != null) element.rotation = rotation
+                elements << element
+            }
+            def box = { x1,y1,z1,x2,y2,z2 -> addBox(x1,y1,z1,x2,y2,z2,null) }
+            def leaf = { x,y,z,length,width,axis,angle,direction ->
+                def rotation = [origin:[x as double,y as double,z as double], axis:axis, angle:(angle * direction)]
+                if (axis == 'z') box(x-width/2,y,z-0.65,x+width/2,Math.min(15,y+length),z+0.65)
+                else box(x-0.65,y,z-width/2,x+0.65,Math.min(15,y+length),z+width/2)
+                if (elements.size() > 0) elements[elements.size()-1].rotation = rotation
+            }
+            def bulb = { x,y,z,size -> box(x-size/2,y-size/2,z-size/2,x+size/2,y+size/2,z+size/2) }
+            int seed = id.hashCode() & 0x7fffffff
+            int height = 9 + (seed % 5)
+
+            if (mushroomIds.contains(id)) {
+                int sw = 2 + (seed % 2)
+                box(8-sw/2,0,8-sw/2,8+sw/2,10+(seed%3),8+sw/2)
+                box(4,8,4,12,10,12)
+                box(2+(seed%2),10,2+(seed%2),14-(seed%2),13,14-(seed%2))
+                box(5,13,5,11,14+(seed%2),11)
+                for (int i=0;i<4;i++) box(5+i*2,9,4,6+i*2,10,5)
+            } else if (treeIds.contains(id)) {
+                int trunk = 2 + (seed % 3)
+                box(8-trunk/2,0,8-trunk/2,8+trunk/2,10+(seed%3),8+trunk/2)
+                for (int i=0;i<4;i++) {
+                    int x = i==0?4:(i==1?12:8)
+                    int z = i==2?4:(i==3?12:8)
+                    box(8-trunk/2,5+(i%2),8-trunk/2,x,7+(i%2),z)
+                    box(Math.max(0,x-1),7+(i%2),Math.max(0,z-1),Math.min(16,x+2),10+(i%2),Math.min(16,z+2))
+                }
+                for (int i=0;i<5;i++) {
+                    int x = 3 + i*2 + (seed%2)
+                    int z = 3 + ((i*5+seed)%9)
+                    box(Math.max(0,x-1),9+(i%2),Math.max(0,z-1),Math.min(16,x+3),Math.min(16,12+(i%3)),Math.min(16,z+3))
+                }
+                if (['lantern_tree','marblemelon_plant','bulbo_tree'].contains(id)) {
+                    for (int i=0;i<3;i++) bulb(4+i*4,5+(i%2)*2,4+(i*3)%8,2)
+                }
+            } else if (fanIds.contains(id)) {
+                box(7,0,7,9,5,9)
+                def angles=[-45,-22.5,0,22.5,45]
+                for (int i=0;i<angles.size();i++) {
+                    int side=i-2
+                    leaf(8,3+(Math.abs(side)%2),8,height-2,2,(side%2==0?'z':'x'),angles[i],(side<0?-1:1))
+                }
+                bulb(8,10,8,3)
+                if (id=='eye_stalk') {
+                    box(7,11,7,9,15,9)
+                    bulb(8,14,8,4)
+                }
+            } else if (podIds.contains(id)) {
+                box(6,0,6,10,4,10)
+                for (int i=0;i<5;i++) {
+                    int x=3+(i*2)+(seed%2)
+                    int z=4+((i*3+seed)%8)
+                    int y=7+(i%3)
+                    if (['regress_shell','rouge_cradle','grub_basket','jaffa_cup'].contains(id))
+                        box(Math.max(1,x-2),y,Math.max(1,z-2),Math.min(15,x+2),Math.min(15,y+3),Math.min(15,z+2))
+                    else {
+                        bulb(x,y,z,3+(i%2))
+                        if (id=='sea_crown') leaf(x,y,z,5,2,'z',22.5,(i%2==0?1:-1))
+                    }
+                }
+                if (id=='purple_pinecone') {
+                    for (int y=5;y<14;y+=2) box(5,y,5,11,Math.min(16,y+2),11)
+                    box(7,13,7,9,16,9)
+                }
+            } else if (id == 'creepvine') {
+                box(7,0,7,9,16,9)
+                box(6,3,6,10,4,10)
+                box(6,6,6,10,7,10)
+                box(6,9,6,10,10,10)
+                box(6,12,6,10,13,10)
+            } else if (vineIds.contains(id)) {
+                box(7,0,7,9,15,9)
+                for (int i=0;i<5;i++) {
+                    int y=3+i*2
+                    int side=i%2==0?1:-1
+                    leaf(8,y,8,7-(i%2),2,(i%2==0?'z':'x'),22.5,side)
+                }
+                if (['creepvine','bloodvine','crab_claw_kelp'].contains(id))
+                    for (int i=0;i<4;i++) bulb(4+i*3,11+(i%2)*2,5+(i*3)%7,2)
+                if (id=='drooping_stingers')
+                    for (int i=0;i<5;i++) box(4+i*2,3,7,5+i*2,13,9)
+            } else {
+                box(6,0,6,10,5,10)
+                for (int i=0;i<6;i++) {
+                    int x=3+(i*2)+(seed%2)
+                    int z=3+((i*5+seed)%10)
+                    int y=5+(i%3)
+                    box(Math.max(0,x-1),y,Math.max(0,z-1),Math.min(16,x+2),Math.min(16,y+5+(seed%2)),Math.min(16,z+2))
+                }
+                bulb(8,11,8,3)
+            }
+            if (elements.size() < 5) {
+                for (int i=0;i<5;i++) box(3+i*2,2+(i%2),6,4+i*2,5+(i%3),10)
+            }
+            if (['creepvine','bloodvine','ghost_weed','writhing_weed'].contains(id)) {
+                box(5,2,5,6,15,6)
+                box(10,4,10,11,14,11)
+            }
+
+            def model = [
+                parent:'minecraft:block/block',
+                render_type:'minecraft:cutout',
+                ambientocclusion:false,
+                textures:[plant:("sabnauticamod:block/" + id), particle:("sabnauticamod:block/" + id)],
+                elements:elements
+            ]
+            new File(modelDir, id + '.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + System.lineSeparator()
+        }
+        // Auxiliary Kelp Forest worldgen blocks; these are not additional flora catalogue entries.
+        def writeKelpTexture = { String id, boolean seeds ->
+            def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = image.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            if (seeds) {
+                g.setColor(new java.awt.Color(0x244D36))
+                g.setStroke(new java.awt.BasicStroke(3.0F))
+                g.drawLine(15, 31, 16, 2)
+                def pods = [[5,4],[20,5],[8,10],[19,12],[4,17],[22,19],[12,23]]
+                g.setColor(new java.awt.Color(0xA8661C))
+                pods.each { p -> g.fillOval(p[0] as int, p[1] as int, 8, 8) }
+                g.setColor(new java.awt.Color(0xFFD43B))
+                pods.each { p -> g.fillOval((p[0] as int) + 1, (p[1] as int) + 1, 5, 6) }
+                g.setColor(new java.awt.Color(0xFFF2A0))
+                for (int i = 0; i < 7; i++) g.fillRect(7 + (i * 3) % 17, 7 + (i * 3) % 16, 2, 2)
+            } else {
+                g.setColor(new java.awt.Color(0x173E2C))
+                g.setStroke(new java.awt.BasicStroke(3.0F))
+                g.drawLine(16, 31, 16, 1)
+                for (int i = 0; i < 6; i++) {
+                    int y = 3 + i * 5
+                    int side = i % 2 == 0 ? -1 : 1
+                    g.setColor(new java.awt.Color(0x2F8144))
+                    g.fillPolygon([16,16 + side * 5,16 + side * 14,16 + side * 9] as int[],[y + 4,y,y - 2,y + 5] as int[],4)
+                    g.setColor(new java.awt.Color(0x9CCB5B))
+                    g.drawLine(16,y + 3,16 + side * 10,y)
+                }
+            }
+            g.dispose()
+            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, id + '.png'))
+        }
+        def kelpFaces = ['north','south','east','west','up','down'].collectEntries { n -> [n,[texture:'#plant']] }
+        def addKelpElement = { List elements, List from, List to, rotation ->
+            def element = [from:from, to:to, faces:kelpFaces]
+            if (rotation != null) element.rotation = rotation
+            elements << element
+        }
+        def frondElements = []
+        addKelpElement(frondElements,[7,0,7],[9,16,9],null)
+        [3,7,11].each { int y ->
+            addKelpElement(frondElements,[0,y,6],[9,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:22.5d])
+            addKelpElement(frondElements,[7,y,6],[16,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:-22.5d])
+            addKelpElement(frondElements,[6,y,0],[10,y + 3,9],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:-22.5d])
+            addKelpElement(frondElements,[6,y,7],[10,y + 3,16],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:22.5d])
+        }
+        def seedElements = []
+        addKelpElement(seedElements,[7,1,7],[9,15,9],null)
+        [[3,2,6],[10,3,5],[5,6,10],[11,7,9],[2,9,7],[8,11,3],[12,10,12]].each { p ->
+            addKelpElement(seedElements,[p[0],p[1],p[2]],[p[0] + 3,p[1] + 4,p[2] + 3],null)
+        }
+        def writeKelpModel = { String id, List elements ->
+            def model = [parent:'minecraft:block/block',render_type:'minecraft:cutout',ambientocclusion:false,
+                textures:[plant:("sabnauticamod:block/" + id),particle:("sabnauticamod:block/" + id)],elements:elements]
+            new File(modelDir,id + '.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + System.lineSeparator()
+        }
+        writeKelpTexture('creepvine_frond', false)
+        writeKelpTexture('creepvine_seed_cluster', true)
+        writeKelpModel('creepvine_frond', frondElements)
+        writeKelpModel('creepvine_seed_cluster', seedElements)
+
+        println("Generated " + floraTextureIds.size() + " individual flora textures and 3D models.")
+    }
+}
+
+// The Seamoth has a separate 128x128 hull atlas and inventory illustration.
+def seamothEntityTextureDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/entity')
+def seamothItemTextureDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/item')
+
+tasks.register('generateSeamothAssets') {
+    group = 'subnautica'
+    description = 'Generates the Seamoth hull atlas and deployment-item icon.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def entityDir = seamothEntityTextureDir.asFile
+        def itemDir = seamothItemTextureDir.asFile
+        entityDir.mkdirs()
+        itemDir.mkdirs()
+
+        def atlas = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def a = atlas.createGraphics()
+        a.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+        a.setColor(new java.awt.Color(0xDCE7EA)); a.fillRect(0, 0, 128, 128)
+        // Pressure hull panels and dark-blue upper casing.
+        a.setColor(new java.awt.Color(0x24465E)); a.fillRect(0, 0, 128, 22)
+        a.setColor(new java.awt.Color(0xF5F7F1)); a.fillRect(0, 24, 48, 26)
+        a.setColor(new java.awt.Color(0xB8C8CC)); a.fillRect(0, 52, 48, 25)
+        a.setColor(new java.awt.Color(0x102B40)); a.fillRect(48, 0, 24, 30)
+        // Aqua canopy glass with darker framing and reflected highlights.
+        a.setColor(new java.awt.Color(0x287F9B)); a.fillRect(72, 0, 40, 30)
+        a.setColor(new java.awt.Color(0x75D5E3)); a.fillRect(76, 4, 30, 21)
+        a.setColor(new java.awt.Color(0xC2F6F2)); a.drawLine(80, 7, 91, 5); a.drawLine(80, 10, 87, 8)
+        a.setColor(new java.awt.Color(0x142E43)); a.drawRect(73, 1, 37, 27)
+        // Foils and rear propulsion housings.
+        a.setColor(new java.awt.Color(0xD8E1E2)); a.fillRect(0, 80, 44, 22)
+        a.setColor(new java.awt.Color(0x294D65)); a.fillRect(0, 104, 44, 20)
+        a.setColor(new java.awt.Color(0x19354A)); a.fillRect(48, 86, 40, 28)
+        a.setColor(new java.awt.Color(0x6AD8E8)); a.fillRect(51, 92, 8, 15); a.fillRect(77, 92, 8, 15)
+        // Side service / upgrade panel and yellow warning trim.
+        a.setColor(new java.awt.Color(0xE2B75C)); a.fillRect(96, 96, 27, 8)
+        a.setColor(new java.awt.Color(0x17384F)); a.fillRect(96, 106, 27, 14)
+        a.setColor(new java.awt.Color(0xB7D0D5)); a.drawRect(99, 108, 20, 9)
+        for (int i = 0; i < 4; i++) {
+            a.setColor(i % 2 == 0 ? new java.awt.Color(0x87E9F1) : new java.awt.Color(0x426B7C))
+            a.fillRect(100 + i * 5, 110, 3, 5)
+        }
+        // Tiny fasteners, vents and panel breaks.
+        a.setColor(new java.awt.Color(0x657E89))
+        for (int x = 4; x < 44; x += 8) { a.drawLine(x, 56, x + 2, 60); a.drawLine(x, 68, x + 2, 72) }
+        a.setColor(new java.awt.Color(0xE8F8F3))
+        for (int x = 4; x < 44; x += 10) a.fillRect(x, 30, 2, 2)
+        a.dispose()
+        javax.imageio.ImageIO.write(atlas, 'png', new File(entityDir, 'seamoth.png'))
+
+        def icon = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def g = icon.createGraphics()
+        g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+        // Three-quarter top-down profile: tapered nose, cockpit, swept foils and twin engines.
+        g.setColor(new java.awt.Color(0x334A5B, true))
+        g.fillOval(17, 91, 96, 18)
+        g.setColor(new java.awt.Color(0x18384F))
+        g.fillPolygon([24, 39, 93, 110, 100, 79, 45, 18] as int[], [65, 36, 24, 55, 85, 100, 96, 78] as int[], 8)
+        g.setColor(new java.awt.Color(0xDDE8E9))
+        g.fillPolygon([34, 45, 91, 101, 93, 75, 43, 26] as int[], [62, 39, 29, 55, 78, 91, 88, 75] as int[], 8)
+        g.setColor(new java.awt.Color(0x254A63))
+        g.fillPolygon([43, 50, 84, 94, 85, 71, 48, 36] as int[], [58, 42, 34, 56, 73, 84, 82, 71] as int[], 8)
+        g.setColor(new java.awt.Color(0x70D5E1))
+        g.fillPolygon([50, 56, 81, 87, 78, 65, 52, 45] as int[], [52, 44, 39, 55, 65, 71, 68, 61] as int[], 8)
+        g.setColor(new java.awt.Color(0x102A3D))
+        g.drawPolygon([50, 56, 81, 87, 78, 65, 52, 45] as int[], [52, 44, 39, 55, 65, 71, 68, 61] as int[], 8)
+        g.setColor(new java.awt.Color(0xD6E4E4))
+        g.fillPolygon([16, 29, 50, 49, 37, 19] as int[], [64, 51, 59, 71, 82, 80] as int[], 6)
+        g.fillPolygon([88, 99, 116, 105, 88, 77] as int[], [31, 26, 48, 64, 60, 46] as int[], 6)
+        g.setColor(new java.awt.Color(0xE5B957))
+        g.fillRect(29, 73, 12, 3)
+        g.setColor(new java.awt.Color(0x1C3449))
+        g.fillRect(29, 76, 14, 8); g.fillRect(84, 42, 11, 8)
+        g.setColor(new java.awt.Color(0x83EFF4))
+        g.fillRect(18, 68, 4, 4); g.fillRect(105, 55, 4, 4)
+        g.setColor(new java.awt.Color(0xA8EAF0))
+        g.drawLine(56, 48, 69, 43); g.drawLine(59, 53, 74, 47)
+        g.dispose()
+        javax.imageio.ImageIO.write(icon, 'png', new File(itemDir, 'seamoth.png'))
+        println('Generated Seamoth hull atlas and item icon.')
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn tasks.named('generateFaunaTextures')
+    dependsOn tasks.named('generateFloraTextures')
+    dependsOn tasks.named('generateSeamothAssets')
+}

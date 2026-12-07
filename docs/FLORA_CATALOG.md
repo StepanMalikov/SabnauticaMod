@@ -14,7 +14,7 @@ This catalogue uses the Subnautica community Flora reference and its habitat not
 | Bulbo Tree | Floating Island and Mountain Island |
 | Cave Bush | Bulb Zone, Jellyshroom Cave, Lost River Mountains Corridor, Mountains Caves, Sea Treader's Path and Sea Treader's Tunnel Caves |
 | Chinese Potato Plant | Floating Island |
-| Creepvine | Kelp Forest |
+| Creepvine | Kelp Forest; multi-block stalks, leaf fronds and occasional glowing seed clusters |
 | Deep Shroom | Blood Kelp Zone, Inactive Lava Zone, Lost River Tree Cove, Sea Treader's Path and Sea Treader's Tunnel Caves |
 | Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field, Bulb Zone Caves and Mountains Caves |
 | Membrain Tree | Grand Reef, Deep Grand Reef and Sea Treader's Path |
@@ -71,7 +71,7 @@ The catalogue contains 36 harvestable species, 6 non-harvestable species, 4 haza
 
 There are now **50 separately registered flora blocks and matching inventory items**. Every species has its own resource ID, blockstate with waterlogged variants, block model, 32×32 PNG texture, item model and loot table. All flora items are included in the Natural Blocks creative tab. Each of the 37 biomes also has its own block tag and item tag listing exactly the custom flora selected by that biome's active generation palette. Empty lists are intentional for Crater Edge and Lava Lakes.
 
-All 50 species now have their own custom 32×32 pixel-art sprite textures with transparent backgrounds. All 50 still use the crossed plant block model, but the texture silhouettes, color families and pixel detailing are now species-specific. They remain 2D Minecraft plant sprites, not original Subnautica 3D meshes. Tree-like flora are still decorative single-block plants rather than multi-block trees.
+All 50 species now have their own custom 32×32 pixel-art sprite textures with transparent backgrounds. The flora use original voxel block models rather than copied game meshes. Kelp Forest combines tall Creepvine stalk columns, separate layered frond blocks and occasional light-emitting seven-pod seed clusters. The two auxiliary Creepvine parts are world-generation components, not extra species in the 50-entry PDA catalogue. Other large plant families still use simplified block-scale silhouettes.
 
 ## Biome placement
 

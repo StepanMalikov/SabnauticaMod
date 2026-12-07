@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/creepvine_frond"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/creepvine_frond"
+    }
+  }
+}

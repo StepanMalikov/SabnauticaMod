@@ -34,6 +34,14 @@ public final class CraterBiomeLayout {
         if (y < -145 && near(x, z, -75, 5, 340, 300)) {
             return Region.INACTIVE_LAVA_ZONE;
         }
+        // The Ghost Canyon mouth belongs to the Lost River corridor. It lies
+        // close to the broad Blood Kelp cave pocket, so pin this mapped landmark
+        // before any neighbouring sub-biome is considered. Minecraft samples
+        // biomes on a 4-block quart grid, which can move the queried point a few blocks.
+        if (y <= -135 && near(x, z, -1_137, -446, 70, 70)) {
+            return Region.LOST_RIVER;
+        }
+
         // Blood Kelp Trench's deep side-cave pocket sits beside the
         // Ancient Skeleton branch and must remain a separate sub-biome.
         if (y > -145 && y < -80 && (

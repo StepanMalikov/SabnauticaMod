@@ -3,6 +3,7 @@ package dev.sabnauticamod.registry;
 import dev.sabnauticamod.SubnauticaMod;
 import dev.sabnauticamod.fauna.AquaticFaunaEntity;
 import dev.sabnauticamod.fauna.FaunaSpecies;
+import dev.sabnauticamod.vehicle.SeamothEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -34,6 +36,15 @@ public final class ModEntities {
 
     private static final Map<FaunaSpecies, DeferredHolder<EntityType<?>, EntityType<?>>> TYPES_BY_SPECIES =
             new EnumMap<>(FaunaSpecies.class);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<?>> SEAMOTH = TYPES.register(
+            "seamoth",
+            registryId -> EntityType.Builder.<SeamothEntity>of(SeamothEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 1.5F)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .build(registryId.toString())
+    );
 
     static {
         for (FaunaSpecies species : FaunaSpecies.values()) {
@@ -78,6 +89,11 @@ public final class ModEntities {
         return (EntityType<AquaticFaunaEntity>) (EntityType<?>) get(species).get();
     }
 
+    @SuppressWarnings("unchecked")
+    public static EntityType<SeamothEntity> seamothType() {
+        return (EntityType<SeamothEntity>) (EntityType<?>) SEAMOTH.get();
+    }
+
     private static void registerAttributes(EntityAttributeCreationEvent event) {
         for (FaunaSpecies species : FaunaSpecies.values()) {
             event.put(entityType(species), AquaticFaunaEntity.createAttributes(species).build());
@@ -89,8 +105,11 @@ public final class ModEntities {
             event.register(
                     entityType(species),
                     SpawnPlacementTypes.IN_WATER,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+                    Heightmap.Types.OCEAN_FLOOR,
+                    (type, level, reason, pos, random) -> pos.getY() > -188
+                            && pos.getY() < 62
+                            && level.getFluidState(pos).is(Fluids.WATER)
+                            && level.getFluidState(pos.above()).is(Fluids.WATER),
                     RegisterSpawnPlacementsEvent.Operation.REPLACE
             );
         }

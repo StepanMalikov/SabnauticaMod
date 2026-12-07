@@ -308,6 +308,16 @@ public final class CraterCaveGeometry {
         int chunkMaxZ = chunkMinZ + 15;
         int generationMaxY = minY + generationDepth - 1;
 
+        // The terrain height calculation samples several biome boundaries and noise fields.
+        // Cache it per column: many cave ellipsoids/tunnels overlap the same 16x16 chunk.
+        int[][] floorHeights = new int[16][16];
+        for (int localX = 0; localX < 16; localX++) {
+            for (int localZ = 0; localZ < 16; localZ++) {
+                floorHeights[localX][localZ] =
+                        CraterTerrain.floorHeight(chunkMinX + localX, chunkMinZ + localZ);
+            }
+        }
+
         for (CaveVolume volume : VOLUMES) {
             int fromX = Math.max(chunkMinX, volume.minX());
             int toX = Math.min(chunkMaxX, volume.maxX());
@@ -321,7 +331,7 @@ public final class CraterCaveGeometry {
 
             for (int x = fromX; x <= toX; x++) {
                 for (int z = fromZ; z <= toZ; z++) {
-                    int floorY = CraterTerrain.floorHeight(x, z);
+                    int floorY = floorHeights[x - chunkMinX][z - chunkMinZ];
                     int columnTop = Math.min(toY, floorY);
                     for (int y = fromY; y <= columnTop; y++) {
                         if (volume.contains(x, y, z)) consumer.accept(x, y, z);
