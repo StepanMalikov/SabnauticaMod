@@ -19,7 +19,13 @@ public final class CraterBiomeLayout {
         CRASH_ZONE,
         JELLYSHROOM_CAVES,
         LOST_RIVER,
-        LAVA_ZONE
+        LAVA_ZONE,
+        BULB_ZONE,
+        MOUNTAINS,
+        UNDERWATER_ISLANDS,
+        SEA_TREADERS_PATH,
+        CRAG_FIELD,
+        DEEP_GRAND_REEF
     }
 
     private CraterBiomeLayout() {
@@ -27,6 +33,16 @@ public final class CraterBiomeLayout {
 
     public static Region at(int blockX, int blockY, int blockZ) {
         double radius = Math.hypot((double) blockX, (double) blockZ);
+
+        // Named outer biomes are selected by localized map regions before the
+        // broad radial fallback. Coordinates are first-pass map anchors and
+        // will be tightened against the full surveyed map.
+        if (near(blockX, blockZ, 1_180, 760, 330, 260)) return Region.BULB_ZONE;
+        if (near(blockX, blockZ, 690, 1_310, 340, 330)) return Region.MOUNTAINS;
+        if (near(blockX, blockZ, -100, 1_030, 330, 280)) return Region.UNDERWATER_ISLANDS;
+        if (near(blockX, blockZ, -1_250, -1_050, 390, 300)) return Region.SEA_TREADERS_PATH;
+        if (near(blockX, blockZ, -100, 1_550, 360, 250)) return Region.CRAG_FIELD;
+        if (blockY < -90 && near(blockX, blockZ, -720, -1_080, 420, 340)) return Region.DEEP_GRAND_REEF;
 
         // These deep regions align with the fixed cave chambers and tunnels.
         if (blockY < -150 && radius < 700.0) {
@@ -71,5 +87,11 @@ public final class CraterBiomeLayout {
         }
 
         return blockX >= 0 && blockZ >= 0 ? Region.CRASH_ZONE : Region.DUNES;
+    }
+
+    private static boolean near(int x, int z, int centerX, int centerZ, int radiusX, int radiusZ) {
+        double dx = (double) (x - centerX) / radiusX;
+        double dz = (double) (z - centerZ) / radiusZ;
+        return dx * dx + dz * dz <= 1.0;
     }
 }
