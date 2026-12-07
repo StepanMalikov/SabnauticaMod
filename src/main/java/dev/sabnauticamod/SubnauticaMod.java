@@ -155,7 +155,7 @@ public final class SubnauticaMod {
             BlockPos lostRiverPassage = new BlockPos(-775, -152, -350);
             BlockPos lostRiverShaft = new BlockPos(-1_111, -105, -655);
             BlockPos lavaZone = new BlockPos(-75, -162, 5);
-            BlockPos lavaPassage = new BlockPos(35, -168, -45);
+            BlockPos lavaPassage = new BlockPos(35, -168, 45);
             BlockPos lavaShaft = new BlockPos(-75, -85, 5);
             BlockPos primaryContainmentAquarium = new BlockPos(200, -183, -222);
             BlockPos primaryContainmentPassage = new BlockPos(180, -184, -190);
