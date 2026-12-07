@@ -19,7 +19,7 @@ import java.util.List;
  * <p>Landmark X/Z positions are sourced from the Subnautica community map/wiki.
  * Structures are original Minecraft block reconstructions, not ripped game
  * meshes or textures. Flora species are represented by biome-specific block
- * palettes until dedicated models and textures are added.</p>
+ * palettes with dedicated custom blocks for the currently implemented species.</p>
  */
 public final class CraterWorldFeatures {
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
