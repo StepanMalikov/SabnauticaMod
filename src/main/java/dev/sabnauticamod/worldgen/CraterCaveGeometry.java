@@ -1,0 +1,159 @@
+package dev.sabnauticamod.worldgen;
+
+import java.util.List;
+
+/**
+ * Pure deterministic cave geometry for the 4546B world.
+ *
+ * <p>This class deliberately has no Minecraft runtime dependencies, allowing
+ * the cave shapes and their chunk intersections to be tested with plain Java.</p>
+ */
+public final class CraterCaveGeometry {
+    private static final List<CaveVolume> VOLUMES = List.of(
+            // Jellyshroom cave: two connected chambers and a seabed entrance.
+            new Ellipsoid(1_000, -100, 0, 170, 54, 135),
+            new Ellipsoid(1_210, -115, 160, 112, 36, 96),
+            new Tunnel(1_085, -105, 65, 1_145, -110, 110, 17),
+            new Tunnel(1_000, -10, 0, 1_000, -82, 0, 9),
+            new Tunnel(1_210, -26, 160, 1_210, -86, 160, 8),
+
+            // Lost River: a broad lower cavern with a branching chamber.
+            new Ellipsoid(2_050, -155, 400, 132, 23, 112),
+            new Ellipsoid(2_080, -158, 600, 94, 19, 82),
+            new Tunnel(2_060, -155, 485, 2_075, -158, 545, 15),
+            new Tunnel(2_050, -82, 400, 2_050, -145, 400, 8),
+
+            // Lava zone: deep inner chambers and a long access shaft.
+            new Ellipsoid(350, -165, -350, 138, 23, 118),
+            new Ellipsoid(520, -172, -420, 88, 16, 72),
+            new Tunnel(435, -168, -382, 500, -171, -410, 13),
+            new Tunnel(520, 7, -420, 520, -151, -420, 9)
+    );
+
+    private CraterCaveGeometry() {
+    }
+
+    /** Returns true when the supplied block coordinate lies inside a cave volume. */
+    public static boolean contains(int x, int y, int z) {
+        for (CaveVolume volume : VOLUMES) {
+            if (volume.contains(x, y, z)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Visits cave cells in a chunk after clipping the geometry to its X/Z
+     * bounds and the seabed height at each column.
+     */
+    public static void forEachCaveCellInChunk(
+            int chunkMinX,
+            int chunkMinZ,
+            int minY,
+            int generationDepth,
+            CaveCellConsumer consumer
+    ) {
+        int chunkMaxX = chunkMinX + 15;
+        int chunkMaxZ = chunkMinZ + 15;
+        int generationMaxY = minY + generationDepth - 1;
+
+        for (CaveVolume volume : VOLUMES) {
+            int fromX = Math.max(chunkMinX, volume.minX());
+            int toX = Math.min(chunkMaxX, volume.maxX());
+            int fromZ = Math.max(chunkMinZ, volume.minZ());
+            int toZ = Math.min(chunkMaxZ, volume.maxZ());
+
+            if (fromX > toX || fromZ > toZ) {
+                continue;
+            }
+
+            int fromY = Math.max(minY + 1, volume.minY());
+            int toY = Math.min(generationMaxY, volume.maxY());
+            if (fromY > toY) {
+                continue;
+            }
+
+            for (int x = fromX; x <= toX; x++) {
+                for (int z = fromZ; z <= toZ; z++) {
+                    int floorY = CraterTerrain.floorHeight(x, z);
+                    int columnTop = Math.min(toY, floorY);
+
+                    for (int y = fromY; y <= columnTop; y++) {
+                        if (volume.contains(x, y, z)) {
+                            consumer.accept(x, y, z);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @FunctionalInterface
+    public interface CaveCellConsumer {
+        void accept(int x, int y, int z);
+    }
+
+    private sealed interface CaveVolume permits Ellipsoid, Tunnel {
+        int minX();
+        int maxX();
+        int minY();
+        int maxY();
+        int minZ();
+        int maxZ();
+        boolean contains(int x, int y, int z);
+    }
+
+    private record Ellipsoid(
+            int centerX, int centerY, int centerZ,
+            int radiusX, int radiusY, int radiusZ
+    ) implements CaveVolume {
+        @Override public int minX() { return centerX - radiusX; }
+        @Override public int maxX() { return centerX + radiusX; }
+        @Override public int minY() { return centerY - radiusY; }
+        @Override public int maxY() { return centerY + radiusY; }
+        @Override public int minZ() { return centerZ - radiusZ; }
+        @Override public int maxZ() { return centerZ + radiusZ; }
+
+        @Override
+        public boolean contains(int x, int y, int z) {
+            double dx = (x - centerX) / (double) radiusX;
+            double dy = (y - centerY) / (double) radiusY;
+            double dz = (z - centerZ) / (double) radiusZ;
+            return dx * dx + dy * dy + dz * dz <= 1.0;
+        }
+    }
+
+    private record Tunnel(
+            int startX, int startY, int startZ,
+            int endX, int endY, int endZ,
+            int radius
+    ) implements CaveVolume {
+        @Override public int minX() { return Math.min(startX, endX) - radius; }
+        @Override public int maxX() { return Math.max(startX, endX) + radius; }
+        @Override public int minY() { return Math.min(startY, endY) - radius; }
+        @Override public int maxY() { return Math.max(startY, endY) + radius; }
+        @Override public int minZ() { return Math.min(startZ, endZ) - radius; }
+        @Override public int maxZ() { return Math.max(startZ, endZ) + radius; }
+
+        @Override
+        public boolean contains(int x, int y, int z) {
+            double vx = endX - startX;
+            double vy = endY - startY;
+            double vz = endZ - startZ;
+            double lengthSquared = vx * vx + vy * vy + vz * vz;
+
+            double t = lengthSquared == 0.0 ? 0.0 :
+                    ((x - startX) * vx + (y - startY) * vy + (z - startZ) * vz) / lengthSquared;
+            t = Math.max(0.0, Math.min(1.0, t));
+
+            double nearestX = startX + t * vx;
+            double nearestY = startY + t * vy;
+            double nearestZ = startZ + t * vz;
+            double dx = x - nearestX;
+            double dy = y - nearestY;
+            double dz = z - nearestZ;
+            return dx * dx + dy * dy + dz * dz <= radius * radius;
+        }
+    }
+}

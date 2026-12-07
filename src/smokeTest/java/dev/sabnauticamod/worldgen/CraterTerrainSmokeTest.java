@@ -50,15 +50,15 @@ public final class CraterTerrainSmokeTest {
     }
 
     private static void verifyCaveVolumes() {
-        require(CraterCaveProfile.contains(1_000, -100, 0),
+        require(CraterCaveGeometry.contains(1_000, -100, 0),
                 "Jellyshroom main chamber is missing");
-        require(CraterCaveProfile.contains(2_050, -155, 400),
+        require(CraterCaveGeometry.contains(2_050, -155, 400),
                 "Lost River chamber is missing");
-        require(CraterCaveProfile.contains(350, -165, -350),
+        require(CraterCaveGeometry.contains(350, -165, -350),
                 "Lava Zone chamber is missing");
-        require(!CraterCaveProfile.contains(0, -100, 0),
+        require(!CraterCaveGeometry.contains(0, -100, 0),
                 "Cave profile unexpectedly carves the crater center");
-        require(!CraterCaveProfile.contains(1_000, -100, 300),
+        require(!CraterCaveGeometry.contains(1_000, -100, 300),
                 "Jellyshroom chamber extends beyond its expected boundary");
 
         System.out.println("Crater cave-volume smoke test passed.");
