@@ -35,7 +35,7 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 | Redwort | Multiple crater environments |
 | Regress Shell | Crater environments |
 | Rouge Cradle | Crater environments |
-| Sea Crown | Primary Containment Facility Aquarium and related deep areas |
+| Sea Crown | Primary Containment Facility Aquarium |
 | Speckled Rattler | Crater environments |
 | Spiked Horn Grass | Crater environments |
 | Spotted Dockleaf | Crater environments |
@@ -70,7 +70,7 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 
 ## Implemented in this branch
 
-The first dedicated custom-flora batch now contains nine registered Minecraft blocks, each with an original 16×16 pixel texture, crossed plant model, blockstate, item model, drop table and matching inventory item:
+The first dedicated custom-flora batch now contains nine registered Minecraft blocks, each with an original 16×16 pixel texture, crossed plant model, blockstate, item model, drop table and matching inventory item in the Natural Blocks creative tab:
 
 | Mod block | Intended habitat / placement |
 |---|---|
@@ -81,7 +81,7 @@ The first dedicated custom-flora batch now contains nine registered Minecraft bl
 | Bloodvine | Blood Kelp Zone, including vertical growth |
 | Gel Sack | Reef and deep-water areas |
 | Ghost Weed | Lost River and Deep Grand Reef |
-| Sea Crown | Reef and Deep Grand Reef |
+| Sea Crown | Dedicated patch in the Primary Containment Facility aquarium |
 | Purple Pinecone | Mushroom Forest |
 
 The textures and models are original pixel art made for this mod. They are not extracted from Subnautica. These are first-pass decorative blocks: harvesting with a knife, species-specific growth, seed clusters, planter behavior, animations and hazard effects are not implemented yet.
