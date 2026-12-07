@@ -186,6 +186,25 @@ public final class SubnauticaMod {
             int archBase = CraterTerrain.floorHeight(340, 903) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(340, archBase + 12, 903),
                     Blocks.SEA_LANTERN, "Mountain Island alien arch");
+            int floatingArchBase = CraterTerrain.floorHeight(-662, -1050) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(-662, floatingArchBase + 12, -1050),
+                    Blocks.SEA_LANTERN, "Floating Island alien arch cache");
+            int mushroomArchBase = CraterTerrain.floorHeight(-803, 409) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(-803, mushroomArchBase + 12, 409),
+                    Blocks.SEA_LANTERN, "Northwestern Mushroom Forest alien arch");
+            int mushroomCacheBase = CraterTerrain.floorHeight(-750, 435) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(-750, mushroomCacheBase + 12, 435),
+                    Blocks.SEA_LANTERN, "Northwestern Mushroom Forest arch cache");
+            int cragArchBase = CraterTerrain.floorHeight(-81, -1360) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(-81, cragArchBase + 12, -1360),
+                    Blocks.SEA_LANTERN, "Crag Field arch cache");
+            int bulbArchBase = CraterTerrain.floorHeight(1383, 757) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(1383, bulbArchBase + 12, 757),
+                    Blocks.SEA_LANTERN, "Bulb Zone arch cache");
+            assertGeneratedBlock(subnautica, new BlockPos(-1187, -120, 1130),
+                    Blocks.SEA_LANTERN, "Dunes sanctuary cache");
+            assertGeneratedBlock(subnautica, new BlockPos(-35, -148, 112),
+                    Blocks.SEA_LANTERN, "Thermal Plant principal arch");
             int qepBase = CraterTerrain.floorHeight(375, 1106) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(375, qepBase + 17, 1106),
                     Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform tower");
