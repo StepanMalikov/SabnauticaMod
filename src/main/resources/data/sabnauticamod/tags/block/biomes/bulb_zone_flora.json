@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "sabnauticamod:bulb_bush",
+    "sabnauticamod:cave_bush",
+    "sabnauticamod:ghost_weed",
+    "sabnauticamod:pygmy_fan",
+    "sabnauticamod:redwort",
+    "sabnauticamod:rouge_cradle",
+    "sabnauticamod:sea_crown",
+    "sabnauticamod:spiked_horn_grass",
+    "sabnauticamod:spotted_dockleaf",
+    "sabnauticamod:spotted_reeds",
+    "sabnauticamod:treespawn",
+    "sabnauticamod:violet_beau",
+    "sabnauticamod:voxel_shrub",
+    "sabnauticamod:writhing_weed"
+  ]
+}

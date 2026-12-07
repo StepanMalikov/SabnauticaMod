@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "sabnauticamod:cave_bush",
+    "sabnauticamod:grue_cluster",
+    "sabnauticamod:tree_leech",
+    "sabnauticamod:writhing_weed"
+  ]
+}
