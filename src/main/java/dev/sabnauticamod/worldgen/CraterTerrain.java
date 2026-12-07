@@ -79,8 +79,8 @@ public final class CraterTerrain {
 
     /** True for the two exposed islands, not the submerged seamounts. */
     public static boolean isSurfaceIsland(int x, int z) {
-        int height = floorHeight(x, z);
-        return height > SEA_LEVEL;
+        return Math.hypot((double) x + 732.0, (double) z + 1_096.0) < 170.0
+                || Math.hypot((double) x - 359.0, (double) z - 1_037.0) < 225.0;
     }
 
     private static double smoothStep(double edge0, double edge1, double value) {
