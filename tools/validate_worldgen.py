@@ -27,6 +27,8 @@ BIOME_IDS = (
     "crash_zone",
     "lost_river",
     "lava_zone",
+)
+ADDITIONAL_BIOME_IDS = (
     "bulb_zone",
     "mountains",
     "underwater_islands",
@@ -99,10 +101,15 @@ def main() -> None:
     if biome_source.get("type") != BIOME_SOURCE_ID:
         fail(f"4546B must use the registered biome source {BIOME_SOURCE_ID}")
 
-    for biome_id in BIOME_IDS:
+    additional = biome_source.get("additional_biomes")
+    if not isinstance(additional, list) or len(additional) != len(ADDITIONAL_BIOME_IDS):
+        fail("Biome source additional_biomes must contain exactly six biome IDs")
+
+    for index, biome_id in enumerate(BIOME_IDS + ADDITIONAL_BIOME_IDS):
         expected_biome = f"{NAMESPACE}:{biome_id}"
-        if biome_source.get(biome_id) != expected_biome:
-            fail(f"Biome source field {biome_id} must reference {expected_biome}")
+        actual_biome = biome_source.get(biome_id) if index < len(BIOME_IDS) else additional[index - len(BIOME_IDS)]
+        if actual_biome != expected_biome:
+            fail(f"Biome source entry {biome_id} must reference {expected_biome}")
 
         biome_path = DATA_ROOT / NAMESPACE / "worldgen" / "biome" / f"{biome_id}.json"
         if biome_path not in parsed:
