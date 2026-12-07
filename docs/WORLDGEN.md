@@ -14,7 +14,7 @@ The floor height is selected from the named surface region, not from concentric 
 
 | Region | Base floor Y |
 |---|---:|
-| Safe Shallows | 27 |
+| Safe Shallows | 43 |
 | Kelp Forest | 8 |
 | Grassy Plateaus | -19 |
 | Mushroom Forest | -24 |
