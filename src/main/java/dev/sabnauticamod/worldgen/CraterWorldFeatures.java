@@ -522,7 +522,11 @@ public final class CraterWorldFeatures {
                 }
                 putHard(chunk, x, floorY, z, substrate);
 
-                if (isCoralPipeBiome(region) && floorY < CraterTerrain.SEA_LEVEL - 8
+                // Keep a 40-block clear approach around Lifepod 5; reef features begin beyond the landing bowl.
+                boolean clearStartApproach = region == CraterBiomeLayout.Region.SAFE_SHALLOWS
+                        && Math.hypot((double) x, (double) z) < 40.0;
+                if (!clearStartApproach && isCoralPipeBiome(region)
+                        && floorY < CraterTerrain.SEA_LEVEL - 8
                         && Math.floorMod(hash(x, z, 0xC04A1L), 720) == 0) {
                     buildCoralPipeCluster(chunk, x, floorY + 1, z, hash(x, z, 0x71B3L));
                 }
