@@ -69,7 +69,7 @@ These categories overlap with habitat groups above. They are all represented as 
 
 ## Implemented block assets
 
-There are now **50 separately registered flora blocks and matching inventory items**. Every species has its own resource ID, blockstate with waterlogged variants, block model, 16×16 PNG texture, item model and loot table. All flora items are included in the Natural Blocks creative tab.
+There are now **50 separately registered flora blocks and matching inventory items**. Every species has its own resource ID, blockstate with waterlogged variants, block model, 16×16 PNG texture, item model and loot table. All flora items are included in the Natural Blocks creative tab. Each of the 37 biomes also has its own block tag and item tag listing exactly the custom flora selected by that biome's active generation palette. Empty lists are intentional for Crater Edge and Lava Lakes.
 
 The first 15 textures were made in the earlier custom-flora pass. The additional 35 species now also have unique original pixel textures. All 50 currently use a simple crossed plant block model; these are distinct textured blocks, not detailed Subnautica meshes. Tree-like flora are still decorative single-block plants rather than multi-block trees.
 
