@@ -111,19 +111,31 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(2_200, 40, -200), "dunes");
 
             BlockPos jellyshroom = new BlockPos(1_000, -100, 0);
+            BlockPos jellyshroomPassage = new BlockPos(1_115, -107, 87);
+            BlockPos jellyshroomShaft = new BlockPos(1_000, -40, 0);
             BlockPos lostRiver = new BlockPos(2_050, -155, 400);
+            BlockPos lostRiverPassage = new BlockPos(2_067, -156, 515);
+            BlockPos lostRiverShaft = new BlockPos(2_050, -110, 400);
             BlockPos lavaZone = new BlockPos(350, -165, -350);
+            BlockPos lavaPassage = new BlockPos(467, -169, -396);
+            BlockPos lavaShaft = new BlockPos(520, -80, -420);
 
-            assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves");
-            assertCaveWater(subnautica, lostRiver, "Lost River");
-            assertCaveWater(subnautica, lavaZone, "Lava Zone");
+            assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves chamber");
+            assertCaveWater(subnautica, jellyshroomPassage, "Jellyshroom connecting passage");
+            assertCaveWater(subnautica, jellyshroomShaft, "Jellyshroom access shaft");
+            assertCaveWater(subnautica, lostRiver, "Lost River chamber");
+            assertCaveWater(subnautica, lostRiverPassage, "Lost River connecting passage");
+            assertCaveWater(subnautica, lostRiverShaft, "Lost River access shaft");
+            assertCaveWater(subnautica, lavaZone, "Lava Zone chamber");
+            assertCaveWater(subnautica, lavaPassage, "Lava Zone connecting passage");
+            assertCaveWater(subnautica, lavaShaft, "Lava Zone access shaft");
 
             assertBiome(subnautica, jellyshroom, "jellyshroom_caves");
             assertBiome(subnautica, lostRiver, "lost_river");
             assertBiome(subnautica, lavaZone, "lava_zone");
 
             result = "PASS: dimension and crater column loaded; all 12 biome selections and "
-                    + "Jellyshroom/Lost River/Lava water-filled cave checks passed.";
+                    + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
             result = "FAIL: " + exception.getClass().getSimpleName() + ": " + exception.getMessage();

@@ -52,16 +52,58 @@ public final class CraterTerrainSmokeTest {
     private static void verifyCaveVolumes() {
         require(CraterCaveGeometry.contains(1_000, -100, 0),
                 "Jellyshroom main chamber is missing");
+        require(CraterCaveGeometry.contains(1_115, -107, 87),
+                "Jellyshroom connecting tunnel is missing");
+        require(CraterCaveGeometry.contains(1_000, -40, 0),
+                "Jellyshroom access shaft is missing");
         require(CraterCaveGeometry.contains(2_050, -155, 400),
                 "Lost River chamber is missing");
+        require(CraterCaveGeometry.contains(2_067, -156, 515),
+                "Lost River connecting tunnel is missing");
+        require(CraterCaveGeometry.contains(2_050, -110, 400),
+                "Lost River access shaft is missing");
         require(CraterCaveGeometry.contains(350, -165, -350),
                 "Lava Zone chamber is missing");
+        require(CraterCaveGeometry.contains(467, -169, -396),
+                "Lava Zone connecting tunnel is missing");
+        require(CraterCaveGeometry.contains(520, -80, -420),
+                "Lava Zone access shaft is missing");
         require(!CraterCaveGeometry.contains(0, -100, 0),
                 "Cave profile unexpectedly carves the crater center");
         require(!CraterCaveGeometry.contains(1_000, -100, 300),
                 "Jellyshroom chamber extends beyond its expected boundary");
 
-        System.out.println("Crater cave-volume smoke test passed.");
+        // The Jellyshroom chamber crosses the X=1024 chunk boundary.
+        // Confirm that both adjacent chunks enumerate the cave cells that
+        // touch their respective sides of the border.
+        require(chunkContainsCaveCell(992, 0, 1_007, -100, 0),
+                "Cave cells are missing at the east edge of the western chunk");
+        require(chunkContainsCaveCell(1_008, 0, 1_008, -100, 0),
+                "Cave cells are missing at the west edge of the eastern chunk");
+
+        System.out.println("Crater cave-volume, shaft and chunk-boundary smoke tests passed.");
+    }
+
+    private static boolean chunkContainsCaveCell(
+            int chunkMinX,
+            int chunkMinZ,
+            int targetX,
+            int targetY,
+            int targetZ
+    ) {
+        boolean[] found = {false};
+        CraterCaveGeometry.forEachCaveCellInChunk(
+                chunkMinX,
+                chunkMinZ,
+                CraterTerrain.MIN_Y,
+                CraterTerrain.MAX_Y - CraterTerrain.MIN_Y,
+                (x, y, z) -> {
+                    if (x == targetX && y == targetY && z == targetZ) {
+                        found[0] = true;
+                    }
+                }
+        );
+        return found[0];
     }
 
     private static void expect(CraterBiomeLayout.Region expected, int x, int y, int z) {
