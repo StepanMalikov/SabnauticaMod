@@ -33,7 +33,10 @@ public final class CraterBiomeLayout {
             return Region.INACTIVE_LAVA_ZONE;
         }
         if (y < -115 && (near(x, z, -1_112, -696, 180, 180)
-                || near(x, z, -264, 281, 300, 280))) {
+                || near(x, z, -264, 281, 300, 280)
+                || near(x, z, -775, -350, 300, 240)
+                || near(x, z, 243, 744, 310, 300)
+                || near(x, z, -885, 861, 250, 260))) {
             return Region.LOST_RIVER;
         }
         if (y < -90 && near(x, z, -680, -950, 250, 230)) {
@@ -107,10 +110,12 @@ public final class CraterBiomeLayout {
         if (near(x, z, -1_100, -470, 280, 390)) return Region.BLOOD_KELP_TRENCH;
         if (near(x, z, -1_150, -780, 360, 300)) return Region.SEA_TREADERS_PATH;
         if (near(x, z, -50, -1_300, 460, 310)) return Region.CRAG_FIELD;
-        if (near(x, z, -800, -1_270, 570, 420)) return Region.GRAND_REEF;
+        if (near(x, z, -270, -780, 310, 350)
+                || near(x, z, -800, -1_270, 570, 420)) return Region.GRAND_REEF;
         if (near(x, z, -800, -710, 370, 330)) return Region.SPARSE_REEF;
         if (near(x, z, -1_400, 100, 540, 620)) return Region.DUNES;
-        if (near(x, z, 1_100, 80, 650, 860)) return Region.CRASH_ZONE;
+        if (near(x, z, 1_100, 80, 650, 860)
+                || near(x, z, 700, -550, 760, 690)) return Region.CRASH_ZONE;
 
         // Four separated grassy plateaus and several kelp forest patches.
         if (near(x, z, 350, 80, 260, 220)

@@ -23,6 +23,11 @@ public final class CraterCaveGeometry {
             new Ellipsoid(-610, -148, -165, 128, 23, 112),
             new Ellipsoid(-1_112, -155, -696, 150, 25, 128),
             new Ellipsoid(-900, -160, -1_020, 150, 23, 128),
+            // Northern branches toward the Ghost Forest and Tree Cove.
+            new Ellipsoid(243, -145, 744, 112, 23, 105),
+            new Ellipsoid(-885, -142, 861, 100, 22, 105),
+            new Tunnel(-264, -138, 281, 243, -145, 744, 17),
+            new Tunnel(243, -145, 744, -885, -142, 861, 16),
             new Tunnel(-340, -140, 180, -560, -147, -85, 18),
             new Tunnel(-650, -150, -220, -900, -154, -480, 19),
             new Tunnel(-920, -154, -500, -1_080, -156, -660, 18),

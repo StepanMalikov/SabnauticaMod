@@ -51,10 +51,15 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST, 650, 40, 480);
         expect(CraterBiomeLayout.Region.SPARSE_REEF, -730, 40, -770);
         expect(CraterBiomeLayout.Region.GRAND_REEF, -800, 40, -1270);
+        expect(CraterBiomeLayout.Region.GRAND_REEF, -270, 40, -780);
         expect(CraterBiomeLayout.Region.DUNES, -1400, 40, 100);
         expect(CraterBiomeLayout.Region.CRASH_ZONE, 1100, 40, 80);
+        expect(CraterBiomeLayout.Region.CRASH_ZONE, 428, 40, -528);
         expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 110, -135, -370);
         expect(CraterBiomeLayout.Region.LOST_RIVER, -1112, -155, -696);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -775, -155, -350);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, 243, -145, 744);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -885, -142, 861);
         expect(CraterBiomeLayout.Region.INACTIVE_LAVA_ZONE, -50, -165, 110);
         expect(CraterBiomeLayout.Region.BULB_ZONE, 1180, 40, 760);
         expect(CraterBiomeLayout.Region.MOUNTAINS, 1050, 40, 1330);
@@ -98,6 +103,10 @@ public final class CraterTerrainSmokeTest {
                 "Lost River connecting tunnel is missing");
         require(CraterCaveGeometry.contains(-1_112, -105, -696),
                 "Lost River access shaft is missing");
+        require(CraterCaveGeometry.contains(243, -145, 744),
+                "Lost River northern branch is missing");
+        require(CraterCaveGeometry.contains(-885, -142, 861),
+                "Lost River Ghost Forest branch is missing");
         require(CraterCaveGeometry.contains(-50, -164, 110),
                 "Lava Zone chamber is missing");
         require(CraterCaveGeometry.contains(35, -168, 45),
