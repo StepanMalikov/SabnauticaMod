@@ -6,9 +6,11 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 ## Current development status
 
-The repository began as an empty project containing only this README. The current development branch establishes the build, documentation and first custom-dimension datapack resources.
+The current development branch contains the NeoForge project foundation and a first procedural world-generation checkpoint.
 
-**Important limitation:** the `sabnauticamod:4546b` dimension currently uses Minecraft's vanilla Overworld noise settings and a single fixed Safe Shallows biome. It is a resource/registry checkpoint, not yet the Subnautica crater map. Crater-shaped terrain, region-specific biomes, landmarks, creatures, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md) and [ROADMAP.md](ROADMAP.md).
+The custom `sabnauticamod:4546b` dimension now uses a server-safe crater chunk generator. It creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial deterministic approximation, **not a verified recreation of Subnautica's original map**.
+
+The dimension currently uses one fixed Safe Shallows biome. Custom cave networks, region-specific biomes, accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
 
 ## Requirements
 
@@ -23,7 +25,7 @@ java -version
 .\gradlew.bat build
 ```
 
-The mod JAR is written to `build/libs/`.
+The build validates the datapack JSON and runs a dependency-free smoke test for the crater's key height zones. The mod JAR is written to `build/libs/`.
 
 ## Run a development client or server
 
@@ -34,12 +36,12 @@ The mod JAR is written to `build/libs/`.
 
 The first Gradle setup downloads Minecraft and NeoForge development dependencies, so the first run needs an internet connection.
 
-## Enter the current dimension checkpoint
+## Enter the 4546B dimension
 
 After loading a world with the mod installed and cheats enabled (or as an operator), use:
 
 ```mcfunction
-/execute in sabnauticamod:4546b run tp @s 0 70 0
+/execute in sabnauticamod:4546b run tp @s 0 45 0
 ```
 
 Return to the Overworld with:
@@ -48,7 +50,7 @@ Return to the Overworld with:
 /execute in minecraft:overworld run tp @s 0 80 0
 ```
 
-The current terrain is still vanilla Overworld terrain. Do not treat this test dimension as the finished crater world.
+The custom dimension currently contains only the first crater terrain profile and one biome. Caves, structures, actual map landmarks and gameplay systems are not present yet.
 
 ## Project rules
 
@@ -69,3 +71,4 @@ The project must not redistribute Subnautica game assets unless their use and re
 - [Implemented features and verification](IMPLEMENTED.md)
 - [Development roadmap](ROADMAP.md)
 - [Architecture and module boundaries](docs/ARCHITECTURE.md)
+- [World-generation profile](docs/WORLDGEN.md)

@@ -13,6 +13,7 @@ NAMESPACE = "sabnauticamod"
 DIMENSION_ID = "4546b"
 DIMENSION_TYPE_ID = "subnautica"
 BIOME_ID = "safe_shallows"
+GENERATOR_ID = f"{NAMESPACE}:crater"
 
 
 def fail(message: str) -> None:
@@ -36,9 +37,7 @@ def main() -> None:
     if not json_files:
         fail("No datapack JSON files found")
 
-    parsed = {}
-    for path in json_files:
-        parsed[path] = load_json(path)
+    parsed = {path: load_json(path) for path in json_files}
 
     dimension_path = DATA_ROOT / NAMESPACE / "dimension" / f"{DIMENSION_ID}.json"
     type_path = DATA_ROOT / NAMESPACE / "dimension_type" / f"{DIMENSION_TYPE_ID}.json"
@@ -59,8 +58,8 @@ def main() -> None:
         fail(f"{dimension_path.name} must reference {expected_type}")
 
     generator = dimension.get("generator", {})
-    if generator.get("type") != "minecraft:noise":
-        fail("4546B must use the minecraft:noise generator")
+    if generator.get("type") != GENERATOR_ID:
+        fail(f"4546B must use the registered generator {GENERATOR_ID}")
 
     biome_source = generator.get("biome_source", {})
     if biome_source.get("type") != "minecraft:fixed":
@@ -79,6 +78,8 @@ def main() -> None:
         fail("Dimension type min_y must be divisible by 16")
     if logical_height <= 0 or logical_height > height:
         fail("Dimension type logical_height must be in the range 1..height")
+    if min_y != -192 or height != 384:
+        fail("Dimension type height must match the crater generator bounds (-192..191)")
 
     features = biome.get("features")
     if not isinstance(features, list) or len(features) != 11:
@@ -92,10 +93,11 @@ def main() -> None:
 
     print(f"Validated {len(json_files)} datapack JSON file(s).")
     print(f"Dimension: {NAMESPACE}:{DIMENSION_ID}")
+    print(f"Generator: {GENERATOR_ID}")
     print(f"Dimension type: {expected_type}")
     print(f"Initial biome: {expected_biome}")
-    print("JSON syntax and dimension/biome references are valid.")
-    print("Note: Minecraft runtime registry loading still requires a game launch test.")
+    print("JSON syntax and dimension/biome/generator references are valid.")
+    print("Minecraft runtime registry loading still requires a game launch test.")
 
 
 if __name__ == "__main__":

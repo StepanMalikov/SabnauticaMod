@@ -1,8 +1,7 @@
 {
   "type": "sabnauticamod:subnautica",
   "generator": {
-    "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
+    "type": "sabnauticamod:crater",
     "biome_source": {
       "type": "minecraft:fixed",
       "biome": "sabnauticamod:safe_shallows"

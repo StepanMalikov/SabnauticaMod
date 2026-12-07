@@ -2,13 +2,17 @@
 
 ## Current state
 
-The codebase currently contains only the NeoForge entry point and build metadata. The modules below describe intended boundaries; they are not claims that the corresponding gameplay systems already exist.
+The codebase has a NeoForge entry point, a registered custom chunk generator, and datapack resources for the 4546B dimension and its initial biome. Most gameplay modules remain planned, not implemented.
 
 ## Runtime boundaries
 
 ### Common / server-safe code
 
 Common code may be loaded by both logical sides. It owns registries, shared data types, serialization, gameplay rules and server-authoritative state.
+
+Current implementation:
+- `worldgen.CraterTerrain`: deterministic X/Z terrain profile.
+- `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height and base-column implementation.
 
 Planned packages:
 
@@ -30,7 +34,7 @@ Planned package: `client`.
 
 ## Authority and synchronization
 
-- The logical server is authoritative for oxygen, damage, resource extraction, creature AI, vehicle state, habitat placement and persistent progression.
+- The logical server is authoritative for terrain generation, oxygen, damage, resource extraction, creature AI, vehicle state, habitat placement and persistent progression.
 - Clients send intent, not trusted results. The server validates range, permissions, inventory, cooldowns and world state.
 - Synchronize only the state needed for rendering and interaction.
 - Keep packet payloads bounded and versioned.
@@ -43,6 +47,7 @@ Planned package: `client`.
 - Keep expensive terrain sampling out of per-tick entity logic.
 - Important landmarks need stable placement rules and chunk-safe structure placement.
 - Preserve dimension and generator settings in world data to protect save compatibility.
+- The current crater profile is coordinate-deterministic and does not yet include caves or region-specific biome distribution.
 
 ## Data and persistence
 

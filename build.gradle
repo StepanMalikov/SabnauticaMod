@@ -99,6 +99,18 @@ def generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
+tasks.register('verifyCraterProfile', JavaExec) {
+    group = 'verification'
+    description = 'Checks the deterministic 4546B crater height profile.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.sabnauticamod.worldgen.CraterTerrainSmokeTest'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyCraterProfile')
+}
+
 publishing {
     publications {
         register('mavenJava', MavenPublication) {

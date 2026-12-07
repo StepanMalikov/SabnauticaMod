@@ -1,0 +1,181 @@
+package dev.sabnauticamod.worldgen;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.Util;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.NoiseColumn;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkPos;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.server.level.WorldGenRegion;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Server-safe chunk generator that builds the initial 4546B crater floor,
+ * raised rim and abyss using a deterministic X/Z height profile.
+ */
+public final class CraterChunkGenerator extends ChunkGenerator {
+    public static final MapCodec<CraterChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            instance.group(
+                    BiomeSource.CODEC.fieldOf("biome_source")
+                            .forGetter(generator -> generator.biomeSource)
+            ).apply(instance, CraterChunkGenerator::new)
+    );
+
+    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
+    private static final BlockState WATER = Blocks.WATER.defaultBlockState();
+    private static final BlockState BEDROCK = Blocks.BEDROCK.defaultBlockState();
+    private static final BlockState STONE = Blocks.STONE.defaultBlockState();
+    private static final BlockState SANDSTONE = Blocks.SANDSTONE.defaultBlockState();
+    private static final BlockState SAND = Blocks.SAND.defaultBlockState();
+
+    public CraterChunkGenerator(BiomeSource biomeSource) {
+        super(biomeSource);
+    }
+
+    @Override
+    protected MapCodec<? extends ChunkGenerator> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public CompletableFuture<ChunkAccess> fillFromNoise(
+            net.minecraft.world.level.levelgen.blending.Blender blender,
+            RandomState randomState,
+            StructureManager structureManager,
+            ChunkAccess chunk
+    ) {
+        return CompletableFuture.supplyAsync(() -> generateChunk(chunk), Util.backgroundExecutor());
+    }
+
+    private ChunkAccess generateChunk(ChunkAccess chunk) {
+        ChunkPos chunkPos = chunk.getPos();
+        int minX = chunkPos.getMinBlockX();
+        int minZ = chunkPos.getMinBlockZ();
+        int minY = getMinY();
+        int maxY = minY + getGenDepth();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+
+        for (int localX = 0; localX < 16; localX++) {
+            int worldX = minX + localX;
+            for (int localZ = 0; localZ < 16; localZ++) {
+                int worldZ = minZ + localZ;
+                int floorY = CraterTerrain.floorHeight(worldX, worldZ);
+
+                for (int y = minY; y < maxY; y++) {
+                    BlockState state = blockAt(y, floorY);
+                    if (!state.isAir()) {
+                        chunk.setBlockState(cursor.set(worldX, y, worldZ), state, false);
+                    }
+                }
+            }
+        }
+
+        return chunk;
+    }
+
+    private static BlockState blockAt(int y, int floorY) {
+        if (y == CraterTerrain.MIN_Y) {
+            return BEDROCK;
+        }
+        if (y < floorY - 3) {
+            return STONE;
+        }
+        if (y < floorY) {
+            return floorY <= CraterTerrain.SEA_LEVEL ? SANDSTONE : STONE;
+        }
+        if (y == floorY) {
+            return SAND;
+        }
+        if (floorY < CraterTerrain.SEA_LEVEL && y <= CraterTerrain.SEA_LEVEL) {
+            return WATER;
+        }
+        return AIR;
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor height, RandomState random) {
+        int minY = height.getMinBuildHeight();
+        int maxY = height.getMaxBuildHeight();
+        int floorY = CraterTerrain.floorHeight(x, z);
+        BlockState[] states = new BlockState[maxY - minY];
+
+        for (int y = minY; y < maxY; y++) {
+            states[y - minY] = blockAt(y, floorY);
+        }
+
+        return new NoiseColumn(minY, states);
+    }
+
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor height, RandomState random) {
+        NoiseColumn column = getBaseColumn(x, z, height, random);
+        for (int y = height.getMaxBuildHeight() - 1; y >= height.getMinBuildHeight(); y--) {
+            if (type.isOpaque().test(column.getBlock(y))) {
+                return y + 1;
+            }
+        }
+        return height.getMinBuildHeight();
+    }
+
+    @Override
+    public void buildSurface(
+            WorldGenRegion level,
+            StructureManager structureManager,
+            RandomState random,
+            ChunkAccess chunk
+    ) {
+        // The generator places its own sand/stone surface during fillFromNoise.
+    }
+
+    @Override
+    public void applyCarvers(
+            WorldGenRegion level,
+            long seed,
+            RandomState random,
+            BiomeManager biomeManager,
+            StructureManager structureManager,
+            ChunkAccess chunk,
+            GenerationStep.Carving step
+    ) {
+        // Custom caves are a separate roadmap item; do not carve vanilla overworld caves here.
+    }
+
+    @Override
+    public void spawnOriginalMobs(WorldGenRegion level) {
+        // Subnautica fauna will be registered and spawned by the creature system.
+    }
+
+    @Override
+    public int getGenDepth() {
+        return CraterTerrain.MAX_Y - CraterTerrain.MIN_Y;
+    }
+
+    @Override
+    public int getMinY() {
+        return CraterTerrain.MIN_Y;
+    }
+
+    @Override
+    public int getSeaLevel() {
+        return CraterTerrain.SEA_LEVEL;
+    }
+
+    @Override
+    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
+        info.add("Subnautica 4546B crater generator");
+        info.add("Seabed Y: " + CraterTerrain.floorHeight(pos.getX(), pos.getZ()));
+    }
+}

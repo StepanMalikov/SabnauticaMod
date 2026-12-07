@@ -10,25 +10,29 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Add the `sabnauticamod:4546b` dimension resource.
 - [x] Add the Subnautica dimension type and Safe Shallows biome resource.
 - [x] Add JSON validation for the dimension/biome resource links.
+- [x] Register a custom server-safe chunk generator.
+- [x] Implement and smoke-test the first deterministic crater height profile.
 - [ ] Verify dimension registry loading in a NeoForge 1.21.1 client.
 - [ ] Verify dedicated-server startup and dimension loading.
 - [ ] Define world/save migration policy.
-- [ ] Implement crater-specific terrain and a stable world coordinate model.
+- [ ] Replace the approximate crater profile with a reference-coordinate map.
 
 ## 2. Crater world generation
 
-- [ ] Establish reference coordinate system and scale.
-- [ ] Implement crater floor, rim and island shelf height profile.
-- [ ] Implement deterministic undersea terrain sampling.
-- [ ] Generate underwater caves and vertical shafts.
-- [ ] Implement islands, shelves, trenches and cave connections.
+- [x] Implement a first-pass central basin, raised rim and outer abyss.
+- [x] Fill low terrain with water to a fixed sea level.
+- [ ] Establish verified reference coordinate system and scale.
+- [ ] Implement more detailed shelves, ridges and trenches from reference geography.
+- [ ] Implement underwater caves and vertical shafts.
+- [ ] Implement biome-dependent seabed materials and decoration.
 - [ ] Place major landmarks and wreck sites through deterministic world features.
 - [ ] Add chunk-boundary and seed-repeatability tests.
 - [ ] Profile chunk generation and server performance.
 
 ## 3. Biomes and environment
 
-- [ ] Safe Shallows gameplay biome and decoration pass.
+- [x] Add the initial Safe Shallows biome resource.
+- [ ] Implement biome-region distribution across the map.
 - [ ] Kelp Forest.
 - [ ] Grassy Plateaus.
 - [ ] Mushroom Forest and Sparse Reef.
