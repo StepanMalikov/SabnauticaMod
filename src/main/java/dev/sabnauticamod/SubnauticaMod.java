@@ -138,10 +138,27 @@ public final class SubnauticaMod {
             assertBiome(subnautica, lostRiver, "lost_river");
             assertBiome(subnautica, lavaZone, "lava_zone");
 
+            int lifepodBase = CraterTerrain.floorHeight(0, 0) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(0, lifepodBase + 7, 0),
+                    Blocks.LANTERN, "Lifepod 5 beacon");
+            int wreckBase = CraterTerrain.floorHeight(366, -203) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(366, wreckBase, -203),
+                    Blocks.IRON_BLOCK, "Safe Shallows wreck hull");
+            int archBase = CraterTerrain.floorHeight(340, 903) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(340, archBase + 12, 903),
+                    Blocks.SEA_LANTERN, "Mountain Island alien arch");
+            int qepBase = CraterTerrain.floorHeight(375, 1106) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(375, qepBase + 17, 1106),
+                    Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform tower");
+            int auroraBase = CraterTerrain.SEA_LEVEL - 9;
+            assertGeneratedBlock(subnautica, new BlockPos(1_038, auroraBase, -163),
+                    Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
+
             verifyScanLedger();
 
             result = "PASS: dimension and crater column loaded; all 12 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
+                    + "Lifepod 5, wreck, alien arch, QEP tower and Aurora hull block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
@@ -185,6 +202,19 @@ public final class SubnauticaMod {
                 .getKey(level.getBiome(pos).value());
         if (!expected.equals(actual)) {
             throw new IllegalStateException("Expected biome " + expected + " at " + pos + ", found " + actual);
+        }
+    }
+
+    private static void assertGeneratedBlock(
+            ServerLevel level,
+            BlockPos pos,
+            net.minecraft.world.level.block.Block expected,
+            String featureName
+    ) {
+        level.getChunkAt(pos);
+        if (!level.getBlockState(pos).is(expected)) {
+            throw new IllegalStateException(featureName + " should generate " + expected
+                    + " at " + pos + ", found " + level.getBlockState(pos));
         }
     }
 
