@@ -36,6 +36,10 @@ ADDITIONAL_BIOME_IDS = (
     "sea_treaders_path",
     "crag_field",
     "deep_grand_reef",
+    "northern_blood_kelp",
+    "blood_kelp_trench",
+    "deep_sparse_reef",
+    "crash_zone_mesas",
 )
 FLORA_IDS = (
     "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush", "bloodvine",
@@ -109,7 +113,7 @@ def main() -> None:
 
     additional = biome_source.get("additional_biomes")
     if not isinstance(additional, list) or len(additional) != len(ADDITIONAL_BIOME_IDS):
-        fail("Biome source additional_biomes must contain exactly six biome IDs")
+        fail("Biome source additional_biomes must contain exactly ten biome IDs")
 
     for index, biome_id in enumerate(BIOME_IDS + ADDITIONAL_BIOME_IDS):
         expected_biome = f"{NAMESPACE}:{biome_id}"
