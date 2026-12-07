@@ -163,6 +163,9 @@ public final class SubnauticaMod {
             int mushroomBase = CraterTerrain.floorHeight(-870, 580) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(-870, mushroomBase + 39, 580),
                     Blocks.BROWN_MUSHROOM_BLOCK, "Northwestern Giant Tree Mushroom cap");
+            int seaCrownBase = CraterTerrain.floorHeight(433, -623) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(433, seaCrownBase, -623),
+                    ModBlocks.SEA_CROWN.get(), "Primary Containment Facility Sea Crown patch");
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
             assertGeneratedBlock(subnautica, new BlockPos(1_038, auroraBase, -163),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
