@@ -168,12 +168,14 @@ def faunaTextureIds = [
     'spinefish','stalker','warper'
 ]
 
+def faunaTextureOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/entity')
+
 tasks.register('generateFaunaTextures') {
     group = 'subnautica'
     description = 'Generates distinct 128x128 pixel-art atlases for all registered fauna.'
     outputs.upToDateWhen { false }
     doLast {
-        def outDir = file('src/main/resources/assets/sabnauticamod/textures/entity')
+        def outDir = faunaTextureOutputDir.asFile
         outDir.mkdirs()
         def palettes = [
             peeper:[0xE99A35,0xF5D17A,0x3B7892], bladderfish:[0x6CB7D2,0xD6F1F4,0x376B91],
