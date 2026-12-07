@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/large_fern_top"
+    "cross": "sabnauticamod:block/fern_palm"
   }
 }
