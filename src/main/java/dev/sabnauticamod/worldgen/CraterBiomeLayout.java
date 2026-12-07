@@ -38,7 +38,7 @@ public final class CraterBiomeLayout {
         // close to the broad Blood Kelp cave pocket, so pin this mapped landmark
         // before any neighbouring sub-biome is considered. Minecraft samples
         // biomes on a 4-block quart grid, which can move the queried point a few blocks.
-        if (y <= -135 && near(x, z, -1_137, -446, 150, 140)) {
+        if (y <= -135 && near(x, z, -1_137, -446, 70, 70)) {
             return Region.LOST_RIVER;
         }
 
