@@ -162,7 +162,7 @@ public final class SubnauticaMod {
 
             verifyScanLedger();
 
-            result = "PASS: dimension and crater column loaded; all 12 biome selections; "
+            result = "PASS: dimension and crater column loaded; all 18 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
                     + "Lifepod 5, wreck, alien arch, QEP tower and Aurora hull block checks; "
                     + "persistent scanner-ledger checks passed.";
