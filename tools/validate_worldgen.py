@@ -438,15 +438,15 @@ def main() -> None:
 
     fauna_model_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "client" / "AquaticFaunaModel.java"
     model_text = fauna_model_path.read_text(encoding="utf-8").replace(" ", "")
-    if "textures/entity/" not in source_text or "LayerDefinition.create(mesh,64,64)" not in model_text:
-        fail("Fauna texture path or 64x64 model layer is not configured")
+    if "textures/entity/" not in source_text or "LayerDefinition.create(mesh,128,128)" not in model_text:
+        fail("Fauna texture path or 128x128 model layer is not configured")
 
     entity_texture_root = asset_root / "textures" / "entity"
     for species_id in FAUNA_IDS:
         texture_path = entity_texture_root / f"{species_id}.png"
         if not texture_path.is_file():
             fail(f"Missing fauna skin: {texture_path.relative_to(ROOT)}")
-        validate_texture(texture_path, 64)
+        validate_texture(texture_path, 128, require_opaque=True)
 
     for plant_id in FLORA_IDS:
         blockstate_path = asset_root / "blockstates" / f"{plant_id}.json"
@@ -520,6 +520,9 @@ def main() -> None:
     )
     expected_translation_keys.update(
         f"block.{NAMESPACE}.{substrate_id}" for substrate_id in BIOME_SUBSTRATE_IDS
+    )
+    expected_translation_keys.update(
+        f"entity.{NAMESPACE}.{species_id}" for species_id in FAUNA_IDS
     )
     for locale in ("en_us", "ru_ru"):
         language_path = language_root / f"{locale}.json"
@@ -744,7 +747,7 @@ def main() -> None:
     print("Validated 5 global block/item flora tag groups.")
     print("Validated per-biome block/item flora tags against the active palettes for all 37 biomes.")
     print("Validated all 37 dedicated substrate blocks, models, textures, loot tables and per-biome tags.")
-    print("Validated English and Russian names for all 50 flora blocks, 37 biome substrate blocks and 37 biomes.")
+    print("Validated English and Russian names for all 53 fauna, 50 flora blocks, 37 biome substrate blocks and 37 biomes.")
     print("Validated that generic vanilla seagrass/kelp generation is disabled in all 37 biomes.")
     print("Validated that every registered flora block is assigned to at least one biome palette.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
