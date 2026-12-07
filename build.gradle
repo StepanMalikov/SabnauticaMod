@@ -389,6 +389,7 @@ def floraTextureIds = [
 ]
 def floraTextureOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/block')
 def floraModelOutputDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/models/block')
+def floraBiomeResourceDir = layout.projectDirectory.dir('src/main/resources/data/sabnauticamod/worldgen/biome')
 
 tasks.register('generateFloraTextures') {
     group = 'subnautica'
@@ -450,7 +451,7 @@ tasks.register('generateFloraTextures') {
             dunes_caves:[0x438D9A,0x255B68], blood_kelp_caves:[0x347F88,0x1D4D5A],
             lava_lakes:[0x8A6256,0x563A42]
         ]
-        def biomeResourceDir = new File(projectDir, 'src/main/resources/data/sabnauticamod/worldgen/biome')
+        def biomeResourceDir = floraBiomeResourceDir.asFile
         biomeResourceDir.listFiles({ dir, name -> name.endsWith('.json') } as java.io.FilenameFilter).each { biomeFile ->
             def biomeId = biomeFile.name.substring(0, biomeFile.name.length() - 5)
             def biomeData = new groovy.json.JsonSlurper().parse(biomeFile)
