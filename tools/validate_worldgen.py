@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import struct
+import zlib
 import re
 import sys
 from pathlib import Path
@@ -244,6 +245,53 @@ def load_json(path: Path):
         fail(f"{path.relative_to(ROOT)}: {exc}")
 
 
+
+def validate_texture(path: Path, expected_size: int, require_transparency: bool) -> None:
+    data = path.read_bytes()
+    if len(data) < 33 or data[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+        fail(f"{path.name}: texture is not a valid PNG file")
+
+    width, height, bit_depth, color_type = struct.unpack(">IIBB", data[16:26])
+    if (width, height) != (expected_size, expected_size):
+        fail(f"{path.name}: texture must be {expected_size}x{expected_size} pixels")
+    if bit_depth != 8 or color_type != 6:
+        fail(f"{path.name}: texture must use 8-bit RGBA colour")
+
+    image_data = []
+    offset = 8
+    while offset + 12 <= len(data):
+        length = struct.unpack(">I", data[offset:offset + 4])[0]
+        kind = data[offset + 4:offset + 8]
+        start = offset + 8
+        end = start + length
+        if end + 4 > len(data):
+            fail(f"{path.name}: PNG chunk extends beyond the file")
+        if kind == b"IDAT":
+            image_data.append(data[start:end])
+        offset = end + 4
+        if kind == b"IEND":
+            break
+
+    try:
+        decoded = zlib.decompress(b"".join(image_data))
+    except zlib.error as exc:
+        fail(f"{path.name}: PNG image data cannot be decompressed: {exc}")
+
+    stride = 1 + width * 4
+    if len(decoded) != height * stride:
+        fail(f"{path.name}: decoded pixel data has an unexpected length")
+    alpha_values = set()
+    for y in range(height):
+        row = decoded[y * stride:(y + 1) * stride]
+        if row[0] != 0:
+            fail(f"{path.name}: unsupported PNG row filter {row[0]}")
+        alpha_values.update(row[4::4])
+
+    if require_transparency and not ({0, 255} <= alpha_values):
+        fail(f"{path.name}: flora sprite must have transparent background and opaque pixels")
+    if not require_transparency and alpha_values != {255}:
+        fail(f"{path.name}: biome floor texture must be fully opaque")
+
 def validate_feature_steps(path: Path, biome: dict) -> None:
     features = biome.get("features")
     if not isinstance(features, list) or len(features) != 11:
@@ -346,12 +394,7 @@ def main() -> None:
         if model.get("parent") != "minecraft:block/cross":
             fail(f"{block_model_path.name}: flora model must use the crossed plant parent")
 
-        texture_bytes = texture_path.read_bytes()
-        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
-            fail(f"{texture_path.name}: texture is not a valid PNG file")
-        texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
-        if (texture_width, texture_height) != (32, 32):
-            fail(f"{texture_path.name}: flora textures must be 32x32 pixels")
+        validate_texture(texture_path, 32, require_transparency=True)
         cross_texture = model.get("textures", {}).get("cross")
         if cross_texture != f"{NAMESPACE}:block/{plant_id}":
             fail(f"{block_model_path.name}: unique flora texture reference is invalid")
@@ -390,12 +433,7 @@ def main() -> None:
         if loot.get("type") != "minecraft:block" or not loot.get("pools"):
             fail(f"{loot_path.name}: biome substrate block loot table is missing its pool")
 
-        texture_bytes = texture_path.read_bytes()
-        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
-            fail(f"{texture_path.name}: substrate texture is not a valid PNG file")
-        texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
-        if (texture_width, texture_height) != (32, 32):
-            fail(f"{texture_path.name}: biome substrate textures must be 32x32 pixels")
+        validate_texture(texture_path, 32, require_transparency=False)
 
     language_root = asset_root / "lang"
     expected_translation_keys = {f"block.{NAMESPACE}.{plant_id}" for plant_id in FLORA_IDS}
