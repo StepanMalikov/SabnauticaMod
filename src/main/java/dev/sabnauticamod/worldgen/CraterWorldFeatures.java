@@ -81,7 +81,7 @@ public final class CraterWorldFeatures {
             Blocks.MOSS_BLOCK, Blocks.GLOWSTONE, Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
 
-    private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT }
+    private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE }
     private record Site(String id, int x, int z, SiteKind kind) {}
 
     /*
@@ -156,7 +156,7 @@ public final class CraterWorldFeatures {
             site("degasi_deep_grand_reef", -680, -941, SiteKind.DEGASI),
 
             // Alien facilities, arches, caches and thermal vents.
-            site("quarantine_enforcement_platform", 375, 1106, SiteKind.FACILITY),
+            site("quarantine_enforcement_platform", 430, 1190, SiteKind.FACILITY),
             site("mountain_island_principal_arch", 340, 903, SiteKind.ARCH),
             site("floating_island_arch_cache", -662, -1050, SiteKind.ARCH),
             site("underwater_islands_vent", -465, 870, SiteKind.VENT),
@@ -164,8 +164,8 @@ public final class CraterWorldFeatures {
             site("qep_auxiliary_arch", 384, 1137, SiteKind.ARCH),
             site("mountains_arch_platform", 463, 1353, SiteKind.ARCH),
             site("northeastern_mushroom_vent", 650, 480, SiteKind.VENT),
-            site("northwestern_mushroom_arch", -803, 409, SiteKind.ARCH),
-            site("northwestern_mushroom_arch_cache", -750, 435, SiteKind.ARCH),
+            site("northwestern_mushroom_arch", -750, 435, SiteKind.ARCH),
+            site("northwestern_mushroom_arch_cache", -738, 456, SiteKind.ARCH),
             site("dunes_vent", -1160, -140, SiteKind.VENT),
             site("mountains_vent", 750, 1020, SiteKind.VENT),
             site("deep_sparse_sanctuary", -929, -760, SiteKind.ARCH),
@@ -180,7 +180,7 @@ public final class CraterWorldFeatures {
             site("ghost_forest_arch_cache", -931, 991, SiteKind.ARCH),
             site("ghost_forest_auxiliary_arch", -886, 1040, SiteKind.ARCH),
             site("lost_river_laboratory_cache", -1111, -655, SiteKind.FACILITY),
-            site("disease_research_facility", -252, 316, SiteKind.FACILITY),
+            site("disease_research_facility", -380, 410, SiteKind.FACILITY),
             site("alien_thermal_plant", -75, 5, SiteKind.FACILITY),
             site("thermal_plant_principal_arch", -35, 112, SiteKind.ARCH),
             site("pcf_ghost_forest_arch", 189, -405, SiteKind.ARCH),
@@ -190,7 +190,7 @@ public final class CraterWorldFeatures {
             site("pcf_moonpool_arch", 336, -478, SiteKind.ARCH),
             site("primary_containment_facility", 200, -222, SiteKind.FACILITY),
             site("pcf_aquarium_arch", 421, -628, SiteKind.ARCH),
-            site("pcf_mountains_arch", 273, -360, SiteKind.ARCH)
+            site("pcf_mountains_arch", 273, -360, SiteKind.ARCH),\n            // The dominant giant mushroom in the north-western Mushroom Forest.\n            site("northwestern_giant_mushroom", -870, 580, SiteKind.MUSHROOM_TREE)
     );
 
     private CraterWorldFeatures() {}
@@ -223,7 +223,7 @@ public final class CraterWorldFeatures {
                 case DEGASI -> buildDegasiBase(chunk, site, baseY);
                 case ARCH -> buildAlienArch(chunk, site, baseY);
                 case FACILITY -> buildAlienFacility(chunk, site, baseY);
-                case VENT -> buildThermalVent(chunk, site, baseY);
+                case VENT -> buildThermalVent(chunk, site, baseY);\n                case MUSHROOM_TREE -> buildMushroomTree(chunk, site.x(), baseY, site.z(), 38);
             }
         }
 
@@ -648,7 +648,7 @@ public final class CraterWorldFeatures {
             case DEGASI -> 8;
             case ARCH -> 10;
             case FACILITY -> 15;
-            case VENT -> 6;
+            case VENT -> 6;\n            case MUSHROOM_TREE -> 12;
         };
     }
 
