@@ -36,7 +36,8 @@ public final class CraterBiomeLayout {
         }
         // Blood Kelp Trench's deep side-cave pocket sits beside the
         // Ancient Skeleton branch and must remain a separate sub-biome.
-        if (y < -80 && (near(x, z, -1_050, -470, 115, 115)
+        if (y >= -145 && y < -80 && (
+                near(x, z, -1_050, -470, 115, 115)
                 || near(x, z, -1_150, -520, 100, 95)
                 || near(x, z, -1_320, -260, 100, 110))) {
             return Region.BLOOD_KELP_CAVES;
