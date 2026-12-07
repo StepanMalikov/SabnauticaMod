@@ -84,7 +84,7 @@ The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The cust
 
 ## Biome resources
 
-The datapack defines 18 biomes:
+The datapack defines 37 distinct biomes:
 - Safe Shallows
 - Kelp Forest
 - Grassy Plateaus
@@ -104,7 +104,7 @@ The datapack defines 18 biomes:
 - Crag Field
 - Deep Grand Reef
 
-The current definitions reuse vanilla underwater feature references and ambient cave sound. They do not yet include custom flora, fauna, cave geometry decoration, lava materials, structures or landmark placement.
+Each of the 37 Subnautica map entries has its own registered biome resource and source selection: surface/land/edge regions, named cave systems and deep biomes. Distinct resource IDs use separate water/fog palettes. Cave selectors are tied to localized first-pass cave volumes where geometry exists; boundaries and depths remain approximate.
 
 ## Generated materials
 
@@ -127,9 +127,9 @@ The Gradle `check` task runs smoke tests for:
 - Cave connector and access-shaft membership.
 - Cave-cell enumeration in two adjacent chunks at X=1007 and X=1008.
 
-The Python validator checks JSON syntax, dimension references, biome-source registry references, the six-entry supplemental biome list and the presence/shape of all 18 biome resources.
+The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list and the presence/shape of all 37 biome resources.
 
-GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server before the latest landmark and custom-flora commits; those newer commits are being checked separately. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 18 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
+GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server before the latest landmark and custom-flora commits; those newer commits are being checked separately. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 37 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
 
 This verifies the server-side dimension registry, sampled biome selection and representative chamber/passage/shaft carving. It does **not** verify every tunnel voxel, actual block continuity at all chunk borders, client rendering, biome visuals, or exact Subnautica map fidelity.
 
