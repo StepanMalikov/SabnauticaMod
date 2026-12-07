@@ -84,7 +84,7 @@ public final class CraterTerrain {
         double height = base + detail + relief + rim - outerDrop;
 
         // Island plateaus and submerged rock towers are fixed map landmarks.
-        height = Math.max(height, islandSurface(x, z, -732, -1_096, 185, 31));
+        height = Math.max(height, islandSurface(x, z, -710, -1_080, 165, 31));
         height = Math.max(height, islandSurface(x, z, 359, 1_037, 245, 58));
         height = Math.max(height, islandSurface(x, z, -102, 860, 115, -36));
         height = Math.max(height, islandSurface(x, z, 65, 1_055, 88, -48));
@@ -105,7 +105,7 @@ public final class CraterTerrain {
     }
 
     public static boolean isSurfaceIsland(int x, int z) {
-        return Math.hypot((double) x + 732.0, (double) z + 1_096.0) < 185.0
+        return Math.hypot((double) x + 710.0, (double) z + 1_080.0) < 165.0
                 || Math.hypot((double) x - 359.0, (double) z - 1_037.0) < 245.0;
     }
 

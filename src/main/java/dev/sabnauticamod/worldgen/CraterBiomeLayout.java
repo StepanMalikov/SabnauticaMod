@@ -96,7 +96,7 @@ public final class CraterBiomeLayout {
         if (radius > 2_220.0) return Region.CRATER_EDGE;
 
         // The two exposed islands are fixed landmarks in the crater.
-        if (near(x, z, -732, -1_096, 185, 190)) return Region.FLOATING_ISLAND;
+        if (near(x, z, -710, -1_080, 165, 170)) return Region.FLOATING_ISLAND;
         if (near(x, z, 359, 1_037, 245, 245)) return Region.MOUNTAIN_ISLAND;
 
         // Named outer and transition biomes.
@@ -107,7 +107,7 @@ public final class CraterBiomeLayout {
         if (near(x, z, 1_050, 1_330, 520, 460)) return Region.MOUNTAINS;
         if (near(x, z, -100, 850, 330, 390)) return Region.UNDERWATER_ISLANDS;
         if (near(x, z, -570, 1_390, 540, 390)) return Region.NORTHERN_BLOOD_KELP;
-        if (near(x, z, -1_100, -470, 280, 390)) return Region.BLOOD_KELP_TRENCH;
+        if (near(x, z, -1_100, -470, 240, 300)) return Region.BLOOD_KELP_TRENCH;
         if (near(x, z, -1_400, -780, 300, 250)) return Region.SEA_TREADERS_PATH;
         if (near(x, z, -50, -1_300, 460, 310)) return Region.CRAG_FIELD;
         if (near(x, z, -270, -780, 310, 350)
