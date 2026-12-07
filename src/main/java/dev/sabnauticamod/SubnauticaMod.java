@@ -244,14 +244,14 @@ public final class SubnauticaMod {
             assertGeneratedBlock(subnautica, new BlockPos(-870, mushroomBase + 39, 580),
                     Blocks.BROWN_MUSHROOM_BLOCK, "Northwestern Giant Tree Mushroom cap");
             int seaCrownBase = -183;
-            BlockPos seaCrownPos = new BlockPos(433, seaCrownBase, -623);
+            BlockPos seaCrownPos = new BlockPos(250, seaCrownBase, -222);
             assertGeneratedBlock(subnautica, seaCrownPos,
                     ModBlocks.SEA_CROWN.get(), "Primary Containment Facility Sea Crown patch");
             if (!subnautica.getBlockState(seaCrownPos).getFluidState().is(Fluids.WATER)) {
                 throw new IllegalStateException("Sea Crown patch must remain waterlogged at " + seaCrownPos);
             }
-            int dockleafX = 429;
-            int dockleafZ = -621;
+            int dockleafX = 246;
+            int dockleafZ = -220;
             int dockleafY = seaCrownBase;
             BlockPos dockleafPos = new BlockPos(dockleafX, dockleafY, dockleafZ);
             assertGeneratedBlock(subnautica, dockleafPos,
