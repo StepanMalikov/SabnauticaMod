@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/creepvine"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/creepvine"
     }
   }
