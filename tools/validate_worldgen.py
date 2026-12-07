@@ -264,16 +264,57 @@ def main() -> None:
         constant.lower()
         for constant in re.findall(r"DeferredBlock<Block>\s+([A-Z_]+)\s*=", blocks_source)
     }
-    palette_source = features_source.split("private enum SiteKind", 1)[0]
-    placed_block_ids = {
-        constant.lower()
-        for constant in re.findall(r"ModBlocks\.([A-Z_]+)\.get\(\)", palette_source)
-    }
     if set(FLORA_IDS) != registered_block_ids:
         fail("Flora catalogue IDs do not exactly match the registered flora blocks")
+
+    palette_arrays = {}
+    for match in re.finditer(
+        r"private static final BlockState\[\]\s+([A-Z_]+)\s*=\s*states\((.*?)\);",
+        features_source,
+        re.DOTALL,
+    ):
+        palette_arrays[match.group(1)] = {
+            constant.lower()
+            for constant in re.findall(r"ModBlocks\.([A-Z_]+)\.get\(\)", match.group(2))
+        }
+
+    flora_switch_match = re.search(
+        r"private static BlockState\[\]\s+floraFor\([\s\S]*?return switch\s*\(region\)\s*\{([\s\S]*?)\n\s*\};",
+        features_source,
+    )
+    if flora_switch_match is None:
+        fail("CraterWorldFeatures.floraFor switch is missing")
+
+    selected_palette_names = set(re.findall(r"->\s*([A-Z_]+)\s*;", flora_switch_match.group(1)))
+    selected_palettes = selected_palette_names & set(palette_arrays)
+    placed_block_ids = set().union(*(palette_arrays[name] for name in selected_palettes))
     if set(FLORA_IDS) != placed_block_ids:
         missing_placements = set(FLORA_IDS) - placed_block_ids
-        fail(f"Flora blocks are missing from biome palettes: {', '.join(sorted(missing_placements))}")
+        fail(f"Flora blocks are missing from active biome palettes: {', '.join(sorted(missing_placements))}")
+
+    layout_source = (
+        ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "worldgen" / "CraterBiomeLayout.java"
+    ).read_text(encoding="utf-8")
+    region_match = re.search(r"public enum Region\s*\{([^}]*)\}", layout_source, re.DOTALL)
+    if region_match is None:
+        fail("CraterBiomeLayout.Region enum is missing")
+    region_names = set(re.findall(r"\b[A-Z][A-Z_]+\b", region_match.group(1)))
+
+    def switch_cases(source: str) -> set[str]:
+        return {
+            name.strip()
+            for group in re.findall(r"case ([A-Z_,\s]+) ->", source)
+            for name in group.split(",")
+        }
+
+    biome_source_path = (
+        ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "worldgen" / "CraterBiomeSource.java"
+    )
+    biome_source_text = biome_source_path.read_text(encoding="utf-8")
+    if switch_cases(biome_source_text) != region_names:
+        fail("CraterBiomeSource does not map every declared biome region exactly once")
+    if switch_cases(flora_switch_match.group(1)) != region_names:
+        fail("CraterWorldFeatures.floraFor does not map every declared biome region exactly once")
 
     categorized_flora = (
         set(HARVESTABLE_FLORA_IDS)
