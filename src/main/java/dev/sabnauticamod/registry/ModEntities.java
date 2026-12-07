@@ -10,6 +10,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -89,8 +90,11 @@ public final class ModEntities {
             event.register(
                     entityType(species),
                     SpawnPlacementTypes.IN_WATER,
-                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
+                    Heightmap.Types.OCEAN_FLOOR,
+                    (type, level, reason, pos, random) -> pos.getY() > -188
+                            && pos.getY() < 62
+                            && level.getFluidState(pos).is(Fluids.WATER)
+                            && level.getFluidState(pos.above()).is(Fluids.WATER),
                     RegisterSpawnPlacementsEvent.Operation.REPLACE
             );
         }

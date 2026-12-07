@@ -477,8 +477,15 @@ public final class CraterWorldFeatures {
                 }
 
                 CraterBiomeLayout.Region region = CraterBiomeLayout.at(x, floorY, z);
-                BlockState substrate = substrateFor(region);
+                BlockState substrate = CraterTerrain.isBiomeTransitionBand(x, z)
+                        ? (floorY < -70 ? GRAVEL : SAND)
+                        : substrateFor(region);
                 putHard(chunk, x, floorY, z, substrate);
+
+                if (isCoralPipeBiome(region) && floorY < CraterTerrain.SEA_LEVEL - 8
+                        && Math.floorMod(hash(x, z, 0xC04A1L), 720) == 0) {
+                    buildCoralPipeCluster(chunk, x, floorY + 1, z, hash(x, z, 0x71B3L));
+                }
 
                 int density = floraDensity(region);
                 long roll = Math.floorMod(hash(x, z, 0x51A7L), 100);
@@ -539,6 +546,44 @@ public final class CraterWorldFeatures {
         int choice = (int) Math.floorMod(hash(x, z, y * 31L + 0xC4AEL), palette.length);
         BlockState caveFlora = palette[choice];
         putReplaceable(chunk, x, y, z, caveFlora);
+    }
+
+    private static boolean isCoralPipeBiome(CraterBiomeLayout.Region region) {
+        return region == CraterBiomeLayout.Region.SAFE_SHALLOWS
+                || region == CraterBiomeLayout.Region.KELP_FOREST
+                || region == CraterBiomeLayout.Region.GRASSY_PLATEAUS
+                || region == CraterBiomeLayout.Region.SPARSE_REEF
+                || region == CraterBiomeLayout.Region.GRAND_REEF;
+    }
+
+    /** Deterministic hollow tube-coral colonies with calcite walls and turquoise rims. */
+    private static void buildCoralPipeCluster(ChunkAccess chunk, int cx, int baseY, int cz, long seed) {
+        int[][] offsets = {{0, 0}, {4, 1}, {-3, 2}, {1, -4}, {-4, -2}};
+        int count = 2 + (int) Math.floorMod(seed, 3);
+        BlockState wall = Blocks.CALCITE.defaultBlockState();
+        BlockState rim = Blocks.TUBE_CORAL_BLOCK.defaultBlockState();
+        for (int i = 0; i < count; i++) {
+            int ox = offsets[i][0];
+            int oz = offsets[i][1];
+            int height = 3 + (int) Math.floorMod(hash(cx + ox, cz + oz, seed + i * 31L), 5);
+            int radius = 1 + (int) Math.floorMod(hash(cx + ox, cz + oz, seed + 73L), 2);
+            for (int dy = 0; dy < height; dy++) {
+                for (int dx = -radius; dx <= radius; dx++) {
+                    for (int dz = -radius; dz <= radius; dz++) {
+                        if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
+                        BlockState part = (dy == height - 1 || Math.floorMod(dx + dz + dy, 4) == 0)
+                                ? rim : wall;
+                        putHard(chunk, cx + ox + dx, baseY + dy, cz + oz + dz, part);
+                    }
+                }
+            }
+
+            int side = Math.floorMod((int) hash(cx + ox, cz + oz, seed + 101L), 4);
+            int bx = ox + (side == 0 ? radius + 1 : side == 1 ? -radius - 1 : 0);
+            int bz = oz + (side == 2 ? radius + 1 : side == 3 ? -radius - 1 : 0);
+            putHard(chunk, cx + bx, baseY + 1, cz + bz, wall);
+            putHard(chunk, cx + bx * 2, baseY + 2, cz + bz * 2, rim);
+        }
     }
 
     private static BlockState substrateFor(CraterBiomeLayout.Region region) {

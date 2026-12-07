@@ -24,10 +24,10 @@ public final class CraterTerrain {
         BoundaryBlend boundaryBlend = nearestBoundaryBlend(x, z, region);
         double base = boundaryBlend.apply(baseHeight(region));
 
-        double detail = valueNoise(x, z, 420) * 7.0
-                + valueNoise(x, z, 160) * 4.0
-                + valueNoise(x, z, 48) * 1.8
-                + valueNoise(x, z, 16) * 0.65;
+        double detail = valueNoise(x, z, 520) * 10.0
+                + valueNoise(x, z, 200) * 6.0
+                + valueNoise(x, z, 64) * 2.4
+                + valueNoise(x, z, 20) * 0.8;
 
         double centerRelief = reliefFor(region, x, z);
         double neighborRelief = boundaryBlend.neighbor() == null
@@ -65,6 +65,12 @@ public final class CraterTerrain {
         }
 
         return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, (int) Math.round(height)));
+    }
+
+    /** True near a biome edge, where seabed materials should cross-fade instead of forming a hard stripe. */
+    public static boolean isBiomeTransitionBand(int x, int z) {
+        CraterBiomeLayout.Region region = CraterBiomeLayout.surfaceAt(x, z);
+        return nearestBoundaryBlend(x, z, region).amount() > 0.25;
     }
 
     private record BoundaryBlend(CraterBiomeLayout.Region neighbor, double amount) {
@@ -158,12 +164,28 @@ public final class CraterTerrain {
     }
 
     private static double reliefFor(CraterBiomeLayout.Region region, int x, int z) {
+        if (region == CraterBiomeLayout.Region.SAFE_SHALLOWS) {
+            return 7.0 * ridgeMask(x, z, 310, 260)
+                    + 3.0 * Math.abs(Math.sin(x * 0.009 + z * 0.006));
+        }
+        if (region == CraterBiomeLayout.Region.KELP_FOREST) {
+            return 7.5 * ridgeMask(x, z, 350, 240)
+                    + 2.5 * Math.abs(Math.sin((x - z) * 0.008));
+        }
         if (region == CraterBiomeLayout.Region.GRASSY_PLATEAUS) {
-            return 13.0 * ridgeMask(x, z, 390, 300);
+            return 21.0 * ridgeMask(x, z, 390, 300)
+                    + 4.0 * Math.abs(Math.sin(x * 0.011 + z * 0.006));
+        }
+        if (region == CraterBiomeLayout.Region.MUSHROOM_FOREST
+                || region == CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST) {
+            return 13.0 * ridgeMask(x, z, 420, 280);
+        }
+        if (region == CraterBiomeLayout.Region.SPARSE_REEF) {
+            return 10.0 * ridgeMask(x, z, 300, 240);
         }
         if (region == CraterBiomeLayout.Region.MOUNTAINS) {
-            return 25.0 * Math.abs(Math.sin(x * 0.006 + z * 0.003))
-                    + 12.0 * Math.abs(Math.sin(z * 0.012 - x * 0.004));
+            return 36.0 * Math.abs(Math.sin(x * 0.004 + z * 0.003))
+                    + 18.0 * Math.abs(Math.sin(z * 0.009 - x * 0.004));
         }
         if (region == CraterBiomeLayout.Region.CRASH_ZONE_MESAS) {
             return 19.0 * ridgeMask(x, z, 260, 180);
@@ -182,7 +204,8 @@ public final class CraterTerrain {
             return -22.0 * gaussian(x, z, -1_050, -470, 100, 380);
         }
         if (region == CraterBiomeLayout.Region.GRAND_REEF) {
-            return 10.0 * Math.abs(Math.sin(x * 0.007 + z * 0.005));
+            return 15.0 * Math.abs(Math.sin(x * 0.005 + z * 0.004))
+                    + 6.0 * ridgeMask(x, z, 360, 260);
         }
         return 0.0;
     }

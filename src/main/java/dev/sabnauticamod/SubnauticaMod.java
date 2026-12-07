@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import dev.sabnauticamod.registry.ModBlocks;
 import dev.sabnauticamod.registry.ModEntities;
 import dev.sabnauticamod.fauna.FaunaSpecies;
+import dev.sabnauticamod.fauna.AquaticFaunaEntity;
 import dev.sabnauticamod.registry.ModItems;
 import dev.sabnauticamod.scan.ScanLedger;
 import dev.sabnauticamod.worldgen.CraterBiomeSource;
@@ -107,6 +108,8 @@ public final class SubnauticaMod {
                 throw new IllegalStateException("Expected water at Y=40 in the central basin away from Lifepod 5, found "
                         + subnautica.getBlockState(waterPos));
             }
+
+            assertFaunaFactoriesAndSpawn(subnautica);
 
             BlockPos airPos = new BlockPos(0, 70, 0);
             if (!subnautica.getBlockState(airPos).isAir()) {
@@ -279,6 +282,26 @@ public final class SubnauticaMod {
         server.halt(false);
     }
 
+
+    private static void assertFaunaFactoriesAndSpawn(ServerLevel level) {
+        for (FaunaSpecies species : FaunaSpecies.values()) {
+            AquaticFaunaEntity entity = ModEntities.entityType(species).create(level);
+            if (entity == null) {
+                throw new IllegalStateException("Entity factory returned null for " + species.id());
+            }
+            entity.discard();
+        }
+
+        AquaticFaunaEntity peeper = ModEntities.entityType(FaunaSpecies.PEEPER).create(level);
+        if (peeper == null) {
+            throw new IllegalStateException("Peeper factory returned null.");
+        }
+        peeper.moveTo(20.5D, 40.0D, 0.5D, 0.0F, 0.0F);
+        if (!level.addFreshEntity(peeper)) {
+            throw new IllegalStateException("Peeper entity could not be inserted into generated ocean water.");
+        }
+        peeper.discard();
+    }
 
     private static void assertFaunaRegistrations() {
         for (FaunaSpecies species : FaunaSpecies.values()) {
