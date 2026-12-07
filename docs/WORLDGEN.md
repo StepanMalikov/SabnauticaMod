@@ -49,17 +49,19 @@ Cave geometry is defined in `CraterCaveGeometry` using deterministic ellipsoids 
 
 For each chunk, the cave adapter first clips cave primitives to the chunk's X/Z bounds and the local seabed height, then visits only matching cave cells. This keeps carved geometry deterministic on neighboring chunk borders and avoids scanning the entire crater for every chunk. Carved cells are replaced with source water; bedrock is preserved.
 
-The first cave pass contains:
+The cave network now has an expanded first pass:
 
-| System | Approximate chamber centers | Shape |
+| System | Approximate chamber centers | Added geometry |
 |---|---|---|
-| Jellyshroom Caves | (1000,-100,0) and (1210,-115,160) | Two ellipsoid rooms, a connector and two seabed access shafts |
-| Lost River | (2050,-155,400) and (2080,-158,600) | Deep chambers, a connecting tunnel and an access shaft |
-| Lava Zone | (350,-165,-350) and (520,-172,-420) | Deep inner chambers, a connector and a long access shaft |
+| Jellyshroom Caves | (1000,-100,0), (1210,-115,160), (1095,-118,-72), (1275,-126,238) | Four chambers, side rooms, branching tunnels and two access shafts |
+| Lost River | (1920,-150,300), (2050,-155,400), (2080,-158,600), (2210,-160,530), (2250,-158,690) | Five chambers, a longer river corridor, side tunnels and access shaft |
+| Lava Zone | (250,-166,-470), (350,-165,-350), (520,-172,-420), (650,-174,-500), (455,-170,-620) | Five chambers, perimeter galleries, magma tunnels and long access shaft |
+| Deep Grand Reef | (-760,-132,-1030), (-900,-145,-1260) | Two deep pockets and a connecting tunnel |
+| Blood Kelp trench | (-1260,-145,760), (-1390,-154,930) | Two trench chambers and a connecting tunnel |
 
 The chamber and tunnel dimensions are first-pass gameplay geometry. The dedicated-server test confirms actual water blocks at representative points in all three chamber centers, all three connectors and all three access shafts. The geometry smoke test also confirms that the cave-cell enumerator finds cells at X=1007 and X=1008 on opposite sides of the chunk boundary between chunks 62 and 63.
 
-This does not yet prove every generated cave block stays continuous across every chunk boundary, or that each route has correct visual headroom. A full client inspection of shaft mouths, passage continuity and overall appearance remains outstanding. Branches, pillars, mineral deposits, river channels, lava pools and map-accurate shapes remain future work.
+This does not yet prove every generated cave block stays continuous across every chunk boundary, or that each route has correct visual headroom. A full client inspection of shaft mouths, passage continuity and overall appearance remains outstanding. The latest expansion adds side chambers and connecting tunnels in Jellyshroom Caves, Lost River and the Lava Zone, plus first-pass pockets in the Deep Grand Reef and Blood Kelp trench. Branches beyond these volumes, pillars, mineral deposits, proper river channels, lava pools and map-accurate shapes remain future work.
 
 ## First-pass flora and landmark placement
 
@@ -125,6 +127,6 @@ This verifies the server-side dimension registry, sampled biome selection and re
 
 1. Inspect cave entrances and passages visually in a NeoForge client.
 2. Add server-level block checks directly on both sides of cave chunk borders.
-3. Expand cave geometry into a larger connected network and add custom cave materials.
+3. Continue expanding cave geometry into the remaining named cave systems, then add custom cave materials.
 4. Replace approximate radii and cave coordinates with a documented map reference.
 5. Add major islands, Aurora, wrecks and other landmarks after terrain and cave shapes are stable.
