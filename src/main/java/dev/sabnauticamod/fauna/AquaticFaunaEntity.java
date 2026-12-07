@@ -33,15 +33,27 @@ public final class AquaticFaunaEntity extends WaterAnimal {
     public AquaticFaunaEntity(EntityType<? extends WaterAnimal> type, Level level, FaunaSpecies species) {
         super(type, level);
         this.species = species;
+        registerSpeciesGoals();
     }
 
     public FaunaSpecies species() {
         return species;
     }
 
+    /**
+     * Mob invokes registerGoals() from its superclass constructor, before this
+     * class's species field can be assigned. Only species-independent goals
+     * belong here; species-aware goals are installed after the constructor
+     * assigns the species profile.
+     */
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+    }
+
+    private void registerSpeciesGoals() {
         if (isSkittish()) {
             goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 7.0F, 1.25D, 1.55D));
         } else if (species.aggressive()) {
@@ -49,8 +61,6 @@ public final class AquaticFaunaEntity extends WaterAnimal {
             targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
         }
         goalSelector.addGoal(2, new RandomSwimmingGoal(this, species.movementSpeed(), 45));
-        goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        goalSelector.addGoal(4, new RandomLookAroundGoal(this));
     }
 
     private boolean isSkittish() {
