@@ -123,7 +123,8 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(-870, 40, 580), "mushroom_forest");
             assertBiome(subnautica, new BlockPos(650, 40, 480), "northeastern_mushroom_forest");
             assertBiome(subnautica, new BlockPos(-730, 40, -770), "sparse_reef");
-            assertBiome(subnautica, new BlockPos(-800, 40, -1270), "grand_reef");
+            // Sample well inside the Grand Reef, away from the Floating Island biome edge.
+            assertBiome(subnautica, new BlockPos(-800, 40, -1350), "grand_reef");
             assertBiome(subnautica, new BlockPos(-1400, 40, 100), "dunes");
             assertBiome(subnautica, new BlockPos(1100, 40, 80), "crash_zone");
             assertBiome(subnautica, new BlockPos(110, -135, -370), "jellyshroom_caves");
