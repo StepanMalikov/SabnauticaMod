@@ -1,4 +1,7 @@
 {
   "mod.sabnauticamod.name": "Subnautica Mod",
-  "mod.sabnauticamod.description": "An underwater exploration adventure."
+  "mod.sabnauticamod.description": "An underwater exploration adventure.",
+  "item.sabnauticamod.scanner": "Scanner",
+  "message.sabnauticamod.scan.new": "Scanned: %1$s. Discoveries: %2$d",
+  "message.sabnauticamod.scan.repeat": "Already scanned: %1$s. Discoveries: %2$d"
 }

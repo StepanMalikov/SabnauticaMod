@@ -2,12 +2,15 @@ package dev.sabnauticamod;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
+import dev.sabnauticamod.registry.ModItems;
+import dev.sabnauticamod.scan.ScanLedger;
 import dev.sabnauticamod.worldgen.CraterBiomeSource;
 import dev.sabnauticamod.worldgen.CraterChunkGenerator;
 import dev.sabnauticamod.worldgen.CraterTerrain;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -55,14 +58,15 @@ public final class SubnauticaMod {
     public SubnauticaMod(IEventBus modEventBus) {
         CHUNK_GENERATORS.register(modEventBus);
         BIOME_SOURCES.register(modEventBus);
+        ModItems.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
-        LOGGER.info("Subnautica Mod loaded: 4546B crater, coordinate biome source and cave network registered.");
+        LOGGER.info("Subnautica Mod loaded: 4546B crater, regional biomes, cave network and scanner registered.");
     }
 
     /**
      * Optional headless integration check used by CI. It verifies the
-     * dimension, generated center column, biome selections and water-filled
-     * cave chambers on a real NeoForge dedicated server.
+     * dimension, generated center column, biome selections, cave blocks and
+     * the persistent scan-ledger format on a real NeoForge dedicated server.
      */
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
@@ -134,8 +138,11 @@ public final class SubnauticaMod {
             assertBiome(subnautica, lostRiver, "lost_river");
             assertBiome(subnautica, lavaZone, "lava_zone");
 
-            result = "PASS: dimension and crater column loaded; all 12 biome selections and "
-                    + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts passed.";
+            verifyScanLedger();
+
+            result = "PASS: dimension and crater column loaded; all 12 biome selections; "
+                    + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
+                    + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
             result = "FAIL: " + exception.getClass().getSimpleName() + ": " + exception.getMessage();
@@ -144,6 +151,31 @@ public final class SubnauticaMod {
 
         writeSmokeResult(result);
         server.halt(false);
+    }
+
+    private static void verifyScanLedger() {
+        CompoundTag playerData = new CompoundTag();
+        ResourceLocation stone = ResourceLocation.fromNamespaceAndPath("minecraft", "stone");
+        ResourceLocation salmon = ResourceLocation.fromNamespaceAndPath("minecraft", "salmon");
+
+        if (!ScanLedger.record(playerData, "block", stone)) {
+            throw new IllegalStateException("A new block scan was not recorded.");
+        }
+        if (ScanLedger.record(playerData, "block", stone)) {
+            throw new IllegalStateException("A duplicate block scan was incorrectly counted as new.");
+        }
+        if (!ScanLedger.record(playerData, "entity", salmon)) {
+            throw new IllegalStateException("A new entity scan was not recorded.");
+        }
+        if (ScanLedger.count(playerData) != 2) {
+            throw new IllegalStateException("Scanner ledger should contain two discoveries.");
+        }
+
+        CompoundTag reloadedData = playerData.copy();
+        if (!ScanLedger.contains(reloadedData, "block", stone)
+                || !ScanLedger.contains(reloadedData, "entity", salmon)) {
+            throw new IllegalStateException("Scanner ledger discoveries did not survive an NBT copy.");
+        }
     }
 
     private static void assertBiome(ServerLevel level, BlockPos pos, String biomeId) {
@@ -159,7 +191,7 @@ public final class SubnauticaMod {
     private static void assertCaveWater(ServerLevel level, BlockPos pos, String caveName) {
         level.getChunkAt(pos);
         if (!level.getBlockState(pos).is(Blocks.WATER)) {
-            throw new IllegalStateException(caveName + " chamber should contain water at " + pos
+            throw new IllegalStateException(caveName + " should contain water at " + pos
                     + ", found " + level.getBlockState(pos));
         }
     }
