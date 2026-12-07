@@ -40,7 +40,7 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 | Redwort | Multiple crater environments |
 | Regress Shell | Crater environments |
 | Rouge Cradle | Crater environments |
-| Sea Crown | Primary Containment Facility Aquarium |
+| Sea Crown | Bulb Zone, Dunes and Primary Containment Facility Aquarium; also documented in nearby cave systems |
 | Speckled Rattler | Crater environments |
 | Spiked Horn Grass | Crater environments |
 | Spotted Dockleaf | Crater environments |
