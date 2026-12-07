@@ -88,13 +88,13 @@ public final class SubnauticaMod {
             assertFloraRegistrations();
             assertKelpPartRegistrations();
             assertFaunaRegistrations();
-            assertSeamothRegistrations();
             assertBiomeSubstrateRegistrations();
 
             ServerLevel subnautica = server.getLevel(SUBNAUTICA_LEVEL);
             if (subnautica == null) {
                 throw new IllegalStateException("Dimension sabnauticamod:4546b was not registered by the server.");
             }
+            assertSeamothRegistrations(subnautica);
 
             int floorY = CraterTerrain.floorHeight(0, 0);
             BlockPos floorPos = new BlockPos(0, floorY, 0);
@@ -341,7 +341,7 @@ public final class SubnauticaMod {
         }
     }
 
-    private static void assertSeamothRegistrations() {
+    private static void assertSeamothRegistrations(ServerLevel level) {
         ResourceLocation entityKey = ResourceLocation.fromNamespaceAndPath(MOD_ID, "seamoth");
         ResourceLocation itemKey = ResourceLocation.fromNamespaceAndPath(MOD_ID, "seamoth");
         if (!BuiltInRegistries.ENTITY_TYPE.containsKey(entityKey)) {
@@ -350,8 +350,7 @@ public final class SubnauticaMod {
         if (!BuiltInRegistries.ITEM.containsKey(itemKey)) {
             throw new IllegalStateException("Missing Seamoth deployment item " + itemKey);
         }
-        var vehicle = dev.sabnauticamod.registry.ModEntities.seamothType().create(
-                net.minecraft.server.MinecraftServer.getServer().getLevel(SUBNAUTICA_LEVEL));
+        var vehicle = dev.sabnauticamod.registry.ModEntities.seamothType().create(level);
         if (vehicle == null) {
             throw new IllegalStateException("Seamoth entity factory returned null.");
         }
