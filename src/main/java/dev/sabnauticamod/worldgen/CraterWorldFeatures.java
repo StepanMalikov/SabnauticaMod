@@ -311,15 +311,15 @@ public final class CraterWorldFeatures {
     private static final List<Site> SITES = List.of(
             // Lifepods.
             site("lifepod_5", 0, 0, SiteKind.POD),
-            site("lifepod_4", 713, 161, SiteKind.POD),
-            site("lifepod_3", -33, 410, SiteKind.POD),
-            site("lifepod_17", -516, -56, SiteKind.POD),
-            site("lifepod_6", 363, 310, SiteKind.POD),
-            site("lifepod_13", -926, 508, SiteKind.POD),
+            site("lifepod_4", 717, 161, SiteKind.POD),
+            site("lifepod_3", -33, 408, SiteKind.POD),
+            site("lifepod_17", -510, -45, SiteKind.POD),
+            site("lifepod_6", 356, 312, SiteKind.POD),
+            site("lifepod_13", -919, 508, SiteKind.POD),
             site("lifepod_7", -55, -1039, SiteKind.POD),
-            site("lifepod_12", 1117, 566, SiteKind.POD),
-            site("lifepod_19", -809, -872, SiteKind.POD),
-            site("lifepod_2", -480, 1323, SiteKind.POD),
+            site("lifepod_12", 1112, 566, SiteKind.POD),
+            site("lifepod_19", -808, -873, SiteKind.POD),
+            site("lifepod_2", -489, 1328, SiteKind.POD),
 
             // Wrecks and smaller Alterra debris fields.
             site("wreck_16", 366, -203, SiteKind.WRECK),
@@ -362,7 +362,7 @@ public final class CraterWorldFeatures {
 
             // Degasi bases: three on the Floating Island, one in Jellyshroom,
             // and the final deep base in the Deep Grand Reef.
-            site("degasi_floating_main", -752, -1109, SiteKind.DEGASI),
+            site("degasi_floating_main", -760, -1115, SiteKind.DEGASI),
             site("degasi_floating_observatory_a", -800, -1055, SiteKind.DEGASI),
             site("degasi_floating_observatory_b", -705, -1165, SiteKind.DEGASI),
             deepSite("degasi_jellyshroom", 89, -371, SiteKind.DEGASI, -150),

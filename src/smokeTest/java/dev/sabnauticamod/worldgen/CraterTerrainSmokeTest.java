@@ -28,8 +28,10 @@ public final class CraterTerrainSmokeTest {
         require(rim > CraterTerrain.SEA_LEVEL + 30, "Crater rim must rise above the waterline: " + rim);
         require(abyss <= -175, "Outer abyss must be substantially deeper than the basin: " + abyss);
         require(repeated == CraterTerrain.floorHeight(1_234, -876), "Terrain profile is not deterministic");
-        require(floatingIsland > CraterTerrain.SEA_LEVEL,
-                "Floating Island should rise above the waterline: " + floatingIsland);
+        require(floatingIsland == CraterTerrain.SEA_LEVEL + 85,
+                "Floating Island should reach 85 m above sea level: " + floatingIsland);
+        require(mountainIsland == CraterTerrain.SEA_LEVEL + 155,
+                "Mountain Island should reach 155 m above sea level: " + mountainIsland);
         require(mountainIsland > floatingIsland,
                 "Mountain Island should be higher than Floating Island: " + mountainIsland);
         require(underwaterIsland < CraterTerrain.SEA_LEVEL,

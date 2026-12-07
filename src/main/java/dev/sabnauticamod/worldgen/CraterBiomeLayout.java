@@ -167,7 +167,7 @@ public final class CraterBiomeLayout {
         if (radius > 2_220.0) return Region.CRATER_EDGE;
 
         // The two exposed islands are fixed landmarks in the crater.
-        if (near(x, z, -710, -1_080, 165, 170)) return Region.FLOATING_ISLAND;
+        if (near(x, z, -732, -1_096, 185, 190)) return Region.FLOATING_ISLAND;
         if (near(x, z, 359, 1_037, 245, 245)) return Region.MOUNTAIN_ISLAND;
 
         // Named outer and transition biomes.
