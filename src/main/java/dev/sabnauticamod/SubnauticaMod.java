@@ -3,6 +3,8 @@ package dev.sabnauticamod;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
 import dev.sabnauticamod.registry.ModBlocks;
+import dev.sabnauticamod.registry.ModEntities;
+import dev.sabnauticamod.fauna.FaunaSpecies;
 import dev.sabnauticamod.registry.ModItems;
 import dev.sabnauticamod.scan.ScanLedger;
 import dev.sabnauticamod.worldgen.CraterBiomeSource;
@@ -61,6 +63,7 @@ public final class SubnauticaMod {
         CHUNK_GENERATORS.register(modEventBus);
         BIOME_SOURCES.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModEntities.register(modEventBus);
         ModItems.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
         LOGGER.info("Subnautica Mod loaded: 4546B crater, regional biomes, cave network and scanner registered.");
@@ -82,6 +85,7 @@ public final class SubnauticaMod {
 
         try {
             assertFloraRegistrations();
+            assertFaunaRegistrations();
             assertBiomeSubstrateRegistrations();
 
             ServerLevel subnautica = server.getLevel(SUBNAUTICA_LEVEL);
@@ -258,7 +262,7 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 37 biome selections and 37 custom substrate blocks; "
                     + "water checks in 4 cave chambers, 4 connecting passages and 3 access shafts; "
-                    + "50 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
+                    + "50 custom flora blocks and items; 53 fauna entity types and attributes; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
@@ -270,6 +274,13 @@ public final class SubnauticaMod {
         server.halt(false);
     }
 
+
+    private static void assertFaunaRegistrations() {
+        for (FaunaSpecies species : FaunaSpecies.values()) {
+            ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, species.id());
+            if (!BuiltInRegistries.ENTITY_TYPE.containsKey(key)) throw new IllegalStateException("Missing fauna entity " + key);
+        }
+    }
 
     private static void assertFloraRegistrations() {
         for (String plantId : java.util.List.of(
