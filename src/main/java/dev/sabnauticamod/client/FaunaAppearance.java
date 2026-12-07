@@ -25,7 +25,8 @@ public final class FaunaAppearance {
             case CRASHFISH -> new float[]{1.10F, 1.20F, 0.88F};
             case GASOPOD -> new float[]{1.30F, 1.18F, 0.92F};
             case STALKER, SAND_SHARK, BONESHARK -> new float[]{0.92F, 0.92F, 1.34F};
-            case REAPER_LEVIATHAN, GHOST_LEVIATHAN, GHOST_LEVIATHAN_JUVENILE ->
+            case REAPER_LEVIATHAN -> new float[]{0.90F, 0.82F, 1.78F};
+            case GHOST_LEVIATHAN, GHOST_LEVIATHAN_JUVENILE ->
                     new float[]{0.82F, 0.90F, 1.52F};
             case CAVE_CRAWLER, BLOOD_CRAWLER -> new float[]{1.22F, 0.86F, 1.02F};
             case BLEEDER -> new float[]{0.80F, 0.78F, 1.32F};
@@ -123,13 +124,49 @@ public final class FaunaAppearance {
                 for (int i = 0; i < 4; i++) cube(body, "back_ridge_" + i, 40, 112, -0.7F, -h * 0.52F, -l * 0.15F + i * l * 0.12F, 1.4F, h * 0.28F, 1.0F);
             }
             case REAPER_LEVIATHAN -> {
-                cube(body, "reaper_forehead", 0, 88, -w * 0.36F, -h * 0.32F, -l * 0.62F, w * 0.72F, h * 0.68F, l * 0.30F);
-                for (int i = 0; i < 4; i++) {
-                    float x = i < 2 ? -w * 0.46F : w * 0.30F;
-                    cube(body, "reaper_mandible_" + i, 18, 88, x, -h * 0.12F + (i % 2) * h * 0.26F, -l * 0.83F, w * 0.18F, h * 0.23F, l * 0.62F);
+                // Original abyssal-hunter anatomy: a deep chest, narrow caudal
+                // peduncle, split dorsal sails and six short sensory feelers.
+                cube(body, "reaper_mantle", 0, 88, -w * 0.42F, -h * 0.34F,
+                        -l * 0.20F, w * 0.84F, h * 0.68F, l * 0.56F);
+                cube(body, "reaper_tail_peduncle", 18, 88, -w * 0.15F, -h * 0.14F,
+                        l * 0.30F, w * 0.30F, h * 0.28F, l * 0.58F);
+                cube(body, "reaper_brow_shield", 36, 88, -w * 0.40F, -h * 0.45F,
+                        -l * 0.56F, w * 0.80F, h * 0.32F, l * 0.28F);
+                for (int i = 0; i < 6; i++) {
+                    float z = -l * 0.30F + i * l * 0.115F;
+                    float sailHeight = h * (i < 2 ? 0.34F : i < 4 ? 0.24F : 0.14F);
+                    float sailWidth = i < 2 ? 2.2F : 1.4F;
+                    cube(body, "reaper_dorsal_sail_" + i, 54, 88,
+                            -sailWidth * 0.5F, -h * 0.48F - sailHeight, z,
+                            sailWidth, sailHeight, l * 0.095F);
                 }
-                pair(body, "reaper_frill", 36, 88, w * 0.44F, -h * 0.48F, -l * 0.10F, w * 0.28F, h * 0.86F, l * 0.24F);
-                for (int i = 0; i < 3; i++) cube(body, "reaper_tail_spine_" + i, 54, 88, -0.8F, -h * 0.55F, l * 0.22F + i * l * 0.14F, 1.6F, h * 0.32F, 1.6F);
+                pair(body, "reaper_pectoral_fin", 0, 96, w * 0.40F, h * 0.08F,
+                        -l * 0.12F, w * 0.42F, 1.0F, l * 0.36F);
+                pair(body, "reaper_tail_fluke", 20, 96, w * 0.19F, -h * 0.18F,
+                        l * 0.92F, w * 0.32F, h * 0.22F, l * 0.14F);
+                for (int i = 0; i < 6; i++) {
+                    float side = (i % 2 == 0) ? -1.0F : 1.0F;
+                    int row = i / 2;
+                    PartDefinition sensor = body.addOrReplaceChild("reaper_sensor_" + i,
+                            CubeListBuilder.create().texOffs(44, 96)
+                                    .addBox(side > 0 ? 0.0F : -w * 0.13F, -0.55F,
+                                            -l * 0.12F, w * 0.13F, 1.1F, l * 0.15F)
+                                    .texOffs(64, 96)
+                                    .addBox(side > 0 ? w * 0.08F : -w * 0.20F, -0.40F,
+                                            -l * 0.22F, w * 0.12F, 0.8F, l * 0.11F),
+                            PartPose.offset(side * w * (0.31F + row * 0.025F),
+                                    -h * 0.10F + row * h * 0.17F, -l * 0.45F + row * l * 0.08F));
+                    sensor.addOrReplaceChild("sensor_tip",
+                            CubeListBuilder.create().texOffs(80, 96)
+                                    .addBox(-0.55F, -0.55F, -1.4F, 1.1F, 1.1F, 2.0F),
+                            PartPose.offset(side * w * 0.09F, 0.0F, -l * 0.16F));
+                }
+                // Gilled side plates and small tail keels make the silhouette readable at distance.
+                for (int i = 0; i < 4; i++) {
+                    float z = -l * 0.10F + i * l * 0.11F;
+                    pair(body, "reaper_gill_ridge_" + i, 88, 88,
+                            w * 0.39F, -h * 0.05F, z, 1.4F, h * 0.24F, l * 0.06F);
+                }
             }
             case CAVE_CRAWLER -> {
                 cube(body, "respiratory_dome", 0, 96, -w * 0.40F, -h * 0.72F, -l * 0.38F, w * 0.80F, h * 0.54F, l * 0.72F);
