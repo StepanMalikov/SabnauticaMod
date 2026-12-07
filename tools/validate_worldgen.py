@@ -136,8 +136,11 @@ def main() -> None:
         model = load_json(block_model_path)
         item_model = load_json(item_model_path)
         loot = load_json(loot_path)
-        if blockstate.get("variants", {}).get("", {}).get("model") != f"{NAMESPACE}:block/{plant_id}":
-            fail(f"{blockstate_path.name}: blockstate must point to its block model")
+        variants = blockstate.get("variants", {})
+        expected_model = f"{NAMESPACE}:block/{plant_id}"
+        for state_name in ("waterlogged=false", "waterlogged=true"):
+            if variants.get(state_name, {}).get("model") != expected_model:
+                fail(f"{blockstate_path.name}: missing {state_name} model mapping")
         if model.get("parent") != "minecraft:block/cross":
             fail(f"{block_model_path.name}: flora model must use the crossed plant parent")
         if model.get("textures", {}).get("cross") != f"{NAMESPACE}:block/{plant_id}":
