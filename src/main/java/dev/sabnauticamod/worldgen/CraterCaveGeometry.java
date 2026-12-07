@@ -91,7 +91,19 @@ public final class CraterCaveGeometry {
             new Ellipsoid(-220, -125, 1_520, 55, 20, 50),
             new Ellipsoid(-1_450, -136, 250, 66, 22, 58),
             new Tunnel(-220, -38, 1_520, -220, -105, 1_520, 8),
-            new Tunnel(-1_450, -45, 250, -1_450, -110, 250, 9)
+            new Tunnel(-1_450, -45, 250, -1_450, -110, 250, 9),
+
+            // Safe Shallows cave pocket and entrance.
+            new Ellipsoid(250, -62, 200, 54, 15, 48),
+            new Tunnel(250, -12, 200, 250, -54, 200, 7),
+
+            // Grand Reef cave and a deeper side branch.
+            new Ellipsoid(-1_700, -132, 550, 76, 22, 68),
+            new Tunnel(-1_690, -92, 545, -1_700, -122, 550, 9),
+
+            // A lower Lava Lakes pocket beneath the Inactive Lava Zone.
+            new Ellipsoid(455, -184, -620, 78, 8, 72),
+            new Tunnel(455, -164, -620, 455, -182, -620, 7)
     );
 
     private CraterCaveGeometry() {
