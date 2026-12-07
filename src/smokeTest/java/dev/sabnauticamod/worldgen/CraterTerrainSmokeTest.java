@@ -91,6 +91,23 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1050, -135, -470);
         expect(CraterBiomeLayout.Region.LAVA_LAKES, 162, -184, -159);
         expect(CraterBiomeLayout.Region.LAVA_LAKES, 200, -183, -222);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -625, -150, 285);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -920, -150, 425);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -705, -152, -260);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -1_070, -150, -568);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -931, -148, 991);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, 712, -145, 965);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, 1_166, -142, 889);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, 270, -143, 688);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -705, -140, 1_090);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -1_220, -145, -325);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -1_137, -145, -446);
+        expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -840, -140, -1_335);
+        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, -725, -118, 0);
+        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, -495, -123, 15);
+        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, -360, -130, -225);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_TUNNEL_CAVES, -1_303, -145, -401);
+        expect(CraterBiomeLayout.Region.DUNES_CAVES, -1_500, -120, 500);
 
         System.out.println("Crater biome-layout smoke test passed for all 37 regions.");
     }

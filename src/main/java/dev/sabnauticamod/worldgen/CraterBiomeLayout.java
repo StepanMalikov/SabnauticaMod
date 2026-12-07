@@ -35,6 +35,39 @@ public final class CraterBiomeLayout {
             return Region.INACTIVE_LAVA_ZONE;
         }
 
+        // Major deep biomes take priority over local cave pockets.
+        // This prevents a cave entrance at the edge of a named deep system
+        // from being relabelled as a neighbouring sub-biome.
+        if (y < -115 && (
+                near(x, z, -1_111, -655, 190, 190)       // Laboratory Cache
+                || near(x, z, -252, 316, 300, 280)      // Disease Research Facility
+                || near(x, z, -775, -350, 300, 240)    // western corridor
+                || near(x, z, 243, 744, 310, 300)       // northern junction
+                || near(x, z, -885, 861, 250, 260)      // Ghost Forest
+                || near(x, z, -625, 285, 230, 220)      // Lost River Junction
+                || near(x, z, -920, 425, 210, 180)      // Tree Cove
+                || near(x, z, -705, -260, 210, 180)     // Bone Fields
+                || near(x, z, -1_070, -568, 180, 150)   // Ancient Skeleton
+                || near(x, z, -931, 991, 220, 180)      // Ghost Forest arch
+                || near(x, z, 712, 965, 250, 210)       // Mountains Corridor fossil
+                || near(x, z, 1_166, 889, 180, 160)     // Mountains Corridor entrance
+                || near(x, z, 270, 688, 170, 150)       // Mountains Corridor ILZ pit
+                || near(x, z, -705, 1_090, 180, 150)    // Northern Blood Kelp entrance
+                || near(x, z, -1_220, -325, 160, 140)  // Blood Kelp Trench entrance
+                || near(x, z, -1_137, -446, 150, 140)  // Ghost Canyon entrance
+                || near(x, z, -1_280, 400, 180, 160)    // Tree Cove ILZ corridor
+        )) {
+            return Region.LOST_RIVER;
+        }
+        if (y < -90 && (
+                near(x, z, -680, -941, 250, 230)
+                || near(x, z, -650, -1_200, 260, 260)
+                || near(x, z, -840, -1_335, 170, 150))) {
+            return Region.DEEP_GRAND_REEF;
+        }
+        if (y < -65 && near(x, z, -929, -760, 270, 250)) {
+            return Region.DEEP_SPARSE_REEF;
+        }
         // Caves on the Mountain Island connect the surface island to the
         // Mountains Caves system and take priority over the adjacent Lost River.
         if (y < -80 && (near(x, z, 335, 1_025, 115, 115)
@@ -100,21 +133,6 @@ public final class CraterBiomeLayout {
             return Region.GRAND_REEF_CAVES;
         }
 
-        if (y < -115 && (near(x, z, -1_111, -655, 180, 180)
-                || near(x, z, -252, 316, 300, 280)
-                || near(x, z, -775, -350, 300, 240)
-                || near(x, z, 243, 744, 310, 300)
-                || near(x, z, -885, 861, 250, 260))) {
-            return Region.LOST_RIVER;
-        }
-        if (y < -90 && (
-                near(x, z, -680, -941, 250, 230)
-                || near(x, z, -650, -1_200, 260, 260))) {
-            return Region.DEEP_GRAND_REEF;
-        }
-        if (y < -65 && near(x, z, -929, -760, 270, 250)) {
-            return Region.DEEP_SPARSE_REEF;
-        }
         if (y < -80 && near(x, z, -800, -1_250, 350, 300)) {
             return Region.GRAND_REEF_CAVES;
         }
