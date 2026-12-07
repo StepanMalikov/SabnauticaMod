@@ -32,8 +32,12 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [ ] Establish verified reference coordinate system and scale.
 - [ ] Implement more detailed shelves, ridges and trenches from reference geography.
 - [ ] Expand cave geometry into a continuous, map-accurate network.
-- [ ] Implement biome-dependent seabed materials and decoration.
-- [ ] Place major landmarks and wreck sites through deterministic world features.
+- [x] Add first-pass biome-dependent seabed materials and deterministic flora decoration.
+- [x] Add fixed-coordinate Floating Island, Mountain Island and submerged island landforms.
+- [x] Add first-pass deterministic placements for lifepods, wrecks, Degasi habitats, alien sites and the Aurora hull.
+- [ ] Replace vanilla flora stand-ins with dedicated species models, textures, growth and harvesting behavior.
+- [ ] Replace block-reconstruction structures with detailed interiors, original meshes and map-accurate geometry.
+- [ ] Replace the approximate crater shape and radial biome layout with the full surveyed map and all minor regions.
 - [ ] Profile chunk generation and server performance.
 
 ## 3. Biomes and environment
