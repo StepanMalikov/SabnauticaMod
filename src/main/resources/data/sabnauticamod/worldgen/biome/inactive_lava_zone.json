@@ -43,7 +43,44 @@
     "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": []
+    "water_creature": [
+      {
+        "type": "sabnauticamod:lava_larva",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "sabnauticamod:crimson_ray",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "sabnauticamod:red_eyeye",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "sabnauticamod:magmarang",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "sabnauticamod:lava_lizard",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "sabnauticamod:sea_dragon_leviathan",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
   },
   "temperature": 0.8
 }
