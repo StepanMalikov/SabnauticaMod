@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/deep_shroom"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/deep_shroom"
     }
   }
