@@ -3,5 +3,14 @@
   "mod.sabnauticamod.description": "An underwater exploration adventure.",
   "item.sabnauticamod.scanner": "Scanner",
   "message.sabnauticamod.scan.new": "Scanned: %1$s. Discoveries: %2$d",
-  "message.sabnauticamod.scan.repeat": "Already scanned: %1$s. Discoveries: %2$d"
+  "message.sabnauticamod.scan.repeat": "Already scanned: %1$s. Discoveries: %2$d",
+  "block.sabnauticamod.creepvine": "Creepvine",
+  "block.sabnauticamod.acid_mushroom": "Acid Mushroom",
+  "block.sabnauticamod.jellyshroom": "Jellyshroom",
+  "block.sabnauticamod.bulb_bush": "Bulb Bush",
+  "block.sabnauticamod.bloodvine": "Bloodvine",
+  "block.sabnauticamod.gel_sack": "Gel Sack",
+  "block.sabnauticamod.ghost_weed": "Ghost Weed",
+  "block.sabnauticamod.sea_crown": "Sea Crown",
+  "block.sabnauticamod.purple_pinecone": "Purple Pinecone"
 }
