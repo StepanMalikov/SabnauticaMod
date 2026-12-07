@@ -70,7 +70,7 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 
 ## Implemented in this branch
 
-The first dedicated custom-flora batches now contain fifteen registered Minecraft blocks, each with an original 16×16 pixel texture, crossed plant model, blockstate, item model, drop table and matching inventory item in the Natural Blocks creative tab:
+The first dedicated custom-flora batches now contain fifteen registered Minecraft blocks, each with an original 16×16 pixel texture, waterlogged crossed plant model, blockstate, item model, drop table and matching inventory item in the Natural Blocks creative tab:
 
 | Mod block | Intended habitat / placement |
 |---|---|
