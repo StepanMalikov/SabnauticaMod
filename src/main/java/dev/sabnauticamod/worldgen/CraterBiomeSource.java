@@ -73,8 +73,8 @@ public final class CraterBiomeSource extends BiomeSource {
         this.crashZone = crashZone;
         this.lostRiver = lostRiver;
         this.lavaZone = lavaZone;
-        if (additionalBiomes.size() != 6) {
-            throw new IllegalArgumentException("Expected six additional 4546B biome holders");
+        if (additionalBiomes.size() != 10) {
+            throw new IllegalArgumentException("Expected ten additional 4546B biome holders");
         }
         this.additionalBiomes = java.util.List.copyOf(additionalBiomes);
     }
@@ -134,6 +134,10 @@ public final class CraterBiomeSource extends BiomeSource {
             case SEA_TREADERS_PATH -> additionalBiomes.get(3);
             case CRAG_FIELD -> additionalBiomes.get(4);
             case DEEP_GRAND_REEF -> additionalBiomes.get(5);
+            case NORTHERN_BLOOD_KELP -> additionalBiomes.get(6);
+            case BLOOD_KELP_TRENCH -> additionalBiomes.get(7);
+            case DEEP_SPARSE_REEF -> additionalBiomes.get(8);
+            case CRASH_ZONE_MESAS -> additionalBiomes.get(9);
         };
     }
 }
