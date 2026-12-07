@@ -110,6 +110,47 @@ FLORA_TAG_GROUPS = {
 
 
 
+BIOME_REGION_MAP = {
+    "safe_shallows": "SAFE_SHALLOWS",
+    "kelp_forest": "KELP_FOREST",
+    "grassy_plateaus": "GRASSY_PLATEAUS",
+    "jellyshroom_caves": "JELLYSHROOM_CAVES",
+    "mushroom_forest": "MUSHROOM_FOREST",
+    "sparse_reef": "SPARSE_REEF",
+    "grand_reef": "GRAND_REEF",
+    "northeastern_mushroom_forest": "NORTHEASTERN_MUSHROOM_FOREST",
+    "dunes": "DUNES",
+    "crash_zone": "CRASH_ZONE",
+    "lost_river": "LOST_RIVER",
+    "inactive_lava_zone": "INACTIVE_LAVA_ZONE",
+    "bulb_zone": "BULB_ZONE",
+    "mountains": "MOUNTAINS",
+    "underwater_islands": "UNDERWATER_ISLANDS",
+    "sea_treaders_path": "SEA_TREADERS_PATH",
+    "crag_field": "CRAG_FIELD",
+    "deep_grand_reef": "DEEP_GRAND_REEF",
+    "northern_blood_kelp": "NORTHERN_BLOOD_KELP",
+    "blood_kelp_trench": "BLOOD_KELP_TRENCH",
+    "deep_sparse_reef": "DEEP_SPARSE_REEF",
+    "crash_zone_mesas": "CRASH_ZONE_MESAS",
+    "floating_island": "FLOATING_ISLAND",
+    "mountain_island": "MOUNTAIN_ISLAND",
+    "crater_edge": "CRATER_EDGE",
+    "kelp_forest_caves": "KELP_FOREST_CAVES",
+    "mushroom_forest_caves": "MUSHROOM_FOREST_CAVES",
+    "safe_shallows_caves": "SAFE_SHALLOWS_CAVES",
+    "grassy_plateaus_caves": "GRASSY_PLATEAUS_CAVES",
+    "sea_treaders_tunnel_caves": "SEA_TREADERS_TUNNEL_CAVES",
+    "underwater_islands_caves": "UNDERWATER_ISLANDS_CAVES",
+    "mountains_caves": "MOUNTAINS_CAVES",
+    "bulb_zone_caves": "BULB_ZONE_CAVES",
+    "grand_reef_caves": "GRAND_REEF_CAVES",
+    "dunes_caves": "DUNES_CAVES",
+    "blood_kelp_caves": "BLOOD_KELP_CAVES",
+    "lava_lakes": "LAVA_LAKES",
+}
+
+
 
 def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
@@ -316,6 +357,32 @@ def main() -> None:
     if switch_cases(flora_switch_match.group(1)) != region_names:
         fail("CraterWorldFeatures.floraFor does not map every declared biome region exactly once")
 
+    flora_region_to_palette = {}
+    for region_group, palette_name in re.findall(
+        r"case ([A-Z_,\s]+) -> ([A-Z_]+);", flora_switch_match.group(1)
+    ):
+        for region_name in region_group.split(","):
+            flora_region_to_palette[region_name.strip()] = palette_name
+
+    if set(BIOME_REGION_MAP) != set(BIOME_IDS + ADDITIONAL_BIOME_IDS):
+        fail("Biome-to-region flora map does not cover all 37 registered biomes")
+    for biome_id, region_name in BIOME_REGION_MAP.items():
+        palette_name = flora_region_to_palette.get(region_name)
+        if palette_name is None:
+            fail(f"Biome {biome_id} has no flora palette mapping for {region_name}")
+        expected_flora = sorted(
+            f"{NAMESPACE}:{plant_id}" for plant_id in palette_arrays.get(palette_name, [])
+        )
+        if palette_name == "EMPTY_FLORA":
+            expected_flora = []
+        for tag_kind in ("block", "item"):
+            tag_path = tag_root / tag_kind / "biomes" / f"{biome_id}_flora.json"
+            if tag_path not in parsed:
+                fail(f"Missing per-biome {tag_kind} flora tag: {tag_path.relative_to(ROOT)}")
+            tag = parsed[tag_path]
+            if tag.get("replace") is not False or sorted(tag.get("values", [])) != expected_flora:
+                fail(f"{tag_path.relative_to(ROOT)} does not match the active {palette_name} palette")
+
     categorized_flora = (
         set(HARVESTABLE_FLORA_IDS)
         | set(NON_HARVESTABLE_FLORA_IDS)
@@ -345,7 +412,8 @@ def main() -> None:
     print(f"Biome source: {BIOME_SOURCE_ID}")
     print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
     print(f"Dedicated flora blocks: {len(FLORA_IDS)} with unique models, textures, item models and loot tables.")
-    print("Validated 5 matching block/item flora tag groups: all, harvestable, non-harvestable, hazardous and minor.")
+    print("Validated 5 global block/item flora tag groups.")
+    print("Validated per-biome block/item flora tags against the active palettes for all 37 biomes.")
     print("Validated English and Russian names for all 50 flora blocks and 37 biomes.")
     print("Validated that every registered flora block is assigned to at least one biome palette.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
