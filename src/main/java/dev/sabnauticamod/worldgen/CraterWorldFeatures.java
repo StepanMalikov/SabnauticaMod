@@ -31,6 +31,18 @@ public final class CraterWorldFeatures {
     private static final BlockState RED_SAND = Blocks.RED_SAND.defaultBlockState();
     private static final BlockState MOSS = Blocks.MOSS_BLOCK.defaultBlockState();
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
+    private static final BlockState[] SAFE_REEF_STONE = states(
+            Blocks.SANDSTONE, Blocks.CUT_SANDSTONE, Blocks.SMOOTH_SANDSTONE,
+            Blocks.CALCITE, Blocks.PRISMARINE
+    );
+    private static final BlockState[] SAFE_REEF_CORAL = states(
+            Blocks.TUBE_CORAL_BLOCK, Blocks.BRAIN_CORAL_BLOCK, Blocks.FIRE_CORAL_BLOCK,
+            Blocks.HORN_CORAL_BLOCK, Blocks.BUBBLE_CORAL_BLOCK
+    );
+    private static final BlockState[] SAFE_REEF_FANS = states(
+            Blocks.TUBE_CORAL_FAN, Blocks.BRAIN_CORAL_FAN, Blocks.FIRE_CORAL_FAN,
+            Blocks.HORN_CORAL_FAN, Blocks.BUBBLE_CORAL_FAN
+    );
 
     private static final BlockState[] EMPTY_FLORA = new BlockState[0];
 
@@ -296,6 +308,19 @@ public final class CraterWorldFeatures {
 
     private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE, SEA_CROWN_PATCH }
     private record Site(String id, int x, int z, SiteKind kind, int baseY) {}
+    private record SafeReefSite(int x, int z, int radiusX, int radiusZ, int height, int style) {}
+
+    // Fixed reef landmarks around the open Lifepod 5 landing basin.
+    private static final List<SafeReefSite> SAFE_SHALLOWS_REEFS = List.of(
+            new SafeReefSite(-60, -30, 11, 9, 7, 0),
+            new SafeReefSite(52, 48, 14, 9, 8, 1),
+            new SafeReefSite(-115, 60, 12, 15, 8, 2),
+            new SafeReefSite(140, -30, 14, 10, 7, 1),
+            new SafeReefSite(-120, -145, 13, 11, 7, 0),
+            new SafeReefSite(210, 110, 16, 13, 8, 2),
+            new SafeReefSite(16, 205, 11, 15, 6, 1),
+            new SafeReefSite(-225, 40, 15, 11, 8, 2)
+    );
 
     /*
      * Coordinate catalogue:
@@ -417,7 +442,8 @@ public final class CraterWorldFeatures {
         int minZ = chunkPos.getMinBlockZ();
 
         populateSeabed(chunk, minX, minZ);
-        // Generate full Creepvine forms after the seabed pass; a halo preserves chunk-edge fronds.
+        // Generate the central Safe Shallows reef gardens and the multi-block Creepvine forests.
+        populateSafeShallows(chunk, minX, minZ);
         populateKelpForest(chunk, minX, minZ);
 
         // Caves receive their own flora/material pass after cave carving.
@@ -487,6 +513,12 @@ public final class CraterWorldFeatures {
                     long floorRoll = Math.floorMod(hash(x, z, 0x4B31L), 100);
                     if (floorRoll < 13) substrate = MOSS;
                     else if (floorRoll < 18) substrate = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+                } else if (region == CraterBiomeLayout.Region.SAFE_SHALLOWS
+                        && Math.hypot((double) x, (double) z) > 20.0
+                        && !CraterTerrain.isBiomeTransitionBand(x, z)) {
+                    long sandRoll = Math.floorMod(hash(x, z, 0x5A4D1L), 100);
+                    if (sandRoll < 13) substrate = SAND;
+                    else if (sandRoll < 18) substrate = Blocks.SANDSTONE.defaultBlockState();
                 }
                 putHard(chunk, x, floorY, z, substrate);
 
@@ -499,6 +531,10 @@ public final class CraterWorldFeatures {
                 if (region == CraterBiomeLayout.Region.KELP_FOREST) continue;
 
                 int density = floraDensity(region);
+                if (region == CraterBiomeLayout.Region.SAFE_SHALLOWS) {
+                    double fromStart = Math.hypot((double) x, (double) z);
+                    density = fromStart < 24.0 ? 5 : fromStart < 52.0 ? 18 : 30;
+                }
                 long roll = Math.floorMod(hash(x, z, 0x51A7L), 100);
                 if (roll >= density) {
                     continue;
@@ -543,6 +579,141 @@ public final class CraterWorldFeatures {
                 long roll = Math.floorMod(hash(x, z, 0xC4EE9L), 100);
                 if (roll < floraDensity(CraterBiomeLayout.Region.KELP_FOREST)) {
                     buildCreepvineForestPlant(chunk, x, baseY, z, hash(x, z, 0x51A7L));
+                }
+            }
+        }
+    }
+
+    private static void populateSafeShallows(ChunkAccess chunk, int minX, int minZ) {
+        int nearestX = minX > 0 ? minX : minX + 15 < 0 ? minX + 15 : 0;
+        int nearestZ = minZ > 0 ? minZ : minZ + 15 < 0 ? minZ + 15 : 0;
+        if (Math.hypot((double) nearestX, (double) nearestZ) > 365.0) return;
+
+        for (SafeReefSite reef : SAFE_SHALLOWS_REEFS) {
+            int radius = Math.max(reef.radiusX(), reef.radiusZ());
+            if (reef.x() + radius < minX || reef.x() - radius > minX + 15
+                    || reef.z() + radius < minZ || reef.z() - radius > minZ + 15) {
+                continue;
+            }
+            buildSafeShallowsReef(chunk, reef);
+        }
+
+        // Smaller coral heads fill the sandy gaps, but never crowd Lifepod 5 or mapped wrecks.
+        int firstX = Math.floorDiv(minX - 6, 8) * 8;
+        int firstZ = Math.floorDiv(minZ - 6, 8) * 8;
+        for (int x = firstX; x <= minX + 21; x += 8) {
+            for (int z = firstZ; z <= minZ + 21; z += 8) {
+                double distance = Math.hypot((double) x, (double) z);
+                if (distance < 28.0 || distance > 325.0
+                        || CraterBiomeLayout.surfaceAt(x, z) != CraterBiomeLayout.Region.SAFE_SHALLOWS
+                        || Math.floorMod(hash(x, z, 0xC04A1L), 23) != 0
+                        || nearSafeShallowsLandmark(x, z, 23)
+                        || nearFixedSafeReef(x, z, 7)) {
+                    continue;
+                }
+                buildSmallSafeCoralHead(chunk, x, z, hash(x, z, 0x5A11L));
+            }
+        }
+    }
+
+    private static boolean nearSafeShallowsLandmark(int x, int z, int padding) {
+        for (Site site : SITES) {
+            if (site.kind() != SiteKind.POD && site.kind() != SiteKind.WRECK) continue;
+            int clearRadius = (site.kind() == SiteKind.POD ? 15 : 19) + padding;
+            int dx = x - site.x();
+            int dz = z - site.z();
+            if (dx * dx + dz * dz < clearRadius * clearRadius) return true;
+        }
+        return false;
+    }
+
+    private static boolean nearFixedSafeReef(int x, int z, int padding) {
+        for (SafeReefSite reef : SAFE_SHALLOWS_REEFS) {
+            int clearRadius = Math.max(reef.radiusX(), reef.radiusZ()) + padding;
+            int dx = x - reef.x();
+            int dz = z - reef.z();
+            if (dx * dx + dz * dz < clearRadius * clearRadius) return true;
+        }
+        return false;
+    }
+
+    private static void buildSafeShallowsReef(ChunkAccess chunk, SafeReefSite reef) {
+        int centreFloor = CraterTerrain.floorHeight(reef.x(), reef.z());
+        int peakHeight = Math.min(reef.height(), CraterTerrain.SEA_LEVEL - centreFloor - 6);
+        if (peakHeight < 3) return;
+        long seed = hash(reef.x(), reef.z(), 0x5AFE5A11L + reef.style());
+        for (int dx = -reef.radiusX(); dx <= reef.radiusX(); dx++) {
+            for (int dz = -reef.radiusZ(); dz <= reef.radiusZ(); dz++) {
+                double nx = dx / (double) reef.radiusX();
+                double nz = dz / (double) reef.radiusZ();
+                double radial = Math.sqrt(nx * nx + nz * nz);
+                double profile;
+                if (reef.style() == 0) {
+                    if (radial >= 1.0) continue;
+                    profile = Math.pow(1.0 - radial, 0.68);
+                } else if (reef.style() == 1) {
+                    if (Math.abs(nx) > 1.0 || Math.abs(nz) > 1.0) continue;
+                    profile = (1.0 - Math.abs(nz)) * (0.72 + 0.28 * Math.cos(nx * Math.PI / 2.0));
+                } else {
+                    if (radial < 0.54 || radial > 1.0) continue;
+                    double angle = Math.atan2(nz, nx);
+                    if (angle > -0.15 && angle < 0.65) continue;
+                    profile = 1.0 - Math.abs(radial - 0.77) / 0.23;
+                }
+                int worldX = reef.x() + dx;
+                int worldZ = reef.z() + dz;
+                if (CraterBiomeLayout.surfaceAt(worldX, worldZ) != CraterBiomeLayout.Region.SAFE_SHALLOWS) continue;
+                int groundY = CraterTerrain.floorHeight(worldX, worldZ);
+                int localMaximum = Math.min(peakHeight, CraterTerrain.SEA_LEVEL - groundY - 5);
+                if (localMaximum < 1) continue;
+                int roughness = (int) Math.floorMod(hash(worldX, worldZ, seed), 3) - 1;
+                int localHeight = Math.min(localMaximum,
+                        Math.max(0, (int) Math.round(localMaximum * profile) + roughness));
+                if (localHeight < 1) continue;
+                for (int dy = 1; dy <= localHeight; dy++) {
+                    long roll = hash(worldX, worldZ, seed + dy * 37L);
+                    BlockState material;
+                    if (dy == localHeight && Math.floorMod(roll, 100) < 52) {
+                        material = SAFE_REEF_CORAL[(int) Math.floorMod(roll >>> 7, SAFE_REEF_CORAL.length)];
+                    } else {
+                        material = SAFE_REEF_STONE[(int) Math.floorMod(roll >>> 11, SAFE_REEF_STONE.length)];
+                    }
+                    putHard(chunk, worldX, groundY + dy, worldZ, material);
+                }
+                long decor = hash(worldX, worldZ, seed + 0xFA11L);
+                if (localHeight >= 3 && Math.floorMod(decor, 9) == 0) {
+                    BlockState fan = SAFE_REEF_FANS[(int) Math.floorMod(decor >>> 9, SAFE_REEF_FANS.length)];
+                    putReplaceable(chunk, worldX, groundY + localHeight + 1, worldZ, fan);
+                } else if (localHeight >= 2 && Math.floorMod(decor, 31) == 0) {
+                    putReplaceable(chunk, worldX, groundY + localHeight + 1, worldZ, Blocks.SEA_PICKLE.defaultBlockState());
+                }
+            }
+        }
+    }
+
+    private static void buildSmallSafeCoralHead(ChunkAccess chunk, int cx, int cz, long seed) {
+        int radius = 2 + (int) Math.floorMod(seed, 2);
+        int height = 2 + (int) Math.floorMod(seed >>> 5, 3);
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                double radial = Math.sqrt((dx * dx + dz * dz) / (double) (radius * radius));
+                if (radial >= 1.0) continue;
+                int x = cx + dx;
+                int z = cz + dz;
+                if (CraterBiomeLayout.surfaceAt(x, z) != CraterBiomeLayout.Region.SAFE_SHALLOWS) continue;
+                int floorY = CraterTerrain.floorHeight(x, z);
+                int localHeight = Math.min(CraterTerrain.SEA_LEVEL - floorY - 5,
+                        Math.max(1, (int) Math.round(height * (1.0 - radial))));
+                for (int dy = 1; dy <= localHeight; dy++) {
+                    long roll = hash(x, z, seed + dy * 19L);
+                    BlockState material = dy == localHeight && Math.floorMod(roll, 100) < 65
+                            ? SAFE_REEF_CORAL[(int) Math.floorMod(roll >>> 7, SAFE_REEF_CORAL.length)]
+                            : SAFE_REEF_STONE[(int) Math.floorMod(roll >>> 11, SAFE_REEF_STONE.length)];
+                    putHard(chunk, x, floorY + dy, z, material);
+                }
+                if (localHeight >= 2 && Math.floorMod(hash(x, z, seed + 0xF41L), 4) == 0) {
+                    BlockState fan = SAFE_REEF_FANS[(int) Math.floorMod(hash(x, z, seed + 0xF42L), SAFE_REEF_FANS.length)];
+                    putReplaceable(chunk, x, floorY + localHeight + 1, z, fan);
                 }
             }
         }
