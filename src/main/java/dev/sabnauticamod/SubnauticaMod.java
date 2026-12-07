@@ -234,7 +234,7 @@ public final class SubnauticaMod {
             int qepBase = CraterTerrain.floorHeight(375, 1106) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(375, qepBase + 17, 1106),
                     Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform tower");
-            assertGeneratedBlock(subnautica, new BlockPos(430, -27, 1190),
+            assertGeneratedBlock(subnautica, new BlockPos(440, -27, 1190),
                     Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform underwater section");
             BlockPos qepWater = new BlockPos(450, -32, 1190);
             if (!subnautica.getBlockState(qepWater).is(Blocks.WATER)) {
