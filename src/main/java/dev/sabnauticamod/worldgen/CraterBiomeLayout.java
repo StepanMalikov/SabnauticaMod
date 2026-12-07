@@ -53,7 +53,7 @@ public final class CraterBiomeLayout {
                 || near(x, z, 243, 744, 310, 300)       // northern junction
                 || near(x, z, -885, 861, 250, 260)      // Ghost Forest
                 || near(x, z, -625, 285, 230, 220)      // Lost River Junction
-                || near(x, z, -920, 425, 210, 180)      // Tree Cove
+                || near(x, z, -920, 425, 210, 120)      // Tree Cove
                 || near(x, z, -705, -260, 210, 180)     // Bone Fields
                 || near(x, z, -1_070, -568, 180, 150)   // Ancient Skeleton
                 || near(x, z, -931, 991, 220, 180)      // Ghost Forest arch
