@@ -81,7 +81,7 @@ FLORA_IDS = (
     "spotted_reeds",
     "treespawn",
 )
-CUSTOM_TEXTURE_FLORA_IDS = frozenset(["creepvine","acid_mushroom","jellyshroom","bulb_bush","bloodvine","gel_sack","ghost_weed","sea_crown","purple_pinecone","deep_shroom","bloodroot","eye_stalk","membrain_tree","writhing_weed","pygmy_fan"])
+CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
 
 
 
@@ -171,7 +171,7 @@ def main() -> None:
         item_model_path = asset_root / "models" / "item" / f"{plant_id}.json"
         texture_path = asset_root / "textures" / "block" / f"{plant_id}.png"
         loot_path = loot_root / f"{plant_id}.json"
-        for required in (blockstate_path, block_model_path, item_model_path, loot_path):
+        for required in (blockstate_path, block_model_path, item_model_path, texture_path, loot_path):
             if not required.is_file():
                 fail(f"Missing flora resource: {required.relative_to(ROOT)}")
 
@@ -187,20 +187,15 @@ def main() -> None:
         if model.get("parent") != "minecraft:block/cross":
             fail(f"{block_model_path.name}: flora model must use the crossed plant parent")
 
+        texture_bytes = texture_path.read_bytes()
+        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+            fail(f"{texture_path.name}: texture is not a valid PNG file")
+        texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
+        if (texture_width, texture_height) != (16, 16):
+            fail(f"{texture_path.name}: flora textures must be 16x16 pixels")
         cross_texture = model.get("textures", {}).get("cross")
-        if plant_id in CUSTOM_TEXTURE_FLORA_IDS:
-            if not texture_path.is_file():
-                fail(f"Missing original flora texture: {texture_path.relative_to(ROOT)}")
-            texture_bytes = texture_path.read_bytes()
-            if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
-                fail(f"{texture_path.name}: texture is not a valid PNG file")
-            texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
-            if (texture_width, texture_height) != (16, 16):
-                fail(f"{texture_path.name}: flora textures must be 16x16 pixels")
-            if cross_texture != f"{NAMESPACE}:block/{plant_id}":
-                fail(f"{block_model_path.name}: original flora texture reference is invalid")
-        elif not isinstance(cross_texture, str) or not cross_texture.startswith("minecraft:block/"):
-            fail(f"{block_model_path.name}: first-pass flora model must use a vanilla block texture")
+        if cross_texture != f"{NAMESPACE}:block/{plant_id}":
+            fail(f"{block_model_path.name}: unique flora texture reference is invalid")
 
         if item_model.get("parent") != f"{NAMESPACE}:block/{plant_id}":
             fail(f"{item_model_path.name}: item model must inherit its block model")
@@ -227,7 +222,7 @@ def main() -> None:
     print(f"Generator: {GENERATOR_ID}")
     print(f"Biome source: {BIOME_SOURCE_ID}")
     print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
-    print(f"Dedicated flora blocks: {len(FLORA_IDS)} with blockstates, models, item models and loot tables; {len(CUSTOM_TEXTURE_FLORA_IDS)} have original textures.")
+    print(f"Dedicated flora blocks: {len(FLORA_IDS)} with blockstates, models, item models and loot tables; {len(CUSTOM_TEXTURE_FLORA_IDS)} have original 16x16 textures.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
 
