@@ -43,6 +43,12 @@ public final class CraterBiomeLayout {
             return Region.BLOOD_KELP_CAVES;
         }
 
+        // Keep the Mushroom Forest cave pocket separate from the nearby
+        // Lost River Tree Cove. Biome zooming samples neighbouring quart cells.
+        if (y < -80 && near(x, z, -950, 620, 160, 150)) {
+            return Region.MUSHROOM_FOREST_CAVES;
+        }
+
         // Major deep biomes take priority over local cave pockets.
         // This prevents a cave entrance at the edge of a named deep system
         // from being relabelled as a neighbouring sub-biome.
@@ -114,7 +120,7 @@ public final class CraterBiomeLayout {
             return Region.GRASSY_PLATEAUS_CAVES;
         }
         if (y < -80 && (
-                near(x, z, -950, 620, 280, 250)
+                near(x, z, -950, 620, 160, 150)
                 || near(x, z, 740, 580, 110, 110))) {
             return Region.MUSHROOM_FOREST_CAVES;
         }
