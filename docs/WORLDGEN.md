@@ -41,7 +41,7 @@ The biome source evaluates Minecraft quart coordinates as block coordinates, the
 | Deep outer caves | Below Y=-110 and radius 1,400-2,450 | Lost River |
 | Deep inner caves | Below Y=-150 and radius below 700 | Lava Zone |
 
-Six localized first-pass regions now override the broad radial layout: Bulb Zone, Mountains, Underwater Islands, Sea Treader's Path, Crag Field and Deep Grand Reef. These coordinate ellipses are approximate gameplay anchors, not surveyed boundaries. The cave-biome rules are aligned with the current cave chambers, but should later be replaced with a reference-coordinate map.
+Ten localized first-pass regions now override the broad radial layout: Bulb Zone, Mountains, Underwater Islands, Sea Treader's Path, Crag Field, Deep Grand Reef, Northern Blood Kelp Zone, Blood Kelp Trench, Deep Sparse Reef and Crash Zone Mesas. The four newly separated regions use published in-game map anchors: Northern Blood Kelp around (-639, 1187), the Blood Kelp Trench around (-1150, -445), Deep Sparse Reef around (-880, -790), and the six Crash Zone Mesas around (560, -1080). Their ellipses remain approximations, not surveyed boundaries. The cave-biome rules are aligned with the current cave chambers, but should later be replaced with a reference-coordinate map.
 
 ## First-pass cave volumes
 
