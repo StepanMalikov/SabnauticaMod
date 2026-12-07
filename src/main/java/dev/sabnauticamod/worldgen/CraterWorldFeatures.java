@@ -824,21 +824,43 @@ public final class CraterWorldFeatures {
 
 
 
+    private enum WreckStyle {
+        FRAGMENTED, LONG_HAULER, CARGO_MODULE, RESEARCH_MODULE,
+        ENGINE_SECTION, SPLIT_HABITAT, VERTICAL_STERN
+    }
+
+    private static WreckStyle wreckStyle(String id) {
+        if (id.contains("scatter") || id.contains("small") || id.equals("aurora_debris")) {
+            return WreckStyle.FRAGMENTED;
+        }
+        return switch (id) {
+            case "wreck_1", "wreck_6", "wreck_9", "wreck_13", "wreck_17" ->
+                    WreckStyle.LONG_HAULER;
+            case "wreck_2", "wreck_8", "wreck_11", "wreck_15", "wreck_18" ->
+                    WreckStyle.RESEARCH_MODULE;
+            case "wreck_3", "wreck_10", "wreck_14", "wreck_19", "wreck_bulb_2" ->
+                    WreckStyle.CARGO_MODULE;
+            case "wreck_4", "wreck_12", "wreck_dunes_2", "wreck_dunes_3" ->
+                    WreckStyle.ENGINE_SECTION;
+            case "wreck_5", "wreck_16", "wreck_20", "crash_zone_small_wreck" ->
+                    WreckStyle.VERTICAL_STERN;
+            case "wreck_7", "wreck_6" -> WreckStyle.SPLIT_HABITAT;
+            default -> switch (Math.floorMod(id.hashCode(), 3)) {
+                case 0 -> WreckStyle.LONG_HAULER;
+                case 1 -> WreckStyle.CARGO_MODULE;
+                default -> WreckStyle.SPLIT_HABITAT;
+            };
+        };
+    }
+
     private static void buildWreck(ChunkAccess chunk, Site site, int baseY) {
         int cx = site.x();
         int cz = site.z();
         long seed = hash(cx, cz, site.id().hashCode());
-        boolean small = site.id().contains("scatter") || site.id().contains("small");
-        int length = small ? 5 + (int) Math.floorMod(seed, 4)
-                : 10 + (int) Math.floorMod(seed >>> 5, 6);
-        int width = small ? 3 + (int) Math.floorMod(seed >>> 9, 3)
-                : 5 + (int) Math.floorMod(seed >>> 12, 4);
-        int height = small ? 3 + (int) Math.floorMod(seed >>> 16, 3)
-                : 4 + (int) Math.floorMod(seed >>> 19, 3);
         double angle = Math.floorMod(seed >>> 23, 6283) / 1000.0D;
         double cos = Math.cos(angle);
         double sin = Math.sin(angle);
-        int moduleLength = small ? 4 : 7 + (int) Math.floorMod(seed >>> 29, 4);
+        WreckStyle style = wreckStyle(site.id());
 
         BlockState hull = Blocks.GRAY_CONCRETE.defaultBlockState();
         BlockState panel = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
@@ -847,52 +869,205 @@ public final class CraterWorldFeatures {
         BlockState window = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
         BlockState hazard = Blocks.YELLOW_CONCRETE.defaultBlockState();
 
-        // Unique multi-section hulls: small debris is fragmented; large wrecks
-        // have connected rooms, ribs, windows and a recognisable access corridor.
-        for (int u = -length; u <= length; u++) {
-            boolean bulkhead = Math.floorMod(u + length, moduleLength) == 0;
-            for (int v = -width; v <= width; v++) {
-                int x = cx + (int) Math.round(u * cos - v * sin);
-                int z = cz + (int) Math.round(u * sin + v * cos);
-                boolean sideWall = Math.abs(v) == width;
-                boolean endWall = Math.abs(u) == length;
-
-                if (Math.floorMod((int) hash(x, z, seed + 0xD3C0L), small ? 7 : 13) != 0) {
-                    BlockState deck = u == 0 && v == 0 ? rib
-                            : bulkhead ? panel : hull;
-                    putHard(chunk, x, baseY, z, deck);
-                }
-
-                for (int dy = 1; dy <= height; dy++) {
-                    boolean breach = !small && sideWall
-                            && Math.floorMod((int) hash(x, z, seed + dy * 71L), 11) < 3;
-                    boolean roofMissing = dy == height
-                            && Math.floorMod((int) hash(x, z, seed + 0xA551L), small ? 3 : 5) != 0;
-                    if ((sideWall || endWall || (bulkhead && dy < height)) && !breach) {
-                        BlockState part = (dy == 2 && Math.floorMod(u + v, 4) == 0)
-                                ? window : ((bulkhead || sideWall) ? panel : hull);
-                        if (dy == height - 1 && Math.floorMod(u * 3 + v, 9) == 0) part = accent;
-                        putHard(chunk, x, baseY + dy, z, part);
-                    }
-                    if (roofMissing && (sideWall || bulkhead || Math.floorMod(u * 7 + v, 5) == 0)) {
-                        putHard(chunk, x, baseY + dy, z, rib);
+        switch (style) {
+            case FRAGMENTED -> buildFragmentedWreck(chunk, cx, cz, baseY, cos, sin, seed, hull, panel, rib, accent);
+            case LONG_HAULER -> {
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -13, -2, -4, 4, baseY, 5,
+                        hull, panel, rib, window, seed);
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, 0, 9, -5, 5, baseY, 6,
+                        hull, panel, rib, window, seed + 17);
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, 11, 16, -3, 3, baseY, 4,
+                        hull, panel, rib, window, seed + 31);
+                buildWreckConnector(chunk, cx, cz, cos, sin, -2, 0, baseY + 2, 3, panel, rib);
+                buildWreckConnector(chunk, cx, cz, cos, sin, 9, 11, baseY + 2, 2, panel, rib);
+                for (int u : new int[]{-10, 4, 13}) {
+                    for (int v : new int[]{-2, 2}) {
+                        putRotated(chunk, cx, cz, cos, sin, u, v, baseY + 7, rib);
                     }
                 }
-
-                if ((Math.abs(u) == length - 1 || bulkhead) && Math.floorMod(u + v, 5) == 0) {
-                    putHard(chunk, x, baseY + 1, z, hazard);
+            }
+            case CARGO_MODULE -> {
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -8, 8, -6, 6, baseY, 6,
+                        hull, panel, rib, window, seed);
+                buildWreckConnector(chunk, cx, cz, cos, sin, -10, -8, baseY + 2, 3, panel, rib);
+                buildWreckConnector(chunk, cx, cz, cos, sin, 8, 10, baseY + 2, 3, panel, rib);
+                for (int u : new int[]{-5, 0, 5}) {
+                    for (int v : new int[]{-3, 3}) {
+                        buildCargoContainer(chunk, cx, cz, cos, sin, u, v, baseY + 2,
+                                (int) Math.floorMod(hash(u, v, seed), 3), panel, accent, rib);
+                    }
+                }
+                putRotated(chunk, cx, cz, cos, sin, 0, 0, baseY + 1, Blocks.BARREL.defaultBlockState());
+                putRotated(chunk, cx, cz, cos, sin, 3, 1, baseY + 1, Blocks.CHEST.defaultBlockState());
+            }
+            case RESEARCH_MODULE -> {
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -11, -3, -5, 5, baseY, 6,
+                        hull, panel, rib, window, seed);
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, 3, 11, -5, 5, baseY + 1, 6,
+                        hull, panel, rib, window, seed + 23);
+                buildWreckConnector(chunk, cx, cz, cos, sin, -3, 3, baseY + 3, 2, panel, rib);
+                for (int u : new int[]{-8, -5, 5, 8}) {
+                    putRotated(chunk, cx, cz, cos, sin, u, 0, baseY + 2, Blocks.BREWING_STAND.defaultBlockState());
+                }
+                for (int u : new int[]{-8, -5, 5, 8}) {
+                    putRotated(chunk, cx, cz, cos, sin, u, -4, baseY + 3, window);
+                    putRotated(chunk, cx, cz, cos, sin, u, 4, baseY + 3, window);
+                }
+            }
+            case ENGINE_SECTION -> {
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -7, 7, -6, 6, baseY, 7,
+                        hull, panel, rib, window, seed);
+                for (int side : new int[]{-1, 1}) {
+                    for (int v : new int[]{-4, 4}) {
+                        for (int dy = 1; dy <= 10; dy++) {
+                            putRotated(chunk, cx, cz, cos, sin, side * 4, v, baseY + dy, rib);
+                        }
+                    }
+                }
+                for (int u : new int[]{-5, 0, 5}) {
+                    for (int dy = 3; dy <= 8; dy += 2) {
+                        putRotated(chunk, cx, cz, cos, sin, u, 0, baseY + dy,
+                                dy % 4 == 0 ? accent : rib);
+                    }
+                }
+                buildWreckConnector(chunk, cx, cz, cos, sin, -12, -7, baseY + 2, 2, panel, rib);
+            }
+            case SPLIT_HABITAT -> {
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -12, -5, -6, 0, baseY, 5,
+                        hull, panel, rib, window, seed);
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -2, 6, 1, 7, baseY + 1, 5,
+                        hull, panel, rib, window, seed + 37);
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, 9, 14, -4, 4, baseY, 4,
+                        hull, panel, rib, window, seed + 51);
+                buildWreckConnector(chunk, cx, cz, cos, sin, -5, -2, baseY + 2, 2, panel, rib);
+                buildWreckConnector(chunk, cx, cz, cos, sin, 6, 9, baseY + 2, 2, panel, rib);
+            }
+            case VERTICAL_STERN -> {
+                buildFloodedWreckModule(chunk, cx, cz, cos, sin, -8, 8, -5, 5, baseY, 5,
+                        hull, panel, rib, window, seed);
+                for (int u : new int[]{-5, 0, 5}) {
+                    for (int dy = 6; dy <= 13; dy++) {
+                        putRotated(chunk, cx, cz, cos, sin, u, 0, baseY + dy,
+                                dy % 3 == 0 ? accent : rib);
+                    }
+                }
+                for (int v : new int[]{-4, 4}) {
+                    for (int dy = 4; dy <= 10; dy++) {
+                        putRotated(chunk, cx, cz, cos, sin, 8, v, baseY + dy, panel);
+                    }
                 }
             }
         }
 
-        // Interior objects do not displace the water: these wrecks are flooded.
-        int crateU = (int) Math.floorMod(seed >>> 27, Math.max(1, length - 2)) - length / 2;
-        putRotated(chunk, cx, cz, cos, sin, crateU, 0, baseY + 1, Blocks.BARREL.defaultBlockState());
-        putRotated(chunk, cx, cz, cos, sin, crateU + 2, 1, baseY + 2, Blocks.IRON_BLOCK.defaultBlockState());
-        putRotated(chunk, cx, cz, cos, sin, -length + 1, width + 2, baseY + 1, panel);
-        putRotated(chunk, cx, cz, cos, sin, -length + 2, width + 3, baseY + 2, rib);
-        putRotated(chunk, cx, cz, cos, sin, length - 2, -width - 2, baseY + 1, accent);
-        putRotated(chunk, cx, cz, cos, sin, 0, 0, baseY, rib);
+        // Every wreck is abandoned and flooded. Props displace individual water
+        // blocks only; the surrounding interior volume remains source water.
+        putRotated(chunk, cx, cz, cos, sin, 0, 0, baseY + 1, Blocks.BARREL.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, 2, 1, baseY + 1, Blocks.IRON_BLOCK.defaultBlockState());
+        putRotated(chunk, cx, cz, cos, sin, -2, -1, baseY + 1, accent);
+        if (Math.floorMod(site.id().hashCode(), 2) == 0) {
+            putRotated(chunk, cx, cz, cos, sin, 4, -2, baseY + 2, Blocks.CHEST.defaultBlockState());
+        }
+    }
+
+    private static void buildFragmentedWreck(
+            ChunkAccess chunk, int cx, int cz, int baseY, double cos, double sin, long seed,
+            BlockState hull, BlockState panel, BlockState rib, BlockState accent
+    ) {
+        // Small wreck sites are not complete boxes: their surviving frame pieces
+        // are separated, tilted and partly buried in the seabed.
+        for (int i = 0; i < 4; i++) {
+            int u = -7 + i * 5 + (int) Math.floorMod(hash(cx + i, cz - i, seed), 3);
+            int v = (i % 2 == 0 ? -1 : 1) * (2 + (int) Math.floorMod(hash(cx, cz, seed + i), 3));
+            int width = 2 + (int) Math.floorMod(hash(cx + i, cz, seed + 31), 3);
+            int height = 2 + (int) Math.floorMod(hash(cx, cz + i, seed + 71), 3);
+            for (int du = -width; du <= width; du++) {
+                for (int dv = -2; dv <= 2; dv++) {
+                    if (Math.abs(du) == width || Math.abs(dv) == 2 || Math.floorMod(du + dv, 4) == 0) {
+                        putRotated(chunk, cx, cz, cos, sin, u + du, v + dv, baseY + (i % 2), rib);
+                    }
+                    if (Math.floorMod(du * 3 + dv * 5 + i, 7) == 0) {
+                        putRotated(chunk, cx, cz, cos, sin, u + du, v + dv, baseY + height, panel);
+                    }
+                }
+            }
+            putRotated(chunk, cx, cz, cos, sin, u, v, baseY + 1, accent);
+        }
+        // Long, collapsed hull spine runs diagonally through the scatter field.
+        for (int u = -10; u <= 10; u++) {
+            if (Math.floorMod(u, 3) != 0) {
+                putRotated(chunk, cx, cz, cos, sin, u, 0, baseY + 1, hull);
+            }
+        }
+    }
+
+    private static void buildFloodedWreckModule(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin,
+            int uMin, int uMax, int vMin, int vMax, int baseY, int height,
+            BlockState hull, BlockState panel, BlockState rib, BlockState window, long seed
+    ) {
+        for (int u = uMin; u <= uMax; u++) {
+            boolean bulkhead = u == uMin || u == uMax
+                    || Math.floorMod(u - uMin, Math.max(4, (uMax - uMin) / 2)) == 0;
+            for (int v = vMin; v <= vMax; v++) {
+                boolean side = v == vMin || v == vMax;
+                if (Math.floorMod((int) hash(u, v, seed), 19) != 0) {
+                    putRotated(chunk, cx, cz, cos, sin, u, v, baseY,
+                            bulkhead ? rib : hull);
+                }
+                for (int dy = 1; dy <= height; dy++) {
+                    if (side || (bulkhead && dy < height) || dy == height) {
+                        boolean breach = (side || dy == height)
+                                && Math.floorMod((int) hash(u, v, seed + dy * 37L), 23) == 0;
+                        if (!breach) {
+                            BlockState part = (dy == 2 && Math.floorMod(u + v, 4) == 0)
+                                    ? window : ((bulkhead || side) ? panel : hull);
+                            putRotated(chunk, cx, cz, cos, sin, u, v, baseY + dy, part);
+                        }
+                    }
+                }
+            }
+        }
+        // Recessed bulkhead ribs remain visible through the broken hull.
+        for (int u = uMin + 2; u < uMax; u += Math.max(4, (uMax - uMin) / 2)) {
+            for (int dy = 1; dy < height; dy++) {
+                putRotated(chunk, cx, cz, cos, sin, u, vMin, baseY + dy, rib);
+                putRotated(chunk, cx, cz, cos, sin, u, vMax, baseY + dy, rib);
+            }
+        }
+    }
+
+    private static void buildWreckConnector(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin,
+            int uMin, int uMax, int centerY, int radius, BlockState panel, BlockState rib
+    ) {
+        for (int u = uMin; u <= uMax; u++) {
+            for (int v = -radius; v <= radius; v++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    if (Math.abs(v) == radius || Math.abs(dy) == 1) {
+                        putRotated(chunk, cx, cz, cos, sin, u, v, centerY + dy,
+                                Math.floorMod(u + v + dy, 3) == 0 ? rib : panel);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void buildCargoContainer(
+            ChunkAccess chunk, int cx, int cz, double cos, double sin,
+            int u, int v, int baseY, int variant,
+            BlockState panel, BlockState accent, BlockState rib
+    ) {
+        BlockState side = variant == 0 ? panel : variant == 1 ? accent : rib;
+        for (int du = -2; du <= 2; du++) {
+            for (int dv = -2; dv <= 2; dv++) {
+                for (int dy = 0; dy <= 3; dy++) {
+                    boolean shell = Math.abs(du) == 2 || Math.abs(dv) == 2 || dy == 0 || dy == 3;
+                    if (shell) {
+                        putRotated(chunk, cx, cz, cos, sin, u + du, v + dv, baseY + dy, side);
+                    }
+                }
+            }
+        }
     }
 
 
@@ -902,13 +1077,15 @@ public final class CraterWorldFeatures {
         int cz = site.z();
         boolean surface = site.id().startsWith("degasi_floating");
         boolean observatory = site.id().contains("observatory");
+        boolean jellyshroom = site.id().contains("jellyshroom");
         BlockState frame = Blocks.IRON_BLOCK.defaultBlockState();
-        BlockState shell = Blocks.QUARTZ_BLOCK.defaultBlockState();
+        BlockState shell = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
         BlockState glass = Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState();
         BlockState floor = Blocks.SMOOTH_STONE.defaultBlockState();
 
         if (surface && observatory) {
-            // Small geodesic glass observatories sit on separate island peaks.
+            // The western observatory doubles as Bart's greenhouse; the eastern
+            // one is a viewing room with a desk and a chair-like stair block.
             for (int dy = 0; dy <= 7; dy++) {
                 double radius = dy <= 2 ? 4.2D : Math.max(1.0D, 4.2D - (dy - 2) * 0.62D);
                 for (int dx = -5; dx <= 5; dx++) {
@@ -932,49 +1109,118 @@ public final class CraterWorldFeatures {
                     }
                 }
             }
-            putHard(chunk, cx, baseY + 1, cz, Blocks.BARREL.defaultBlockState());
-            putHard(chunk, cx + 1, baseY + 1, cz, Blocks.LANTERN.defaultBlockState());
-            putHard(chunk, cx - 1, baseY + 1, cz, Blocks.COMPOSTER.defaultBlockState());
+            if (site.id().endsWith("observatory_a")) {
+                putHard(chunk, cx, baseY + 1, cz, Blocks.COMPOSTER.defaultBlockState());
+                putHard(chunk, cx + 1, baseY + 1, cz, Blocks.FLOWER_POT.defaultBlockState());
+                putHard(chunk, cx - 1, baseY + 1, cz, Blocks.BARREL.defaultBlockState());
+                putHard(chunk, cx, baseY + 2, cz, Blocks.MELON.defaultBlockState());
+                putHard(chunk, cx + 2, baseY + 1, cz + 1, Blocks.LANTERN.defaultBlockState());
+            } else {
+                putHard(chunk, cx - 1, baseY + 1, cz, Blocks.LECTERN.defaultBlockState());
+                putHard(chunk, cx + 2, baseY + 1, cz + 1, Blocks.QUARTZ_STAIRS.defaultBlockState());
+                putHard(chunk, cx + 1, baseY + 1, cz - 1, Blocks.FLOWER_POT.defaultBlockState());
+                putHard(chunk, cx, baseY + 2, cz, Blocks.BARREL.defaultBlockState());
+            }
             return;
         }
 
         if (surface) {
-            // Main Floating Island base: a broad dry habitat and glazed observatory wing.
+            // Main Floating Island habitat: multipurpose room, T-corridor,
+            // service compartment, broken access window and exterior grow beds.
             buildCylinderRoom(chunk, cx, baseY, cz, 7, 6, shell, floor, frame, true);
             buildCylinderRoom(chunk, cx + 10, baseY + 1, cz + 1, 4, 5, glass, floor, frame, true);
-            for (int dx = -2; dx <= 10; dx++) {
-                for (int dz = -1; dz <= 1; dz++) {
-                    putHard(chunk, cx + dx, baseY + 2, cz + dz, frame);
+
+            // Multipurpose-room portholes and ceiling ribs.
+            for (int dy : new int[]{3, 4}) {
+                for (int side : new int[]{-1, 1}) {
+                    putHard(chunk, cx + side * 6, baseY + dy, cz - 2, glass);
+                    putHard(chunk, cx + side * 6, baseY + dy, cz + 2, glass);
                 }
             }
-            for (int dx = -4; dx <= 4; dx++) {
-                putHard(chunk, cx + dx, baseY + 7, cz - 7, frame);
+            for (int dx = -5; dx <= 5; dx += 2) {
+                putHard(chunk, cx + dx, baseY + 6, cz, frame);
             }
+
+            // T-shaped corridor joins the main room to the second module.
+            for (int dx = 5; dx <= 11; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    putHard(chunk, cx + dx, baseY + 2, cz + dz, floor);
+                    putHard(chunk, cx + dx, baseY + 5, cz + dz, shell);
+                    for (int dy = 3; dy <= 4; dy++) {
+                        if (Math.abs(dz) == 2) putHard(chunk, cx + dx, baseY + dy, cz + dz, shell);
+                        else putAir(chunk, cx + dx, baseY + dy, cz + dz);
+                    }
+                }
+            }
+            for (int dz = -4; dz <= 4; dz++) {
+                for (int dy = 3; dy <= 4; dy++) {
+                    if (Math.abs(dz) == 4) putHard(chunk, cx + 10, baseY + dy, cz + dz, frame);
+                }
+            }
+
+            // Broken window / blocked internal access from the main module.
+            for (int dy = 2; dy <= 4; dy++) {
+                putAir(chunk, cx - 7, baseY + dy, cz);
+                putHard(chunk, cx - 8, baseY + dy, cz - 1, glass);
+            }
+
+            // Interior furniture, PDA desk and storage.
             putHard(chunk, cx - 3, baseY + 1, cz - 2, Blocks.BARREL.defaultBlockState());
-            putHard(chunk, cx - 2, baseY + 1, cz - 2, Blocks.CRAFTING_TABLE.defaultBlockState());
+            putHard(chunk, cx - 2, baseY + 1, cz - 2, Blocks.LECTERN.defaultBlockState());
             putHard(chunk, cx + 3, baseY + 1, cz + 2, Blocks.COMPOSTER.defaultBlockState());
+            putHard(chunk, cx + 1, baseY + 1, cz - 3, Blocks.FLOWER_POT.defaultBlockState());
             putHard(chunk, cx + 10, baseY + 1, cz, Blocks.LANTERN.defaultBlockState());
+
+            // Exterior grow beds with melon and potato-colour accents.
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz : new int[]{-12, -9}) {
+                    putHard(chunk, cx + dx, baseY, cz + dz, Blocks.FARMLAND.defaultBlockState());
+                    if (Math.floorMod(dx + dz, 2) == 0) {
+                        putHard(chunk, cx + dx, baseY + 1, cz + dz, Blocks.MELON.defaultBlockState());
+                    } else {
+                        putHard(chunk, cx + dx, baseY + 1, cz + dz, Blocks.COMPOSTER.defaultBlockState());
+                    }
+                }
+            }
+
+            // A raised, narrow service walkway runs beside the glass wing.
+            for (int dx = -2; dx <= 10; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx < 5 || dx > 9) putHard(chunk, cx + dx, baseY + 2, cz + dz, frame);
+                }
+            }
             return;
         }
 
-        // Both submerged Degasi bases are abandoned and flooded.
-        int radius = site.id().contains("jellyshroom") ? 5 : 6;
-        buildCylinderRoom(chunk, cx - 5, baseY, cz, radius, 6, frame, floor, glass, false);
-        buildCylinderRoom(chunk, cx + 5, baseY + 1, cz + 2, radius, 5, frame, floor, glass, false);
-        for (int dx = -5; dx <= 5; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                if (Math.abs(dx) < 4 && Math.abs(dz) < 2) {
-                    putHard(chunk, cx + dx, baseY + 2, cz + dz, glass);
-                }
+        // Submerged bases use different room layouts but remain flooded throughout.
+        if (jellyshroom) {
+            // Compact multipurpose room, broken observation tube and connector.
+            buildCylinderRoom(chunk, cx, baseY, cz, 6, 6, frame, floor, glass, false);
+            buildCylinderRoom(chunk, cx + 10, baseY + 1, cz, 4, 5, frame, floor, glass, false);
+            buildWreckConnector(chunk, cx, cz, 1.0D, 0.0D, 6, 10, baseY + 3, 2, frame, glass);
+            for (int dx : new int[]{-4, 4}) {
+                putHard(chunk, cx + dx, baseY + 3, cz - 5, glass);
+                putHard(chunk, cx + dx, baseY + 3, cz + 5, glass);
             }
+            putHard(chunk, cx - 2, baseY + 1, cz + 1, Blocks.BARREL.defaultBlockState());
+            putHard(chunk, cx + 9, baseY + 2, cz, Blocks.IRON_BLOCK.defaultBlockState());
+            putHard(chunk, cx + 2, baseY + 1, cz - 1, Blocks.COMPOSTER.defaultBlockState());
+        } else {
+            // Deep Grand Reef base: two multipurpose modules and an exposed
+            // living-quarters/observatory wing, all flooded after abandonment.
+            buildCylinderRoom(chunk, cx - 6, baseY, cz, 7, 6, frame, floor, glass, false);
+            buildCylinderRoom(chunk, cx + 7, baseY + 1, cz + 2, 6, 5, frame, floor, glass, false);
+            buildCylinderRoom(chunk, cx + 1, baseY + 2, cz - 9, 4, 4, glass, floor, frame, false);
+            buildWreckConnector(chunk, cx, cz, 1.0D, 0.0D, -1, 2, baseY + 3, 2, frame, glass);
+            buildWreckConnector(chunk, cx, cz, 1.0D, 0.0D, 2, 7, baseY + 3, 2, frame, glass);
+            for (int dx : new int[]{-10, -6, -2, 3, 8, 12}) {
+                putHard(chunk, cx + dx, baseY + 3, cz - 7, glass);
+            }
+            putHard(chunk, cx - 4, baseY + 1, cz, Blocks.BARREL.defaultBlockState());
+            putHard(chunk, cx + 8, baseY + 2, cz + 2, Blocks.IRON_BLOCK.defaultBlockState());
+            putHard(chunk, cx + 1, baseY + 3, cz - 9, Blocks.SEA_LANTERN.defaultBlockState());
+            putHard(chunk, cx + 5, baseY + 1, cz + 5, Blocks.CHEST.defaultBlockState());
         }
-        // A broken access collar connects both flooded modules.
-        for (int dy = 2; dy <= 4; dy++) {
-            for (int dz = -1; dz <= 1; dz++) putAir(chunk, cx, baseY + dy, cz + dz);
-        }
-        putHard(chunk, cx - 2, baseY + 1, cz + 1, Blocks.BARREL.defaultBlockState());
-        putHard(chunk, cx + 7, baseY + 1, cz + 2, Blocks.IRON_BLOCK.defaultBlockState());
-        putHard(chunk, cx - 9, baseY + 1, cz - 2, Blocks.SEA_LANTERN.defaultBlockState());
     }
 
 
