@@ -89,7 +89,7 @@ This table mirrors the current `CraterWorldFeatures.floraFor` mapping. Placement
 | Dunes | Acid Mushroom, Furled Papyrus, Gel Sack, Redwort, Regress Shell, Rouge Cradle, Sea Crown, Writhing Weed, Violet Beau |
 | Crash Zone | Acid Mushroom |
 | Crash Zone Mesas | Spotted Reeds, Tree Leech, Spiked Horn Grass |
-| Bulb Zone | Bulb Bush, Cave Bush, Ghost Weed, Pygmy Fan, Redwort, Rouge Cradle, Sea Crown, Spotted Dockleaf, Violet Beau, Writhing Weed, Spotted Reeds, Spiked Horn Grass, Voxel Shrub, Treespawn |
+| Bulb Zone | Bulb Bush, Cave Bush, Ghost Weed, Pygmy Fan, Redwort, Rouge Cradle, Sea Crown, Spotted Dockleaf, Violet Beau, Writhing Weed, Spotted Reeds, Voxel Shrub, Treespawn |
 | Mountains | Gel Sack, Ghost Weed, Treespawn, Spotted Reeds |
 | Underwater Islands | Redwort, Violet Beau |
 | Sea Treader's Path | Cave Bush, Deep Shroom, Gabe's Feather, Membrain Tree, Spiked Horn Grass |
@@ -107,7 +107,7 @@ This table mirrors the current `CraterWorldFeatures.floraFor` mapping. Placement
 | Grassy Plateaus Caves | Acid Mushroom, Furled Papyrus, Sea Crown, Drooping Stingers, Writhing Weed, Tiger Plant, Redwort |
 | Sea Treader's Tunnel Caves | Cave Bush, Deep Shroom, Gabe's Feather, Grue Cluster |
 | Underwater Islands Caves | Drooping Stingers, Spotted Dockleaf |
-| Mountains Caves | Blue Palm, Cave Bush, Eye Stalk, Furled Papyrus, Regress Shell, Spotted Dockleaf, Spotted Reeds, Tree Leech, Violet Beau, Drooping Stingers |
+| Mountains Caves | Blue Palm, Cave Bush, Eye Stalk, Furled Papyrus, Regress Shell, Spiked Horn Grass, Spotted Dockleaf, Spotted Reeds, Tree Leech, Violet Beau, Drooping Stingers |
 | Bulb Zone Caves | Cave Bush, Eye Stalk, Drooping Stingers, Tree Leech, Spotted Dockleaf, Spiked Horn Grass |
 | Grand Reef Caves | Membrain Tree |
 | Dunes Caves | Acid Mushroom, Drooping Stingers, Furled Papyrus, Sea Crown, Writhing Weed |
