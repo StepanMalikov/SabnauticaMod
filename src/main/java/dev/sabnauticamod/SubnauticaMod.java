@@ -191,9 +191,15 @@ public final class SubnauticaMod {
             int archBase = CraterTerrain.floorHeight(340, 903) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(340, archBase + 12, 903),
                     Blocks.SEA_LANTERN, "Mountain Island alien arch");
-            int qepBase = CraterTerrain.floorHeight(409, 1094) + 1;
-            assertGeneratedBlock(subnautica, new BlockPos(409, qepBase + 17, 1094),
+            int qepBase = CraterTerrain.floorHeight(375, 1106) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(375, qepBase + 17, 1106),
                     Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform tower");
+            assertGeneratedBlock(subnautica, new BlockPos(430, -27, 1190),
+                    Blocks.DARK_PRISMARINE, "Quarantine Enforcement Platform underwater section");
+            BlockPos qepWater = new BlockPos(450, -32, 1190);
+            if (!subnautica.getBlockState(qepWater).is(Blocks.WATER)) {
+                throw new IllegalStateException("Quarantine Enforcement Platform underwater section must be surrounded by water at " + qepWater);
+            }
             int mushroomBase = CraterTerrain.floorHeight(-870, 580) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(-870, mushroomBase + 39, 580),
                     Blocks.BROWN_MUSHROOM_BLOCK, "Northwestern Giant Tree Mushroom cap");
