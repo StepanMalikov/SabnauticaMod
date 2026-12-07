@@ -74,9 +74,10 @@ public final class CraterChunkGenerator extends ChunkGenerator {
             for (int localZ = 0; localZ < 16; localZ++) {
                 int worldZ = minZ + localZ;
                 int floorY = CraterTerrain.floorHeight(worldX, worldZ);
+                boolean island = CraterTerrain.isSurfaceIsland(worldX, worldZ);
 
                 for (int y = minY; y < maxY; y++) {
-                    BlockState state = blockAt(y, floorY, worldX, worldZ);
+                    BlockState state = blockAt(y, floorY, island);
                     if (!state.isAir()) {
                         chunk.setBlockState(cursor.set(worldX, y, worldZ), state, false);
                     }
@@ -87,11 +88,10 @@ public final class CraterChunkGenerator extends ChunkGenerator {
         return chunk;
     }
 
-    private static BlockState blockAt(int y, int floorY, int x, int z) {
+    private static BlockState blockAt(int y, int floorY, boolean island) {
         if (y == CraterTerrain.MIN_Y) {
             return BEDROCK;
         }
-        boolean island = CraterTerrain.isSurfaceIsland(x, z);
         if (y < floorY - 3) {
             return STONE;
         }
@@ -113,10 +113,11 @@ public final class CraterChunkGenerator extends ChunkGenerator {
         int minY = height.getMinBuildHeight();
         int maxY = height.getMaxBuildHeight();
         int floorY = CraterTerrain.floorHeight(x, z);
+        boolean island = CraterTerrain.isSurfaceIsland(x, z);
         BlockState[] states = new BlockState[maxY - minY];
 
         for (int y = minY; y < maxY; y++) {
-            states[y - minY] = blockAt(y, floorY, x, z);
+            states[y - minY] = blockAt(y, floorY, island);
         }
 
         return new NoiseColumn(minY, states);
