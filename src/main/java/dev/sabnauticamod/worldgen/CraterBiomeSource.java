@@ -27,7 +27,13 @@ public final class CraterBiomeSource extends BiomeSource {
                     Biome.CODEC.fieldOf("dunes").forGetter(CraterBiomeSource::dunes),
                     Biome.CODEC.fieldOf("crash_zone").forGetter(CraterBiomeSource::crashZone),
                     Biome.CODEC.fieldOf("lost_river").forGetter(CraterBiomeSource::lostRiver),
-                    Biome.CODEC.fieldOf("lava_zone").forGetter(CraterBiomeSource::lavaZone)
+                    Biome.CODEC.fieldOf("lava_zone").forGetter(CraterBiomeSource::lavaZone),
+                    Biome.CODEC.fieldOf("bulb_zone").forGetter(CraterBiomeSource::bulbZone),
+                    Biome.CODEC.fieldOf("mountains").forGetter(CraterBiomeSource::mountains),
+                    Biome.CODEC.fieldOf("underwater_islands").forGetter(CraterBiomeSource::underwaterIslands),
+                    Biome.CODEC.fieldOf("sea_treaders_path").forGetter(CraterBiomeSource::seaTreadersPath),
+                    Biome.CODEC.fieldOf("crag_field").forGetter(CraterBiomeSource::cragField),
+                    Biome.CODEC.fieldOf("deep_grand_reef").forGetter(CraterBiomeSource::deepGrandReef)
             ).apply(instance, CraterBiomeSource::new)
     );
 
@@ -43,6 +49,12 @@ public final class CraterBiomeSource extends BiomeSource {
     private final Holder<Biome> crashZone;
     private final Holder<Biome> lostRiver;
     private final Holder<Biome> lavaZone;
+    private final Holder<Biome> bulbZone;
+    private final Holder<Biome> mountains;
+    private final Holder<Biome> underwaterIslands;
+    private final Holder<Biome> seaTreadersPath;
+    private final Holder<Biome> cragField;
+    private final Holder<Biome> deepGrandReef;
 
     public CraterBiomeSource(
             Holder<Biome> safeShallows,
@@ -56,7 +68,13 @@ public final class CraterBiomeSource extends BiomeSource {
             Holder<Biome> dunes,
             Holder<Biome> crashZone,
             Holder<Biome> lostRiver,
-            Holder<Biome> lavaZone
+            Holder<Biome> lavaZone,
+            Holder<Biome> bulbZone,
+            Holder<Biome> mountains,
+            Holder<Biome> underwaterIslands,
+            Holder<Biome> seaTreadersPath,
+            Holder<Biome> cragField,
+            Holder<Biome> deepGrandReef
     ) {
         this.safeShallows = safeShallows;
         this.kelpForest = kelpForest;
@@ -70,6 +88,12 @@ public final class CraterBiomeSource extends BiomeSource {
         this.crashZone = crashZone;
         this.lostRiver = lostRiver;
         this.lavaZone = lavaZone;
+        this.bulbZone = bulbZone;
+        this.mountains = mountains;
+        this.underwaterIslands = underwaterIslands;
+        this.seaTreadersPath = seaTreadersPath;
+        this.cragField = cragField;
+        this.deepGrandReef = deepGrandReef;
     }
 
     public Holder<Biome> safeShallows() { return safeShallows; }
@@ -84,6 +108,12 @@ public final class CraterBiomeSource extends BiomeSource {
     public Holder<Biome> crashZone() { return crashZone; }
     public Holder<Biome> lostRiver() { return lostRiver; }
     public Holder<Biome> lavaZone() { return lavaZone; }
+    public Holder<Biome> bulbZone() { return bulbZone; }
+    public Holder<Biome> mountains() { return mountains; }
+    public Holder<Biome> underwaterIslands() { return underwaterIslands; }
+    public Holder<Biome> seaTreadersPath() { return seaTreadersPath; }
+    public Holder<Biome> cragField() { return cragField; }
+    public Holder<Biome> deepGrandReef() { return deepGrandReef; }
 
     @Override
     protected MapCodec<? extends BiomeSource> codec() {
@@ -94,7 +124,8 @@ public final class CraterBiomeSource extends BiomeSource {
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
         return Stream.of(
                 safeShallows, kelpForest, grassyPlateaus, jellyshroomCaves, mushroomForest,
-                sparseReef, grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone
+                sparseReef, grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone,
+                bulbZone, mountains, underwaterIslands, seaTreadersPath, cragField, deepGrandReef
         );
     }
 
@@ -117,6 +148,12 @@ public final class CraterBiomeSource extends BiomeSource {
             case CRASH_ZONE -> crashZone;
             case LOST_RIVER -> lostRiver;
             case LAVA_ZONE -> lavaZone;
+            case BULB_ZONE -> bulbZone;
+            case MOUNTAINS -> mountains;
+            case UNDERWATER_ISLANDS -> underwaterIslands;
+            case SEA_TREADERS_PATH -> seaTreadersPath;
+            case CRAG_FIELD -> cragField;
+            case DEEP_GRAND_REEF -> deepGrandReef;
         };
     }
 }
