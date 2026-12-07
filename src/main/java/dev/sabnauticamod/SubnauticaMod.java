@@ -151,7 +151,8 @@ public final class SubnauticaMod {
             BlockPos jellyshroom = new BlockPos(110, -132, -370);
             BlockPos jellyshroomPassage = new BlockPos(185, -136, -415);
             BlockPos jellyshroomShaft = new BlockPos(110, -50, -370);
-            BlockPos lostRiver = new BlockPos(-1_111, -150, -655);
+            // Sample the chamber wall away from the Lost River laboratory landmark.
+            BlockPos lostRiver = new BlockPos(-1_200, -150, -655);
             BlockPos lostRiverPassage = new BlockPos(-775, -152, -350);
             BlockPos lostRiverShaft = new BlockPos(-1_111, -105, -655);
             BlockPos lavaZone = new BlockPos(-75, -162, 5);
