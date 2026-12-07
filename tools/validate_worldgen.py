@@ -622,8 +622,8 @@ def main() -> None:
         ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "worldgen" / "CraterTerrain.java"
     )
     terrain_source = terrain_source_path.read_text(encoding="utf-8")
-    min_y_match = re.search(r"public static final int MIN_Y = (-?\\d+);", terrain_source)
-    max_y_match = re.search(r"public static final int MAX_Y = (-?\\d+);", terrain_source)
+    min_y_match = re.search(r"public static final int MIN_Y = (-?\d+);", terrain_source)
+    max_y_match = re.search(r"public static final int MAX_Y = (-?\d+);", terrain_source)
     if min_y_match is None or max_y_match is None:
         fail("CraterTerrain MIN_Y/MAX_Y constants are missing or invalid")
     generator_min_y = int(min_y_match.group(1))
