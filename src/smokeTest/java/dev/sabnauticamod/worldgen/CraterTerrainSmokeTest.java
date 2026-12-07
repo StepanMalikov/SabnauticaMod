@@ -36,6 +36,10 @@ public final class CraterTerrainSmokeTest {
                 "Underwater Islands must remain submerged: " + underwaterIsland);
         require(CraterTerrain.floorHeight(0, 0) != CraterTerrain.floorHeight(384, 0),
                 "Terrain detail is unexpectedly flat");
+        int shallowSide = CraterTerrain.floorHeight(0, 559);
+        int kelpSide = CraterTerrain.floorHeight(0, 560);
+        require(Math.abs(shallowSide - kelpSide) <= 2,
+                "Safe Shallows/Kelp Forest boundary has a hard terrain step: " + shallowSide + " -> " + kelpSide);
 
         System.out.println("Crater terrain smoke test passed.");
         System.out.println("Center=" + center + ", trench=" + trench + ", rim=" + rim + ", abyss=" + abyss

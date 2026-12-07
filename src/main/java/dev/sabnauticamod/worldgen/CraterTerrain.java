@@ -21,33 +21,19 @@ public final class CraterTerrain {
         CraterBiomeLayout.Region region = CraterBiomeLayout.surfaceAt(x, z);
         double radius = Math.hypot((double) x, (double) z);
 
-        double base = blendedBaseHeight(x, z, region);
+        BoundaryBlend boundaryBlend = nearestBoundaryBlend(x, z, region);
+        double base = boundaryBlend.apply(baseHeight(region));
 
         double detail = valueNoise(x, z, 420) * 7.0
                 + valueNoise(x, z, 160) * 4.0
                 + valueNoise(x, z, 48) * 1.8
                 + valueNoise(x, z, 16) * 0.65;
 
-        double relief = 0.0;
-        if (region == CraterBiomeLayout.Region.GRASSY_PLATEAUS) {
-            relief += 13.0 * ridgeMask(x, z, 390, 300);
-        } else if (region == CraterBiomeLayout.Region.MOUNTAINS) {
-            relief += 25.0 * Math.abs(Math.sin(x * 0.006 + z * 0.003))
-                    + 12.0 * Math.abs(Math.sin(z * 0.012 - x * 0.004));
-        } else if (region == CraterBiomeLayout.Region.CRASH_ZONE_MESAS) {
-            relief += 19.0 * ridgeMask(x, z, 260, 180);
-        } else if (region == CraterBiomeLayout.Region.CRAG_FIELD) {
-            relief += 17.0 * Math.abs(Math.sin(x * 0.018) * Math.cos(z * 0.013));
-        } else if (region == CraterBiomeLayout.Region.SEA_TREADERS_PATH) {
-            relief += 20.0 * gaussian(x, z, -1_400, -780, 220, 180);
-        } else if (region == CraterBiomeLayout.Region.DUNES) {
-            relief -= 35.0 * gaussian(x, z, -1_360, 150, 210, 230);
-            relief += 8.0 * Math.abs(Math.sin((x + z) * 0.004));
-        } else if (region == CraterBiomeLayout.Region.BLOOD_KELP_TRENCH) {
-            relief -= 22.0 * gaussian(x, z, -1_050, -470, 100, 380);
-        } else if (region == CraterBiomeLayout.Region.GRAND_REEF) {
-            relief += 10.0 * Math.abs(Math.sin(x * 0.007 + z * 0.005));
-        }
+        double centerRelief = reliefFor(region, x, z);
+        double neighborRelief = boundaryBlend.neighbor() == null
+                ? centerRelief
+                : reliefFor(boundaryBlend.neighbor(), x, z);
+        double relief = lerp(centerRelief, neighborRelief, boundaryBlend.amount());
 
         // A broken, irregular crater wall surrounds the playable map. It is
         // intentionally angular and noisy, unlike the former perfect ring.
@@ -81,36 +67,69 @@ public final class CraterTerrain {
         return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, (int) Math.round(height)));
     }
 
-    /**
-     * Blends neighbouring biome floor elevations only near region boundaries.
-     * The center sample dominates, so the interior of broad regions keeps its
-     * intended height while borders become sloped transitions instead of cliffs.
-     */
-    private static double blendedBaseHeight(int x, int z, CraterBiomeLayout.Region center) {
-        double centerHeight = baseHeight(center);
-        int[] offsets = {-40, 0, 40};
-        int[][] weights = {
-                {1, 2, 1},
-                {2, 4, 2},
-                {1, 2, 1}
-        };
-        double weightedHeight = 0.0;
-        int totalWeight = 0;
-        boolean edge = false;
+    private record BoundaryBlend(CraterBiomeLayout.Region neighbor, double amount) {
+        double apply(double centerHeight) {
+            double adjacentHeight = neighbor == null ? centerHeight : baseHeight(neighbor);
+            return lerp(centerHeight, adjacentHeight, amount);
+        }
+    }
 
-        for (int ix = 0; ix < offsets.length; ix++) {
-            for (int iz = 0; iz < offsets.length; iz++) {
-                int sampleX = x + offsets[ix];
-                int sampleZ = z + offsets[iz];
-                CraterBiomeLayout.Region sampledRegion = CraterBiomeLayout.surfaceAt(sampleX, sampleZ);
-                if (sampledRegion != center) edge = true;
-                int weight = weights[ix][iz];
-                weightedHeight += baseHeight(sampledRegion) * weight;
-                totalWeight += weight;
+    /**
+     * Finds the nearest different biome boundary along eight directions. The
+     * boundary blend reaches 50/50 at the border and fades smoothly to zero
+     * across 48 blocks, preventing hard elevation steps between floor palettes.
+     */
+    private static BoundaryBlend nearestBoundaryBlend(
+            int x,
+            int z,
+            CraterBiomeLayout.Region center
+    ) {
+        int[][] directions = {
+                {1, 0}, {-1, 0}, {0, 1}, {0, -1},
+                {1, 1}, {1, -1}, {-1, 1}, {-1, -1}
+        };
+        double nearestDistance = Double.POSITIVE_INFINITY;
+        CraterBiomeLayout.Region nearestRegion = null;
+
+        for (int[] direction : directions) {
+            int low = 0;
+            for (int step = 8; step <= 48; step += 8) {
+                int sampleX = x + (int) Math.round(direction[0] * step * (direction[0] != 0 && direction[1] != 0 ? 0.70710678 : 1.0));
+                int sampleZ = z + (int) Math.round(direction[1] * step * (direction[0] != 0 && direction[1] != 0 ? 0.70710678 : 1.0));
+                CraterBiomeLayout.Region sampled = CraterBiomeLayout.surfaceAt(sampleX, sampleZ);
+                if (sampled == center) {
+                    low = step;
+                    continue;
+                }
+
+                int high = step;
+                while (high - low > 1) {
+                    int middle = (low + high) / 2;
+                    int midX = x + (int) Math.round(direction[0] * middle * (direction[0] != 0 && direction[1] != 0 ? 0.70710678 : 1.0));
+                    int midZ = z + (int) Math.round(direction[1] * middle * (direction[0] != 0 && direction[1] != 0 ? 0.70710678 : 1.0));
+                    if (CraterBiomeLayout.surfaceAt(midX, midZ) == center) {
+                        low = middle;
+                    } else {
+                        high = middle;
+                    }
+                }
+
+                int edgeX = x + (int) Math.round(direction[0] * high * (direction[0] != 0 && direction[1] != 0 ? 0.70710678 : 1.0));
+                int edgeZ = z + (int) Math.round(direction[1] * high * (direction[0] != 0 && direction[1] != 0 ? 0.70710678 : 1.0));
+                double distance = Math.hypot(edgeX - x, edgeZ - z);
+                if (distance < nearestDistance) {
+                    nearestDistance = distance;
+                    nearestRegion = CraterBiomeLayout.surfaceAt(edgeX, edgeZ);
+                }
+                break;
             }
         }
 
-        return edge ? weightedHeight / totalWeight : centerHeight;
+        if (nearestRegion == null || nearestDistance >= 48.0) {
+            return new BoundaryBlend(null, 0.0);
+        }
+        double amount = 0.5 * (1.0 - smooth(nearestDistance / 48.0));
+        return new BoundaryBlend(nearestRegion, amount);
     }
 
     private static double baseHeight(CraterBiomeLayout.Region region) {
@@ -136,6 +155,36 @@ public final class CraterTerrain {
             case CRATER_EDGE -> -150.0;
             default -> -38.0;
         };
+    }
+
+    private static double reliefFor(CraterBiomeLayout.Region region, int x, int z) {
+        if (region == CraterBiomeLayout.Region.GRASSY_PLATEAUS) {
+            return 13.0 * ridgeMask(x, z, 390, 300);
+        }
+        if (region == CraterBiomeLayout.Region.MOUNTAINS) {
+            return 25.0 * Math.abs(Math.sin(x * 0.006 + z * 0.003))
+                    + 12.0 * Math.abs(Math.sin(z * 0.012 - x * 0.004));
+        }
+        if (region == CraterBiomeLayout.Region.CRASH_ZONE_MESAS) {
+            return 19.0 * ridgeMask(x, z, 260, 180);
+        }
+        if (region == CraterBiomeLayout.Region.CRAG_FIELD) {
+            return 17.0 * Math.abs(Math.sin(x * 0.018) * Math.cos(z * 0.013));
+        }
+        if (region == CraterBiomeLayout.Region.SEA_TREADERS_PATH) {
+            return 20.0 * gaussian(x, z, -1_400, -780, 220, 180);
+        }
+        if (region == CraterBiomeLayout.Region.DUNES) {
+            return -35.0 * gaussian(x, z, -1_360, 150, 210, 230)
+                    + 8.0 * Math.abs(Math.sin((x + z) * 0.004));
+        }
+        if (region == CraterBiomeLayout.Region.BLOOD_KELP_TRENCH) {
+            return -22.0 * gaussian(x, z, -1_050, -470, 100, 380);
+        }
+        if (region == CraterBiomeLayout.Region.GRAND_REEF) {
+            return 10.0 * Math.abs(Math.sin(x * 0.007 + z * 0.005));
+        }
+        return 0.0;
     }
 
     /** The underwater QEP access bay is cut into the east side of Mountain Island. */
