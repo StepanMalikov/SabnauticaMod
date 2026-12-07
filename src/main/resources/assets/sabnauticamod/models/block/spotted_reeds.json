@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/seagrass"
+    "cross": "sabnauticamod:block/spotted_reeds"
   }
 }
