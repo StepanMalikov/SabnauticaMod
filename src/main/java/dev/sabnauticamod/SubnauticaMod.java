@@ -201,7 +201,7 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 37 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
-                    + "15 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
+                    + "50 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
@@ -216,9 +216,56 @@ public final class SubnauticaMod {
 
     private static void assertFloraRegistrations() {
         for (String plantId : java.util.List.of(
-                "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush",
-                "bloodvine", "gel_sack", "ghost_weed", "sea_crown", "purple_pinecone",
-                "deep_shroom", "bloodroot", "eye_stalk", "membrain_tree", "writhing_weed", "pygmy_fan"
+                "creepvine",
+                "acid_mushroom",
+                "jellyshroom",
+                "bulb_bush",
+                "bloodvine",
+                "gel_sack",
+                "ghost_weed",
+                "sea_crown",
+                "purple_pinecone",
+                "deep_shroom",
+                "bloodroot",
+                "eye_stalk",
+                "membrain_tree",
+                "writhing_weed",
+                "pygmy_fan",
+                "blue_palm",
+                "bulbo_tree",
+                "cave_bush",
+                "chinese_potato_plant",
+                "fern_palm",
+                "furled_papyrus",
+                "gabes_feather",
+                "grub_basket",
+                "jaffa_cup",
+                "lantern_tree",
+                "marblemelon_plant",
+                "ming_plant",
+                "pink_cap",
+                "redwort",
+                "regress_shell",
+                "rouge_cradle",
+                "speckled_rattler",
+                "spiked_horn_grass",
+                "spotted_dockleaf",
+                "sulfur_plant",
+                "veined_nettle",
+                "violet_beau",
+                "voxel_shrub",
+                "anchor_pods",
+                "blood_grass",
+                "brine_lily",
+                "crab_claw_kelp",
+                "giant_cove_tree",
+                "tree_leech",
+                "drooping_stingers",
+                "tiger_plant",
+                "grue_cluster",
+                "jordis_tung",
+                "spotted_reeds",
+                "treespawn"
         )) {
             ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, plantId);
             if (!BuiltInRegistries.BLOCK.containsKey(key)) {
