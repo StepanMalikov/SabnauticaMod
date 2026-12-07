@@ -40,7 +40,7 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<?>> SEAMOTH = TYPES.register(
             "seamoth",
             registryId -> EntityType.Builder.<SeamothEntity>of(SeamothEntity::new, MobCategory.MISC)
-                    .sized(2.2F, 1.25F)
+                    .sized(3.0F, 1.5F)
                     .clientTrackingRange(12)
                     .updateInterval(1)
                     .build(registryId.toString())
