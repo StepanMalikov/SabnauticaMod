@@ -81,7 +81,9 @@ public final class CraterWorldFeatures {
     );
     private static final BlockState[] SPARSE_REEF_FLORA = states(
             ModBlocks.EYE_STALK.get(),
-            ModBlocks.GABES_FEATHER.get()
+            ModBlocks.GABES_FEATHER.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get(),
+            ModBlocks.REDWORT.get()
     );
     private static final BlockState[] GRAND_REEF_FLORA = states(
             ModBlocks.ANCHOR_PODS.get(),
@@ -99,18 +101,25 @@ public final class CraterWorldFeatures {
             ModBlocks.WRITHING_WEED.get(),
             ModBlocks.VIOLET_BEAU.get()
     );
-    private static final BlockState[] CRASH_ZONE_FLORA = EMPTY_FLORA;
+    private static final BlockState[] CRASH_ZONE_FLORA = states(
+            ModBlocks.ACID_MUSHROOM.get()
+    );
     private static final BlockState[] CRASH_ZONE_MESAS_FLORA = states(
             ModBlocks.SPOTTED_REEDS.get(),
             ModBlocks.TREE_LEECH.get(),
-            ModBlocks.REDWORT.get()
+            ModBlocks.SPIKED_HORN_GRASS.get()
     );
     private static final BlockState[] BULB_FLORA = states(
             ModBlocks.BULB_BUSH.get(),
             ModBlocks.CAVE_BUSH.get(),
             ModBlocks.GHOST_WEED.get(),
             ModBlocks.PYGMY_FAN.get(),
+            ModBlocks.REDWORT.get(),
+            ModBlocks.ROUGE_CRADLE.get(),
             ModBlocks.SEA_CROWN.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get(),
+            ModBlocks.VIOLET_BEAU.get(),
+            ModBlocks.WRITHING_WEED.get(),
             ModBlocks.SPOTTED_REEDS.get(),
             ModBlocks.VOXEL_SHRUB.get(),
             ModBlocks.TREESPAWN.get()
@@ -129,12 +138,14 @@ public final class CraterWorldFeatures {
             ModBlocks.CAVE_BUSH.get(),
             ModBlocks.DEEP_SHROOM.get(),
             ModBlocks.GABES_FEATHER.get(),
-            ModBlocks.MEMBRAIN_TREE.get()
+            ModBlocks.MEMBRAIN_TREE.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get()
     );
     private static final BlockState[] CRAG_FLORA = states(
             ModBlocks.EYE_STALK.get(),
             ModBlocks.PINK_CAP.get(),
-            ModBlocks.VOXEL_SHRUB.get()
+            ModBlocks.VOXEL_SHRUB.get(),
+            ModBlocks.TIGER_PLANT.get()
     );
     private static final BlockState[] NORTHERN_BLOOD_KELP_FLORA = states(
             ModBlocks.BLOODROOT.get(),
@@ -162,7 +173,8 @@ public final class CraterWorldFeatures {
             ModBlocks.EYE_STALK.get(),
             ModBlocks.FURLED_PAPYRUS.get(),
             ModBlocks.GABES_FEATHER.get(),
-            ModBlocks.GEL_SACK.get()
+            ModBlocks.GEL_SACK.get(),
+            ModBlocks.TIGER_PLANT.get()
     );
     private static final BlockState[] FLOATING_ISLAND_FLORA = states(
             ModBlocks.BULBO_TREE.get(),
@@ -191,6 +203,7 @@ public final class CraterWorldFeatures {
     private static final BlockState[] KELP_CAVE_FLORA = states(
             ModBlocks.EYE_STALK.get(),
             ModBlocks.DROOPING_STINGERS.get(),
+            ModBlocks.SULFUR_PLANT.get(),
             ModBlocks.TREE_LEECH.get()
     );
     private static final BlockState[] MUSHROOM_CAVE_FLORA = states(
@@ -201,14 +214,17 @@ public final class CraterWorldFeatures {
     );
     private static final BlockState[] SAFE_CAVE_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(),
-            ModBlocks.WRITHING_WEED.get()
+            ModBlocks.WRITHING_WEED.get(),
+            ModBlocks.SULFUR_PLANT.get()
     );
     private static final BlockState[] GRASSY_CAVE_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(),
             ModBlocks.FURLED_PAPYRUS.get(),
             ModBlocks.SEA_CROWN.get(),
             ModBlocks.DROOPING_STINGERS.get(),
-            ModBlocks.WRITHING_WEED.get()
+            ModBlocks.WRITHING_WEED.get(),
+            ModBlocks.TIGER_PLANT.get(),
+            ModBlocks.REDWORT.get()
     );
     private static final BlockState[] SEA_TREADER_CAVE_FLORA = states(
             ModBlocks.CAVE_BUSH.get(),
@@ -217,23 +233,30 @@ public final class CraterWorldFeatures {
             ModBlocks.GRUE_CLUSTER.get()
     );
     private static final BlockState[] UNDERWATER_ISLAND_CAVE_FLORA = states(
-            ModBlocks.DROOPING_STINGERS.get()
+            ModBlocks.DROOPING_STINGERS.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get()
     );
     private static final BlockState[] MOUNTAIN_CAVE_FLORA = states(
             ModBlocks.BLUE_PALM.get(),
             ModBlocks.CAVE_BUSH.get(),
             ModBlocks.EYE_STALK.get(),
+            ModBlocks.FURLED_PAPYRUS.get(),
             ModBlocks.PINK_CAP.get(),
-            ModBlocks.SULFUR_PLANT.get(),
-            ModBlocks.DROOPING_STINGERS.get(),
+            ModBlocks.REGRESS_SHELL.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get(),
+            ModBlocks.SPOTTED_REEDS.get(),
             ModBlocks.TREE_LEECH.get(),
-            ModBlocks.SPOTTED_REEDS.get()
+            ModBlocks.VIOLET_BEAU.get(),
+            ModBlocks.DROOPING_STINGERS.get()
     );
     private static final BlockState[] BULB_CAVE_FLORA = states(
             ModBlocks.CAVE_BUSH.get(),
             ModBlocks.EYE_STALK.get(),
             ModBlocks.DROOPING_STINGERS.get(),
-            ModBlocks.TREE_LEECH.get()
+            ModBlocks.TREE_LEECH.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get()
     );
     private static final BlockState[] GRAND_REEF_CAVE_FLORA = states(
             ModBlocks.MEMBRAIN_TREE.get()
@@ -262,7 +285,8 @@ public final class CraterWorldFeatures {
             ModBlocks.GIANT_COVE_TREE.get(),
             ModBlocks.GABES_FEATHER.get(),
             ModBlocks.JORDIS_TUNG.get(),
-            ModBlocks.TREESPAWN.get()
+            ModBlocks.TREESPAWN.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get()
     );
     private static final BlockState[] INACTIVE_LAVA_FLORA = states(
             ModBlocks.DEEP_SHROOM.get()
