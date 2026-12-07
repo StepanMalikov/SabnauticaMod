@@ -228,6 +228,17 @@ def main() -> None:
             fail(f"{loot_path.name}: block loot table is missing its pool")
 
 
+    language_root = asset_root / "lang"
+    expected_translation_keys = {f"block.{NAMESPACE}.{plant_id}" for plant_id in FLORA_IDS}
+    for locale in ("en_us", "ru_ru"):
+        language_path = language_root / f"{locale}.json"
+        if not language_path.is_file():
+            fail(f"Missing flora language file: {language_path.relative_to(ROOT)}")
+        language = load_json(language_path)
+        missing_translations = expected_translation_keys - set(language)
+        if missing_translations:
+            fail(f"{locale}.json is missing flora translations: {', '.join(sorted(missing_translations))}")
+
     tag_root = DATA_ROOT / NAMESPACE / "tags"
     for tag_name, plant_ids in FLORA_TAG_GROUPS.items():
         expected_values = {f"{NAMESPACE}:{plant_id}" for plant_id in plant_ids}
@@ -271,6 +282,7 @@ def main() -> None:
     print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
     print(f"Dedicated flora blocks: {len(FLORA_IDS)} with unique models, textures, item models and loot tables.")
     print("Validated 5 matching block/item flora tag groups: all, harvestable, non-harvestable, hazardous and minor.")
+    print("Validated English and Russian display names for all 50 flora blocks.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
 
