@@ -56,8 +56,14 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 1_000, -100, 0);
         expect(CraterBiomeLayout.Region.LOST_RIVER, 2_050, -155, 400);
         expect(CraterBiomeLayout.Region.LAVA_ZONE, 350, -165, -350);
+        expect(CraterBiomeLayout.Region.BULB_ZONE, 1_180, 40, 760);
+        expect(CraterBiomeLayout.Region.MOUNTAINS, 690, 40, 1_310);
+        expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 1_030);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1_250, 40, -1_050);
+        expect(CraterBiomeLayout.Region.CRAG_FIELD, -100, 40, 1_550);
+        expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -720, -120, -1_080);
 
-        System.out.println("Crater biome-layout smoke test passed for all 12 regions.");
+        System.out.println("Crater biome-layout smoke test passed for all 18 regions.");
     }
 
     private static void verifyCaveVolumes() {
