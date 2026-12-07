@@ -209,16 +209,16 @@ tasks.register('generateFaunaTextures') {
                 def dark = java.awt.Color.getHSBColor(hue / 360.0f, 0.62f, 0.34f)
                 p = [base.rgb & 0xffffff, belly.rgb & 0xffffff, dark.rgb & 0xffffff]
             }
-            def img = new java.awt.image.BufferedImage(64, 64, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def img = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
             def seed = id.hashCode()
-            for (int y = 0; y < 64; y++) {
-                for (int x = 0; x < 64; x++) {
-                    int region = y > 43 ? 1 : 0
+            for (int y = 0; y < 128; y++) {
+                for (int x = 0; x < 128; x++) {
+                    int region = y > 87 ? 1 : 0
                     int rgb = p[region]
                     int n = (x * 31 + y * 17 + seed) & 15
                     if (n < 3) rgb = p[2]
                     else if (n > 12) rgb = region == 0 ? p[1] : p[0]
-                    if (((x + (seed & 7)) % 13 == 0) && y < 42) rgb = p[2]
+                    if (((x + (seed & 7)) % 23 == 0) && y < 42) rgb = p[2]
                     img.setRGB(x, y, 0xff000000 | rgb)
                 }
             }
