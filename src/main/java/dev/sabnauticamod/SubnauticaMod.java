@@ -111,23 +111,41 @@ public final class SubnauticaMod {
 
             assertBiome(subnautica, new BlockPos(0, 40, 0), "safe_shallows");
             assertBiome(subnautica, new BlockPos(800, 40, 0), "kelp_forest");
-            assertBiome(subnautica, new BlockPos(1_100, 40, 0), "grassy_plateaus");
-            assertBiome(subnautica, new BlockPos(-1_450, 40, -300), "mushroom_forest");
-            assertBiome(subnautica, new BlockPos(-1_450, 40, 300), "sparse_reef");
-            assertBiome(subnautica, new BlockPos(-1_900, 40, 500), "grand_reef");
-            assertBiome(subnautica, new BlockPos(-1_900, 40, -500), "blood_kelp");
-            assertBiome(subnautica, new BlockPos(1_900, 40, 500), "crash_zone");
-            assertBiome(subnautica, new BlockPos(2_200, 40, -200), "dunes");
-            assertBiome(subnautica, new BlockPos(1_180, 40, 760), "bulb_zone");
-            assertBiome(subnautica, new BlockPos(690, 40, 1_310), "mountains");
-            assertBiome(subnautica, new BlockPos(-100, 40, 1_030), "underwater_islands");
-            assertBiome(subnautica, new BlockPos(-1_250, 40, -1_050), "sea_treaders_path");
-            assertBiome(subnautica, new BlockPos(-100, 40, 1_550), "crag_field");
-            assertBiome(subnautica, new BlockPos(-720, -120, -1_080), "deep_grand_reef");
-            assertBiome(subnautica, new BlockPos(-639, 40, 1_187), "northern_blood_kelp");
-            assertBiome(subnautica, new BlockPos(-1_150, -100, -445), "blood_kelp_trench");
+            assertBiome(subnautica, new BlockPos(1100, 40, 0), "grassy_plateaus");
+            assertBiome(subnautica, new BlockPos(-1450, 40, -300), "mushroom_forest");
+            assertBiome(subnautica, new BlockPos(900, 40, 500), "northeastern_mushroom_forest");
+            assertBiome(subnautica, new BlockPos(-1450, 40, 300), "sparse_reef");
+            assertBiome(subnautica, new BlockPos(-1900, 40, 500), "grand_reef");
+            assertBiome(subnautica, new BlockPos(1950, 40, -200), "dunes");
+            assertBiome(subnautica, new BlockPos(1900, 40, 500), "crash_zone");
+            assertBiome(subnautica, new BlockPos(1000, -100, 0), "jellyshroom_caves");
+            assertBiome(subnautica, new BlockPos(2050, -155, 400), "lost_river");
+            assertBiome(subnautica, new BlockPos(350, -165, -350), "inactive_lava_zone");
+            assertBiome(subnautica, new BlockPos(1180, 40, 760), "bulb_zone");
+            assertBiome(subnautica, new BlockPos(690, 40, 1310), "mountains");
+            assertBiome(subnautica, new BlockPos(-100, 40, 1030), "underwater_islands");
+            assertBiome(subnautica, new BlockPos(-1250, 40, -1050), "sea_treaders_path");
+            assertBiome(subnautica, new BlockPos(-100, 40, 1550), "crag_field");
+            assertBiome(subnautica, new BlockPos(-720, -120, -1080), "deep_grand_reef");
+            assertBiome(subnautica, new BlockPos(-639, 40, 1187), "northern_blood_kelp");
+            assertBiome(subnautica, new BlockPos(-1150, 40, -445), "blood_kelp_trench");
             assertBiome(subnautica, new BlockPos(-880, -100, -790), "deep_sparse_reef");
-            assertBiome(subnautica, new BlockPos(560, 40, -1_080), "crash_zone_mesas");
+            assertBiome(subnautica, new BlockPos(560, 40, -1080), "crash_zone_mesas");
+            assertBiome(subnautica, new BlockPos(-732, 70, -1096), "floating_island");
+            assertBiome(subnautica, new BlockPos(359, 70, 1037), "mountain_island");
+            assertBiome(subnautica, new BlockPos(2400, 40, 0), "crater_edge");
+            assertBiome(subnautica, new BlockPos(690, -92, 80), "kelp_forest_caves");
+            assertBiome(subnautica, new BlockPos(-1150, -108, -820), "mushroom_forest_caves");
+            assertBiome(subnautica, new BlockPos(250, -70, 200), "safe_shallows_caves");
+            assertBiome(subnautica, new BlockPos(1080, -105, 620), "grassy_plateaus_caves");
+            assertBiome(subnautica, new BlockPos(-1450, -136, 250), "sea_treaders_tunnel_caves");
+            assertBiome(subnautica, new BlockPos(-205, -105, 930), "underwater_islands_caves");
+            assertBiome(subnautica, new BlockPos(700, -110, 1300), "mountains_caves");
+            assertBiome(subnautica, new BlockPos(1260, -122, 930), "bulb_zone_caves");
+            assertBiome(subnautica, new BlockPos(-1700, -120, 550), "grand_reef_caves");
+            assertBiome(subnautica, new BlockPos(1900, -115, -250), "dunes_caves");
+            assertBiome(subnautica, new BlockPos(-1260, -145, 760), "blood_kelp_caves");
+            assertBiome(subnautica, new BlockPos(455, -185, -620), "lava_lakes");
 
             BlockPos jellyshroom = new BlockPos(1_000, -100, 0);
             BlockPos jellyshroomPassage = new BlockPos(1_115, -107, 87);
@@ -151,7 +169,7 @@ public final class SubnauticaMod {
 
             assertBiome(subnautica, jellyshroom, "jellyshroom_caves");
             assertBiome(subnautica, lostRiver, "lost_river");
-            assertBiome(subnautica, lavaZone, "lava_zone");
+            assertBiome(subnautica, lavaZone, "inactive_lava_zone");
 
             int lifepodBase = CraterTerrain.floorHeight(0, 0) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(0, lifepodBase + 7, 0),
@@ -181,7 +199,7 @@ public final class SubnauticaMod {
 
             verifyScanLedger();
 
-            result = "PASS: dimension and crater column loaded; all 22 biome selections; "
+            result = "PASS: dimension and crater column loaded; all 37 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
                     + "15 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
