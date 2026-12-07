@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/bloodvine"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/bloodvine"
     }
   }
