@@ -159,8 +159,6 @@ public final class SubnauticaMod {
             BlockPos lavaShaft = new BlockPos(-50, -85, 110);
             BlockPos primaryContainmentAquarium = new BlockPos(433, -183, -623);
             BlockPos primaryContainmentPassage = new BlockPos(310, -184, -505);
-            BlockPos primaryContainmentAquarium = new BlockPos(433, -183, -623);
-            BlockPos primaryContainmentPassage = new BlockPos(310, -184, -505);
 
             assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves chamber");
             assertCaveWater(subnautica, jellyshroomPassage, "Jellyshroom connecting passage");
@@ -173,13 +171,10 @@ public final class SubnauticaMod {
             assertCaveWater(subnautica, lavaShaft, "Lava Zone access shaft");
             assertCaveWater(subnautica, primaryContainmentAquarium, "Primary Containment Facility aquarium");
             assertCaveWater(subnautica, primaryContainmentPassage, "Primary Containment Facility passage");
-            assertCaveWater(subnautica, primaryContainmentAquarium, "Primary Containment Facility aquarium");
-            assertCaveWater(subnautica, primaryContainmentPassage, "Primary Containment Facility passage");
 
             assertBiome(subnautica, jellyshroom, "jellyshroom_caves");
             assertBiome(subnautica, lostRiver, "lost_river");
             assertBiome(subnautica, lavaZone, "inactive_lava_zone");
-            assertBiome(subnautica, primaryContainmentAquarium, "lava_lakes");
             assertBiome(subnautica, primaryContainmentAquarium, "lava_lakes");
 
             int lifepodBase = CraterTerrain.floorHeight(0, 0) + 1;
@@ -403,7 +398,7 @@ public final class SubnauticaMod {
 
     private static void assertCaveWater(ServerLevel level, BlockPos pos, String caveName) {
         level.getChunkAt(pos);
-        if (!level.getBlockState(pos).is(Blocks.WATER)) {
+        if (!level.getBlockState(pos).getFluidState().is(Fluids.WATER)) {
             throw new IllegalStateException(caveName + " should contain water at " + pos
                     + ", found " + level.getBlockState(pos));
         }
