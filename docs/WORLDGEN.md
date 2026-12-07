@@ -69,7 +69,7 @@ This does not yet prove every generated cave block stays continuous across every
 
 The current pass creates:
 
-- Biome-dependent seabed palettes and fifteen dedicated custom flora blocks, adding Deep Shroom, Bloodroot, Eye Stalk, Membrain Tree, Writhing Weed and Pygmy Fan, each with an original pixel texture, block model, item model and loot table.
+- Biome-dependent seabed palettes and fifteen dedicated custom flora blocks, adding Deep Shroom, Bloodroot, Eye Stalk, Membrain Tree, Writhing Weed and Pygmy Fan, each with an original pixel texture, waterlogged block, block model, item model and loot table.
 - Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
 - Sparse cave-floor accents in the three currently carved cave systems.
