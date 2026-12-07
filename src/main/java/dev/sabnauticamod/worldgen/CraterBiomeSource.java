@@ -6,13 +6,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
-
 import java.util.stream.Stream;
 
-/**
- * Deterministic coordinate-based biome source for the 4546B crater.
- * Biome entries are datapack holders so biome definitions remain data-driven.
- */
+/** Deterministic coordinate-based biome source for all 37 4546B regions. */
 public final class CraterBiomeSource extends BiomeSource {
     public static final MapCodec<CraterBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
@@ -23,111 +19,66 @@ public final class CraterBiomeSource extends BiomeSource {
                     Biome.CODEC.fieldOf("mushroom_forest").forGetter(CraterBiomeSource::mushroomForest),
                     Biome.CODEC.fieldOf("sparse_reef").forGetter(CraterBiomeSource::sparseReef),
                     Biome.CODEC.fieldOf("grand_reef").forGetter(CraterBiomeSource::grandReef),
-                    Biome.CODEC.fieldOf("blood_kelp").forGetter(CraterBiomeSource::bloodKelp),
+                    Biome.CODEC.fieldOf("northeastern_mushroom_forest").forGetter(CraterBiomeSource::northeasternMushroomForest),
                     Biome.CODEC.fieldOf("dunes").forGetter(CraterBiomeSource::dunes),
                     Biome.CODEC.fieldOf("crash_zone").forGetter(CraterBiomeSource::crashZone),
                     Biome.CODEC.fieldOf("lost_river").forGetter(CraterBiomeSource::lostRiver),
-                    Biome.CODEC.fieldOf("lava_zone").forGetter(CraterBiomeSource::lavaZone),
+                    Biome.CODEC.fieldOf("inactive_lava_zone").forGetter(CraterBiomeSource::inactiveLavaZone),
                     Biome.CODEC.listOf().fieldOf("additional_biomes").forGetter(CraterBiomeSource::additionalBiomes)
-            ).apply(instance, CraterBiomeSource::new)
-    );
+            ).apply(instance, CraterBiomeSource::new));
 
-    private final Holder<Biome> safeShallows;
-    private final Holder<Biome> kelpForest;
-    private final Holder<Biome> grassyPlateaus;
-    private final Holder<Biome> jellyshroomCaves;
-    private final Holder<Biome> mushroomForest;
-    private final Holder<Biome> sparseReef;
-    private final Holder<Biome> grandReef;
-    private final Holder<Biome> bloodKelp;
-    private final Holder<Biome> dunes;
-    private final Holder<Biome> crashZone;
-    private final Holder<Biome> lostRiver;
-    private final Holder<Biome> lavaZone;
+    private final Holder<Biome> safeShallows, kelpForest, grassyPlateaus, jellyshroomCaves,
+            mushroomForest, sparseReef, grandReef, northeasternMushroomForest, dunes,
+            crashZone, lostRiver, inactiveLavaZone;
     private final java.util.List<Holder<Biome>> additionalBiomes;
 
-    public CraterBiomeSource(
-            Holder<Biome> safeShallows,
-            Holder<Biome> kelpForest,
-            Holder<Biome> grassyPlateaus,
-            Holder<Biome> jellyshroomCaves,
-            Holder<Biome> mushroomForest,
-            Holder<Biome> sparseReef,
-            Holder<Biome> grandReef,
-            Holder<Biome> bloodKelp,
-            Holder<Biome> dunes,
-            Holder<Biome> crashZone,
-            Holder<Biome> lostRiver,
-            Holder<Biome> lavaZone,
-            java.util.List<Holder<Biome>> additionalBiomes
-    ) {
-        this.safeShallows = safeShallows;
-        this.kelpForest = kelpForest;
-        this.grassyPlateaus = grassyPlateaus;
-        this.jellyshroomCaves = jellyshroomCaves;
-        this.mushroomForest = mushroomForest;
-        this.sparseReef = sparseReef;
-        this.grandReef = grandReef;
-        this.bloodKelp = bloodKelp;
-        this.dunes = dunes;
-        this.crashZone = crashZone;
-        this.lostRiver = lostRiver;
-        this.lavaZone = lavaZone;
-        if (additionalBiomes.size() != 10) {
-            throw new IllegalArgumentException("Expected ten additional 4546B biome holders");
-        }
-        this.additionalBiomes = java.util.List.copyOf(additionalBiomes);
+    public CraterBiomeSource(Holder<Biome> safeShallows, Holder<Biome> kelpForest,
+            Holder<Biome> grassyPlateaus, Holder<Biome> jellyshroomCaves,
+            Holder<Biome> mushroomForest, Holder<Biome> sparseReef, Holder<Biome> grandReef,
+            Holder<Biome> northeasternMushroomForest, Holder<Biome> dunes, Holder<Biome> crashZone,
+            Holder<Biome> lostRiver, Holder<Biome> inactiveLavaZone,
+            java.util.List<Holder<Biome>> additionalBiomes) {
+        this.safeShallows=safeShallows; this.kelpForest=kelpForest; this.grassyPlateaus=grassyPlateaus;
+        this.jellyshroomCaves=jellyshroomCaves; this.mushroomForest=mushroomForest;
+        this.sparseReef=sparseReef; this.grandReef=grandReef;
+        this.northeasternMushroomForest=northeasternMushroomForest; this.dunes=dunes;
+        this.crashZone=crashZone; this.lostRiver=lostRiver; this.inactiveLavaZone=inactiveLavaZone;
+        if (additionalBiomes.size()!=25) throw new IllegalArgumentException("Expected 25 additional 4546B biome holders");
+        this.additionalBiomes=java.util.List.copyOf(additionalBiomes);
     }
-
-    public Holder<Biome> safeShallows() { return safeShallows; }
-    public Holder<Biome> kelpForest() { return kelpForest; }
-    public Holder<Biome> grassyPlateaus() { return grassyPlateaus; }
-    public Holder<Biome> jellyshroomCaves() { return jellyshroomCaves; }
-    public Holder<Biome> mushroomForest() { return mushroomForest; }
-    public Holder<Biome> sparseReef() { return sparseReef; }
-    public Holder<Biome> grandReef() { return grandReef; }
-    public Holder<Biome> bloodKelp() { return bloodKelp; }
-    public Holder<Biome> dunes() { return dunes; }
-    public Holder<Biome> crashZone() { return crashZone; }
-    public Holder<Biome> lostRiver() { return lostRiver; }
-    public Holder<Biome> lavaZone() { return lavaZone; }
-    public java.util.List<Holder<Biome>> additionalBiomes() { return additionalBiomes; }
-
-    @Override
-    protected MapCodec<? extends BiomeSource> codec() {
-        return CODEC;
+    public Holder<Biome> safeShallows(){return safeShallows;}
+    public Holder<Biome> kelpForest(){return kelpForest;}
+    public Holder<Biome> grassyPlateaus(){return grassyPlateaus;}
+    public Holder<Biome> jellyshroomCaves(){return jellyshroomCaves;}
+    public Holder<Biome> mushroomForest(){return mushroomForest;}
+    public Holder<Biome> sparseReef(){return sparseReef;}
+    public Holder<Biome> grandReef(){return grandReef;}
+    public Holder<Biome> northeasternMushroomForest(){return northeasternMushroomForest;}
+    public Holder<Biome> dunes(){return dunes;}
+    public Holder<Biome> crashZone(){return crashZone;}
+    public Holder<Biome> lostRiver(){return lostRiver;}
+    public Holder<Biome> inactiveLavaZone(){return inactiveLavaZone;}
+    public java.util.List<Holder<Biome>> additionalBiomes(){return additionalBiomes;}
+    @Override protected MapCodec<? extends BiomeSource> codec(){return CODEC;}
+    @Override protected Stream<Holder<Biome>> collectPossibleBiomes(){
+        return Stream.concat(Stream.of(safeShallows,kelpForest,grassyPlateaus,jellyshroomCaves,
+                mushroomForest,sparseReef,grandReef,northeasternMushroomForest,dunes,crashZone,
+                lostRiver,inactiveLavaZone),additionalBiomes.stream());
     }
-
-    @Override
-    protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.concat(
-                Stream.of(
-                        safeShallows, kelpForest, grassyPlateaus, jellyshroomCaves, mushroomForest,
-                        sparseReef, grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone
-                ),
-                additionalBiomes.stream()
-        );
-    }
-
-    @Override
-    public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, Climate.Sampler sampler) {
-        int blockX = quartX << 2;
-        int blockY = quartY << 2;
-        int blockZ = quartZ << 2;
-
-        return switch (CraterBiomeLayout.at(blockX, blockY, blockZ)) {
+    @Override public Holder<Biome> getNoiseBiome(int quartX,int quartY,int quartZ,Climate.Sampler sampler){
+        return switch(CraterBiomeLayout.at(quartX<<2,quartY<<2,quartZ<<2)){
             case SAFE_SHALLOWS -> safeShallows;
             case KELP_FOREST -> kelpForest;
             case GRASSY_PLATEAUS -> grassyPlateaus;
             case JELLYSHROOM_CAVES -> jellyshroomCaves;
             case MUSHROOM_FOREST -> mushroomForest;
+            case NORTHEASTERN_MUSHROOM_FOREST -> northeasternMushroomForest;
             case SPARSE_REEF -> sparseReef;
             case GRAND_REEF -> grandReef;
-            case BLOOD_KELP -> bloodKelp;
             case DUNES -> dunes;
             case CRASH_ZONE -> crashZone;
             case LOST_RIVER -> lostRiver;
-            case LAVA_ZONE -> lavaZone;
+            case INACTIVE_LAVA_ZONE -> inactiveLavaZone;
             case BULB_ZONE -> additionalBiomes.get(0);
             case MOUNTAINS -> additionalBiomes.get(1);
             case UNDERWATER_ISLANDS -> additionalBiomes.get(2);
@@ -138,6 +89,21 @@ public final class CraterBiomeSource extends BiomeSource {
             case BLOOD_KELP_TRENCH -> additionalBiomes.get(7);
             case DEEP_SPARSE_REEF -> additionalBiomes.get(8);
             case CRASH_ZONE_MESAS -> additionalBiomes.get(9);
+            case FLOATING_ISLAND -> additionalBiomes.get(10);
+            case MOUNTAIN_ISLAND -> additionalBiomes.get(11);
+            case CRATER_EDGE -> additionalBiomes.get(12);
+            case KELP_FOREST_CAVES -> additionalBiomes.get(13);
+            case MUSHROOM_FOREST_CAVES -> additionalBiomes.get(14);
+            case SAFE_SHALLOWS_CAVES -> additionalBiomes.get(15);
+            case GRASSY_PLATEAUS_CAVES -> additionalBiomes.get(16);
+            case SEA_TREADERS_TUNNEL_CAVES -> additionalBiomes.get(17);
+            case UNDERWATER_ISLANDS_CAVES -> additionalBiomes.get(18);
+            case MOUNTAINS_CAVES -> additionalBiomes.get(19);
+            case BULB_ZONE_CAVES -> additionalBiomes.get(20);
+            case GRAND_REEF_CAVES -> additionalBiomes.get(21);
+            case DUNES_CAVES -> additionalBiomes.get(22);
+            case BLOOD_KELP_CAVES -> additionalBiomes.get(23);
+            case LAVA_LAKES -> additionalBiomes.get(24);
         };
     }
 }
