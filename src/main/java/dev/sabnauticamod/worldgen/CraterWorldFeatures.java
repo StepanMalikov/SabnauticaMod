@@ -317,9 +317,11 @@ public final class CraterWorldFeatures {
 
                 // Tall kelp/bloodvine-like growths are generated as columns.
                 if (region == CraterBiomeLayout.Region.KELP_FOREST
-                        || region == CraterBiomeLayout.Region.BLOOD_KELP) {
+                        || region == CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP
+                        || region == CraterBiomeLayout.Region.BLOOD_KELP_TRENCH) {
                     int height = 3 + (int) Math.floorMod(hash(x, z, 0xB10D1L), 7);
-                    BlockState stalk = region == CraterBiomeLayout.Region.BLOOD_KELP
+                    BlockState stalk = (region == CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP
+                            || region == CraterBiomeLayout.Region.BLOOD_KELP_TRENCH)
                             ? ModBlocks.BLOODVINE.get().defaultBlockState()
                             : ModBlocks.CREEPVINE.get().defaultBlockState();
                     for (int dy = 1; dy <= height; dy++) {
@@ -351,14 +353,10 @@ public final class CraterWorldFeatures {
         }
 
         CraterBiomeLayout.Region region = CraterBiomeLayout.at(x, y, z);
-        BlockState caveFlora = switch (region) {
-            case JELLYSHROOM_CAVES -> ModBlocks.JELLYSHROOM.get().defaultBlockState();
-            case LOST_RIVER -> ModBlocks.DEEP_SHROOM.get().defaultBlockState();
-            case BLOOD_KELP, NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH -> ModBlocks.BLOODROOT.get().defaultBlockState();
-            case DEEP_SPARSE_REEF -> ModBlocks.EYE_STALK.get().defaultBlockState();
-            case LAVA_ZONE -> Blocks.MAGMA_BLOCK.defaultBlockState();
-            default -> Blocks.MOSS_BLOCK.defaultBlockState();
-        };
+        BlockState[] palette = floraFor(region);
+        if (palette.length == 0) return;
+        int choice = (int) Math.floorMod(hash(x, z, y * 31L + 0xC4AEL), palette.length);
+        BlockState caveFlora = palette[choice];
         putReplaceable(chunk, x, y, z, caveFlora);
     }
 
@@ -366,12 +364,12 @@ public final class CraterWorldFeatures {
         return switch (region) {
             case GRASSY_PLATEAUS, DUNES, CRASH_ZONE -> SAND;
             case SPARSE_REEF -> GRAVEL;
-            case GRAND_REEF, BLOOD_KELP -> CLAY;
+            case GRAND_REEF, NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH, BLOOD_KELP_CAVES -> CLAY;
             case LOST_RIVER -> MOSS;
-            case LAVA_ZONE -> Blocks.BLACKSTONE.defaultBlockState();
-            case BULB_ZONE -> Blocks.PODZOL.defaultBlockState();
-            case MOUNTAINS -> Blocks.STONE.defaultBlockState();
-            case UNDERWATER_ISLANDS -> GRAVEL;
+            case INACTIVE_LAVA_ZONE, LAVA_LAKES -> Blocks.BLACKSTONE.defaultBlockState();
+            case BULB_ZONE, NORTHEASTERN_MUSHROOM_FOREST -> Blocks.PODZOL.defaultBlockState();
+            case MOUNTAINS, MOUNTAIN_ISLAND, CRATER_EDGE -> Blocks.STONE.defaultBlockState();
+            case UNDERWATER_ISLANDS, FLOATING_ISLAND -> GRAVEL;
             case SEA_TREADERS_PATH -> CLAY;
             case CRAG_FIELD -> GRAVEL;
             case DEEP_GRAND_REEF -> MOSS;
@@ -384,21 +382,31 @@ public final class CraterWorldFeatures {
             case SAFE_SHALLOWS -> 34;
             case KELP_FOREST -> 42;
             case GRASSY_PLATEAUS -> 21;
-            case MUSHROOM_FOREST -> 24;
+            case MUSHROOM_FOREST, NORTHEASTERN_MUSHROOM_FOREST -> 24;
             case SPARSE_REEF -> 9;
             case GRAND_REEF -> 17;
-            case BLOOD_KELP -> 23;
             case DUNES -> 3;
             case CRASH_ZONE -> 7;
             case JELLYSHROOM_CAVES -> 25;
             case LOST_RIVER -> 21;
-            case LAVA_ZONE -> 10;
+            case INACTIVE_LAVA_ZONE -> 10;
             case BULB_ZONE -> 27;
             case MOUNTAINS -> 12;
             case UNDERWATER_ISLANDS -> 15;
             case SEA_TREADERS_PATH -> 18;
             case CRAG_FIELD -> 11;
             case DEEP_GRAND_REEF -> 23;
+            case NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH, BLOOD_KELP_CAVES -> 23;
+            case DEEP_SPARSE_REEF -> 10;
+            case CRASH_ZONE_MESAS -> 16;
+            case FLOATING_ISLAND -> 35;
+            case MOUNTAIN_ISLAND -> 25;
+            case CRATER_EDGE, LAVA_LAKES -> 0;
+            case KELP_FOREST_CAVES, MOUNTAINS_CAVES, GRAND_REEF_CAVES -> 16;
+            case MUSHROOM_FOREST_CAVES, GRASSY_PLATEAUS_CAVES, BULB_ZONE_CAVES -> 20;
+            case SAFE_SHALLOWS_CAVES, UNDERWATER_ISLANDS_CAVES -> 14;
+            case SEA_TREADERS_TUNNEL_CAVES, BLOOD_KELP_CAVES -> 18;
+            case DUNES_CAVES -> 9;
         };
     }
 
@@ -407,23 +415,24 @@ public final class CraterWorldFeatures {
             case SAFE_SHALLOWS -> SAFE_FLORA;
             case KELP_FOREST -> KELP_FLORA;
             case GRASSY_PLATEAUS -> GRASSY_FLORA;
-            case MUSHROOM_FOREST, JELLYSHROOM_CAVES -> MUSHROOM_FLORA;
-            case SPARSE_REEF, GRAND_REEF -> REEF_FLORA;
-            case BLOOD_KELP -> BLOOD_KELP_FLORA;
+            case MUSHROOM_FOREST, NORTHEASTERN_MUSHROOM_FOREST, MUSHROOM_FOREST_CAVES -> MUSHROOM_FLORA;
+            case SPARSE_REEF, GRAND_REEF, GRAND_REEF_CAVES -> REEF_FLORA;
+            case DUNES, DUNES_CAVES, CRATER_EDGE -> DUNES_FLORA;
+            case CRASH_ZONE, CRASH_ZONE_MESAS -> GRASSY_FLORA;
+            case JELLYSHROOM_CAVES, KELP_FOREST_CAVES, SAFE_SHALLOWS_CAVES -> KELP_FLORA;
             case LOST_RIVER -> LOST_RIVER_FLORA;
-            case LAVA_ZONE -> LAVA_FLORA;
-            case BULB_ZONE -> BULB_FLORA;
-            case MOUNTAINS -> MOUNTAIN_FLORA;
-            case UNDERWATER_ISLANDS -> UNDERWATER_ISLAND_FLORA;
-            case SEA_TREADERS_PATH -> SEA_TREADER_FLORA;
+            case INACTIVE_LAVA_ZONE, LAVA_LAKES -> LAVA_FLORA;
+            case BULB_ZONE, BULB_ZONE_CAVES -> BULB_FLORA;
+            case MOUNTAINS, MOUNTAINS_CAVES, MOUNTAIN_ISLAND -> MOUNTAIN_FLORA;
+            case UNDERWATER_ISLANDS, UNDERWATER_ISLANDS_CAVES -> UNDERWATER_ISLAND_FLORA;
+            case SEA_TREADERS_PATH, SEA_TREADERS_TUNNEL_CAVES -> SEA_TREADER_FLORA;
             case CRAG_FIELD -> CRAG_FLORA;
             case DEEP_GRAND_REEF -> DEEP_GRAND_REEF_FLORA;
             case NORTHERN_BLOOD_KELP -> NORTHERN_BLOOD_KELP_FLORA;
-            case BLOOD_KELP_TRENCH -> BLOOD_KELP_TRENCH_FLORA;
+            case BLOOD_KELP_TRENCH, BLOOD_KELP_CAVES -> BLOOD_KELP_TRENCH_FLORA;
             case DEEP_SPARSE_REEF -> DEEP_SPARSE_REEF_FLORA;
-            case CRASH_ZONE_MESAS -> CRASH_ZONE_MESAS_FLORA;
-            case DUNES -> DUNES_FLORA;
-            case CRASH_ZONE -> GRASSY_FLORA;
+            case FLOATING_ISLAND -> SAFE_FLORA;
+            case GRASSY_PLATEAUS_CAVES -> GRASSY_FLORA;
         };
     }
 
