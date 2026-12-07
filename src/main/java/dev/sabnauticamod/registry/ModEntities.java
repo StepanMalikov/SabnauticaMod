@@ -46,7 +46,7 @@ public final class ModEntities {
                             .sized(species.width(), species.height())
                             .clientTrackingRange(species.width() > 5.0F ? 16 : 10)
                             .updateInterval(2)
-                            .build(registryId)
+                            .build(registryId.toString())
             );
             TYPES_BY_SPECIES.put(species, holder);
         }
@@ -69,21 +69,25 @@ public final class ModEntities {
         return holder;
     }
 
+    /**
+     * All registered species use AquaticFaunaEntity factories. Restore that
+     * concrete type at the API boundary after DeferredRegister erases it.
+     */
     @SuppressWarnings("unchecked")
-    private static EntityType<? extends Mob> mobType(FaunaSpecies species) {
-        return (EntityType<? extends Mob>) (EntityType<?>) get(species).get();
+    public static EntityType<AquaticFaunaEntity> entityType(FaunaSpecies species) {
+        return (EntityType<AquaticFaunaEntity>) (EntityType<?>) get(species).get();
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {
         for (FaunaSpecies species : FaunaSpecies.values()) {
-            event.put(mobType(species), AquaticFaunaEntity.createAttributes(species).build());
+            event.put(entityType(species), AquaticFaunaEntity.createAttributes(species).build());
         }
     }
 
     private static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         for (FaunaSpecies species : FaunaSpecies.values()) {
             event.register(
-                    mobType(species),
+                    entityType(species),
                     SpawnPlacementTypes.IN_WATER,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     WaterAnimal::checkSurfaceWaterAnimalSpawnRules,
