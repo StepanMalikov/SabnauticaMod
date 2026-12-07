@@ -709,7 +709,90 @@ tasks.register('generateFloraTextures') {
     }
 }
 
+// The Seamoth has a separate 128x128 hull atlas and inventory illustration.
+def seamothEntityTextureDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/entity')
+def seamothItemTextureDir = layout.projectDirectory.dir('src/main/resources/assets/sabnauticamod/textures/item')
+
+tasks.register('generateSeamothAssets') {
+    group = 'subnautica'
+    description = 'Generates the Seamoth hull atlas and deployment-item icon.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def entityDir = seamothEntityTextureDir.asFile
+        def itemDir = seamothItemTextureDir.asFile
+        entityDir.mkdirs()
+        itemDir.mkdirs()
+
+        def atlas = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def a = atlas.createGraphics()
+        a.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+        a.setColor(new java.awt.Color(0xDCE7EA)); a.fillRect(0, 0, 128, 128)
+        // Pressure hull panels and dark-blue upper casing.
+        a.setColor(new java.awt.Color(0x24465E)); a.fillRect(0, 0, 128, 22)
+        a.setColor(new java.awt.Color(0xF5F7F1)); a.fillRect(0, 24, 48, 26)
+        a.setColor(new java.awt.Color(0xB8C8CC)); a.fillRect(0, 52, 48, 25)
+        a.setColor(new java.awt.Color(0x102B40)); a.fillRect(48, 0, 24, 30)
+        // Aqua canopy glass with darker framing and reflected highlights.
+        a.setColor(new java.awt.Color(0x287F9B)); a.fillRect(72, 0, 40, 30)
+        a.setColor(new java.awt.Color(0x75D5E3)); a.fillRect(76, 4, 30, 21)
+        a.setColor(new java.awt.Color(0xC2F6F2)); a.drawLine(80, 7, 91, 5); a.drawLine(80, 10, 87, 8)
+        a.setColor(new java.awt.Color(0x142E43)); a.drawRect(73, 1, 37, 27)
+        // Foils and rear propulsion housings.
+        a.setColor(new java.awt.Color(0xD8E1E2)); a.fillRect(0, 80, 44, 22)
+        a.setColor(new java.awt.Color(0x294D65)); a.fillRect(0, 104, 44, 20)
+        a.setColor(new java.awt.Color(0x19354A)); a.fillRect(48, 86, 40, 28)
+        a.setColor(new java.awt.Color(0x6AD8E8)); a.fillRect(51, 92, 8, 15); a.fillRect(77, 92, 8, 15)
+        // Side service / upgrade panel and yellow warning trim.
+        a.setColor(new java.awt.Color(0xE2B75C)); a.fillRect(96, 96, 27, 8)
+        a.setColor(new java.awt.Color(0x17384F)); a.fillRect(96, 106, 27, 14)
+        a.setColor(new java.awt.Color(0xB7D0D5)); a.drawRect(99, 108, 20, 9)
+        for (int i = 0; i < 4; i++) {
+            a.setColor(i % 2 == 0 ? new java.awt.Color(0x87E9F1) : new java.awt.Color(0x426B7C))
+            a.fillRect(100 + i * 5, 110, 3, 5)
+        }
+        // Tiny fasteners, vents and panel breaks.
+        a.setColor(new java.awt.Color(0x657E89))
+        for (int x = 4; x < 44; x += 8) { a.drawLine(x, 56, x + 2, 60); a.drawLine(x, 68, x + 2, 72) }
+        a.setColor(new java.awt.Color(0xE8F8F3))
+        for (int x = 4; x < 44; x += 10) a.fillRect(x, 30, 2, 2)
+        a.dispose()
+        javax.imageio.ImageIO.write(atlas, 'png', new File(entityDir, 'seamoth.png'))
+
+        def icon = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def g = icon.createGraphics()
+        g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+        // Three-quarter top-down profile: tapered nose, cockpit, swept foils and twin engines.
+        g.setColor(new java.awt.Color(0x334A5B, true))
+        g.fillOval(17, 91, 96, 18)
+        g.setColor(new java.awt.Color(0x18384F))
+        g.fillPolygon([24, 39, 93, 110, 100, 79, 45, 18] as int[], [65, 36, 24, 55, 85, 100, 96, 78] as int[], 8)
+        g.setColor(new java.awt.Color(0xDDE8E9))
+        g.fillPolygon([34, 45, 91, 101, 93, 75, 43, 26] as int[], [62, 39, 29, 55, 78, 91, 88, 75] as int[], 8)
+        g.setColor(new java.awt.Color(0x254A63))
+        g.fillPolygon([43, 50, 84, 94, 85, 71, 48, 36] as int[], [58, 42, 34, 56, 73, 84, 82, 71] as int[], 8)
+        g.setColor(new java.awt.Color(0x70D5E1))
+        g.fillPolygon([50, 56, 81, 87, 78, 65, 52, 45] as int[], [52, 44, 39, 55, 65, 71, 68, 61] as int[], 8)
+        g.setColor(new java.awt.Color(0x102A3D))
+        g.drawPolygon([50, 56, 81, 87, 78, 65, 52, 45] as int[], [52, 44, 39, 55, 65, 71, 68, 61] as int[], 8)
+        g.setColor(new java.awt.Color(0xD6E4E4))
+        g.fillPolygon([16, 29, 50, 49, 37, 19] as int[], [64, 51, 59, 71, 82, 80] as int[], 6)
+        g.fillPolygon([88, 99, 116, 105, 88, 77] as int[], [31, 26, 48, 64, 60, 46] as int[], 6)
+        g.setColor(new java.awt.Color(0xE5B957))
+        g.fillRect(29, 73, 12, 3)
+        g.setColor(new java.awt.Color(0x1C3449))
+        g.fillRect(29, 76, 14, 8); g.fillRect(84, 42, 11, 8)
+        g.setColor(new java.awt.Color(0x83EFF4))
+        g.fillRect(18, 68, 4, 4); g.fillRect(105, 55, 4, 4)
+        g.setColor(new java.awt.Color(0xA8EAF0))
+        g.drawLine(56, 48, 69, 43); g.drawLine(59, 53, 74, 47)
+        g.dispose()
+        javax.imageio.ImageIO.write(icon, 'png', new File(itemDir, 'seamoth.png'))
+        println('Generated Seamoth hull atlas and item icon.')
+    }
+}
+
 tasks.named('processResources') {
     dependsOn tasks.named('generateFaunaTextures')
     dependsOn tasks.named('generateFloraTextures')
+    dependsOn tasks.named('generateSeamothAssets')
 }
