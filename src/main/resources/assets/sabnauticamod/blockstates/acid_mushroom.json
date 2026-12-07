@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/acid_mushroom"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/acid_mushroom"
     }
   }
