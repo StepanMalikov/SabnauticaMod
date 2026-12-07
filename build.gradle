@@ -431,7 +431,7 @@ tasks.register('generateFloraTextures') {
 
         // Subnautica's water is bright and readable; keep regional hues but avoid dark Minecraft ocean tints.
         def biomeWaterPalette = [
-            safe_shallows:[0x67D6E5,0x3C92A7], kelp_forest:[0x4CC4B0,0x2D817F],
+            safe_shallows:[0x67D6E5,0x3C92A7], kelp_forest:[0x579D69,0x28583E],
             grassy_plateaus:[0x55C6C9,0x347F99], jellyshroom_caves:[0x4DAAC6,0x286E8A],
             mushroom_forest:[0x50B4C9,0x2A728D], sparse_reef:[0x5AC2D1,0x347F9C],
             grand_reef:[0x399DBD,0x205F7B], northeastern_mushroom_forest:[0x4FB4CA,0x2C728A],
@@ -477,7 +477,18 @@ tasks.register('generateFloraTextures') {
             g.setColor(new java.awt.Color(p[2] as int))
             g.drawLine(15, 30, 15, 13)
             g.setColor(new java.awt.Color(p[0] as int))
-            if (mushroomIds.contains(id)) {
+            if (id == 'creepvine') {
+                g.setColor(new java.awt.Color(p[2] as int))
+                g.fillRoundRect(13, 0, 6, 32, 4, 4)
+                for (int i = 0; i < 6; i++) {
+                    int y = 3 + i * 5
+                    int side = i % 2 == 0 ? -1 : 1
+                    g.setColor(new java.awt.Color(p[0] as int))
+                    g.fillPolygon([15, 15 + side * 4, 15 + side * 14, 15 + side * 8] as int[], [y + 3, y, y - 2, y + 5] as int[], 4)
+                    g.setColor(new java.awt.Color(p[1] as int))
+                    g.drawLine(15, y + 2, 15 + side * 10, y)
+                }
+            } else if (mushroomIds.contains(id)) {
                 g.fillRect(13, 14, 6, 14)
                 g.fillOval(4, 7, 24, 11)
                 g.setColor(new java.awt.Color(p[1] as int))
@@ -589,6 +600,12 @@ tasks.register('generateFloraTextures') {
                     for (int y=5;y<14;y+=2) box(5,y,5,11,Math.min(16,y+2),11)
                     box(7,13,7,9,16,9)
                 }
+            } else if (id == 'creepvine') {
+                box(7,0,7,9,16,9)
+                box(6,3,6,10,4,10)
+                box(6,6,6,10,7,10)
+                box(6,9,6,10,10,10)
+                box(6,12,6,10,13,10)
             } else if (vineIds.contains(id)) {
                 box(7,0,7,9,15,9)
                 for (int i=0;i<5;i++) {
@@ -627,6 +644,67 @@ tasks.register('generateFloraTextures') {
             ]
             new File(modelDir, id + '.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + System.lineSeparator()
         }
+        // Auxiliary Kelp Forest worldgen blocks; these are not additional flora catalogue entries.
+        def writeKelpTexture = { String id, boolean seeds ->
+            def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = image.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            if (seeds) {
+                g.setColor(new java.awt.Color(0x244D36))
+                g.setStroke(new java.awt.BasicStroke(3.0F))
+                g.drawLine(15, 31, 16, 2)
+                def pods = [[5,4],[20,5],[8,10],[19,12],[4,17],[22,19],[12,23]]
+                g.setColor(new java.awt.Color(0xA8661C))
+                pods.each { p -> g.fillOval(p[0] as int, p[1] as int, 8, 8) }
+                g.setColor(new java.awt.Color(0xFFD43B))
+                pods.each { p -> g.fillOval((p[0] as int) + 1, (p[1] as int) + 1, 5, 6) }
+                g.setColor(new java.awt.Color(0xFFF2A0))
+                for (int i = 0; i < 7; i++) g.fillRect(7 + (i * 3) % 17, 7 + (i * 3) % 16, 2, 2)
+            } else {
+                g.setColor(new java.awt.Color(0x173E2C))
+                g.setStroke(new java.awt.BasicStroke(3.0F))
+                g.drawLine(16, 31, 16, 1)
+                for (int i = 0; i < 6; i++) {
+                    int y = 3 + i * 5
+                    int side = i % 2 == 0 ? -1 : 1
+                    g.setColor(new java.awt.Color(0x2F8144))
+                    g.fillPolygon([16,16 + side * 5,16 + side * 14,16 + side * 9] as int[],[y + 4,y,y - 2,y + 5] as int[],4)
+                    g.setColor(new java.awt.Color(0x9CCB5B))
+                    g.drawLine(16,y + 3,16 + side * 10,y)
+                }
+            }
+            g.dispose()
+            javax.imageio.ImageIO.write(image, 'png', new File(textureDir, id + '.png'))
+        }
+        def kelpFaces = ['north','south','east','west','up','down'].collectEntries { n -> [n,[texture:'#plant']] }
+        def addKelpElement = { List elements, List from, List to, rotation ->
+            def element = [from:from, to:to, faces:kelpFaces]
+            if (rotation != null) element.rotation = rotation
+            elements << element
+        }
+        def frondElements = []
+        addKelpElement(frondElements,[7,0,7],[9,16,9],null)
+        [3,7,11].each { int y ->
+            addKelpElement(frondElements,[0,y,6],[9,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:25.0d])
+            addKelpElement(frondElements,[7,y,6],[16,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:-25.0d])
+            addKelpElement(frondElements,[6,y,0],[10,y + 3,9],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:-25.0d])
+            addKelpElement(frondElements,[6,y,7],[10,y + 3,16],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:25.0d])
+        }
+        def seedElements = []
+        addKelpElement(seedElements,[7,1,7],[9,15,9],null)
+        [[3,2,6],[10,3,5],[5,6,10],[11,7,9],[2,9,7],[8,11,3],[12,10,12]].each { p ->
+            addKelpElement(seedElements,[p[0],p[1],p[2]],[p[0] + 3,p[1] + 4,p[2] + 3],null)
+        }
+        def writeKelpModel = { String id, List elements ->
+            def model = [parent:'minecraft:block/block',render_type:'minecraft:cutout',ambientocclusion:false,
+                textures:[plant:("sabnauticamod:block/" + id),particle:("sabnauticamod:block/" + id)],elements:elements]
+            new File(modelDir,id + '.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(model)) + System.lineSeparator()
+        }
+        writeKelpTexture('creepvine_frond', false)
+        writeKelpTexture('creepvine_seed_cluster', true)
+        writeKelpModel('creepvine_frond', frondElements)
+        writeKelpModel('creepvine_seed_cluster', seedElements)
+
         println("Generated " + floraTextureIds.size() + " individual flora textures and 3D models.")
     }
 }

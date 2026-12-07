@@ -86,6 +86,7 @@ public final class SubnauticaMod {
 
         try {
             assertFloraRegistrations();
+            assertKelpPartRegistrations();
             assertFaunaRegistrations();
             assertBiomeSubstrateRegistrations();
 
@@ -119,6 +120,7 @@ public final class SubnauticaMod {
 
             assertBiome(subnautica, new BlockPos(0, 40, 0), "safe_shallows");
             assertBiome(subnautica, new BlockPos(-300, 40, 250), "kelp_forest");
+            assertKelpForestGeneration(subnautica);
             assertBiome(subnautica, new BlockPos(350, 40, 80), "grassy_plateaus");
             assertBiome(subnautica, new BlockPos(-870, 40, 580), "mushroom_forest");
             assertBiome(subnautica, new BlockPos(650, 40, 480), "northeastern_mushroom_forest");
@@ -295,7 +297,8 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 37 biome selections and 37 custom substrate blocks; "
                     + "water checks in 4 cave chambers, 4 connecting passages and 3 access shafts; "
-                    + "50 custom flora blocks and items; 53 fauna entity types and attributes; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
+                    + "50 custom flora blocks and items; dense Kelp Forest Creepvine stalk/frond/glowing seed-cluster checks; "
+                    + "53 fauna entity types and attributes; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
@@ -395,6 +398,36 @@ public final class SubnauticaMod {
             if (!BuiltInRegistries.ITEM.containsKey(key)) {
                 throw new IllegalStateException("Missing registered flora item " + key);
             }
+        }
+    }
+
+    private static void assertKelpPartRegistrations() {
+        for (String partId : java.util.List.of("creepvine_frond", "creepvine_seed_cluster")) {
+            ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, partId);
+            if (!BuiltInRegistries.BLOCK.containsKey(key)) {
+                throw new IllegalStateException("Missing Kelp Forest component block " + key);
+            }
+        }
+    }
+
+    private static void assertKelpForestGeneration(ServerLevel level) {
+        int stalks = 0;
+        int fronds = 0;
+        int seedClusters = 0;
+        for (int x = -325; x <= -275; x++) {
+            for (int z = 225; z <= 275; z++) {
+                int floorY = CraterTerrain.floorHeight(x, z);
+                for (int y = floorY + 1; y < CraterTerrain.SEA_LEVEL; y++) {
+                    var state = level.getBlockState(new BlockPos(x, y, z));
+                    if (state.is(ModBlocks.CREEPVINE.get())) stalks++;
+                    else if (state.is(ModBlocks.CREEPVINE_FROND.get())) fronds++;
+                    else if (state.is(ModBlocks.CREEPVINE_SEED_CLUSTER.get())) seedClusters++;
+                }
+            }
+        }
+        if (stalks < 120 || fronds < 40 || seedClusters < 1) {
+            throw new IllegalStateException("Kelp Forest needs dense Creepvine stems, layered fronds and glowing seed clusters; "
+                    + "found stalks=" + stalks + ", fronds=" + fronds + ", seed clusters=" + seedClusters);
         }
     }
 

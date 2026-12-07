@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "sabnauticamod:creepvine"
+    "sabnauticamod:creepvine",
+    "sabnauticamod:spotted_reeds",
+    "sabnauticamod:jordis_tung",
+    "sabnauticamod:redwort",
+    "sabnauticamod:veined_nettle"
   ]
 }

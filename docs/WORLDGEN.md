@@ -83,8 +83,8 @@ The current smoke tests check all 37 biome-region classifications, representativ
 
 The current pass creates:
 
-- Biome-dependent seabed palettes and 50 dedicated custom flora blocks. Every species has its own registered block and item, a 32×32 original texture, waterlogged blockstate, crossed block model, item model and loot table.
-- Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
+- Biome-dependent seabed palettes and 50 dedicated custom flora blocks. Every species has its own registered block and item, a 32×32 original texture, waterlogged blockstate, individual 3D voxel block model, item model and loot table.
+- Dense Kelp Forest stands made from 14–30-block Creepvine stalks, alternating side fronds, occasional glowing seed clusters and mossy/sandy seabed patches; taller Blood Kelp columns and more prominent mushroom-tree silhouettes.
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
 - Sparse cave-floor accents selected from dedicated palettes for the named cave biomes.
 - Coordinate-anchored block reconstructions for 10 lifepods, 37 wreck sites, 5 Degasi habitats and 35 alien structures/caches/vents.

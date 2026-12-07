@@ -180,5 +180,7 @@
   "entity.sabnauticamod.sea_emperor_leviathan": "Sea Emperor Leviathan",
   "entity.sabnauticamod.sea_emperor_baby": "Sea Emperor Baby",
   "entity.sabnauticamod.sea_emperor_juvenile": "Sea Emperor Juvenile",
-  "entity.sabnauticamod.cuddlefish": "Cuddlefish"
+  "entity.sabnauticamod.cuddlefish": "Cuddlefish",
+  "block.sabnauticamod.creepvine_frond": "Creepvine Frond",
+  "block.sabnauticamod.creepvine_seed_cluster": "Creepvine Seed Cluster"
 }

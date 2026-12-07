@@ -180,5 +180,7 @@
   "entity.sabnauticamod.sea_emperor_leviathan": "Морской император",
   "entity.sabnauticamod.sea_emperor_baby": "Детёныш морского императора",
   "entity.sabnauticamod.sea_emperor_juvenile": "Молодой морской император",
-  "entity.sabnauticamod.cuddlefish": "Кадлфиш"
+  "entity.sabnauticamod.cuddlefish": "Кадлфиш",
+  "block.sabnauticamod.creepvine_frond": "Лист водоросли",
+  "block.sabnauticamod.creepvine_seed_cluster": "Гроздь семян водоросли"
 }

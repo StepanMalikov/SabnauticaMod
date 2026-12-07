@@ -14,6 +14,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(SubnauticaMod.MOD_ID);
     public static final DeferredBlock<Block> CREEPVINE = plant("creepvine");
+    public static final DeferredBlock<Block> CREEPVINE_FROND = plant("creepvine_frond");
+    public static final DeferredBlock<Block> CREEPVINE_SEED_CLUSTER = plant("creepvine_seed_cluster");
     public static final DeferredBlock<Block> ACID_MUSHROOM = plant("acid_mushroom");
     public static final DeferredBlock<Block> JELLYSHROOM = plant("jellyshroom");
     public static final DeferredBlock<Block> BULB_BUSH = plant("bulb_bush");
@@ -112,7 +114,13 @@ public final class ModBlocks {
     private static DeferredBlock<Block> plant(String name) {
         return BLOCKS.register(name, () -> new WaterloggedPlantBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.PLANT).noCollission().instabreak()
-                .sound(SoundType.GRASS).noOcclusion()));
+                .sound(SoundType.GRASS).noOcclusion()
+                .lightLevel(state -> switch (name) {
+                    case "creepvine_seed_cluster" -> 10;
+                    case "bulb_bush" -> 5;
+                    case "gel_sack", "sea_crown" -> 3;
+                    default -> 0;
+                })));
     }
     public static void register(IEventBus modEventBus) { BLOCKS.register(modEventBus); }
 }

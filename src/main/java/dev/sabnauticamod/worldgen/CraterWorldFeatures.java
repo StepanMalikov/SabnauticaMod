@@ -44,7 +44,11 @@ public final class CraterWorldFeatures {
             ModBlocks.WRITHING_WEED.get()
     );
     private static final BlockState[] KELP_FLORA = states(
-            ModBlocks.CREEPVINE.get()
+            ModBlocks.CREEPVINE.get(),
+            ModBlocks.SPOTTED_REEDS.get(),
+            ModBlocks.JORDIS_TUNG.get(),
+            ModBlocks.REDWORT.get(),
+            ModBlocks.VEINED_NETTLE.get()
     );
     private static final BlockState[] GRASSY_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(),
@@ -417,6 +421,8 @@ public final class CraterWorldFeatures {
         int minZ = chunkPos.getMinBlockZ();
 
         populateSeabed(chunk, minX, minZ);
+        // Generate full Creepvine forms after the seabed pass; a halo preserves chunk-edge fronds.
+        populateKelpForest(chunk, minX, minZ);
 
         // Caves receive their own flora/material pass after cave carving.
         CraterCaveGeometry.forEachCaveCellInChunk(
@@ -480,12 +486,21 @@ public final class CraterWorldFeatures {
                 BlockState substrate = CraterTerrain.isBiomeTransitionBand(x, z)
                         ? (floorY < -70 ? GRAVEL : SAND)
                         : substrateFor(region);
+                if (region == CraterBiomeLayout.Region.KELP_FOREST
+                        && !CraterTerrain.isBiomeTransitionBand(x, z)) {
+                    long floorRoll = Math.floorMod(hash(x, z, 0x4B31L), 100);
+                    if (floorRoll < 13) substrate = MOSS;
+                    else if (floorRoll < 18) substrate = Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+                }
                 putHard(chunk, x, floorY, z, substrate);
 
                 if (isCoralPipeBiome(region) && floorY < CraterTerrain.SEA_LEVEL - 8
                         && Math.floorMod(hash(x, z, 0xC04A1L), 720) == 0) {
                     buildCoralPipeCluster(chunk, x, floorY + 1, z, hash(x, z, 0x71B3L));
                 }
+
+                // Kelp Forest is populated below as tall Creepvine, not isolated single blocks.
+                if (region == CraterBiomeLayout.Region.KELP_FOREST) continue;
 
                 int density = floraDensity(region);
                 long roll = Math.floorMod(hash(x, z, 0x51A7L), 100);
@@ -499,25 +514,79 @@ public final class CraterWorldFeatures {
                 putReplaceable(chunk, x, plantY, z, palette[choice]);
 
                 // Tall kelp/bloodvine-like growths are generated as columns.
-                if (region == CraterBiomeLayout.Region.KELP_FOREST
-                        || region == CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP
+                if (region == CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP
                         || region == CraterBiomeLayout.Region.BLOOD_KELP_TRENCH) {
-                    int height = 3 + (int) Math.floorMod(hash(x, z, 0xB10D1L), 7);
-                    BlockState stalk = (region == CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP
-                            || region == CraterBiomeLayout.Region.BLOOD_KELP_TRENCH)
-                            ? ModBlocks.BLOODVINE.get().defaultBlockState()
-                            : ModBlocks.CREEPVINE.get().defaultBlockState();
+                    int height = 9 + (int) Math.floorMod(hash(x, z, 0xB10D1L), 10);
+                    BlockState stalk = ModBlocks.BLOODVINE.get().defaultBlockState();
                     for (int dy = 1; dy <= height; dy++) {
-                        if (plantY + dy > CraterTerrain.SEA_LEVEL) break;
+                        if (plantY + dy >= CraterTerrain.SEA_LEVEL) break;
                         putReplaceable(chunk, x, plantY + dy, z, stalk);
                     }
                 }
 
-                if (region == CraterBiomeLayout.Region.MUSHROOM_FOREST
-                        && Math.floorMod(hash(x, z, 0xCA9L), 41) == 0) {
+                if ((region == CraterBiomeLayout.Region.MUSHROOM_FOREST
+                        || region == CraterBiomeLayout.Region.NORTHEASTERN_MUSHROOM_FOREST)
+                        && Math.floorMod(hash(x, z, 0xCA9L), 27) == 0) {
                     buildMushroomTree(chunk, x, plantY, z,
-                            4 + (int) Math.floorMod(hash(x, z, 0x771L), 5));
+                            6 + (int) Math.floorMod(hash(x, z, 0x771L), 8));
                 }
+            }
+        }
+    }
+
+    private static void populateKelpForest(ChunkAccess chunk, int minX, int minZ) {
+        // A one-block halo keeps side fronds and seed clusters consistent across chunk borders.
+        for (int x = minX - 1; x <= minX + 16; x++) {
+            for (int z = minZ - 1; z <= minZ + 16; z++) {
+                int floorY = CraterTerrain.floorHeight(x, z);
+                if (floorY >= CraterTerrain.SEA_LEVEL - 6
+                        || CraterBiomeLayout.at(x, floorY, z) != CraterBiomeLayout.Region.KELP_FOREST) {
+                    continue;
+                }
+                int baseY = floorY + 1;
+                long roll = Math.floorMod(hash(x, z, 0xC4EE9L), 100);
+                if (roll < floraDensity(CraterBiomeLayout.Region.KELP_FOREST)) {
+                    buildCreepvineForestPlant(chunk, x, baseY, z, hash(x, z, 0x51A7L));
+                } else if (roll < 35) {
+                    int choice = 1 + (int) Math.floorMod(hash(x, z, 0xF10AFL), KELP_FLORA.length - 1);
+                    putReplaceable(chunk, x, baseY, z, KELP_FLORA[choice]);
+                    if (Math.floorMod(hash(x, z, 0xA11EEL), 5) == 0) {
+                        int dx = (int) Math.floorMod(hash(x, z, 0xD1A6L), 3) - 1;
+                        int dz = dx == 0 ? (int) Math.floorMod(hash(x, z, 0xD1A7L), 2) * 2 - 1 : 0;
+                        putReplaceable(chunk, x + dx, baseY, z + dz, KELP_FLORA[choice]);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void buildCreepvineForestPlant(ChunkAccess chunk, int x, int baseY, int z, long seed) {
+        int availableHeight = CraterTerrain.SEA_LEVEL - baseY;
+        if (availableHeight < 9) return;
+        int height = Math.min(availableHeight, 14 + (int) Math.floorMod(seed, 17));
+        BlockState stalk = ModBlocks.CREEPVINE.get().defaultBlockState();
+        BlockState frond = ModBlocks.CREEPVINE_FROND.get().defaultBlockState();
+        BlockState seeds = ModBlocks.CREEPVINE_SEED_CLUSTER.get().defaultBlockState();
+        for (int dy = 0; dy < height; dy++) putReplaceable(chunk, x, baseY + dy, z, stalk);
+        // Repeated side fronds make the recognisable layered, overhanging canopy.
+        for (int dy = 3; dy < height - 2; dy += 2 + (int) Math.floorMod(hash(x, z, seed + dy), 2)) {
+            int facing = (int) Math.floorMod(hash(x + dy, z - dy, seed + 0xF12L), 4);
+            int dx = facing == 0 ? 1 : facing == 1 ? -1 : 0;
+            int dz = facing == 2 ? 1 : facing == 3 ? -1 : 0;
+            putReplaceable(chunk, x + dx, baseY + dy, z + dz, frond);
+            if (Math.floorMod(hash(x, z, seed + dy * 17L), 3) == 0) {
+                putReplaceable(chunk, x - dx, baseY + Math.min(height - 1, dy + 1), z - dz, frond);
+            }
+        }
+        // A majority of mature Creepvines carry the seven-pod luminous seed cluster.
+        if (Math.floorMod(hash(x, z, seed + 0x5EEDL), 100) < 68) {
+            int facing = (int) Math.floorMod(hash(x, z, seed + 0x5EED2L), 4);
+            int dx = facing == 0 ? 1 : facing == 1 ? -1 : 0;
+            int dz = facing == 2 ? 1 : facing == 3 ? -1 : 0;
+            int seedY = baseY + Math.max(4, (height * 2) / 3);
+            putReplaceable(chunk, x + dx, seedY, z + dz, seeds);
+            if (height >= 20 && Math.floorMod(hash(x, z, seed + 0x5EED3L), 100) < 15) {
+                putReplaceable(chunk, x - dx, baseY + Math.max(3, height / 2), z - dz, seeds);
             }
         }
     }
@@ -631,7 +700,7 @@ public final class CraterWorldFeatures {
     private static int floraDensity(CraterBiomeLayout.Region region) {
         return switch (region) {
             case SAFE_SHALLOWS -> 34;
-            case KELP_FOREST -> 42;
+            case KELP_FOREST -> 12;
             case GRASSY_PLATEAUS -> 21;
             case MUSHROOM_FOREST, NORTHEASTERN_MUSHROOM_FOREST -> 24;
             case SPARSE_REEF -> 9;

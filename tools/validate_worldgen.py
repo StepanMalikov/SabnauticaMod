@@ -140,6 +140,7 @@ FAUNA_IDS = (
 )
 
 CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
+AUXILIARY_KELP_BLOCK_IDS = ("creepvine_frond", "creepvine_seed_cluster")
 
 BIOME_SUBSTRATE_IDS = (
     "safe_shallows_floor",
@@ -493,6 +494,35 @@ def main() -> None:
 
 
 
+    for part_id in AUXILIARY_KELP_BLOCK_IDS:
+        blockstate_path = asset_root / "blockstates" / f"{part_id}.json"
+        block_model_path = asset_root / "models" / "block" / f"{part_id}.json"
+        texture_path = asset_root / "textures" / "block" / f"{part_id}.png"
+        for required in (blockstate_path, block_model_path, texture_path):
+            if not required.is_file():
+                fail(f"Missing Kelp Forest component resource: {required.relative_to(ROOT)}")
+        blockstate = load_json(blockstate_path)
+        model = load_json(block_model_path)
+        expected_model = f"{NAMESPACE}:block/{part_id}"
+        variants = blockstate.get("variants", {})
+        for state_name in ("waterlogged=false", "waterlogged=true"):
+            if variants.get(state_name, {}).get("model") != expected_model:
+                fail(f"{blockstate_path.name}: missing {state_name} model mapping")
+        if model.get("parent") != "minecraft:block/block" or model.get("render_type") != "minecraft:cutout":
+            fail(f"{block_model_path.name}: Kelp component must use the cutout block model")
+        if model.get("textures", {}).get("plant") != f"{NAMESPACE}:block/{part_id}":
+            fail(f"{block_model_path.name}: Kelp component texture reference is invalid")
+        elements = model.get("elements", [])
+        if len(elements) < 6:
+            fail(f"{block_model_path.name}: Kelp component requires layered 3D geometry")
+        for element in elements:
+            faces = element.get("faces", {})
+            if set(faces) != {"north", "south", "east", "west", "up", "down"}:
+                fail(f"{block_model_path.name}: each cuboid must define six faces")
+            if any(face.get("texture") != "#plant" for face in faces.values()):
+                fail(f"{block_model_path.name}: each face must reference #plant")
+        validate_texture(texture_path, 32, require_transparency=True)
+
     for substrate_id in BIOME_SUBSTRATE_IDS:
         blockstate_path = asset_root / "blockstates" / f"{substrate_id}.json"
         block_model_path = asset_root / "models" / "block" / f"{substrate_id}.json"
@@ -573,7 +603,7 @@ def main() -> None:
         constant.lower()
         for constant in re.findall(r"DeferredBlock<Block>\s+([A-Z_]+)\s*=", blocks_source)
     }
-    if registered_block_ids != set(FLORA_IDS) | set(BIOME_SUBSTRATE_IDS):
+    if registered_block_ids != set(FLORA_IDS) | set(AUXILIARY_KELP_BLOCK_IDS) | set(BIOME_SUBSTRATE_IDS):
         fail("Registered blocks must exactly match the 50 flora and 37 biome substrate IDs")
 
     palette_arrays = {}
