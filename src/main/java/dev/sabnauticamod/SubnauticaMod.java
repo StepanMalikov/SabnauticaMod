@@ -124,6 +124,10 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(-1_250, 40, -1_050), "sea_treaders_path");
             assertBiome(subnautica, new BlockPos(-100, 40, 1_550), "crag_field");
             assertBiome(subnautica, new BlockPos(-720, -120, -1_080), "deep_grand_reef");
+            assertBiome(subnautica, new BlockPos(-639, 40, 1_187), "northern_blood_kelp");
+            assertBiome(subnautica, new BlockPos(-1_150, -100, -445), "blood_kelp_trench");
+            assertBiome(subnautica, new BlockPos(-880, -100, -790), "deep_sparse_reef");
+            assertBiome(subnautica, new BlockPos(560, 40, -1_080), "crash_zone_mesas");
 
             BlockPos jellyshroom = new BlockPos(1_000, -100, 0);
             BlockPos jellyshroomPassage = new BlockPos(1_115, -107, 87);
@@ -177,7 +181,7 @@ public final class SubnauticaMod {
 
             verifyScanLedger();
 
-            result = "PASS: dimension and crater column loaded; all 18 biome selections; "
+            result = "PASS: dimension and crater column loaded; all 22 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
                     + "15 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
