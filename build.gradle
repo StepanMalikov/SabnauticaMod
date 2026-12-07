@@ -151,3 +151,96 @@ idea {
         downloadJavadoc = true
     }
 }
+
+
+// Build original 64x64 pixel-art creature atlases instead of shipping checkerboard placeholders.
+// The palettes are deliberately stylized for Minecraft's voxel rendering and are unique per species.
+def faunaTextureIds = [
+    'amoeboid','ampeel','ancient_floater','biter','bladderfish','bleeder','blighter',
+    'blood_crawler','boneshark','boomerang','cave_crawler','crabsnake','crabsquid',
+    'crashfish','crimson_ray','cuddlefish','eyeye','floater','garryfish','gasopod',
+    'ghost_leviathan','ghost_leviathan_juvenile','ghostray','holefish','hoopfish',
+    'hoverfish','jellyray','lava_larva','lava_lizard','magmarang','mesmer','oculus',
+    'peeper','rabbit_ray','reaper_leviathan','red_eyeye','reefback_juvenile',
+    'reefback_leviathan','reginald','river_prowler','rockgrub','sand_shark',
+    'sea_dragon_leviathan','sea_emperor_baby','sea_emperor_juvenile',
+    'sea_emperor_leviathan','sea_treader','shuttlebug','skyray','spadefish',
+    'spinefish','stalker','warper'
+]
+
+tasks.register('generateFaunaTextures') {
+    group = 'subnautica'
+    description = 'Generates distinct 64x64 pixel-art atlases for all registered fauna.'
+    outputs.upToDateWhen { false }
+    doLast {
+        def outDir = file('src/main/resources/assets/sabnauticamod/textures/entity')
+        outDir.mkdirs()
+        def palettes = [
+            peeper:[0xE99A35,0xF5D17A,0x3B7892], bladderfish:[0x6CB7D2,0xD6F1F4,0x376B91],
+            boomerang:[0xD85A43,0xF4B06B,0x5D314B], garryfish:[0xC98C49,0xF1D69B,0x65523D],
+            crashfish:[0xD94B31,0xF3B44B,0x562D25], gasopod:[0xB4A64A,0xE4D47B,0x46523B],
+            stalker:[0x789B75,0xC6C58A,0x394B43], sand_shark:[0xB99B69,0xE1C99A,0x62503D],
+            reaper_leviathan:[0xB64A36,0xE58A62,0x482B35],
+            ghost_leviathan:[0x8ED6D8,0xD5F6ED,0x3E8797],
+            ghost_leviathan_juvenile:[0x79C6CE,0xC9E9E3,0x3C788B],
+            sea_dragon_leviathan:[0xC85B35,0xF2A45D,0x593D3D],
+            sea_emperor_leviathan:[0x6C9E91,0xC5DCC0,0x3E5F6B],
+            sea_emperor_baby:[0x7FB6A1,0xD7E9B9,0x526E65],
+            sea_emperor_juvenile:[0x75AFA0,0xD0E2B8,0x466B68],
+            reefback_leviathan:[0xA56B69,0xD8A79B,0x55516D],
+            reefback_juvenile:[0xB77B72,0xE6B9A5,0x64556A],
+            sea_treader:[0xA28A65,0xD6C59B,0x5B5147],
+            crabsquid:[0x705D9D,0xB9A7D4,0x39324F],
+            crabsnake:[0x9B4F75,0xD88BA0,0x4C354C],
+            boneshark:[0xA7B6B6,0xE0E7DF,0x586B78],
+            warper:[0x765C9B,0xC3A6D8,0x3D365F],
+            ampeel:[0xE1B94D,0xF6E29A,0x65523B],
+            blood_crawler:[0xA53C4D,0xD77A83,0x4A2D3C],
+            lava_lizard:[0xC75B3A,0xE9A15E,0x55372F],
+            lava_larva:[0xB34C35,0xE18B54,0x4D302C],
+            cuddlefish:[0xD8A6A0,0xF3D6C6,0x75536A]
+        ]
+        faunaTextureIds.each { id ->
+            def p = palettes[id]
+            if (p == null) {
+                int hue = (id.hashCode() & 0x7fffffff) % 360
+                def base = java.awt.Color.getHSBColor(hue / 360.0f, 0.52f, 0.72f)
+                def belly = java.awt.Color.getHSBColor(hue / 360.0f, 0.25f, 0.94f)
+                def dark = java.awt.Color.getHSBColor(hue / 360.0f, 0.62f, 0.34f)
+                p = [base.rgb & 0xffffff, belly.rgb & 0xffffff, dark.rgb & 0xffffff]
+            }
+            def img = new java.awt.image.BufferedImage(64, 64, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def seed = id.hashCode()
+            for (int y = 0; y < 64; y++) {
+                for (int x = 0; x < 64; x++) {
+                    int region = y > 43 ? 1 : 0
+                    int rgb = p[region]
+                    int n = (x * 31 + y * 17 + seed) & 15
+                    if (n < 3) rgb = p[2]
+                    else if (n > 12) rgb = region == 0 ? p[1] : p[0]
+                    if (((x + (seed & 7)) % 13 == 0) && y < 42) rgb = p[2]
+                    img.setRGB(x, y, 0xff000000 | rgb)
+                }
+            }
+            def g = img.createGraphics()
+            g.setColor(new java.awt.Color(p[2]))
+            // gill slashes, dorsal markings and fin rays are crisp at Minecraft's native pixel scale
+            for (int i = 0; i < 4; i++) g.drawLine(5 + i * 3, 25, 8 + i * 3, 34)
+            g.drawLine(35, 7, 42, 17)
+            g.drawLine(38, 7, 45, 17)
+            g.setColor(new java.awt.Color(p[1]))
+            g.fillRect(48, 8, 3, 3)
+            g.fillRect(54, 8, 3, 3)
+            g.setColor(new java.awt.Color(p[2]))
+            g.fillRect(49, 9, 1, 1)
+            g.fillRect(55, 9, 1, 1)
+            g.drawLine(46, 22, 57, 22)
+            g.dispose()
+            javax.imageio.ImageIO.write(img, 'png', new File(outDir, id + '.png'))
+        }
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn tasks.named('generateFaunaTextures')
+}
