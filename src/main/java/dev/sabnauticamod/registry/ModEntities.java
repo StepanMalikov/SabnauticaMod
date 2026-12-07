@@ -3,6 +3,7 @@ package dev.sabnauticamod.registry;
 import dev.sabnauticamod.SubnauticaMod;
 import dev.sabnauticamod.fauna.AquaticFaunaEntity;
 import dev.sabnauticamod.fauna.FaunaSpecies;
+import dev.sabnauticamod.vehicle.SeamothEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -35,6 +36,15 @@ public final class ModEntities {
 
     private static final Map<FaunaSpecies, DeferredHolder<EntityType<?>, EntityType<?>>> TYPES_BY_SPECIES =
             new EnumMap<>(FaunaSpecies.class);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<?>> SEAMOTH = TYPES.register(
+            "seamoth",
+            registryId -> EntityType.Builder.<SeamothEntity>of(SeamothEntity::new, MobCategory.MISC)
+                    .sized(2.2F, 1.25F)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .build(registryId.toString())
+    );
 
     static {
         for (FaunaSpecies species : FaunaSpecies.values()) {
@@ -77,6 +87,11 @@ public final class ModEntities {
     @SuppressWarnings("unchecked")
     public static EntityType<AquaticFaunaEntity> entityType(FaunaSpecies species) {
         return (EntityType<AquaticFaunaEntity>) (EntityType<?>) get(species).get();
+    }
+
+    @SuppressWarnings("unchecked")
+    public static EntityType<SeamothEntity> seamothType() {
+        return (EntityType<SeamothEntity>) (EntityType<?>) SEAMOTH.get();
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {
