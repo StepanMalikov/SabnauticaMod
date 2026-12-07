@@ -685,10 +685,10 @@ tasks.register('generateFloraTextures') {
         def frondElements = []
         addKelpElement(frondElements,[7,0,7],[9,16,9],null)
         [3,7,11].each { int y ->
-            addKelpElement(frondElements,[0,y,6],[9,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:25.0d])
-            addKelpElement(frondElements,[7,y,6],[16,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:-25.0d])
-            addKelpElement(frondElements,[6,y,0],[10,y + 3,9],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:-25.0d])
-            addKelpElement(frondElements,[6,y,7],[10,y + 3,16],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:25.0d])
+            addKelpElement(frondElements,[0,y,6],[9,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:22.5d])
+            addKelpElement(frondElements,[7,y,6],[16,y + 3,10],[origin:[8.0d,y + 1.5d,8.0d],axis:'z',angle:-22.5d])
+            addKelpElement(frondElements,[6,y,0],[10,y + 3,9],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:-22.5d])
+            addKelpElement(frondElements,[6,y,7],[10,y + 3,16],[origin:[8.0d,y + 1.5d,8.0d],axis:'x',angle:22.5d])
         }
         def seedElements = []
         addKelpElement(seedElements,[7,1,7],[9,15,9],null)
