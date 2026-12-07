@@ -6,25 +6,25 @@ This catalogue uses the Subnautica community Flora reference and its habitat not
 
 | Species | Main habitat / biome placement |
 |---|---|
-| Acid Mushroom | Safe Shallows, Grassy Plateaus, Mushroom Forest, Dunes and selected caves |
-| Bloodroot | Blood Kelp Trench and Blood Kelp Caves |
+| Acid Mushroom | Safe Shallows, Grassy Plateaus, Mushroom Forest, Dunes, Crash Zone and selected caves |
+| Bloodroot | Blood Kelp Zone and Blood Kelp Caves |
 | Bloodvine | Northern Blood Kelp and Blood Kelp Trench |
-| Blue Palm | Safe Shallows, Mushroom Forest and Mountains Caves |
+| Blue Palm | Safe Shallows, Mushroom Forest, Mountains Caves and the Primary Containment Facility aquarium |
 | Bulb Bush | Bulb Zone and Bulb Zone Caves |
 | Bulbo Tree | Floating Island and Mountain Island |
-| Cave Bush | Bulb Zone, Jellyshroom Caves, Lost River and other caves |
+| Cave Bush | Bulb Zone, Jellyshroom Cave, Lost River Mountains Corridor, Mountains Caves, Sea Treader's Path and Sea Treader's Tunnel Caves |
 | Chinese Potato Plant | Floating Island |
 | Creepvine | Kelp Forest |
-| Deep Shroom | Blood Kelp, Lost River, Sea Treader's Path and Inactive Lava Zone |
-| Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field and selected caves |
-| Membrain Tree | Grand Reef, Deep Grand Reef, Grand Reef Caves and Sea Treader's Path |
+| Deep Shroom | Blood Kelp Zone, Inactive Lava Zone, Lost River Tree Cove, Sea Treader's Path and Sea Treader's Tunnel Caves |
+| Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field, Bulb Zone Caves and Mountains Caves |
+| Membrain Tree | Grand Reef, Deep Grand Reef and Sea Treader's Path |
 | Writhing Weed | Safe Shallows, Grassy Plateaus and Mushroom Forest |
 | Pygmy Fan | Bulb Zone and Mushroom Forest |
 | Fern Palm | Island and mountain biomes |
 | Furled Papyrus | Island and mountain biomes |
-| Gabe's Feather | Islands and Sea Treader's Path |
-| Gel Sack | Reef, Deep Grand Reef, Blood Kelp and other deep-water biomes |
-| Ghost Weed | Lost River, Deep Grand Reef and Blood Kelp caves |
+| Gabe's Feather | Blood Kelp Zones and Caves, Sparse Reef, Sea Treader's Path and Caves, and Lost River |
+| Gel Sack | Blood Kelp, Deep Grand Reef, Deep Sparse Reef, Dunes, Grand Reef, Lost River, Mountains and Northwestern Mushroom Forest |
+| Ghost Weed | Blood Kelp Zone, Bulb Zone, Lost River and Mountains |
 | Grub Basket | Floating Island |
 | Jaffa Cup | Floating Island |
 | Jellyshroom | Jellyshroom Caves |
@@ -38,20 +38,20 @@ This catalogue uses the Subnautica community Flora reference and its habitat not
 | Rouge Cradle | Crater environments, reefs and outer regions |
 | Sea Crown | Bulb Zone, Dunes and Primary Containment Facility aquarium |
 | Speckled Rattler | Bulb Zone, rocky reefs and other crater regions |
-| Spiked Horn Grass | Dunes, Grassy Plateaus and Sea Treader's Path |
-| Spotted Dockleaf | Safe Shallows, Grassy Plateaus and open crater areas |
-| Sulfur Plant | Jellyshroom, Lost River and other cave systems |
+| Spiked Horn Grass | Bulb Zone Caves, Crash Zone Mesas, Mountains Caves, Sea Treader's Path and Sparse Reef |
+| Spotted Dockleaf | Bulb Zone, Bulb Zone Caves, Mountains Caves, Lost River Mountains Corridor and Underwater Islands Caves |
+| Sulfur Plant | Kelp Forest Caves and Safe Shallows Caves |
 | Veined Nettle | Safe Shallows, Grassy Plateaus, Blood Kelp and outer regions |
 | Violet Beau | Safe Shallows, Bulb Zone, Crag Field and reefs |
 | Voxel Shrub | Floating Island, Mountain Island and alien-cache areas |
 | Anchor Pods | Grand Reef, Deep Grand Reef and underwater-island regions |
-| Blood Grass | Kelp Forest and Blood Kelp regions |
-| Brine Lily | Lost River, Deep Grand Reef and Sea Treader's Path |
-| Crab Claw Kelp | Kelp Forest, Grand Reef and deep reef caves |
+| Blood Grass | Grassy Plateaus and Reefback Leviathans |
+| Brine Lily | Lost River Corridor |
+| Crab Claw Kelp | Lost River Bone Fields and Ghost Canyon |
 | Giant Cove Tree | Lost River |
-| Tree Leech | Lost River, Blood Kelp and cave systems |
+| Tree Leech | Bulb Zone Caves, Crash Zone Mesas, Grassy Plateaus, Kelp Forest Caves, Mountains Caves, Mushroom Forest and Mushroom Forest Caves |
 | Drooping Stingers | Jellyshroom, Bulb Zone caves and deep lava caves |
-| Tiger Plant | Grassy Plateaus, Crash Zone and selected caves |
+| Tiger Plant | Crag Field, Deep Sparse Reef, Grassy Plateaus and Grassy Plateaus Caves |
 | Grue Cluster | Mushroom Forest and Mushroom Forest Caves |
 | Jordi's Tung | Mushroom Forest and Mushroom Forest Caves |
 | Spotted Reeds | Kelp Forest and Sea Treader's Path |
@@ -62,7 +62,7 @@ This catalogue uses the Subnautica community Flora reference and its habitat not
 The list includes plants that are not normally harvested, plus species with hazards or minor decorative roles:
 
 - **Non-harvestable:** Anchor Pods, Blood Grass, Brine Lily, Crab Claw Kelp, Giant Cove Tree and Tree Leech.
-- **Hazardous:** Acid Mushroom, Deep Shroom, Drooping Stingers and Tiger Plant.
+- **Hazardous:** Acid Mushroom, Deep Shroom, Drooping Stingers and Tiger Plant. Drooping Stingers are placed in Jellyshroom Degasi Base area, Dunes Caves, Grassy Plateaus Caves, Kelp Forest Caves, Mountains Caves and Underwater Islands Caves.
 - **Minor flora:** Grue Cluster, Jordi's Tung, Spotted Reeds and Treespawn.
 
 These categories overlap with habitat groups above. They are all represented as separately registered blocks so the world generator and future interaction systems can distinguish each species.
