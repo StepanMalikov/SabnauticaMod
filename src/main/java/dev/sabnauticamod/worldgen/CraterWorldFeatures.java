@@ -33,40 +33,47 @@ public final class CraterWorldFeatures {
     private static final BlockState[] SAFE_FLORA = states(
             Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL, Blocks.FIRE_CORAL,
             Blocks.HORN_CORAL, Blocks.BUBBLE_CORAL, Blocks.SEA_PICKLE,
-            Blocks.SEAGRASS, Blocks.KELP
+            Blocks.SEAGRASS, Blocks.KELP,
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get()
     );
     private static final BlockState[] KELP_FLORA = states(
-            ModBlocks.CREEPVINE.get(), ModBlocks.CREEPVINE.get(),
+            ModBlocks.CREEPVINE.get(), ModBlocks.CREEPVINE.get(), ModBlocks.EYE_STALK.get(),
             Blocks.KELP, Blocks.SEAGRASS, Blocks.SEA_PICKLE
     );
     private static final BlockState[] GRASSY_FLORA = states(
             Blocks.SEAGRASS, Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL,
-            Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE
+            Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE,
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get()
     );
     private static final BlockState[] MUSHROOM_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(), ModBlocks.PURPLE_PINECONE.get(),
+            ModBlocks.WRITHING_WEED.get(), ModBlocks.PYGMY_FAN.get(),
             Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM,
             Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK
     );
     private static final BlockState[] REEF_FLORA = states(
             Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.HORN_CORAL,
-            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get()
+            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get(),
+            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.EYE_STALK.get()
     );
     private static final BlockState[] BLOOD_KELP_FLORA = states(
             Blocks.KELP, ModBlocks.BLOODVINE.get(), ModBlocks.BLOODVINE.get(),
+            ModBlocks.BLOODROOT.get(), ModBlocks.DEEP_SHROOM.get(),
             Blocks.GLOWSTONE, Blocks.CRIMSON_ROOTS
     );
     private static final BlockState[] LOST_RIVER_FLORA = states(
             Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.MEMBRAIN_TREE.get(),
             ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE, Blocks.CLAY,
             Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
     private static final BlockState[] LAVA_FLORA = states(
             Blocks.MAGMA_BLOCK, Blocks.BLACKSTONE, Blocks.GLOWSTONE,
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.BLOODROOT.get(),
             ModBlocks.BLOODVINE.get(), Blocks.CRIMSON_ROOTS, Blocks.OBSIDIAN
     );
     private static final BlockState[] BULB_FLORA = states(
-            ModBlocks.BULB_BUSH.get(), ModBlocks.BULB_BUSH.get(),
+            ModBlocks.BULB_BUSH.get(), ModBlocks.BULB_BUSH.get(), ModBlocks.PYGMY_FAN.get(),
             Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
     );
     private static final BlockState[] MOUNTAIN_FLORA = states(
@@ -76,13 +83,15 @@ public final class CraterWorldFeatures {
             Blocks.KELP, Blocks.SEAGRASS, Blocks.GLOWSTONE, Blocks.TUBE_CORAL
     );
     private static final BlockState[] SEA_TREADER_FLORA = states(
-            Blocks.CLAY, Blocks.SEAGRASS, Blocks.BRAIN_CORAL, Blocks.SEA_PICKLE
+            Blocks.CLAY, Blocks.SEAGRASS, Blocks.BRAIN_CORAL,
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.MEMBRAIN_TREE.get(), Blocks.SEA_PICKLE
     );
     private static final BlockState[] CRAG_FLORA = states(
             Blocks.GRAVEL, Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE, Blocks.HORN_CORAL
     );
     private static final BlockState[] DEEP_GRAND_REEF_FLORA = states(
             Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
+            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.BLOODROOT.get(),
             ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE,
             Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
@@ -318,7 +327,8 @@ public final class CraterWorldFeatures {
         CraterBiomeLayout.Region region = CraterBiomeLayout.at(x, y, z);
         BlockState caveFlora = switch (region) {
             case JELLYSHROOM_CAVES -> ModBlocks.JELLYSHROOM.get().defaultBlockState();
-            case LOST_RIVER -> ModBlocks.GHOST_WEED.get().defaultBlockState();
+            case LOST_RIVER -> ModBlocks.DEEP_SHROOM.get().defaultBlockState();
+            case BLOOD_KELP -> ModBlocks.BLOODROOT.get().defaultBlockState();
             case LAVA_ZONE -> Blocks.MAGMA_BLOCK.defaultBlockState();
             default -> Blocks.MOSS_BLOCK.defaultBlockState();
         };
