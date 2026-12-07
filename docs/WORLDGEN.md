@@ -119,7 +119,7 @@ The Gradle `check` task runs smoke tests for:
 
 The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list, all 50 flora assets, the per-biome block/item flora tags against the active Java palettes, and the presence/shape of all 37 biome resources.
 
-GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server before the latest landmark and custom-flora commits; those newer commits are being checked separately. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 37 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
+GitHub Actions run `47805762941` on `foundation/neoforge-1.21.1` completed successfully on 2026-12-07. Datapack validation, the Gradle build, dedicated-server verification and artifact upload all passed. It uploaded `sabnauticamod.zip` as artifact `16051949042`.
 
 This verifies the server-side dimension registry, sampled biome selection and representative chamber/passage/shaft carving. It does **not** verify every tunnel voxel, actual block continuity at all chunk borders, client rendering, biome visuals, or exact Subnautica map fidelity.
 
