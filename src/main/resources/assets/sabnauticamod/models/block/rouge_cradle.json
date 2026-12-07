@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/azalea_leaves"
+    "cross": "sabnauticamod:block/rouge_cradle"
   }
 }
