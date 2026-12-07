@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
 import java.util.List;
@@ -708,16 +710,26 @@ public final class CraterWorldFeatures {
         BlockState existing = chunk.getBlockState(pos);
         if (existing.isAir() || existing.is(Blocks.WATER) || existing.is(Blocks.SEAGRASS)
                 || existing.is(Blocks.KELP) || existing.is(Blocks.TALL_SEAGRASS)) {
-            chunk.setBlockState(pos, state, false);
+            chunk.setBlockState(pos, waterlogIfNeeded(state, existing), false);
         }
     }
 
     private static void putHard(ChunkAccess chunk, int x, int y, int z, BlockState state) {
         if (!insideChunk(chunk, x, y, z) || y <= CraterTerrain.MIN_Y) return;
         BlockPos pos = new BlockPos(x, y, z);
-        if (!chunk.getBlockState(pos).is(Blocks.BEDROCK)) {
-            chunk.setBlockState(pos, state, false);
+        BlockState existing = chunk.getBlockState(pos);
+        if (!existing.is(Blocks.BEDROCK)) {
+            chunk.setBlockState(pos, waterlogIfNeeded(state, existing), false);
         }
+    }
+
+    private static BlockState waterlogIfNeeded(BlockState state, BlockState existing) {
+        if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            boolean waterPresent = existing.is(Blocks.WATER)
+                    || existing.getFluidState().getType() == Fluids.WATER;
+            return state.setValue(BlockStateProperties.WATERLOGGED, waterPresent);
+        }
+        return state;
     }
 
     private static boolean insideChunk(ChunkAccess chunk, int x, int y, int z) {
