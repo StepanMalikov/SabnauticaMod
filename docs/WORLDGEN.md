@@ -44,12 +44,18 @@ Custom caves, lava materials, islands with distinctive geology, biome-based mate
 - A much deeper outer abyss.
 - Deterministic output for repeated coordinate samples.
 
-The Gradle `check` task runs this smoke test. It tests the mathematical profile, not the Minecraft runtime registry or in-game chunk rendering.
+The Gradle `check` task runs this smoke test.
+
+The GitHub Actions run for commit `4a3c767` also launched a real NeoForge 1.21.1 dedicated server. The server loaded `sabnauticamod:4546b`, generated the center chunk, and verified:
+- Sand at the generated center floor (Y=27).
+- Water in the central water column (Y=40).
+- Air above sea level (Y=70).
+
+This validates server-side dimension registry loading and a first generated chunk. It does **not** validate visual appearance, all chunk positions, or map fidelity.
 
 ## Next world-generation work
 
-1. Confirm the custom generator loads through Minecraft's dynamic dimension registry.
-2. Run client and dedicated-server smoke tests.
-3. Replace approximate radii with a documented coordinate reference map.
-4. Add region-specific biome selection and terrain modifiers.
-5. Add caves, large landmarks and wreck placement after the terrain foundation is stable.
+1. Inspect the dimension visually in a NeoForge client.
+2. Replace approximate radii with a documented coordinate reference map.
+3. Add region-specific biome selection and terrain modifiers.
+4. Add caves, large landmarks and wreck placement after the terrain foundation is stable.

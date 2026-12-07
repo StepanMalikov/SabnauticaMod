@@ -13,24 +13,25 @@ This file records verified functionality only. A planned feature is not an imple
 | Mod entry point | Added | `SubnauticaMod.java` |
 | Mod metadata | Added | Generated from the template TOML |
 | Gradle wrapper | Added | Gradle 9.2.1 wrapper files |
-| Initial Gradle build | Passed | GitHub Actions run for commit `367358a` |
-| Dimension/biome datapack JSON check | Passed | CI run for commit `974d12a` |
-| Current crater-generator build | Pending | CI run is triggered by the current commit |
+| Gradle build | Passed | GitHub Actions run for commit `ae8505e` and later |
+| Datapack JSON validation | Passed | CI run for commit `4a3c767` |
 
 ## World checkpoint
 
 | Component | Status | Notes |
 |---|---|---|
-| Dimension resource | Added | `sabnauticamod:4546b` |
+| Dimension resource | Added and runtime-loaded | `sabnauticamod:4546b` |
 | Dimension type | Added | Build range -192..191, overworld skylight |
-| Safe Shallows biome resource | Added | Water/fog colors and underwater feature references |
-| Custom chunk-generator registry | Added | `sabnauticamod:crater` |
+| Safe Shallows biome resource | Added and runtime-loaded | Water/fog colors and underwater feature references |
+| Custom chunk-generator registry | Added and runtime-loaded | `sabnauticamod:crater` |
 | Crater terrain profile | Added | Central shelf, outer basin, raised rim and abyss |
 | Water fill | Added | Low terrain is filled to Y=63 |
 | Stable chunk-border sampling | Designed into profile | Height is a pure function of world X/Z |
-| Geometry smoke test | Added | Gradle `check` runs `verifyCraterProfile` |
-| Datapack JSON validation | Added | `python tools/validate_worldgen.py` |
-| Runtime dimension loading | Pending | Requires a NeoForge game launch |
+| Geometry smoke test | Passed | Gradle `check` runs `verifyCraterProfile` |
+| Datapack JSON validation | Passed | `python tools/validate_worldgen.py` |
+| Dedicated-server dimension test | Passed | CI run `47780434942`; dimension loaded and center chunk was generated |
+| Center seabed/water/air checks | Passed | Sand at Y=27, water at Y=40, air at Y=70 |
+| Client visual test | Pending | Needs an in-game client inspection |
 | Full game-map fidelity | Not implemented | Current radial profile is an approximation |
 | Multiple biome regions | Not implemented | One fixed biome is active |
 | Custom cave networks | Not implemented | Vanilla carvers intentionally disabled |

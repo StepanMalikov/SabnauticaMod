@@ -8,7 +8,9 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 The current development branch contains the NeoForge project foundation and a first procedural world-generation checkpoint.
 
-The custom `sabnauticamod:4546b` dimension now uses a server-safe crater chunk generator. It creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial deterministic approximation, **not a verified recreation of Subnautica's original map**.
+The custom `sabnauticamod:4546b` dimension uses a server-safe crater chunk generator. It creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial deterministic approximation, **not a verified recreation of Subnautica's original map**.
+
+The dimension has passed a headless NeoForge dedicated-server check: the server loaded the dimension, generated the central chunk, and verified sand on the seabed, water above it and air above the sea surface. This is not yet a full visual/client test or proof of map fidelity.
 
 The dimension currently uses one fixed Safe Shallows biome. Custom cave networks, region-specific biomes, accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
 

@@ -12,8 +12,9 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Add JSON validation for the dimension/biome resource links.
 - [x] Register a custom server-safe chunk generator.
 - [x] Implement and smoke-test the first deterministic crater height profile.
-- [ ] Verify dimension registry loading in a NeoForge 1.21.1 client.
-- [ ] Verify dedicated-server startup and dimension loading.
+- [x] Verify dimension registry loading on a NeoForge 1.21.1 dedicated server.
+- [x] Verify center-chunk generation and the seabed/water/air column.
+- [ ] Verify dimension rendering and teleport flow in a NeoForge client.
 - [ ] Define world/save migration policy.
 - [ ] Replace the approximate crater profile with a reference-coordinate map.
 

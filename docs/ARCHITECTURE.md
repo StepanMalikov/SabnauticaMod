@@ -11,8 +11,11 @@ The codebase has a NeoForge entry point, a registered custom chunk generator, an
 Common code may be loaded by both logical sides. It owns registries, shared data types, serialization, gameplay rules and server-authoritative state.
 
 Current implementation:
+- `SubnauticaMod`: mod entry point, generator registry and optional dedicated-server smoke test.
 - `worldgen.CraterTerrain`: deterministic X/Z terrain profile.
 - `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height and base-column implementation.
+
+The dedicated-server smoke test is enabled only by a Gradle run property used in CI. It verifies dimension lookup, central chunk generation, and the expected center seabed/water/air blocks, then cleanly shuts down the test server.
 
 Planned packages:
 
