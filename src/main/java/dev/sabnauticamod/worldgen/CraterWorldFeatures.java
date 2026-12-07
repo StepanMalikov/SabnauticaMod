@@ -150,12 +150,67 @@ public final class CraterWorldFeatures {
             ModBlocks.PINK_CAP.get(), ModBlocks.VOXEL_SHRUB.get(),
             ModBlocks.BLUE_PALM.get(), ModBlocks.TREESPAWN.get()
     );
-    private static final BlockState[] CAVE_FLORA = states(
-            ModBlocks.CAVE_BUSH.get(), ModBlocks.SULFUR_PLANT.get(),
-            ModBlocks.DROOPING_STINGERS.get(), ModBlocks.TREE_LEECH.get(),
-            ModBlocks.EYE_STALK.get(), ModBlocks.JELLYSHROOM.get(),
-            ModBlocks.BLUE_PALM.get(), ModBlocks.GRUE_CLUSTER.get()
+    private static final BlockState[] JELLYSHROOM_CAVE_FLORA = states(
+            ModBlocks.JELLYSHROOM.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.SULFUR_PLANT.get(), ModBlocks.DROOPING_STINGERS.get(),
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.BLUE_PALM.get()
     );
+    private static final BlockState[] KELP_CAVE_FLORA = states(
+            ModBlocks.EYE_STALK.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.BLUE_PALM.get(), ModBlocks.SULFUR_PLANT.get(),
+            ModBlocks.TREE_LEECH.get(), ModBlocks.CRAB_CLAW_KELP.get()
+    );
+    private static final BlockState[] MUSHROOM_CAVE_FLORA = states(
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.PYGMY_FAN.get(),
+            ModBlocks.BLUE_PALM.get(), ModBlocks.GRUE_CLUSTER.get(),
+            ModBlocks.PURPLE_PINECONE.get(), ModBlocks.JORDIS_TUNG.get()
+    );
+    private static final BlockState[] SAFE_CAVE_FLORA = states(
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.SULFUR_PLANT.get(),
+            ModBlocks.BLUE_PALM.get(), ModBlocks.ACID_MUSHROOM.get(),
+            ModBlocks.WRITHING_WEED.get()
+    );
+    private static final BlockState[] GRASSY_CAVE_FLORA = states(
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get(),
+            ModBlocks.EYE_STALK.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.SULFUR_PLANT.get(), ModBlocks.TIGER_PLANT.get()
+    );
+    private static final BlockState[] SEA_TREADER_CAVE_FLORA = states(
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.MEMBRAIN_TREE.get(),
+            ModBlocks.GABES_FEATHER.get(), ModBlocks.BRINE_LILY.get(),
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.SPOTTED_REEDS.get()
+    );
+    private static final BlockState[] UNDERWATER_ISLAND_CAVE_FLORA = states(
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.GEL_SACK.get(),
+            ModBlocks.EYE_STALK.get(), ModBlocks.ANCHOR_PODS.get(),
+            ModBlocks.REDWORT.get()
+    );
+    private static final BlockState[] MOUNTAIN_CAVE_FLORA = states(
+            ModBlocks.BLUE_PALM.get(), ModBlocks.PINK_CAP.get(),
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.SULFUR_PLANT.get(),
+            ModBlocks.VOXEL_SHRUB.get()
+    );
+    private static final BlockState[] BULB_CAVE_FLORA = states(
+            ModBlocks.BULB_BUSH.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.PYGMY_FAN.get(), ModBlocks.DROOPING_STINGERS.get(),
+            ModBlocks.SPECKLED_RATTLER.get()
+    );
+    private static final BlockState[] GRAND_REEF_CAVE_FLORA = states(
+            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.ANCHOR_PODS.get(),
+            ModBlocks.GEL_SACK.get(), ModBlocks.BRINE_LILY.get(),
+            ModBlocks.CRAB_CLAW_KELP.get(), ModBlocks.GHOST_WEED.get()
+    );
+    private static final BlockState[] DUNES_CAVE_FLORA = states(
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.SEA_CROWN.get(),
+            ModBlocks.SPECKLED_RATTLER.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get()
+    );
+    private static final BlockState[] BLOOD_KELP_CAVE_FLORA = states(
+            ModBlocks.BLOODROOT.get(), ModBlocks.BLOODVINE.get(),
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.GHOST_WEED.get(),
+            ModBlocks.TREE_LEECH.get(), ModBlocks.SULFUR_PLANT.get()
+    );
+
     private static final BlockState[] CRATER_EDGE_FLORA = states(
             ModBlocks.REGRESS_SHELL.get(), ModBlocks.ROUGE_CRADLE.get(),
             ModBlocks.SPECKLED_RATTLER.get(), ModBlocks.SPOTTED_DOCKLEAF.get(),
@@ -462,10 +517,18 @@ public final class CraterWorldFeatures {
             case SPARSE_REEF, GRAND_REEF -> REEF_FLORA;
             case DUNES -> DUNES_FLORA;
             case CRASH_ZONE, CRASH_ZONE_MESAS -> CRASH_ZONE_MESAS_FLORA;
-            case JELLYSHROOM_CAVES, KELP_FOREST_CAVES, MUSHROOM_FOREST_CAVES,
-                    SAFE_SHALLOWS_CAVES, GRASSY_PLATEAUS_CAVES, SEA_TREADERS_TUNNEL_CAVES,
-                    UNDERWATER_ISLANDS_CAVES, MOUNTAINS_CAVES, BULB_ZONE_CAVES,
-                    GRAND_REEF_CAVES, DUNES_CAVES, BLOOD_KELP_CAVES -> CAVE_FLORA;
+            case JELLYSHROOM_CAVES -> JELLYSHROOM_CAVE_FLORA;
+            case KELP_FOREST_CAVES -> KELP_CAVE_FLORA;
+            case MUSHROOM_FOREST_CAVES -> MUSHROOM_CAVE_FLORA;
+            case SAFE_SHALLOWS_CAVES -> SAFE_CAVE_FLORA;
+            case GRASSY_PLATEAUS_CAVES -> GRASSY_CAVE_FLORA;
+            case SEA_TREADERS_TUNNEL_CAVES -> SEA_TREADER_CAVE_FLORA;
+            case UNDERWATER_ISLANDS_CAVES -> UNDERWATER_ISLAND_CAVE_FLORA;
+            case MOUNTAINS_CAVES -> MOUNTAIN_CAVE_FLORA;
+            case BULB_ZONE_CAVES -> BULB_CAVE_FLORA;
+            case GRAND_REEF_CAVES -> GRAND_REEF_CAVE_FLORA;
+            case DUNES_CAVES -> DUNES_CAVE_FLORA;
+            case BLOOD_KELP_CAVES -> BLOOD_KELP_CAVE_FLORA;
             case LOST_RIVER -> LOST_RIVER_FLORA;
             case INACTIVE_LAVA_ZONE, LAVA_LAKES -> LAVA_FLORA;
             case BULB_ZONE -> BULB_FLORA;
