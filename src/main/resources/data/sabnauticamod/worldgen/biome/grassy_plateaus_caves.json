@@ -43,7 +43,14 @@
     "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": []
+    "water_creature": [
+      {
+        "type": "sabnauticamod:rockgrub",
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
   },
   "temperature": 0.8
 }
