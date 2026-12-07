@@ -265,8 +265,8 @@ public final class SubnauticaMod {
             }
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
             // Sample the outer starboard hull, not the corridor floor beneath the ship centre.
-            assertGeneratedBlock(subnautica, new BlockPos(1_040, auroraBase, -142),
-                    Blocks.LIGHT_GRAY_CONCRETE, "Aurora outer hull");
+            assertGeneratedBlock(subnautica, new BlockPos(1_040, auroraBase, -144),
+                    Blocks.LIGHT_GRAY_CONCRETE, "Aurora outer hull panel");
 
             // Check the interior medium of major structures, not only their outer shells.
             assertInteriorAir(subnautica, new BlockPos(0, lifepodBase + 2, 0), "Lifepod 5 cabin");
