@@ -69,7 +69,7 @@ This does not yet prove every generated cave block stays continuous across every
 
 The current pass creates:
 
-- Biome-dependent seabed palettes and nine dedicated custom flora blocks: Creepvine, Acid Mushroom, Jellyshroom, Bulb Bush, Bloodvine, Gel Sack, Ghost Weed, Sea Crown and Purple Pinecone, each with an original pixel texture, block model, item model and loot table.
+- Biome-dependent seabed palettes and fifteen dedicated custom flora blocks, adding Deep Shroom, Bloodroot, Eye Stalk, Membrain Tree, Writhing Weed and Pygmy Fan, each with an original pixel texture, block model, item model and loot table.
 - Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
 - Sparse cave-floor accents in the three currently carved cave systems.
@@ -80,7 +80,7 @@ The current pass creates:
 
 The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform surface structure is anchored at X=375, Z=1106, with its separate underwater section at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the Giant Tree Mushroom top landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
 
-The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The custom-flora batch uses original mod textures and simple crossed block models for nine species. Remaining catalogue species still use vanilla visual stand-ins or are not yet generated; species-specific harvesting, growth stages, seeds, animations and hazard behavior remain future work.
+The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The custom-flora batch uses original mod textures and simple crossed block models for fifteen species. Remaining catalogue species still use vanilla visual stand-ins or are not yet generated; species-specific harvesting, growth stages, seeds, animations and hazard behavior remain future work.
 
 ## Biome resources
 
