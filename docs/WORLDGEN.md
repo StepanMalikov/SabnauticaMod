@@ -24,23 +24,28 @@ Three scales of deterministic value noise add small surface variation. These rad
 
 ## Coordinate-based biome map
 
-The new biome source evaluates Minecraft quart coordinates as block coordinates, then selects a biome from the following deterministic layout:
+Minecraft quart coordinates are converted to block coordinates by `CraterBiomeSource`, which delegates region selection to `CraterBiomeLayout`.
 
-| Region | Approximate area | Biome |
+The first-pass layout uses these deterministic rules:
+
+| Region | Coordinate rule | Biome |
 |---|---|---|
 | Central shelf | Radius below 520 | Safe Shallows |
 | Inner ring | Radius 520-950 | Kelp Forest |
 | Mid basin | Radius 950-1,320 | Grassy Plateaus |
-| Northwest mid ring | Radius 1,320-1,720 | Mushroom Forest |
-| Western mid ring | Radius 1,320-1,720 | Sparse Reef |
-| Southwest outer ring | Radius 1,720-2,200 | Grand Reef |
-| Northwest outer ring | Radius 1,720-2,200 | Blood Kelp |
-| Eastern outer ring | Radius 1,720-2,200 | Dunes |
-| Southeast outer ring | Radius 1,720-2,200 | Crash Zone |
-| Deep cave volume | Below Y=-100 and radius below 1,300 | Lost River |
-| Deep inner cave volume | Below Y=-150 and radius below 700 | Lava Zone |
+| Northwest mid ring | Radius 1,320-1,720, X negative, Z negative | Mushroom Forest |
+| Western mid ring | Radius 1,320-1,720, X negative, Z nonnegative | Sparse Reef |
+| Remaining mid ring | Radius 1,320-1,720 | Grassy Plateaus |
+| Outer quadrant X negative, Z nonnegative | Radius 1,720-2,200 | Grand Reef |
+| Outer quadrant X negative, Z negative | Radius 1,720-2,200 | Blood Kelp |
+| Outer quadrant X nonnegative, Z negative | Radius 1,720-2,200 | Dunes |
+| Outer quadrant X nonnegative, Z nonnegative | Radius 1,720-2,200 | Crash Zone |
+| Deep cave volume | Y below -100 and radius below 1,300, except the deeper lava core | Lost River |
+| Deep inner cave volume | Y below -150 and radius below 700 | Lava Zone |
 
-The region boundaries are a first layout, not a surveyed recreation of the original map. The Lost River and Lava Zone entries are intended for cave spaces below the main seabed; their biome assignment does not mean the cave tunnels have already been carved.
+Outside the 2,200-block radius, the current selector falls back to Crash Zone in the nonnegative-X/nonnegative-Z quadrant and Dunes elsewhere. The region boundaries are a first layout, not a surveyed recreation of the original map.
+
+Lost River and Lava Zone are selected by depth and horizontal radius. Their biome assignment does not mean the cave tunnels have already been carved; the current terrain is still solid below the main seabed.
 
 ## Biome resources
 
@@ -57,7 +62,7 @@ The data pack defines 11 biomes:
 - Lost River
 - Lava Zone
 
-The current definitions reuse vanilla underwater feature references and ambient cave sound. They do not yet include custom flora, fauna, cave geometry, lava materials, structures or landmark placement.
+The current definitions reuse vanilla underwater feature references and ambient cave sound, with region-specific fog, sky and water color values. They do not yet include custom flora, fauna, cave geometry, lava materials, structures or landmark placement.
 
 ## Generated materials
 
@@ -70,14 +75,16 @@ The current definitions reuse vanilla underwater feature references and ambient 
 
 ## Verification
 
-The Gradle `check` task runs smoke tests for the crater height profile and all 11 biome-region classifications. The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all biome resources.
+The Gradle `check` task runs smoke tests for the crater height profile and all 11 pure coordinate-region classifications. The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all 11 biome resources.
 
-The previous GitHub Actions run `47780434942` also launched a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the center chunk and verified sand at Y=27, water at Y=40 and air at Y=70. The new coordinate biome-source registry and all 11 biome references require the current CI run.
+GitHub Actions run `47782103476` launched a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the center chunk and verified sand at Y=27, water at Y=40 and air at Y=70. It then queried the actual biome returned by Minecraft at one representative position for each of the 11 biome IDs. All 11 runtime checks passed.
+
+This validates dynamic dimension/biome registry loading and sampled biome selection. It does **not** validate the visual look of the regions, every biome border, cave geometry or exact Subnautica map fidelity.
 
 ## Next world-generation work
 
-1. Confirm the new biome source and all biome registry holders on a dedicated server.
-2. Inspect biome boundaries visually in a NeoForge client.
-3. Replace approximate radii with a documented coordinate reference map.
-4. Add biome-specific seabed materials and decoration.
-5. Add caves, large landmarks and wreck placement after the terrain foundation is stable.
+1. Inspect biome boundaries visually in a NeoForge client.
+2. Implement connected underwater cave networks so Lost River and Lava Zone occupy real open space.
+3. Add biome-specific seabed materials and decoration.
+4. Replace approximate radii and quadrants with a documented reference-coordinate map.
+5. Add large landmarks, wrecks and Aurora placement after the terrain foundation is stable.

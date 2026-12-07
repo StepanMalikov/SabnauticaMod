@@ -2,7 +2,7 @@
 
 ## Current state
 
-The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, and datapack resources for the 4546B dimension and its initial biome set.
+The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, and datapack resources for 4546B with 11 regional biomes.
 
 ## Runtime boundaries
 
@@ -13,8 +13,11 @@ Common code may be loaded by both logical sides. It owns registries, shared data
 Current implementation:
 - `worldgen.CraterTerrain`: deterministic X/Z terrain profile.
 - `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height and base-column implementation.
-- `worldgen.CraterBiomeLayout`: deterministic coordinate-to-region mapping.
+- `worldgen.CraterBiomeLayout`: deterministic block-coordinate-to-region mapping.
 - `worldgen.CraterBiomeSource`: registry-codec-backed biome source using datapack biome holders.
+- `SubnauticaMod`: registers the generator and biome-source codecs; optionally runs a dedicated-server smoke test.
+
+The dedicated-server smoke test is enabled only by a Gradle run property used in CI. It verifies dimension lookup, central chunk generation, center sand/water/air blocks, and actual biome selection at representative coordinates for all 11 biome IDs. It then writes a result marker and shuts down the test server.
 
 Planned packages:
 

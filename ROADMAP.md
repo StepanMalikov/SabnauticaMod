@@ -14,7 +14,8 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Implement and smoke-test the first deterministic crater height profile.
 - [x] Verify dimension registry loading on a NeoForge dedicated server.
 - [x] Verify center-chunk generation and the seabed/water/air column.
-- [ ] Verify the new coordinate biome-source registry in CI.
+- [x] Verify the custom biome-source registry and 11 biome resources on a dedicated server.
+- [x] Verify runtime biome selection at representative coordinates for all 11 regions.
 - [ ] Verify dimension rendering and teleport flow in a NeoForge client.
 - [ ] Define world/save migration policy.
 - [ ] Replace the approximate crater profile with a reference-coordinate map.
@@ -34,7 +35,9 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 ## 3. Biomes and environment
 
 - [x] Add 11 data-driven biome definitions.
-- [ ] Verify coordinate-based biome source registry and datapack references in dedicated-server CI.
+- [x] Implement and register the coordinate-based biome source.
+- [x] Validate all biome resources and source references.
+- [x] Verify runtime biome selection on a dedicated server.
 - [ ] Verify visual biome boundaries in a client.
 - [ ] Add biome-specific terrain materials and decoration.
 - [ ] Add Jellyshroom Caves and other cave systems.

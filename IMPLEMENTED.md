@@ -13,9 +13,9 @@ This file records verified functionality only. A planned feature is not an imple
 | Mod entry point | Added | `SubnauticaMod.java` |
 | Mod metadata | Added | Generated from the template TOML |
 | Gradle wrapper | Added | Gradle 9.2.1 wrapper files |
-| Previous Gradle build | Passed | GitHub Actions run `47780434942` |
-| Previous dedicated-server smoke test | Passed | Dimension loaded and center chunk checks passed |
-| Current 11-biome build | Pending | CI run triggered by the current commit |
+| Gradle build | Passed | GitHub Actions run `47782103476`, commit `8a2bc1e` |
+| Datapack JSON validation | Passed | Same CI run |
+| Dedicated-server smoke test | Passed | Same CI run |
 
 ## World checkpoint
 
@@ -27,16 +27,31 @@ This file records verified functionality only. A planned feature is not an imple
 | Crater terrain profile | Implemented | Central shelf, basin, raised rim and abyss |
 | Water fill | Implemented | Low terrain filled to Y=63 |
 | Stable chunk-border sampling | Implemented in profile | Height is a pure function of world X/Z |
-| Geometry smoke test | Passed in prior build | Checks central shelf, basin, rim, abyss and determinism |
-| Dedicated-server dimension test | Passed in prior build | CI run `47780434942` |
-| Center seabed/water/air checks | Passed in prior build | Sand Y=27, water Y=40, air Y=70 |
-| Coordinate-based biome source | Added, runtime test pending | Registered `sabnauticamod:crater` biome source |
-| Data-driven biome definitions | Added, runtime test pending | 11 biome JSON resources |
-| Biome-region smoke tests | Added, build pending | Checks all 11 region classifications |
+| Geometry smoke test | Passed | Checks central shelf, basin, rim, abyss and determinism |
+| Coordinate-based biome source | Runtime-loaded | Registered as `sabnauticamod:crater` |
+| Data-driven biome definitions | Runtime-loaded | 11 biome JSON resources decoded by the dimension |
+| Biome layout smoke test | Passed | Checks all 11 coordinate regions in `CraterBiomeLayout` |
+| Runtime biome selection test | Passed | Dedicated server checked all 11 expected biome IDs through `ServerLevel.getBiome` |
+| Center seabed/water/air checks | Passed | Sand Y=27, water Y=40, air Y=70 |
 | Client visual test | Pending | Needs in-game inspection |
 | Full game-map fidelity | Not implemented | Current radial profile is an approximation |
-| Multiple cave networks | Not implemented | Lost River/Lava biomes are reserved; caves not carved |
+| Multiple cave networks | Not implemented | Lost River/Lava regions are assigned below ground; caves are not carved |
 | Aurora, islands and wreck structures | Not implemented | Landmark generation is planned |
+
+### Biome selection samples
+
+The dedicated-server smoke test checks:
+- Safe Shallows at (0, 40, 0)
+- Kelp Forest at (800, 40, 0)
+- Grassy Plateaus at (1100, 40, 0)
+- Mushroom Forest at (-1450, 40, -300)
+- Sparse Reef at (-1450, 40, 300)
+- Grand Reef at (-1900, 40, 500)
+- Blood Kelp at (-1900, 40, -500)
+- Crash Zone at (1900, 40, 500)
+- Dunes at (2200, 40, -200)
+- Lost River at (300, -120, 300)
+- Lava Zone at (300, -160, 300)
 
 ## Gameplay
 
