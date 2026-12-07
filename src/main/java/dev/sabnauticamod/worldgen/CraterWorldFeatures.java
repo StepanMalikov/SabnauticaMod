@@ -196,7 +196,9 @@ public final class CraterWorldFeatures {
             site("pcf_moonpool_arch", 336, -478, SiteKind.ARCH),
             site("primary_containment_facility", 200, -222, SiteKind.FACILITY),
             site("pcf_aquarium_arch", 421, -628, SiteKind.ARCH),
-            site("pcf_mountains_arch", 273, -360, SiteKind.ARCH),\n            // The dominant giant mushroom in the north-western Mushroom Forest.\n            site("northwestern_giant_mushroom", -870, 580, SiteKind.MUSHROOM_TREE)
+            site("pcf_mountains_arch", 273, -360, SiteKind.ARCH),
+            // The dominant giant mushroom in the north-western Mushroom Forest.
+            site("northwestern_giant_mushroom", -870, 580, SiteKind.MUSHROOM_TREE)
     );
 
     private CraterWorldFeatures() {}
@@ -229,7 +231,8 @@ public final class CraterWorldFeatures {
                 case DEGASI -> buildDegasiBase(chunk, site, baseY);
                 case ARCH -> buildAlienArch(chunk, site, baseY);
                 case FACILITY -> buildAlienFacility(chunk, site, baseY);
-                case VENT -> buildThermalVent(chunk, site, baseY);\n                case MUSHROOM_TREE -> buildMushroomTree(chunk, site.x(), baseY, site.z(), 38);
+                case VENT -> buildThermalVent(chunk, site, baseY);
+                case MUSHROOM_TREE -> buildMushroomTree(chunk, site.x(), baseY, site.z(), 38);
                 case SEA_CROWN_PATCH -> buildSeaCrownPatch(chunk, site.x(), site.z());
             }
         }
@@ -666,7 +669,8 @@ public final class CraterWorldFeatures {
             case DEGASI -> 8;
             case ARCH -> 10;
             case FACILITY -> 15;
-            case VENT -> 6;\n            case MUSHROOM_TREE -> 12;
+            case VENT -> 6;
+            case MUSHROOM_TREE -> 12;
             case SEA_CROWN_PATCH -> 8;
         };
     }
