@@ -64,7 +64,7 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.BULB_ZONE, 1180, 40, 760);
         expect(CraterBiomeLayout.Region.MOUNTAINS, 1050, 40, 1330);
         expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 850);
-        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1150, 40, -780);
+        expect(CraterBiomeLayout.Region.SEA_TREADERS_PATH, -1400, 40, -780);
         expect(CraterBiomeLayout.Region.CRAG_FIELD, -50, 40, -1300);
         expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -680, -120, -950);
         expect(CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP, -570, 40, 1390);

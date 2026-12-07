@@ -125,7 +125,7 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(1180, 40, 760), "bulb_zone");
             assertBiome(subnautica, new BlockPos(1050, 40, 1330), "mountains");
             assertBiome(subnautica, new BlockPos(-100, 40, 850), "underwater_islands");
-            assertBiome(subnautica, new BlockPos(-1150, 40, -780), "sea_treaders_path");
+            assertBiome(subnautica, new BlockPos(-1400, 40, -780), "sea_treaders_path");
             assertBiome(subnautica, new BlockPos(-50, 40, -1300), "crag_field");
             assertBiome(subnautica, new BlockPos(-680, -120, -950), "deep_grand_reef");
             assertBiome(subnautica, new BlockPos(-570, 40, 1390), "northern_blood_kelp");

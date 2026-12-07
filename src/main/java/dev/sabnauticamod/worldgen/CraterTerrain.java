@@ -60,7 +60,7 @@ public final class CraterTerrain {
         } else if (region == CraterBiomeLayout.Region.CRAG_FIELD) {
             relief += 17.0 * Math.abs(Math.sin(x * 0.018) * Math.cos(z * 0.013));
         } else if (region == CraterBiomeLayout.Region.SEA_TREADERS_PATH) {
-            relief += 20.0 * gaussian(x, z, -1_150, -780, 300, 180);
+            relief += 20.0 * gaussian(x, z, -1_400, -780, 220, 180);
         } else if (region == CraterBiomeLayout.Region.DUNES) {
             relief -= 35.0 * gaussian(x, z, -1_360, 150, 210, 230);
             relief += 8.0 * Math.abs(Math.sin((x + z) * 0.004));
