@@ -29,9 +29,9 @@ This file records verified functionality only. A planned feature is not an imple
 | Stable terrain sampling | Implemented | Height is a pure function of world X/Z |
 | Terrain smoke test | Passed | Central shelf, basin, rim, abyss and deterministic sampling |
 | Coordinate biome source | Runtime-loaded | Custom codec with data-driven biome holders |
-| Biome definitions | Runtime-loaded | 12 biome JSON resources, including Jellyshroom Caves |
+| Biome definitions | Runtime-loaded | 18 biome JSON resources, including Jellyshroom Caves |
 | Biome-region smoke test | Passed | All 12 coordinate classifications |
-| Runtime biome selection | Passed | Dedicated server queried all 12 expected biome IDs |
+| Runtime biome selection | Passed | Dedicated server queried all 18 expected biome IDs |
 | Pure cave geometry | Implemented and smoke-tested | Ellipsoid chambers and capsule-shaped tunnel volumes |
 | Chunk cave adapter | Implemented | Clips cave volumes to chunk bounds and the seabed column |
 | Cave carving stage | Implemented | Runs during the AIR carver stage after base terrain generation |
