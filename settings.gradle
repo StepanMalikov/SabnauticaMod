@@ -1,5 +1,11 @@
 pluginManagement {
     repositories {
+        // Use Google's read-only Maven Central mirror before the Plugin Portal.
+        // This reduces CI failures when repo.maven.apache.org rate-limits shared runners.
+        maven {
+            name = "MavenCentralMirror"
+            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
         gradlePluginPortal()
     }
 }
