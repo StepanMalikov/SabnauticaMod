@@ -39,6 +39,8 @@ public final class CraterChunkGenerator extends ChunkGenerator {
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
     private static final BlockState SANDSTONE = Blocks.SANDSTONE.defaultBlockState();
     private static final BlockState SAND = Blocks.SAND.defaultBlockState();
+    private static final BlockState DIRT = Blocks.DIRT.defaultBlockState();
+    private static final BlockState GRASS = Blocks.GRASS_BLOCK.defaultBlockState();
 
     public CraterChunkGenerator(BiomeSource biomeSource) {
         super(biomeSource);
@@ -74,7 +76,7 @@ public final class CraterChunkGenerator extends ChunkGenerator {
                 int floorY = CraterTerrain.floorHeight(worldX, worldZ);
 
                 for (int y = minY; y < maxY; y++) {
-                    BlockState state = blockAt(y, floorY);
+                    BlockState state = blockAt(y, floorY, worldX, worldZ);
                     if (!state.isAir()) {
                         chunk.setBlockState(cursor.set(worldX, y, worldZ), state, false);
                     }
@@ -85,18 +87,20 @@ public final class CraterChunkGenerator extends ChunkGenerator {
         return chunk;
     }
 
-    private static BlockState blockAt(int y, int floorY) {
+    private static BlockState blockAt(int y, int floorY, int x, int z) {
         if (y == CraterTerrain.MIN_Y) {
             return BEDROCK;
         }
+        boolean island = CraterTerrain.isSurfaceIsland(x, z);
         if (y < floorY - 3) {
             return STONE;
         }
         if (y < floorY) {
-            return floorY <= CraterTerrain.SEA_LEVEL ? SANDSTONE : STONE;
+            if (island && y >= floorY - 3) return DIRT;
+            return floorY <= CraterTerrain.SEA_LEVEL ? SANDSTONE : DIRT;
         }
         if (y == floorY) {
-            return SAND;
+            return island ? GRASS : SAND;
         }
         if (floorY < CraterTerrain.SEA_LEVEL && y <= CraterTerrain.SEA_LEVEL) {
             return WATER;
@@ -112,7 +116,7 @@ public final class CraterChunkGenerator extends ChunkGenerator {
         BlockState[] states = new BlockState[maxY - minY];
 
         for (int y = minY; y < maxY; y++) {
-            states[y - minY] = blockAt(y, floorY);
+            states[y - minY] = blockAt(y, floorY, x, z);
         }
 
         return new NoiseColumn(minY, states);
@@ -151,6 +155,7 @@ public final class CraterChunkGenerator extends ChunkGenerator {
     ) {
         if (step == GenerationStep.Carving.AIR) {
             CraterCaveProfile.carveChunk(chunk, getMinY(), getGenDepth());
+            CraterWorldFeatures.populate(chunk);
         }
     }
 
