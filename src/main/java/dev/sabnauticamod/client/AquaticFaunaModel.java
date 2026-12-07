@@ -440,21 +440,21 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         // Nine narrow dorsal blades form a red spine, tapering at both ends.
         PartDefinition dorsal = body.addOrReplaceChild("dorsal",
                 CubeListBuilder.create(), PartPose.ZERO);
-        for (int i = 0; i < 9; i++) {
-            float z = -l * 0.32F + i * l * 0.135F;
-            float height = h * (i < 2 ? 0.42F : i < 5 ? 0.30F : 0.14F);
-            float thickness = i < 2 ? 1.35F : 0.95F;
+        for (int i = 0; i < 11; i++) {
+            float z = -l * 0.37F + i * l * 0.095F;
+            float height = h * (i < 2 ? 0.34F : i < 5 ? 0.26F : i < 8 ? 0.17F : 0.10F);
+            float thickness = i < 2 ? 0.62F : 0.46F;
             PartDefinition blade = dorsal.addOrReplaceChild("reaper_red_dorsal_" + i,
                     CubeListBuilder.create(), PartPose.offset(0.0F, -h * 0.34F, z));
             reaperBox(blade, "dorsal_root_" + i, 0, 104,
-                    -thickness * 0.50F, -height * 0.15F, -l * 0.045F,
-                    thickness, height * 0.52F, l * 0.09F, PartPose.ZERO);
+                    -thickness * 0.50F, -height * 0.12F, -l * 0.07F,
+                    thickness, height * 0.50F, l * 0.14F, PartPose.ZERO);
             reaperBox(blade, "dorsal_mid_" + i, 32, 104,
-                    -thickness * 0.34F, -height * 0.62F, -l * 0.024F,
-                    thickness * 0.68F, height * 0.56F, l * 0.048F, PartPose.ZERO);
+                    -thickness * 0.32F, -height * 0.58F, -l * 0.04F,
+                    thickness * 0.64F, height * 0.54F, l * 0.08F, PartPose.ZERO);
             reaperBox(blade, "dorsal_tip_" + i, 48, 104,
-                    -thickness * 0.16F, -height, -l * 0.010F,
-                    thickness * 0.32F, height * 0.43F, l * 0.020F, PartPose.ZERO);
+                    -thickness * 0.14F, -height, -l * 0.018F,
+                    thickness * 0.28F, height * 0.48F, l * 0.036F, PartPose.ZERO);
         }
 
         // Long, narrow flexible tail.
