@@ -229,6 +229,19 @@ def main() -> None:
         if biome_path not in parsed:
             fail(f"Missing biome resource: {biome_path.relative_to(ROOT)}")
         validate_feature_steps(biome_path, parsed[biome_path])
+        inherited_flora = {
+            "minecraft:seagrass_normal",
+            "minecraft:seagrass_simple",
+            "minecraft:kelp_cold",
+        }
+        generic_flora = inherited_flora.intersection(
+            parsed[biome_path]["features"][9]
+        )
+        if generic_flora:
+            fail(
+                f"{biome_path.name}: generic vanilla flora {', '.join(sorted(generic_flora))} "
+                "must be disabled; use the biome-specific Subnautica palette instead"
+            )
 
     asset_root = ROOT / "src" / "main" / "resources" / "assets" / NAMESPACE
     loot_root = DATA_ROOT / NAMESPACE / "loot_table" / "blocks"
@@ -415,6 +428,7 @@ def main() -> None:
     print("Validated 5 global block/item flora tag groups.")
     print("Validated per-biome block/item flora tags against the active palettes for all 37 biomes.")
     print("Validated English and Russian names for all 50 flora blocks and 37 biomes.")
+    print("Validated that generic vanilla seagrass/kelp generation is disabled in all 37 biomes.")
     print("Validated that every registered flora block is assigned to at least one biome palette.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
