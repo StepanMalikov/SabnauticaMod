@@ -41,7 +41,7 @@ The biome source evaluates Minecraft quart coordinates as block coordinates, the
 | Deep outer caves | Below Y=-110 and radius 1,400-2,450 | Lost River |
 | Deep inner caves | Below Y=-150 and radius below 700 | Lava Zone |
 
-Ten localized first-pass regions now override the broad radial layout: Bulb Zone, Mountains, Underwater Islands, Sea Treader's Path, Crag Field, Deep Grand Reef, Northern Blood Kelp Zone, Blood Kelp Trench, Deep Sparse Reef and Crash Zone Mesas. The four newly separated regions use published in-game map anchors: Northern Blood Kelp around (-639, 1187), the Blood Kelp Trench around (-1150, -445), Deep Sparse Reef around (-880, -790), and the six Crash Zone Mesas around (560, -1080). Their ellipses remain approximations, not surveyed boundaries. The cave-biome rules are aligned with the current cave chambers, but should later be replaced with a reference-coordinate map.
+Twenty-five localized first-pass regions now supplement the twelve core biomes. The additions separate the north-eastern Mushroom Forest, both islands, Crater Edge, the northern Blood Kelp and Blood Kelp Trench, Crash Zone Mesas, Deep Sparse Reef, and named cave regions such as Kelp Forest Caves, Mushroom Forest Caves, Safe Shallows Caves, Grassy Plateaus Caves, Sea Treader's Tunnel Caves, Underwater Islands Caves, Mountains Caves, Bulb Zone Caves, Grand Reef Caves, Dunes Caves, Blood Kelp Caves and Lava Lakes. Coordinates use community-map anchors where available; the ellipses and vertical thresholds remain approximations, not surveyed boundaries.
 
 ## First-pass cave volumes
 
@@ -61,7 +61,7 @@ The cave network now has an expanded first pass:
 
 The chamber and tunnel dimensions are first-pass gameplay geometry. The dedicated-server test confirms actual water blocks at representative points in all three chamber centers, all three connectors and all three access shafts. The geometry smoke test also confirms that the cave-cell enumerator finds cells at X=1007 and X=1008 on opposite sides of the chunk boundary between chunks 62 and 63.
 
-This does not yet prove every generated cave block stays continuous across every chunk boundary, or that each route has correct visual headroom. A full client inspection of shaft mouths, passage continuity and overall appearance remains outstanding. The latest expansion adds side chambers and connecting tunnels in Jellyshroom Caves, Lost River and the Lava Zone, plus first-pass pockets in the Deep Grand Reef and Blood Kelp trench. Additional small cave pockets and access shafts are distributed around the Kelp Forest, Grassy Plateaus, Mushroom Forest, Bulb Zone, Underwater Islands, Dunes, Mountains, Crag Field and Sea Treader's Path regions. These are geometry placements only: they do not yet have separate registered biome IDs, species-specific cave vegetation or verified map-accurate entrances. Branches beyond these volumes, pillars, mineral deposits, proper river channels, lava pools and map-accurate shapes remain future work.
+This does not yet prove every generated cave block stays continuous across every chunk boundary, or that each route has correct visual headroom. A full client inspection of shaft mouths, passage continuity and overall appearance remains outstanding. The latest expansion adds side chambers and connecting tunnels in Jellyshroom Caves, Lost River and the Lava Zone, plus first-pass pockets in the Deep Grand Reef and Blood Kelp trench. Additional small cave pockets and access shafts are distributed around the Kelp Forest, Grassy Plateaus, Mushroom Forest, Bulb Zone, Underwater Islands, Dunes, Mountains, Crag Field and Sea Treader's Path regions. These first-pass cave regions now have separate registered biome IDs and cave-specific vegetation palettes. Their entrances and shapes are still approximations, not verified map-accurate routes. Branches beyond these volumes, pillars, mineral deposits, proper river channels, lava pools and map-accurate shapes remain future work.
 
 ## First-pass flora and landmark placement
 
@@ -69,10 +69,10 @@ This does not yet prove every generated cave block stays continuous across every
 
 The current pass creates:
 
-- Biome-dependent seabed palettes and fifteen dedicated custom flora blocks, adding Deep Shroom, Bloodroot, Eye Stalk, Membrain Tree, Writhing Weed and Pygmy Fan, each with an original pixel texture, waterlogged block, block model, item model and loot table.
+- Biome-dependent seabed palettes and 50 dedicated custom flora blocks. Every species has its own registered block and item, a 16×16 original texture, waterlogged blockstate, crossed block model, item model and loot table.
 - Tall kelp/bloodvine-like columns and giant mushroom-tree silhouettes.
 - Terrestrial tree and undergrowth silhouettes on Floating Island and Mountain Island.
-- Sparse cave-floor accents in the three currently carved cave systems.
+- Sparse cave-floor accents selected from dedicated palettes for the named cave biomes.
 - Coordinate-anchored block reconstructions for 10 lifepods, 37 wreck sites, 5 Degasi habitats and 35 alien structures/caches/vents.
 - A large Aurora hull silhouette reconstructed from Minecraft blocks.
 - A dedicated giant mushroom landmark at the north-western Mushroom Forest reference position.
@@ -80,29 +80,19 @@ The current pass creates:
 
 The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform surface structure is anchored at X=375, Z=1106, with its separate underwater section at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the Giant Tree Mushroom top landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
 
-The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The custom-flora batch uses original mod textures and simple crossed block models for fifteen species. Remaining catalogue species still use vanilla visual stand-ins or are not yet generated; species-specific harvesting, growth stages, seeds, animations and hazard behavior remain future work.
+The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). All 50 catalogue species now have their own block IDs, item IDs, original 16×16 textures, waterlogged blockstates, models and loot tables. The current model is a simple crossed plant sprite, not a bespoke 3D Subnautica mesh. Knife harvesting, species-specific growth, seed/fruit behavior, animations and hazard effects remain future work.
 
 ## Biome resources
 
-The datapack defines 37 distinct biomes:
-- Safe Shallows
-- Kelp Forest
-- Grassy Plateaus
-- Jellyshroom Caves
-- Mushroom Forest
-- Sparse Reef
-- Grand Reef
-- Blood Kelp
-- Dunes
-- Crash Zone
-- Lost River
-- Lava Zone
-- Bulb Zone
-- Mountains
-- Underwater Islands
-- Sea Treader's Path
-- Crag Field
-- Deep Grand Reef
+The datapack defines 37 distinct biome IDs and resources:
+
+- Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Northeastern Mushroom Forest
+- Sparse Reef, Grand Reef, Dunes, Crash Zone, Crash Zone Mesas
+- Bulb Zone, Mountains, Underwater Islands, Floating Island, Mountain Island, Crater Edge
+- Sea Treader's Path, Crag Field, Northern Blood Kelp, Blood Kelp Trench, Deep Sparse Reef, Deep Grand Reef
+- Jellyshroom Caves, Kelp Forest Caves, Mushroom Forest Caves, Safe Shallows Caves, Grassy Plateaus Caves
+- Sea Treader's Tunnel Caves, Underwater Islands Caves, Mountains Caves, Bulb Zone Caves, Grand Reef Caves
+- Dunes Caves, Blood Kelp Caves, Lost River, Inactive Lava Zone and Lava Lakes
 
 Each of the 37 Subnautica map entries has its own registered biome resource and source selection: surface/land/edge regions, named cave systems and deep biomes. Distinct resource IDs use separate water/fog palettes. Cave selectors are tied to localized first-pass cave volumes where geometry exists; boundaries and depths remain approximate.
 
@@ -118,16 +108,16 @@ Each of the 37 Subnautica map entries has its own registered biome resource and 
 
 ## Verification
 
-The dedicated-server smoke test also confirms that all nine custom flora block and item registry entries are present, and checks both the Giant Tree Mushroom cap and the Primary Containment Facility Sea Crown patch. The Python validator verifies that each custom flora block has its blockstate, model, texture, item model and loot table.
+The dedicated-server smoke test confirms registration of all 50 flora blocks and corresponding items, checks all 37 biome selections, and checks the Giant Tree Mushroom cap and Primary Containment Facility Sea Crown patch. The Python validator verifies that each flora block has its own waterlogged blockstate, model, unique 16×16 texture, item model and loot table.
 
 The Gradle `check` task runs smoke tests for:
 - The crater height profile and deterministic sampling.
-- All 12 biome-region classifications.
+- All 37 biome-region classifications.
 - The representative Jellyshroom, Lost River and Lava cave volumes.
 - Cave connector and access-shaft membership.
 - Cave-cell enumeration in two adjacent chunks at X=1007 and X=1008.
 
-The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list and the presence/shape of all 37 biome resources.
+The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list and all 50 flora assets and the presence/shape of all 37 biome resources.
 
 GitHub Actions run `47793040307` completed successfully on a real NeoForge 1.21.1 dedicated server before the latest landmark and custom-flora commits; those newer commits are being checked separately. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 37 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
 
