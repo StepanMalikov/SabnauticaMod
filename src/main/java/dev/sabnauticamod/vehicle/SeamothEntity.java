@@ -22,7 +22,7 @@ public final class SeamothEntity extends Entity {
     private static final EntityDataAccessor<Integer> HULL =
             SynchedEntityData.defineId(SeamothEntity.class, EntityDataSerializers.INT);
 
-    private static final int MAX_POWER = 10_000;
+    private static final int MAX_POWER = 15_400;
     private static final int MAX_HULL = 300;
     private static final double MAX_SPEED = 0.65D;
     private static final double ACCELERATION = 0.0125D;
@@ -40,8 +40,8 @@ public final class SeamothEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        entityData.set(POWER, Math.max(0, Math.min(MAX_POWER, tag.getInt("Power"))));
-        entityData.set(HULL, Math.max(0, Math.min(MAX_HULL, tag.getInt("Hull"))));
+        entityData.set(POWER, Math.max(0, Math.min(MAX_POWER, tag.contains("Power") ? tag.getInt("Power") : MAX_POWER)));
+        entityData.set(HULL, Math.max(0, Math.min(MAX_HULL, tag.contains("Hull") ? tag.getInt("Hull") : MAX_HULL)));
     }
 
     @Override
@@ -79,7 +79,7 @@ public final class SeamothEntity extends Entity {
             move(MoverType.SELF, velocity);
             setDeltaMovement(velocity);
 
-            if (velocity.lengthSqr() > 0.015D && tickCount % 4 == 0) {
+            if (velocity.lengthSqr() > 0.015D) {
                 entityData.set(POWER, Math.max(0, getPower() - 1));
             }
         } else {
