@@ -174,7 +174,7 @@ public final class SubnauticaMod {
 
             result = "PASS: dimension and crater column loaded; all 18 biome selections; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
-                    + "9 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
+                    + "15 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
@@ -190,7 +190,8 @@ public final class SubnauticaMod {
     private static void assertFloraRegistrations() {
         for (String plantId : java.util.List.of(
                 "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush",
-                "bloodvine", "gel_sack", "ghost_weed", "sea_crown", "purple_pinecone"
+                "bloodvine", "gel_sack", "ghost_weed", "sea_crown", "purple_pinecone",
+                "deep_shroom", "bloodroot", "eye_stalk", "membrain_tree", "writhing_weed", "pygmy_fan"
         )) {
             ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, plantId);
             if (!BuiltInRegistries.BLOCK.containsKey(key)) {
