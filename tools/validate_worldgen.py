@@ -135,7 +135,7 @@ def main() -> None:
                 fail(f"Missing flora resource: {required.relative_to(ROOT)}")
 
         texture_bytes = texture_path.read_bytes()
-        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
             fail(f"{texture_path.name}: texture is not a valid PNG file")
         texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
         if (texture_width, texture_height) != (16, 16):
