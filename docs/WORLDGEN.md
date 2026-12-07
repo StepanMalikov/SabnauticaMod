@@ -41,7 +41,7 @@ The biome source evaluates Minecraft quart coordinates as block coordinates, the
 | Deep outer caves | Below Y=-110 and radius 1,400-2,450 | Lost River |
 | Deep inner caves | Below Y=-150 and radius below 700 | Lava Zone |
 
-The region boundaries are a first layout, not a surveyed recreation of the original map. The cave-biome rules are aligned with the current cave chambers, but should later be replaced with a reference-coordinate map.
+Six localized first-pass regions now override the broad radial layout: Bulb Zone, Mountains, Underwater Islands, Sea Treader's Path, Crag Field and Deep Grand Reef. These coordinate ellipses are approximate gameplay anchors, not surveyed boundaries. The cave-biome rules are aligned with the current cave chambers, but should later be replaced with a reference-coordinate map.
 
 ## First-pass cave volumes
 
@@ -82,7 +82,7 @@ The flora catalogue is tracked in [FLORA_CATALOG.md](FLORA_CATALOG.md). The curr
 
 ## Biome resources
 
-The datapack defines 12 biomes:
+The datapack defines 18 biomes:
 - Safe Shallows
 - Kelp Forest
 - Grassy Plateaus
@@ -95,6 +95,12 @@ The datapack defines 12 biomes:
 - Crash Zone
 - Lost River
 - Lava Zone
+- Bulb Zone
+- Mountains
+- Underwater Islands
+- Sea Treader's Path
+- Crag Field
+- Deep Grand Reef
 
 The current definitions reuse vanilla underwater feature references and ambient cave sound. They do not yet include custom flora, fauna, cave geometry decoration, lava materials, structures or landmark placement.
 
@@ -119,7 +125,7 @@ The Gradle `check` task runs smoke tests for:
 
 The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all 12 biome resources.
 
-GitHub Actions run `47783963399` completed successfully on a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 12 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
+GitHub Actions run `47783963399` completed successfully on a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the central terrain column, checked all 18 biome IDs, generated the three cave-region chamber, passage and shaft chunks, and confirmed water in all nine representative cave positions. The server then saved the dimensions and stopped cleanly.
 
 This verifies the server-side dimension registry, sampled biome selection and representative chamber/passage/shaft carving. It does **not** verify every tunnel voxel, actual block continuity at all chunk borders, client rendering, biome visuals, or exact Subnautica map fidelity.
 
