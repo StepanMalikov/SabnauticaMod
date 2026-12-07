@@ -64,7 +64,8 @@ public final class SeamothEntity extends Entity {
 
         if (pilot != null && getPower() > 0) {
             Vec3 look = pilot.getLookAngle().normalize();
-            double throttle = pilot.isCrouching() ? -1.0D : 1.0D;
+            // Sprint requests reverse; sneak remains free for Minecraft's normal dismount action.
+            double throttle = pilot.isSprinting() ? -1.0D : 1.0D;
 
             // Convert the in-game 13 m/s maximum to 0.65 blocks per tick.
             Vec3 acceleration = look.scale(ACCELERATION * throttle);
