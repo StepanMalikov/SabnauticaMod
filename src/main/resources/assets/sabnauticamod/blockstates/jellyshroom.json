@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/jellyshroom"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/jellyshroom"
     }
   }
