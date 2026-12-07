@@ -266,34 +266,26 @@ public final class SubnauticaMod {
             assertGeneratedBlock(subnautica, new BlockPos(1_040, auroraBase, -160),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
 
-            // Interior fluid rules are checked separately from the outer structure shells.
+            // Check the interior medium of major structures, not only their outer shells.
             assertInteriorAir(subnautica, new BlockPos(0, lifepodBase + 2, 0), "Lifepod 5 cabin");
             assertInteriorAir(subnautica,
                     new BlockPos(-800, CraterTerrain.floorHeight(-800, -1055) + 3, -1055),
                     "Floating Island Degasi main habitat");
-            assertInteriorAir(subnautica,
-                    new BlockPos(367, qepBase + 4, 1106),
+            assertInteriorAir(subnautica, new BlockPos(367, qepBase + 4, 1106),
                     "Quarantine Platform upper foyer");
-            assertInteriorAir(subnautica,
-                    new BlockPos(425, -25, 1190),
+            assertInteriorAir(subnautica, new BlockPos(425, -25, 1190),
                     "Quarantine Platform underwater airlock");
-            assertInteriorWater(subnautica,
-                    new BlockPos(-252, -137, 316),
+            assertInteriorWater(subnautica, new BlockPos(-252, -137, 316),
                     "Disease Research Facility flooded laboratory");
-            assertInteriorAir(subnautica,
-                    new BlockPos(-70, -160, 5),
+            assertInteriorAir(subnautica, new BlockPos(-70, -160, 5),
                     "Alien Thermal Plant generator hall");
-            assertInteriorAir(subnautica,
-                    new BlockPos(208, -182, -222),
+            assertInteriorAir(subnautica, new BlockPos(208, -182, -222),
                     "Primary Containment Facility Antechamber");
-            assertInteriorWater(subnautica,
-                    new BlockPos(216, -181, -207),
+            assertInteriorWater(subnautica, new BlockPos(216, -181, -207),
                     "Primary Containment Facility aquarium");
-            assertInteriorAir(subnautica,
-                    new BlockPos(1_040, auroraBase + 2, -160),
+            assertInteriorAir(subnautica, new BlockPos(1_040, auroraBase + 2, -160),
                     "Aurora central hallway");
-            assertInteriorWater(subnautica,
-                    new BlockPos(1_100, auroraBase + 7, -129),
+            assertInteriorWater(subnautica, new BlockPos(1_100, auroraBase + 7, -129),
                     "Aurora drive compartment");
 
             verifyScanLedger();
