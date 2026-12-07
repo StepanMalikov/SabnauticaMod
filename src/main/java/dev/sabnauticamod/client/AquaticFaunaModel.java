@@ -39,6 +39,7 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
     private final ModelPart clawRight;
     private final List<ModelPart> limbs = new ArrayList<>();
     private final List<ModelPart> segments = new ArrayList<>();
+    private final List<ModelPart> hunterFeelers = new ArrayList<>();
     private final FaunaSpecies species;
 
     public AquaticFaunaModel(ModelPart root, FaunaSpecies species) {
@@ -59,6 +60,9 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         clawRight = body.getChild("claw_right");
         for (int i = 0; i < 8; i++) limbs.add(body.getChild("limb_" + i));
         for (int i = 0; i < 3; i++) segments.add(body.getChild("segment_" + i));
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            for (int i = 0; i < 6; i++) hunterFeelers.add(body.getChild("reaper_sensor_" + i));
+        }
     }
 
     public static ModelLayerLocation layer(FaunaSpecies species) {
@@ -88,9 +92,14 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
             default -> throw new IllegalStateException("Unhandled fauna shape: " + species.shape());
         }
 
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-w / 2, -h / 2, -l / 2, w, h, l),
-                PartPose.offset(0, 16, 0));
+        CubeListBuilder core = CubeListBuilder.create().texOffs(0, 0);
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            core.addBox(-w * 0.42F, -h * 0.34F, -l * 0.68F,
+                    w * 0.84F, h * 0.68F, l * 1.36F);
+        } else {
+            core.addBox(-w / 2, -h / 2, -l / 2, w, h, l);
+        }
+        PartDefinition body = root.addOrReplaceChild("body", core, PartPose.offset(0, 16, 0));
         float[] anatomyScale = FaunaAppearance.proportions(species);
         w *= anatomyScale[0];
         h *= anatomyScale[1];
@@ -104,16 +113,40 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
                 CubeListBuilder.create().texOffs(0, 32).addBox(-hw / 2, -hh / 2, -hl, hw, hh, hl),
                 PartPose.offset(0, 0, -l / 2 + 1));
         // Large, readable voxel eyes and a separate jaw make fish faces visible at game distance.
+        float eyeSize = species == FaunaSpecies.REAPER_LEVIATHAN ? 2.2F : 1.0F;
         head.addOrReplaceChild("eye_left",
-                CubeListBuilder.create().texOffs(112, 0).addBox(-0.5F, -0.5F, -0.5F, 1, 1, 1),
+                CubeListBuilder.create().texOffs(112, 0).addBox(-eyeSize / 2, -eyeSize / 2,
+                        -0.5F, eyeSize, eyeSize, 1.0F),
                 PartPose.offset(-hw * 0.28F, -hh * 0.12F, -hl + 0.25F));
         head.addOrReplaceChild("eye_right",
-                CubeListBuilder.create().texOffs(112, 0).mirror().addBox(-0.5F, -0.5F, -0.5F, 1, 1, 1).mirror(false),
+                CubeListBuilder.create().texOffs(112, 0).mirror().addBox(-eyeSize / 2, -eyeSize / 2,
+                        -0.5F, eyeSize, eyeSize, 1.0F).mirror(false),
                 PartPose.offset(hw * 0.28F, -hh * 0.12F, -hl + 0.25F));
-        head.addOrReplaceChild("jaw",
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            for (int side : new int[]{-1, 1}) {
+                head.addOrReplaceChild("secondary_eye_" + side,
+                        CubeListBuilder.create().texOffs(112, 4)
+                                .addBox(-0.8F, -0.8F, -0.5F, 1.6F, 1.6F, 1.0F),
+                        PartPose.offset(side * hw * 0.39F, hh * 0.12F, -hl * 0.82F));
+            }
+        }
+        PartDefinition jaw = head.addOrReplaceChild("jaw",
                 CubeListBuilder.create().texOffs(112, 12).addBox(-hw * 0.28F, 0, -hl * 0.42F,
                         hw * 0.56F, Math.max(1, hh * 0.2F), Math.max(1, hl * 0.55F)),
                 PartPose.offset(0, hh * 0.28F, 0));
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            for (int i = 0; i < 7; i++) {
+                float toothX = (i - 3) * hw * 0.075F;
+                head.addOrReplaceChild("upper_tooth_" + i,
+                        CubeListBuilder.create().texOffs(96, 112)
+                                .addBox(-0.35F, -0.15F, -0.55F, 0.7F, 1.2F, 0.8F),
+                        PartPose.offset(toothX, hh * 0.17F, -hl * 0.43F));
+                jaw.addOrReplaceChild("lower_tooth_" + i,
+                        CubeListBuilder.create().texOffs(96, 112)
+                                .addBox(-0.35F, -0.65F, -0.45F, 0.7F, 1.1F, 0.8F),
+                        PartPose.offset(toothX, 0.0F, -hl * 0.23F));
+            }
+        }
 
         PartDefinition tail = body.addOrReplaceChild("tail",
                 CubeListBuilder.create().texOffs(40, 0).addBox(-Math.max(1, w * 0.18F), -h * 0.2F, 0,
@@ -235,6 +268,20 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         }
         for (int i = 0; i < segments.size(); i++) {
             segments.get(i).yRot = Mth.sin(phase - i * 0.65F) * 0.08F;
+        }
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            byte state = entity.reaperAnimationState();
+            for (int i = 0; i < hunterFeelers.size(); i++) {
+                ModelPart feeler = hunterFeelers.get(i);
+                float side = (i % 2 == 0) ? -1.0F : 1.0F;
+                float wave = Mth.sin(phase * 0.8F + i * 0.7F) * 0.08F;
+                feeler.xRot = 0.12F + wave + (state == 2 ? 0.18F : 0.0F);
+                feeler.yRot = side * (0.08F + wave + (state == 1 ? 0.07F : 0.0F));
+                feeler.zRot = side * (0.05F + wave * 0.5F);
+            }
+            head.xRot = Mth.sin(phase * 0.45F) * 0.045F + (state == 2 ? 0.12F : 0.0F);
+            jaw.xRot = state == 2 ? 0.32F : 0.06F + Mth.sin(phase * 1.2F) * 0.035F;
+            tail.yRot = Mth.sin(phase * 0.85F) * 0.48F;
         }
     }
 
