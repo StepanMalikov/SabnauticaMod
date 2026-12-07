@@ -206,9 +206,10 @@ tasks.register('generateFaunaTextures') {
             def p = palettes[id]
             if (p == null) {
                 int hue = (id.hashCode() & 0x7fffffff) % 360
-                def base = java.awt.Color.getHSBColor((hue as float) / 360.0f, 0.52f, 0.72f)
-                def belly = java.awt.Color.getHSBColor((hue as float) / 360.0f, 0.25f, 0.94f)
-                def dark = java.awt.Color.getHSBColor((hue as float) / 360.0f, 0.62f, 0.34f)
+                float hueFraction = Float.parseFloat(String.valueOf(hue / 360.0f))
+                def base = java.awt.Color.getHSBColor(hueFraction, 0.52f, 0.72f)
+                def belly = java.awt.Color.getHSBColor(hueFraction, 0.25f, 0.94f)
+                def dark = java.awt.Color.getHSBColor(hueFraction, 0.62f, 0.34f)
                 p = [base.rgb & 0xffffff, belly.rgb & 0xffffff, dark.rgb & 0xffffff]
             }
             def img = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
