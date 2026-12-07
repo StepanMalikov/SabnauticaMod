@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/purple_pinecone"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/purple_pinecone"
     }
   }
