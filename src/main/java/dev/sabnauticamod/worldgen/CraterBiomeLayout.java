@@ -34,6 +34,13 @@ public final class CraterBiomeLayout {
         if (y < -145 && near(x, z, -75, 5, 340, 300)) {
             return Region.INACTIVE_LAVA_ZONE;
         }
+        // Blood Kelp Trench's deep side-cave pocket sits beside the
+        // Ancient Skeleton branch and must remain a separate sub-biome.
+        if (y < -80 && (near(x, z, -1_050, -470, 115, 115)
+                || near(x, z, -1_150, -520, 100, 95)
+                || near(x, z, -1_320, -260, 100, 110))) {
+            return Region.BLOOD_KELP_CAVES;
+        }
 
         // Major deep biomes take priority over local cave pockets.
         // This prevents a cave entrance at the edge of a named deep system
