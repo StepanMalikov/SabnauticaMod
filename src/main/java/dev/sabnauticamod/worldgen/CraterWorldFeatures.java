@@ -844,7 +844,7 @@ public final class CraterWorldFeatures {
                     WreckStyle.ENGINE_SECTION;
             case "wreck_5", "wreck_16", "wreck_20", "crash_zone_small_wreck" ->
                     WreckStyle.VERTICAL_STERN;
-            case "wreck_7", "wreck_6" -> WreckStyle.SPLIT_HABITAT;
+            case "wreck_7" -> WreckStyle.SPLIT_HABITAT;
             default -> switch (Math.floorMod(id.hashCode(), 3)) {
                 case 0 -> WreckStyle.LONG_HAULER;
                 case 1 -> WreckStyle.CARGO_MODULE;
