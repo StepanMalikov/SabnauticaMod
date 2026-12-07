@@ -9,17 +9,11 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/**
- * Deferred item registry for Subnautica technology and equipment.
- */
+/** Item registry for Subnautica equipment and the full crater flora catalogue. */
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SubnauticaMod.MOD_ID);
-
     public static final DeferredItem<ScannerItem> SCANNER = ITEMS.register(
-            "scanner",
-            () -> new ScannerItem(new net.minecraft.world.item.Item.Properties())
-    );
-
+            "scanner", () -> new ScannerItem(new net.minecraft.world.item.Item.Properties()));
     public static final DeferredItem<BlockItem> CREEPVINE = ITEMS.registerSimpleBlockItem("creepvine", ModBlocks.CREEPVINE);
     public static final DeferredItem<BlockItem> ACID_MUSHROOM = ITEMS.registerSimpleBlockItem("acid_mushroom", ModBlocks.ACID_MUSHROOM);
     public static final DeferredItem<BlockItem> JELLYSHROOM = ITEMS.registerSimpleBlockItem("jellyshroom", ModBlocks.JELLYSHROOM);
@@ -35,19 +29,49 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MEMBRAIN_TREE = ITEMS.registerSimpleBlockItem("membrain_tree", ModBlocks.MEMBRAIN_TREE);
     public static final DeferredItem<BlockItem> WRITHING_WEED = ITEMS.registerSimpleBlockItem("writhing_weed", ModBlocks.WRITHING_WEED);
     public static final DeferredItem<BlockItem> PYGMY_FAN = ITEMS.registerSimpleBlockItem("pygmy_fan", ModBlocks.PYGMY_FAN);
+    public static final DeferredItem<BlockItem> BLUE_PALM = ITEMS.registerSimpleBlockItem("blue_palm", ModBlocks.BLUE_PALM);
+    public static final DeferredItem<BlockItem> BULBO_TREE = ITEMS.registerSimpleBlockItem("bulbo_tree", ModBlocks.BULBO_TREE);
+    public static final DeferredItem<BlockItem> CAVE_BUSH = ITEMS.registerSimpleBlockItem("cave_bush", ModBlocks.CAVE_BUSH);
+    public static final DeferredItem<BlockItem> CHINESE_POTATO_PLANT = ITEMS.registerSimpleBlockItem("chinese_potato_plant", ModBlocks.CHINESE_POTATO_PLANT);
+    public static final DeferredItem<BlockItem> FERN_PALM = ITEMS.registerSimpleBlockItem("fern_palm", ModBlocks.FERN_PALM);
+    public static final DeferredItem<BlockItem> FURLED_PAPYRUS = ITEMS.registerSimpleBlockItem("furled_papyrus", ModBlocks.FURLED_PAPYRUS);
+    public static final DeferredItem<BlockItem> GABES_FEATHER = ITEMS.registerSimpleBlockItem("gabes_feather", ModBlocks.GABES_FEATHER);
+    public static final DeferredItem<BlockItem> GRUB_BASKET = ITEMS.registerSimpleBlockItem("grub_basket", ModBlocks.GRUB_BASKET);
+    public static final DeferredItem<BlockItem> JAFFA_CUP = ITEMS.registerSimpleBlockItem("jaffa_cup", ModBlocks.JAFFA_CUP);
+    public static final DeferredItem<BlockItem> LANTERN_TREE = ITEMS.registerSimpleBlockItem("lantern_tree", ModBlocks.LANTERN_TREE);
+    public static final DeferredItem<BlockItem> MARBLEMELON_PLANT = ITEMS.registerSimpleBlockItem("marblemelon_plant", ModBlocks.MARBLEMELON_PLANT);
+    public static final DeferredItem<BlockItem> MING_PLANT = ITEMS.registerSimpleBlockItem("ming_plant", ModBlocks.MING_PLANT);
+    public static final DeferredItem<BlockItem> PINK_CAP = ITEMS.registerSimpleBlockItem("pink_cap", ModBlocks.PINK_CAP);
+    public static final DeferredItem<BlockItem> REDWORT = ITEMS.registerSimpleBlockItem("redwort", ModBlocks.REDWORT);
+    public static final DeferredItem<BlockItem> REGRESS_SHELL = ITEMS.registerSimpleBlockItem("regress_shell", ModBlocks.REGRESS_SHELL);
+    public static final DeferredItem<BlockItem> ROUGE_CRADLE = ITEMS.registerSimpleBlockItem("rouge_cradle", ModBlocks.ROUGE_CRADLE);
+    public static final DeferredItem<BlockItem> SPECKLED_RATTLER = ITEMS.registerSimpleBlockItem("speckled_rattler", ModBlocks.SPECKLED_RATTLER);
+    public static final DeferredItem<BlockItem> SPIKED_HORN_GRASS = ITEMS.registerSimpleBlockItem("spiked_horn_grass", ModBlocks.SPIKED_HORN_GRASS);
+    public static final DeferredItem<BlockItem> SPOTTED_DOCKLEAF = ITEMS.registerSimpleBlockItem("spotted_dockleaf", ModBlocks.SPOTTED_DOCKLEAF);
+    public static final DeferredItem<BlockItem> SULFUR_PLANT = ITEMS.registerSimpleBlockItem("sulfur_plant", ModBlocks.SULFUR_PLANT);
+    public static final DeferredItem<BlockItem> VEINED_NETTLE = ITEMS.registerSimpleBlockItem("veined_nettle", ModBlocks.VEINED_NETTLE);
+    public static final DeferredItem<BlockItem> VIOLET_BEAU = ITEMS.registerSimpleBlockItem("violet_beau", ModBlocks.VIOLET_BEAU);
+    public static final DeferredItem<BlockItem> VOXEL_SHRUB = ITEMS.registerSimpleBlockItem("voxel_shrub", ModBlocks.VOXEL_SHRUB);
+    public static final DeferredItem<BlockItem> ANCHOR_PODS = ITEMS.registerSimpleBlockItem("anchor_pods", ModBlocks.ANCHOR_PODS);
+    public static final DeferredItem<BlockItem> BLOOD_GRASS = ITEMS.registerSimpleBlockItem("blood_grass", ModBlocks.BLOOD_GRASS);
+    public static final DeferredItem<BlockItem> BRINE_LILY = ITEMS.registerSimpleBlockItem("brine_lily", ModBlocks.BRINE_LILY);
+    public static final DeferredItem<BlockItem> CRAB_CLAW_KELP = ITEMS.registerSimpleBlockItem("crab_claw_kelp", ModBlocks.CRAB_CLAW_KELP);
+    public static final DeferredItem<BlockItem> GIANT_COVE_TREE = ITEMS.registerSimpleBlockItem("giant_cove_tree", ModBlocks.GIANT_COVE_TREE);
+    public static final DeferredItem<BlockItem> TREE_LEECH = ITEMS.registerSimpleBlockItem("tree_leech", ModBlocks.TREE_LEECH);
+    public static final DeferredItem<BlockItem> DROOPING_STINGERS = ITEMS.registerSimpleBlockItem("drooping_stingers", ModBlocks.DROOPING_STINGERS);
+    public static final DeferredItem<BlockItem> TIGER_PLANT = ITEMS.registerSimpleBlockItem("tiger_plant", ModBlocks.TIGER_PLANT);
+    public static final DeferredItem<BlockItem> GRUE_CLUSTER = ITEMS.registerSimpleBlockItem("grue_cluster", ModBlocks.GRUE_CLUSTER);
+    public static final DeferredItem<BlockItem> JORDIS_TUNG = ITEMS.registerSimpleBlockItem("jordis_tung", ModBlocks.JORDIS_TUNG);
+    public static final DeferredItem<BlockItem> SPOTTED_REEDS = ITEMS.registerSimpleBlockItem("spotted_reeds", ModBlocks.SPOTTED_REEDS);
+    public static final DeferredItem<BlockItem> TREESPAWN = ITEMS.registerSimpleBlockItem("treespawn", ModBlocks.TREESPAWN);
 
-    private ModItems() {
-    }
-
+    private ModItems() {}
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
         modEventBus.addListener(ModItems::addToCreativeTab);
     }
-
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(SCANNER.get());
-        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SCANNER.get());
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(CREEPVINE.get());
             event.accept(ACID_MUSHROOM.get());
@@ -64,6 +88,41 @@ public final class ModItems {
             event.accept(MEMBRAIN_TREE.get());
             event.accept(WRITHING_WEED.get());
             event.accept(PYGMY_FAN.get());
+            event.accept(BLUE_PALM.get());
+            event.accept(BULBO_TREE.get());
+            event.accept(CAVE_BUSH.get());
+            event.accept(CHINESE_POTATO_PLANT.get());
+            event.accept(FERN_PALM.get());
+            event.accept(FURLED_PAPYRUS.get());
+            event.accept(GABES_FEATHER.get());
+            event.accept(GRUB_BASKET.get());
+            event.accept(JAFFA_CUP.get());
+            event.accept(LANTERN_TREE.get());
+            event.accept(MARBLEMELON_PLANT.get());
+            event.accept(MING_PLANT.get());
+            event.accept(PINK_CAP.get());
+            event.accept(REDWORT.get());
+            event.accept(REGRESS_SHELL.get());
+            event.accept(ROUGE_CRADLE.get());
+            event.accept(SPECKLED_RATTLER.get());
+            event.accept(SPIKED_HORN_GRASS.get());
+            event.accept(SPOTTED_DOCKLEAF.get());
+            event.accept(SULFUR_PLANT.get());
+            event.accept(VEINED_NETTLE.get());
+            event.accept(VIOLET_BEAU.get());
+            event.accept(VOXEL_SHRUB.get());
+            event.accept(ANCHOR_PODS.get());
+            event.accept(BLOOD_GRASS.get());
+            event.accept(BRINE_LILY.get());
+            event.accept(CRAB_CLAW_KELP.get());
+            event.accept(GIANT_COVE_TREE.get());
+            event.accept(TREE_LEECH.get());
+            event.accept(DROOPING_STINGERS.get());
+            event.accept(TIGER_PLANT.get());
+            event.accept(GRUE_CLUSTER.get());
+            event.accept(JORDIS_TUNG.get());
+            event.accept(SPOTTED_REEDS.get());
+            event.accept(TREESPAWN.get());
         }
     }
 }
