@@ -180,8 +180,8 @@ public final class SubnauticaMod {
             int lifepodBase = CraterTerrain.floorHeight(0, 0) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(0, lifepodBase + 7, 0),
                     Blocks.LANTERN, "Lifepod 5 beacon");
-            int wreckBase = CraterTerrain.floorHeight(61, -90) + 1;
-            assertGeneratedBlock(subnautica, new BlockPos(61, wreckBase, -90),
+            int wreckBase = CraterTerrain.floorHeight(366, -203) + 1;
+            assertGeneratedBlock(subnautica, new BlockPos(366, wreckBase, -203),
                     Blocks.IRON_BLOCK, "Safe Shallows wreck hull");
             int archBase = CraterTerrain.floorHeight(340, 903) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(340, archBase + 12, 903),
