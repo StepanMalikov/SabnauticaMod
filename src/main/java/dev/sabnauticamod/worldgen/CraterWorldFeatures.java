@@ -76,6 +76,10 @@ public final class CraterWorldFeatures {
             ModBlocks.BULB_BUSH.get(), ModBlocks.BULB_BUSH.get(), ModBlocks.PYGMY_FAN.get(),
             Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
     );
+    private static final BlockState[] DUNES_FLORA = states(
+            Blocks.SAND, Blocks.DEAD_BRAIN_CORAL, ModBlocks.SEA_CROWN.get(),
+            ModBlocks.SEA_CROWN.get(), Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get()
+    );
     private static final BlockState[] MOUNTAIN_FLORA = states(
             Blocks.STONE, Blocks.GRAVEL, Blocks.SEA_PICKLE, Blocks.BRAIN_CORAL
     );
@@ -391,7 +395,8 @@ public final class CraterWorldFeatures {
             case SEA_TREADERS_PATH -> SEA_TREADER_FLORA;
             case CRAG_FIELD -> CRAG_FLORA;
             case DEEP_GRAND_REEF -> DEEP_GRAND_REEF_FLORA;
-            case DUNES, CRASH_ZONE -> GRASSY_FLORA;
+            case DUNES -> DUNES_FLORA;
+            case CRASH_ZONE -> GRASSY_FLORA;
         };
     }
 
