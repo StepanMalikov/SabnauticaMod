@@ -37,7 +37,9 @@ public final class CraterWorldFeatures {
     private static final BlockState[] SAFE_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(),
             ModBlocks.BLUE_PALM.get(),
+            ModBlocks.REDWORT.get(),
             ModBlocks.VEINED_NETTLE.get(),
+            ModBlocks.VIOLET_BEAU.get(),
             ModBlocks.SPOTTED_REEDS.get(),
             ModBlocks.WRITHING_WEED.get()
     );
@@ -52,6 +54,7 @@ public final class CraterWorldFeatures {
             ModBlocks.FURLED_PAPYRUS.get(),
             ModBlocks.JORDIS_TUNG.get(),
             ModBlocks.TREESPAWN.get(),
+            ModBlocks.TREE_LEECH.get(),
             ModBlocks.REDWORT.get(),
             ModBlocks.VIOLET_BEAU.get()
     );
@@ -241,7 +244,6 @@ public final class CraterWorldFeatures {
             ModBlocks.CAVE_BUSH.get(),
             ModBlocks.EYE_STALK.get(),
             ModBlocks.FURLED_PAPYRUS.get(),
-            ModBlocks.PINK_CAP.get(),
             ModBlocks.REGRESS_SHELL.get(),
             ModBlocks.SPIKED_HORN_GRASS.get(),
             ModBlocks.SPOTTED_DOCKLEAF.get(),
