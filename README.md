@@ -6,13 +6,15 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 ## Current development status
 
-The current development branch contains the NeoForge project foundation and a first procedural world-generation checkpoint.
+The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator and a coordinate-based biome source with 11 data-driven biome definitions.
 
-The custom `sabnauticamod:4546b` dimension uses a server-safe crater chunk generator. It creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial deterministic approximation, **not a verified recreation of Subnautica's original map**.
+The custom `sabnauticamod:4546b` dimension creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial approximation, **not a verified recreation of Subnautica's original map**.
 
-The dimension has passed a headless NeoForge dedicated-server check: the server loaded the dimension, generated the central chunk, and verified sand on the seabed, water above it and air above the sea surface. This is not yet a full visual/client test or proof of map fidelity.
+The previous dedicated-server checkpoint passed: Minecraft loaded the dimension, generated the central chunk and verified sand on the seabed, water above it, air above sea level and the Safe Shallows biome at the center. The new 11-biome source is being verified in the next CI run.
 
-The dimension currently uses one fixed Safe Shallows biome. Custom cave networks, region-specific biomes, accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
+Biome regions currently cover Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef, Blood Kelp, Dunes and Crash Zone. Lost River and Lava Zone are reserved for deep cave positions. The biome source assigns those regions, but the cave tunnels themselves have not been generated yet.
+
+Accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
 
 ## Requirements
 
@@ -27,7 +29,7 @@ java -version
 .\gradlew.bat build
 ```
 
-The build validates the datapack JSON and runs a dependency-free smoke test for the crater's key height zones. The mod JAR is written to `build/libs/`.
+The build validates datapack JSON and runs smoke tests for the crater's terrain and all 11 biome regions. The mod JAR is written to `build/libs/`.
 
 ## Run a development client or server
 
@@ -52,7 +54,7 @@ Return to the Overworld with:
 /execute in minecraft:overworld run tp @s 0 80 0
 ```
 
-The custom dimension currently contains only the first crater terrain profile and one biome. Caves, structures, actual map landmarks and gameplay systems are not present yet.
+The custom dimension currently contains the first radial terrain profile and biome map. Custom caves, structures, actual map landmarks and gameplay systems are not present yet.
 
 ## Project rules
 

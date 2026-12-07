@@ -3,8 +3,18 @@
   "generator": {
     "type": "sabnauticamod:crater",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "sabnauticamod:safe_shallows"
+      "type": "sabnauticamod:crater",
+      "safe_shallows": "sabnauticamod:safe_shallows",
+      "kelp_forest": "sabnauticamod:kelp_forest",
+      "grassy_plateaus": "sabnauticamod:grassy_plateaus",
+      "mushroom_forest": "sabnauticamod:mushroom_forest",
+      "sparse_reef": "sabnauticamod:sparse_reef",
+      "grand_reef": "sabnauticamod:grand_reef",
+      "blood_kelp": "sabnauticamod:blood_kelp",
+      "dunes": "sabnauticamod:dunes",
+      "crash_zone": "sabnauticamod:crash_zone",
+      "lost_river": "sabnauticamod:lost_river",
+      "lava_zone": "sabnauticamod:lava_zone"
     }
   }
 }

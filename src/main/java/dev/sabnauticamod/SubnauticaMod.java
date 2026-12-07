@@ -2,6 +2,7 @@ package dev.sabnauticamod;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
+import dev.sabnauticamod.worldgen.CraterBiomeSource;
 import dev.sabnauticamod.worldgen.CraterChunkGenerator;
 import dev.sabnauticamod.worldgen.CraterTerrain;
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.neoforged.bus.api.IEventBus;
@@ -39,25 +41,31 @@ public final class SubnauticaMod {
             Registries.DIMENSION,
             ResourceLocation.fromNamespaceAndPath(MOD_ID, "4546b")
     );
+    private static final ResourceLocation SAFE_SHALLOWS_ID =
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "safe_shallows");
 
     public static final DeferredRegister<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(BuiltInRegistries.CHUNK_GENERATOR, MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
+            DeferredRegister.create(BuiltInRegistries.BIOME_SOURCE, MOD_ID);
 
     static {
         CHUNK_GENERATORS.register("crater", () -> CraterChunkGenerator.CODEC);
+        BIOME_SOURCES.register("crater", () -> CraterBiomeSource.CODEC);
     }
 
     public SubnauticaMod(IEventBus modEventBus) {
         CHUNK_GENERATORS.register(modEventBus);
+        BIOME_SOURCES.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
-        LOGGER.info("Subnautica Mod loaded: 4546B crater generator registered.");
+        LOGGER.info("Subnautica Mod loaded: 4546B crater generator and radial biome source registered.");
     }
 
     /**
      * Optional headless integration check used by CI. It verifies that the
-     * custom dimension was loaded by the real dedicated-server datapack
-     * registries and that its first generated chunk contains the expected
-     * seabed, water column and air above sea level.
+     * custom dimension and its Safe Shallows biome were loaded by Minecraft's
+     * datapack registries and that the generated center column has seabed,
+     * water and air at the expected heights.
      */
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
@@ -95,8 +103,16 @@ public final class SubnauticaMod {
                         + subnautica.getBlockState(airPos));
             }
 
+            ResourceLocation actualBiome = BuiltInRegistries.BIOME.getKey(
+                    subnautica.getBiome(waterPos).value()
+            );
+            if (!SAFE_SHALLOWS_ID.equals(actualBiome)) {
+                throw new IllegalStateException("Expected biome " + SAFE_SHALLOWS_ID + " at the crater center, found "
+                        + actualBiome);
+            }
+
             result = "PASS: dimension loaded; center floor Y=" + floorY
-                    + "; sand, water column and air checks passed.";
+                    + "; sand, water, air and Safe Shallows biome checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
             result = "FAIL: " + exception.getClass().getSimpleName() + ": " + exception.getMessage();

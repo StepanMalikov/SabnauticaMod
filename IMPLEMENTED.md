@@ -13,29 +13,30 @@ This file records verified functionality only. A planned feature is not an imple
 | Mod entry point | Added | `SubnauticaMod.java` |
 | Mod metadata | Added | Generated from the template TOML |
 | Gradle wrapper | Added | Gradle 9.2.1 wrapper files |
-| Gradle build | Passed | GitHub Actions run for commit `ae8505e` and later |
-| Datapack JSON validation | Passed | CI run for commit `4a3c767` |
+| Previous Gradle build | Passed | GitHub Actions run `47780434942` |
+| Previous dedicated-server smoke test | Passed | Dimension loaded and center chunk checks passed |
+| Current 11-biome build | Pending | CI run triggered by the current commit |
 
 ## World checkpoint
 
 | Component | Status | Notes |
 |---|---|---|
-| Dimension resource | Added and runtime-loaded | `sabnauticamod:4546b` |
-| Dimension type | Added | Build range -192..191, overworld skylight |
-| Safe Shallows biome resource | Added and runtime-loaded | Water/fog colors and underwater feature references |
-| Custom chunk-generator registry | Added and runtime-loaded | `sabnauticamod:crater` |
-| Crater terrain profile | Added | Central shelf, outer basin, raised rim and abyss |
-| Water fill | Added | Low terrain is filled to Y=63 |
-| Stable chunk-border sampling | Designed into profile | Height is a pure function of world X/Z |
-| Geometry smoke test | Passed | Gradle `check` runs `verifyCraterProfile` |
-| Datapack JSON validation | Passed | `python tools/validate_worldgen.py` |
-| Dedicated-server dimension test | Passed | CI run `47780434942`; dimension loaded and center chunk was generated |
-| Center seabed/water/air checks | Passed | Sand at Y=27, water at Y=40, air at Y=70 |
-| Client visual test | Pending | Needs an in-game client inspection |
+| Dimension resource | Runtime-loaded | `sabnauticamod:4546b` |
+| Dimension type | Runtime-loaded | Build range -192..191 |
+| Custom chunk-generator registry | Runtime-loaded | `sabnauticamod:crater` |
+| Crater terrain profile | Implemented | Central shelf, basin, raised rim and abyss |
+| Water fill | Implemented | Low terrain filled to Y=63 |
+| Stable chunk-border sampling | Implemented in profile | Height is a pure function of world X/Z |
+| Geometry smoke test | Passed in prior build | Checks central shelf, basin, rim, abyss and determinism |
+| Dedicated-server dimension test | Passed in prior build | CI run `47780434942` |
+| Center seabed/water/air checks | Passed in prior build | Sand Y=27, water Y=40, air Y=70 |
+| Coordinate-based biome source | Added, runtime test pending | Registered `sabnauticamod:crater` biome source |
+| Data-driven biome definitions | Added, runtime test pending | 11 biome JSON resources |
+| Biome-region smoke tests | Added, build pending | Checks all 11 region classifications |
+| Client visual test | Pending | Needs in-game inspection |
 | Full game-map fidelity | Not implemented | Current radial profile is an approximation |
-| Multiple biome regions | Not implemented | One fixed biome is active |
-| Custom cave networks | Not implemented | Vanilla carvers intentionally disabled |
-| Aurora, islands, wrecks and Lost River | Not implemented | Landmark generation is planned |
+| Multiple cave networks | Not implemented | Lost River/Lava biomes are reserved; caves not carved |
+| Aurora, islands and wreck structures | Not implemented | Landmark generation is planned |
 
 ## Gameplay
 

@@ -8,12 +8,13 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Add the mod entry point and Gradle wrapper.
 - [x] Pass the initial GitHub Actions Gradle build.
 - [x] Add the `sabnauticamod:4546b` dimension resource.
-- [x] Add the Subnautica dimension type and Safe Shallows biome resource.
-- [x] Add JSON validation for the dimension/biome resource links.
+- [x] Add the Subnautica dimension type and initial biome resource.
+- [x] Add JSON validation for worldgen registry references.
 - [x] Register a custom server-safe chunk generator.
 - [x] Implement and smoke-test the first deterministic crater height profile.
-- [x] Verify dimension registry loading on a NeoForge 1.21.1 dedicated server.
+- [x] Verify dimension registry loading on a NeoForge dedicated server.
 - [x] Verify center-chunk generation and the seabed/water/air column.
+- [ ] Verify the new coordinate biome-source registry in CI.
 - [ ] Verify dimension rendering and teleport flow in a NeoForge client.
 - [ ] Define world/save migration policy.
 - [ ] Replace the approximate crater profile with a reference-coordinate map.
@@ -32,16 +33,13 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 ## 3. Biomes and environment
 
-- [x] Add the initial Safe Shallows biome resource.
-- [ ] Implement biome-region distribution across the map.
-- [ ] Kelp Forest.
-- [ ] Grassy Plateaus.
-- [ ] Mushroom Forest and Sparse Reef.
-- [ ] Jellyshroom Caves and other cave systems.
-- [ ] Grand Reef, Deep Grand Reef and Blood Kelp zones.
-- [ ] Crash Zone and Dunes.
-- [ ] Lost River, inactive/lava zones and Lava Lakes.
-- [ ] Temperature, visibility, ambient effects and biome audio.
+- [x] Add 11 data-driven biome definitions.
+- [ ] Verify coordinate-based biome source registry and datapack references in dedicated-server CI.
+- [ ] Verify visual biome boundaries in a client.
+- [ ] Add biome-specific terrain materials and decoration.
+- [ ] Add Jellyshroom Caves and other cave systems.
+- [ ] Add Lost River, inactive/lava zones and Lava Lakes cave geometry.
+- [ ] Add temperature, visibility, ambient effects and biome audio.
 
 ## 4. Creatures
 

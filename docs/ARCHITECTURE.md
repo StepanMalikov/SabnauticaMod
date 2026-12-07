@@ -2,7 +2,7 @@
 
 ## Current state
 
-The codebase has a NeoForge entry point, a registered custom chunk generator, and datapack resources for the 4546B dimension and its initial biome. Most gameplay modules remain planned, not implemented.
+The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, and datapack resources for the 4546B dimension and its initial biome set.
 
 ## Runtime boundaries
 
@@ -11,16 +11,15 @@ The codebase has a NeoForge entry point, a registered custom chunk generator, an
 Common code may be loaded by both logical sides. It owns registries, shared data types, serialization, gameplay rules and server-authoritative state.
 
 Current implementation:
-- `SubnauticaMod`: mod entry point, generator registry and optional dedicated-server smoke test.
 - `worldgen.CraterTerrain`: deterministic X/Z terrain profile.
 - `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height and base-column implementation.
-
-The dedicated-server smoke test is enabled only by a Gradle run property used in CI. It verifies dimension lookup, central chunk generation, and the expected center seabed/water/air blocks, then cleanly shuts down the test server.
+- `worldgen.CraterBiomeLayout`: deterministic coordinate-to-region mapping.
+- `worldgen.CraterBiomeSource`: registry-codec-backed biome source using datapack biome holders.
 
 Planned packages:
 
 - `registry`: deferred registries and bootstrap.
-- `world`: dimension, biome and world-generation definitions.
+- `world`: dimension and world-generation definitions.
 - `entity`: creature types, attributes, navigation and shared entity state.
 - `item`: tools, resources, equipment and recipes.
 - `survival`: oxygen, pressure, temperature and player state.
@@ -50,7 +49,8 @@ Planned package: `client`.
 - Keep expensive terrain sampling out of per-tick entity logic.
 - Important landmarks need stable placement rules and chunk-safe structure placement.
 - Preserve dimension and generator settings in world data to protect save compatibility.
-- The current crater profile is coordinate-deterministic and does not yet include caves or region-specific biome distribution.
+- The current crater profile and biome regions are coordinate-deterministic approximations; they are not yet a reference-accurate map.
+- Lost River/Lava biome selections are reserved for cave volumes that still need to be carved.
 
 ## Data and persistence
 

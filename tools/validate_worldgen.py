@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the mod's Minecraft 1.21.1 datapack JSON and key worldgen links."""
+"""Validate the Subnautica 1.21.1 datapack JSON and key registry references."""
 
 from __future__ import annotations
 
@@ -12,8 +12,21 @@ DATA_ROOT = ROOT / "src" / "main" / "resources" / "data"
 NAMESPACE = "sabnauticamod"
 DIMENSION_ID = "4546b"
 DIMENSION_TYPE_ID = "subnautica"
-BIOME_ID = "safe_shallows"
 GENERATOR_ID = f"{NAMESPACE}:crater"
+BIOME_SOURCE_ID = f"{NAMESPACE}:crater"
+BIOME_IDS = (
+    "safe_shallows",
+    "kelp_forest",
+    "grassy_plateaus",
+    "mushroom_forest",
+    "sparse_reef",
+    "grand_reef",
+    "blood_kelp",
+    "dunes",
+    "crash_zone",
+    "lost_river",
+    "lava_zone",
+)
 
 
 def fail(message: str) -> None:
@@ -29,6 +42,24 @@ def load_json(path: Path):
         fail(f"{path.relative_to(ROOT)}: {exc}")
 
 
+def validate_feature_steps(path: Path, biome: dict) -> None:
+    features = biome.get("features")
+    if not isinstance(features, list) or len(features) != 11:
+        fail(f"{path.name}: biome features must contain exactly 11 generation-step lists")
+
+    for index, feature_step in enumerate(features):
+        if not isinstance(feature_step, list):
+            fail(f"{path.name}: feature generation step {index} must be a list")
+        if not all(isinstance(feature, str) and ":" in feature for feature in feature_step):
+            fail(f"{path.name}: feature generation step {index} contains an invalid feature ID")
+
+    spawners = biome.get("spawners")
+    if not isinstance(spawners, dict):
+        fail(f"{path.name}: spawners must be an object")
+    if not all(isinstance(entries, list) for entries in spawners.values()):
+        fail(f"{path.name}: each spawner category must be a list")
+
+
 def main() -> None:
     if not DATA_ROOT.is_dir():
         fail(f"Missing datapack data directory: {DATA_ROOT}")
@@ -41,19 +72,15 @@ def main() -> None:
 
     dimension_path = DATA_ROOT / NAMESPACE / "dimension" / f"{DIMENSION_ID}.json"
     type_path = DATA_ROOT / NAMESPACE / "dimension_type" / f"{DIMENSION_TYPE_ID}.json"
-    biome_path = DATA_ROOT / NAMESPACE / "worldgen" / "biome" / f"{BIOME_ID}.json"
 
-    for required in (dimension_path, type_path, biome_path):
+    for required in (dimension_path, type_path):
         if required not in parsed:
             fail(f"Missing required worldgen file: {required.relative_to(ROOT)}")
 
     dimension = parsed[dimension_path]
     dimension_type = parsed[type_path]
-    biome = parsed[biome_path]
 
     expected_type = f"{NAMESPACE}:{DIMENSION_TYPE_ID}"
-    expected_biome = f"{NAMESPACE}:{BIOME_ID}"
-
     if dimension.get("type") != expected_type:
         fail(f"{dimension_path.name} must reference {expected_type}")
 
@@ -62,10 +89,18 @@ def main() -> None:
         fail(f"4546B must use the registered generator {GENERATOR_ID}")
 
     biome_source = generator.get("biome_source", {})
-    if biome_source.get("type") != "minecraft:fixed":
-        fail("Initial 4546B checkpoint expects a fixed biome source")
-    if biome_source.get("biome") != expected_biome:
-        fail(f"4546B must reference biome {expected_biome}")
+    if biome_source.get("type") != BIOME_SOURCE_ID:
+        fail(f"4546B must use the registered biome source {BIOME_SOURCE_ID}")
+
+    for biome_id in BIOME_IDS:
+        expected_biome = f"{NAMESPACE}:{biome_id}"
+        if biome_source.get(biome_id) != expected_biome:
+            fail(f"Biome source field {biome_id} must reference {expected_biome}")
+
+        biome_path = DATA_ROOT / NAMESPACE / "worldgen" / "biome" / f"{biome_id}.json"
+        if biome_path not in parsed:
+            fail(f"Missing biome resource: {biome_path.relative_to(ROOT)}")
+        validate_feature_steps(biome_path, parsed[biome_path])
 
     height = dimension_type.get("height")
     min_y = dimension_type.get("min_y")
@@ -81,23 +116,13 @@ def main() -> None:
     if min_y != -192 or height != 384:
         fail("Dimension type height must match the crater generator bounds (-192..191)")
 
-    features = biome.get("features")
-    if not isinstance(features, list) or len(features) != 11:
-        fail("Biome features must contain exactly 11 generation-step lists")
-
-    for index, feature_step in enumerate(features):
-        if not isinstance(feature_step, list):
-            fail(f"Biome feature generation step {index} must be a list")
-        if not all(isinstance(feature, str) and ":" in feature for feature in feature_step):
-            fail(f"Biome feature generation step {index} contains an invalid feature ID")
-
     print(f"Validated {len(json_files)} datapack JSON file(s).")
     print(f"Dimension: {NAMESPACE}:{DIMENSION_ID}")
     print(f"Generator: {GENERATOR_ID}")
-    print(f"Dimension type: {expected_type}")
-    print(f"Initial biome: {expected_biome}")
-    print("JSON syntax and dimension/biome/generator references are valid.")
-    print("Minecraft runtime registry loading still requires a game launch test.")
+    print(f"Biome source: {BIOME_SOURCE_ID}")
+    print(f"Biome definitions: {len(BIOME_IDS)}")
+    print("JSON syntax and dimension/generator/biome references are valid.")
+    print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
 
 
 if __name__ == "__main__":
