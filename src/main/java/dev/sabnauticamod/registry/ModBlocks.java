@@ -28,6 +28,12 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GHOST_WEED = plant("ghost_weed");
     public static final DeferredBlock<Block> SEA_CROWN = plant("sea_crown");
     public static final DeferredBlock<Block> PURPLE_PINECONE = plant("purple_pinecone");
+    public static final DeferredBlock<Block> DEEP_SHROOM = plant("deep_shroom");
+    public static final DeferredBlock<Block> BLOODROOT = plant("bloodroot");
+    public static final DeferredBlock<Block> EYE_STALK = plant("eye_stalk");
+    public static final DeferredBlock<Block> MEMBRAIN_TREE = plant("membrain_tree");
+    public static final DeferredBlock<Block> WRITHING_WEED = plant("writhing_weed");
+    public static final DeferredBlock<Block> PYGMY_FAN = plant("pygmy_fan");
 
     private ModBlocks() {
     }
