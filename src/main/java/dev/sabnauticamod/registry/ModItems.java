@@ -2,7 +2,6 @@ package dev.sabnauticamod.registry;
 
 import dev.sabnauticamod.SubnauticaMod;
 import dev.sabnauticamod.item.ScannerItem;
-import dev.sabnauticamod.registry.ModBlocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -42,6 +41,17 @@ public final class ModItems {
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(SCANNER.get());
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(CREEPVINE.get());
+            event.accept(ACID_MUSHROOM.get());
+            event.accept(JELLYSHROOM.get());
+            event.accept(BULB_BUSH.get());
+            event.accept(BLOODVINE.get());
+            event.accept(GEL_SACK.get());
+            event.accept(GHOST_WEED.get());
+            event.accept(SEA_CROWN.get());
+            event.accept(PURPLE_PINECONE.get());
         }
     }
 }
