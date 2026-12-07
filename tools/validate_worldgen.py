@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -132,6 +133,14 @@ def main() -> None:
         for required in (blockstate_path, block_model_path, item_model_path, texture_path, loot_path):
             if not required.is_file():
                 fail(f"Missing flora resource: {required.relative_to(ROOT)}")
+
+        texture_bytes = texture_path.read_bytes()
+        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+            fail(f"{texture_path.name}: texture is not a valid PNG file")
+        texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
+        if (texture_width, texture_height) != (16, 16):
+            fail(f"{texture_path.name}: flora textures must be 16x16 pixels")
+
         blockstate = load_json(blockstate_path)
         model = load_json(block_model_path)
         item_model = load_json(item_model_path)
