@@ -419,21 +419,21 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         // Two long red fins on the underside, extending backward on each side.
         PartDefinition ventralLeft = body.addOrReplaceChild("reaper_ventral_fin_left",
                 CubeListBuilder.create(), PartPose.offsetAndRotation(
-                        -w * 0.17F, h * 0.27F, -l * 0.01F, 0.10F, -0.08F, -0.20F));
+                        -w * 0.17F, h * 0.51F, -l * 0.01F, 0.10F, -0.08F, -0.20F));
         PartDefinition ventralRight = body.addOrReplaceChild("reaper_ventral_fin_right",
                 CubeListBuilder.create(), PartPose.offsetAndRotation(
-                        w * 0.17F, h * 0.27F, -l * 0.01F, -0.10F, 0.08F, 0.20F));
+                        w * 0.17F, h * 0.51F, -l * 0.01F, -0.10F, 0.08F, 0.20F));
         for (int i = 0; i < 2; i++) {
             PartDefinition fin = i == 0 ? ventralLeft : ventralRight;
             float side = i == 0 ? -1.0F : 1.0F;
             reaperBox(fin, "ventral_fin_root_" + i, 0, 104,
-                    side < 0 ? -w * 0.06F : 0.0F, -0.45F, 0.0F,
+                    side < 0 ? -w * 0.12F : 0.0F, -0.45F, 0.0F,
                     w * 0.12F, 0.9F, l * 0.22F, PartPose.ZERO);
             reaperBox(fin, "ventral_fin_mid_" + i, 32, 104,
-                    side < 0 ? -w * 0.045F : w * 0.015F, -0.34F, l * 0.17F,
+                    side < 0 ? -w * 0.09F : 0.0F, -0.34F, l * 0.17F,
                     w * 0.09F, 0.68F, l * 0.27F, PartPose.ZERO);
             reaperBox(fin, "ventral_fin_tip_" + i, 48, 104,
-                    side < 0 ? -w * 0.022F : w * 0.012F, -0.22F, l * 0.40F,
+                    side < 0 ? -w * 0.044F : 0.0F, -0.22F, l * 0.40F,
                     w * 0.044F, 0.44F, l * 0.20F, PartPose.ZERO);
         }
 
