@@ -295,7 +295,7 @@ tasks.register('generateFaunaTextures') {
                     g.setColor(new java.awt.Color(0x302847))
                     for (int i = 0; i < 10; i++) { g.drawLine(8 + i * 10, 5, 22 + i * 8, 70); g.drawLine(4, 8 + i * 7, 124, 15 + i * 6) }
                     g.setColor(new java.awt.Color(0x62C9EE))
-                    for (int i = 0; i < 4; i++) g.fillOval(88 + (i % 2) * 11, 83 + (i / 2) * 11, 7, 7)
+                    for (int i = 0; i < 4; i++) g.fillOval(88 + (i % 2) * 11, 83 + i.intdiv(2) * 11, 7, 7)
                     break
                 case 'warper':
                     g.setColor(new java.awt.Color(0xD66ACB))
