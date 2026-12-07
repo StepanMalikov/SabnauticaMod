@@ -85,9 +85,8 @@ FLORA_IDS = (
 CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
 
 HARVESTABLE_FLORA_IDS = (
-    "acid_mushroom", "bloodroot", "bloodvine", "blue_palm", "bulb_bush",
-    "bulbo_tree", "cave_bush", "chinese_potato_plant", "creepvine", "deep_shroom",
-    "eye_stalk", "fern_palm", "furled_papyrus", "gabes_feather", "gel_sack",
+    "bloodroot", "bloodvine", "blue_palm", "bulb_bush",
+    "bulbo_tree", "cave_bush", "chinese_potato_plant", "creepvine", "eye_stalk", "fern_palm", "furled_papyrus", "gabes_feather", "gel_sack",
     "ghost_weed", "grub_basket", "jaffa_cup", "jellyshroom", "lantern_tree",
     "marblemelon_plant", "membrain_tree", "ming_plant", "pink_cap", "purple_pinecone",
     "pygmy_fan", "redwort", "regress_shell", "rouge_cradle", "sea_crown",
@@ -399,8 +398,8 @@ def main() -> None:
     categorized_flora = (
         set(HARVESTABLE_FLORA_IDS)
         | set(NON_HARVESTABLE_FLORA_IDS)
+        | set(HAZARDOUS_FLORA_IDS)
         | set(MINOR_FLORA_IDS)
-        | {"drooping_stingers", "tiger_plant"}
     )
     if known_flora != categorized_flora:
         fail("Flora catalogue categories do not cover the complete 50-species registry")
