@@ -5,6 +5,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -138,7 +139,7 @@ public final class AquaticFaunaEntity extends WaterAnimal {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 65, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 25, 0));
             }
-            nearby.playSound(SoundEvents.GENERIC_EXPLODE, 0.45F, 0.7F);
+            nearby.playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.45F, 0.7F);
             abilityCooldown = 220;
             return;
         }
@@ -147,7 +148,7 @@ public final class AquaticFaunaEntity extends WaterAnimal {
         if ((species == FaunaSpecies.SEA_DRAGON_LEVIATHAN || species == FaunaSpecies.LAVA_LIZARD)
                 && target != null && target.isAlive() && distanceToSqr(target) < 64.0D
                 && abilityCooldown == 0) {
-            target.setSecondsOnFire(species == FaunaSpecies.SEA_DRAGON_LEVIATHAN ? 5 : 3);
+            target.setRemainingFireTicks((species == FaunaSpecies.SEA_DRAGON_LEVIATHAN ? 5 : 3) * 20);
             target.hurt(damageSources().mobAttack(this), species == FaunaSpecies.SEA_DRAGON_LEVIATHAN ? 6.0F : 3.0F);
             abilityCooldown = species == FaunaSpecies.SEA_DRAGON_LEVIATHAN ? 120 : 170;
             return;
