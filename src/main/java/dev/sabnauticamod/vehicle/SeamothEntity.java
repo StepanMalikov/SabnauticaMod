@@ -5,6 +5,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
@@ -26,6 +27,7 @@ public final class SeamothEntity extends Entity {
     private static final int MAX_HULL = 300;
     private static final double MAX_SPEED = 0.65D;
     private static final double ACCELERATION = 0.0125D;
+    private int reaperGrabTicks;
 
     public SeamothEntity(EntityType<? extends SeamothEntity> type, Level level) {
         super(type, level);
@@ -61,6 +63,14 @@ public final class SeamothEntity extends Entity {
 
         LivingEntity pilot = getControllingPassenger();
         Vec3 velocity = getDeltaMovement();
+
+        if (reaperGrabTicks > 0) {
+            reaperGrabTicks--;
+            velocity = velocity.scale(0.58D);
+            move(MoverType.SELF, velocity);
+            setDeltaMovement(velocity);
+            return;
+        }
 
         if (pilot != null && getPower() > 0) {
             Vec3 look = pilot.getLookAngle().normalize();
@@ -122,6 +132,19 @@ public final class SeamothEntity extends Entity {
 
     @Override
     public boolean showVehicleHealth() {
+        return true;
+    }
+
+    public void grabForTicks(int ticks) {
+        reaperGrabTicks = Math.max(reaperGrabTicks, Math.max(0, ticks));
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide || isRemoved() || amount <= 0.0F) {
+            return false;
+        }
+        setHull(getHull() - Math.max(1, (int) Math.ceil(amount)));
         return true;
     }
 
