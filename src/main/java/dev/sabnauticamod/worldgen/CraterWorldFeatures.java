@@ -327,15 +327,16 @@ public final class CraterWorldFeatures {
                 int floorY = CraterTerrain.floorHeight(x, z);
                 if (floorY >= CraterTerrain.SEA_LEVEL - 1) {
                     if (CraterTerrain.isSurfaceIsland(x, z) && floorY > CraterTerrain.SEA_LEVEL) {
+                        CraterBiomeLayout.Region islandRegion = CraterBiomeLayout.at(x, floorY, z);
                         long islandRoll = Math.floorMod(hash(x, z, 0x151A4DL), 100);
+                        if (islandRoll < floraDensity(islandRegion)) {
+                            BlockState[] islandPalette = floraFor(islandRegion);
+                            int choice = (int) Math.floorMod(hash(x, z, 0x15A4DL), islandPalette.length);
+                            putReplaceable(chunk, x, floorY + 1, z, islandPalette[choice]);
+                        }
                         if (islandRoll == 0 && Math.floorMod(hash(x, z, 0x7AEE1L), 5) == 0) {
                             buildIslandTree(chunk, x, floorY + 1, z,
                                     5 + (int) Math.floorMod(hash(x, z, 0x7AEE1L), 5));
-                        } else if (islandRoll < 7) {
-                            BlockState undergrowth = Math.floorMod(hash(x, z, 0xF3A4L), 2) == 0
-                                    ? Blocks.FERN.defaultBlockState()
-                                    : Blocks.LARGE_FERN.defaultBlockState();
-                            putReplaceable(chunk, x, floorY + 1, z, undergrowth);
                         }
                     }
                     continue;
