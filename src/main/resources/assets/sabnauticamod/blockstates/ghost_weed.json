@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/ghost_weed"
+    },
+    "waterlogged=true": {
       "model": "sabnauticamod:block/ghost_weed"
     }
   }
