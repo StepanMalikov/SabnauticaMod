@@ -49,7 +49,38 @@ public final class CraterTerrain {
                 + valueNoise(x, z, 40) * 0.8;
 
         int height = (int) Math.round(baseHeight + detail);
+
+        // The two surface islands are fixed landmarks in the original crater.
+        // Their shorelines meet the waterline and rise into distinct plateaus.
+        height = Math.max(height, islandSurface(x, z, -732, -1_096, 170, 30));
+        height = Math.max(height, islandSurface(x, z, 359, 1_037, 225, 58));
+
+        // The Underwater Islands are a group of isolated seamounts rather
+        // than a continuous ridge. Keep their tops submerged.
+        height = Math.max(height, islandSurface(x, z, -102, 860, 105, -36));
+        height = Math.max(height, islandSurface(x, z, 65, 1_055, 82, -48));
+        height = Math.max(height, islandSurface(x, z, -260, 1_180, 90, -42));
+
         return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, height));
+    }
+
+    private static int islandSurface(int x, int z, int centerX, int centerZ, int radius, int peakAboveSea) {
+        double distance = Math.hypot((double) x - centerX, (double) z - centerZ);
+        if (distance >= radius) {
+            return MIN_Y;
+        }
+
+        double remaining = 1.0 - distance / radius;
+        double height = peakAboveSea < 0
+                ? SEA_LEVEL + peakAboveSea * Math.pow(remaining, 0.58)
+                : SEA_LEVEL + 2.0 + peakAboveSea * Math.pow(remaining, 0.68);
+        return (int) Math.round(height);
+    }
+
+    /** True for the two exposed islands, not the submerged seamounts. */
+    public static boolean isSurfaceIsland(int x, int z) {
+        int height = floorHeight(x, z);
+        return height > SEA_LEVEL;
     }
 
     private static double smoothStep(double edge0, double edge1, double value) {
