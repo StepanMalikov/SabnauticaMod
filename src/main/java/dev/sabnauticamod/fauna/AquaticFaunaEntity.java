@@ -1,5 +1,10 @@
 package dev.sabnauticamod.fauna;
 
+import dev.sabnauticamod.vehicle.SeamothEntity;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
@@ -26,14 +31,31 @@ import net.minecraft.world.level.Level;
  * according to their PDA field profile.
  */
 public final class AquaticFaunaEntity extends WaterAnimal {
+    private static final EntityDataAccessor<Byte> REAPER_ANIMATION_STATE =
+            SynchedEntityData.defineId(AquaticFaunaEntity.class, EntityDataSerializers.BYTE);
+
     private final FaunaSpecies species;
     private int abilityCooldown;
     private int ambientActionCooldown;
+    private int reaperAttackTicks;
+    private int reaperRoarCooldown;
+    private boolean reaperOrbitClockwise;
 
     public AquaticFaunaEntity(EntityType<? extends WaterAnimal> type, Level level, FaunaSpecies species) {
         super(type, level);
         this.species = species;
+        this.reaperOrbitClockwise = random.nextBoolean();
         registerSpeciesGoals();
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(REAPER_ANIMATION_STATE, (byte) 0);
+    }
+
+    public byte reaperAnimationState() {
+        return entityData.get(REAPER_ANIMATION_STATE);
     }
 
     public FaunaSpecies species() {
@@ -54,7 +76,11 @@ public final class AquaticFaunaEntity extends WaterAnimal {
     }
 
     private void registerSpeciesGoals() {
-        if (isSkittish()) {
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            // The Reaper uses its own circling/grab state machine instead of the
+            // generic melee goal, which otherwise pulls it straight into targets.
+            targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        } else if (isSkittish()) {
             goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 7.0F, 1.25D, 1.55D));
         } else if (species.aggressive()) {
             goalSelector.addGoal(1, new MeleeAttackGoal(this, species.movementSpeed(), true));
@@ -78,6 +104,11 @@ public final class AquaticFaunaEntity extends WaterAnimal {
         if (level().isClientSide) return;
         if (abilityCooldown > 0) abilityCooldown--;
         if (ambientActionCooldown > 0) ambientActionCooldown--;
+
+        if (species == FaunaSpecies.REAPER_LEVIATHAN) {
+            tickReaperLeviathan();
+            return;
+        }
 
         Player nearby = level().getNearestPlayer(this, 12.0D);
         LivingEntity target = getTarget();
@@ -206,6 +237,95 @@ public final class AquaticFaunaEntity extends WaterAnimal {
         }
     }
 
+    /**
+     * Reaper-specific hunt cycle: acquire at long range, circle behind the
+     * target, then perform a short grab. A ridden Seamoth is restrained and
+     * damaged through its hull system instead of damaging the passenger.
+     */
+    private void tickReaperLeviathan() {
+        if (reaperRoarCooldown > 0) reaperRoarCooldown--;
+
+        LivingEntity target = getTarget();
+        if (target == null || !target.isAlive()) {
+            Player visibleTarget = level().getNearestPlayer(this, 75.0D);
+            if (visibleTarget == null) {
+                entityData.set(REAPER_ANIMATION_STATE, (byte) 0);
+                reaperAttackTicks = 0;
+                return;
+            }
+            setTarget(visibleTarget);
+            target = visibleTarget;
+        }
+
+        Entity prey = target.getVehicle() != null ? target.getVehicle() : target;
+        double distanceSqr = distanceToSqr(prey);
+        if (distanceSqr > 75.0D * 75.0D) {
+            setTarget(null);
+            entityData.set(REAPER_ANIMATION_STATE, (byte) 0);
+            reaperAttackTicks = 0;
+            return;
+        }
+
+        if (reaperRoarCooldown == 0) {
+            playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 3.5F, 0.62F);
+            reaperRoarCooldown = 180;
+        }
+
+        if (reaperAttackTicks > 0) {
+            entityData.set(REAPER_ANIMATION_STATE, (byte) 2);
+            getNavigation().stop();
+            reaperAttackTicks--;
+
+            if (prey instanceof SeamothEntity seamoth) {
+                seamoth.grabForTicks(reaperAttackTicks + 1);
+                if (reaperAttackTicks > 0 && reaperAttackTicks % 20 == 0) {
+                    seamoth.hurt(damageSources().mobAttack(this), 24.0F);
+                }
+            }
+
+            if (reaperAttackTicks == 0) {
+                abilityCooldown = 100;
+                entityData.set(REAPER_ANIMATION_STATE, (byte) 0);
+            }
+            return;
+        }
+
+        if (distanceSqr < 100.0D && abilityCooldown == 0) {
+            reaperAttackTicks = 100;
+            entityData.set(REAPER_ANIMATION_STATE, (byte) 2);
+            getNavigation().stop();
+            if (prey instanceof SeamothEntity seamoth) {
+                seamoth.grabForTicks(reaperAttackTicks);
+            } else {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 2));
+                target.hurt(damageSources().mobAttack(this), 12.0F);
+                target.knockback(0.7D, getX() - target.getX(), getZ() - target.getZ());
+            }
+            return;
+        }
+
+        entityData.set(REAPER_ANIMATION_STATE, (byte) 1);
+        if (distanceSqr > 400.0D) {
+            Vec3 forward = new Vec3(prey.getLookAngle().x, 0.0D, prey.getLookAngle().z);
+            if (forward.lengthSqr() < 1.0E-4D) {
+                forward = new Vec3(0.0D, 0.0D, 1.0D);
+            } else {
+                forward = forward.normalize();
+            }
+            Vec3 lateral = new Vec3(-forward.z, 0.0D, forward.x);
+            double side = reaperOrbitClockwise ? 1.0D : -1.0D;
+            if (tickCount % 100 == 0) reaperOrbitClockwise = !reaperOrbitClockwise;
+            Vec3 orbitPoint = prey.position()
+                    .add(forward.scale(-12.0D))
+                    .add(lateral.scale(side * 8.0D));
+            if (tickCount % 12 == 0 || getNavigation().isDone()) {
+                getNavigation().moveTo(orbitPoint.x, prey.getY() + 2.0D, orbitPoint.z, 1.45D);
+            }
+        } else {
+            getNavigation().moveTo(prey, 1.6D);
+        }
+    }
+
     private void releaseGasCloud() {
         AreaEffectCloud cloud = new AreaEffectCloud(level(), getX(), getY(), getZ());
         cloud.setOwner(this);
@@ -222,6 +342,6 @@ public final class AquaticFaunaEntity extends WaterAnimal {
                 .add(Attributes.MAX_HEALTH, species.maxHealth())
                 .add(Attributes.MOVEMENT_SPEED, species.movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, Math.max(1.0F, species.damage()))
-                .add(Attributes.FOLLOW_RANGE, 40.0D);
+                .add(Attributes.FOLLOW_RANGE, species == FaunaSpecies.REAPER_LEVIATHAN ? 75.0D : 40.0D);
     }
 }
