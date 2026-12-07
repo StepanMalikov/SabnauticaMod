@@ -88,6 +88,7 @@ public final class SubnauticaMod {
             assertFloraRegistrations();
             assertKelpPartRegistrations();
             assertFaunaRegistrations();
+            assertSeamothRegistrations();
             assertBiomeSubstrateRegistrations();
 
             ServerLevel subnautica = server.getLevel(SUBNAUTICA_LEVEL);
@@ -338,6 +339,26 @@ public final class SubnauticaMod {
             ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, species.id());
             if (!BuiltInRegistries.ENTITY_TYPE.containsKey(key)) throw new IllegalStateException("Missing fauna entity " + key);
         }
+    }
+
+    private static void assertSeamothRegistrations() {
+        ResourceLocation entityKey = ResourceLocation.fromNamespaceAndPath(MOD_ID, "seamoth");
+        ResourceLocation itemKey = ResourceLocation.fromNamespaceAndPath(MOD_ID, "seamoth");
+        if (!BuiltInRegistries.ENTITY_TYPE.containsKey(entityKey)) {
+            throw new IllegalStateException("Missing Seamoth vehicle entity " + entityKey);
+        }
+        if (!BuiltInRegistries.ITEM.containsKey(itemKey)) {
+            throw new IllegalStateException("Missing Seamoth deployment item " + itemKey);
+        }
+        var vehicle = dev.sabnauticamod.registry.ModEntities.seamothType().create(
+                net.minecraft.server.MinecraftServer.getServer().getLevel(SUBNAUTICA_LEVEL));
+        if (vehicle == null) {
+            throw new IllegalStateException("Seamoth entity factory returned null.");
+        }
+        if (vehicle.getPower() != 15_400 || vehicle.getHull() != 300) {
+            throw new IllegalStateException("Seamoth defaults must provide a charged power cell and full hull.");
+        }
+        vehicle.discard();
     }
 
     private static void assertFloraRegistrations() {
