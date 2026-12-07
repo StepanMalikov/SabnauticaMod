@@ -100,10 +100,13 @@ public final class CraterBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(
-                safeShallows, kelpForest, grassyPlateaus, jellyshroomCaves, mushroomForest,
-                sparseReef, grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone
-        ).flatMap(ignored -> additionalBiomes.stream());
+        return Stream.concat(
+                Stream.of(
+                        safeShallows, kelpForest, grassyPlateaus, jellyshroomCaves, mushroomForest,
+                        sparseReef, grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone
+                ),
+                additionalBiomes.stream()
+        );
     }
 
     @Override
