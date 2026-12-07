@@ -428,6 +428,39 @@ tasks.register('generateFloraTextures') {
             spotted_reeds:[0x558F72,0xB8D49B,0x36594A], treespawn:[0x6B9E91,0xC8E1C5,0x3C5E59]
         ]
 
+        // Subnautica's water is bright and readable; keep regional hues but avoid dark Minecraft ocean tints.
+        def biomeWaterPalette = [
+            safe_shallows:[0x67D6E5,0x3C92A7], kelp_forest:[0x4CC4B0,0x2D817F],
+            grassy_plateaus:[0x55C6C9,0x347F99], jellyshroom_caves:[0x4DAAC6,0x286E8A],
+            mushroom_forest:[0x50B4C9,0x2A728D], sparse_reef:[0x5AC2D1,0x347F9C],
+            grand_reef:[0x399DBD,0x205F7B], northeastern_mushroom_forest:[0x4FB4CA,0x2C728A],
+            dunes:[0x51B2BC,0x2D7180], crash_zone:[0x479EAC,0x285A68],
+            lost_river:[0x49B89A,0x286E64], inactive_lava_zone:[0x9A7868,0x62454A],
+            bulb_zone:[0x53B6C8,0x2F7186], mountains:[0x3F91AD,0x235C76],
+            underwater_islands:[0x5BC8C6,0x347F91], sea_treaders_path:[0x48A8BD,0x286B7D],
+            crag_field:[0x4CA9BB,0x2A687E], deep_grand_reef:[0x328CA9,0x1C526B],
+            northern_blood_kelp:[0x3D9397,0x245E66], blood_kelp_trench:[0x357E89,0x1E4F5C],
+            deep_sparse_reef:[0x368EA5,0x1F566D], crash_zone_mesas:[0x438FA3,0x245767],
+            floating_island:[0x5BC6C2,0x3C8B89], mountain_island:[0x54BAC2,0x337F8D],
+            crater_edge:[0x24758E,0x16465D], kelp_forest_caves:[0x3F9EAB,0x276B7B],
+            mushroom_forest_caves:[0x469FB7,0x286B83], safe_shallows_caves:[0x56BFCB,0x347D8D],
+            grassy_plateaus_caves:[0x4BAEBF,0x2D7184], sea_treaders_tunnel_caves:[0x368B9D,0x20576B],
+            underwater_islands_caves:[0x48AAB3,0x2B6E7C], mountains_caves:[0x347F9B,0x1E5268],
+            bulb_zone_caves:[0x469FB8,0x28697F], grand_reef_caves:[0x2F88A7,0x1B536D],
+            dunes_caves:[0x438D9A,0x255B68], blood_kelp_caves:[0x347F88,0x1D4D5A],
+            lava_lakes:[0x8A6256,0x563A42]
+        ]
+        def biomeResourceDir = new File(projectDir, 'src/main/resources/data/sabnauticamod/worldgen/biome')
+        biomeResourceDir.listFiles({ dir, name -> name.endsWith('.json') } as java.io.FilenameFilter).each { biomeFile ->
+            def biomeId = biomeFile.name.substring(0, biomeFile.name.length() - 5)
+            def biomeData = new groovy.json.JsonSlurper().parse(biomeFile)
+            def colors = biomeWaterPalette[biomeId] ?: [0x50AEC1,0x2B6D81]
+            biomeData.effects.water_color = colors[0]
+            biomeData.effects.water_fog_color = colors[1]
+            biomeData.effects.fog_color = 0x8ADBE2
+            biomeFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(biomeData)) + System.lineSeparator()
+        }
+
         def mushroomIds = ['acid_mushroom','deep_shroom','jellyshroom','pink_cap'] as Set
         def treeIds = ['membrain_tree','bulbo_tree','chinese_potato_plant','fern_palm','lantern_tree','marblemelon_plant','ming_plant','giant_cove_tree','treespawn'] as Set
         def fanIds = ['pygmy_fan','blue_palm','furled_papyrus','gabes_feather','eye_stalk','spotted_dockleaf','violet_beau','sulfur_plant'] as Set
