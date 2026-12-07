@@ -62,6 +62,24 @@ public final class CraterWorldFeatures {
             Blocks.MAGMA_BLOCK, Blocks.BLACKSTONE, Blocks.GLOWSTONE,
             Blocks.CRIMSON_ROOTS, Blocks.OBSIDIAN
     );
+    private static final BlockState[] BULB_FLORA = states(
+            Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
+    );
+    private static final BlockState[] MOUNTAIN_FLORA = states(
+            Blocks.STONE, Blocks.GRAVEL, Blocks.SEA_PICKLE, Blocks.BRAIN_CORAL
+    );
+    private static final BlockState[] UNDERWATER_ISLAND_FLORA = states(
+            Blocks.KELP, Blocks.SEAGRASS, Blocks.GLOWSTONE, Blocks.TUBE_CORAL
+    );
+    private static final BlockState[] SEA_TREADER_FLORA = states(
+            Blocks.CLAY, Blocks.SEAGRASS, Blocks.BRAIN_CORAL, Blocks.SEA_PICKLE
+    );
+    private static final BlockState[] CRAG_FLORA = states(
+            Blocks.GRAVEL, Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE, Blocks.HORN_CORAL
+    );
+    private static final BlockState[] DEEP_GRAND_REEF_FLORA = states(
+            Blocks.MOSS_BLOCK, Blocks.GLOWSTONE, Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
+    );
 
     private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT }
     private record Site(String id, int x, int z, SiteKind kind) {}
@@ -223,7 +241,7 @@ public final class CraterWorldFeatures {
                 if (floorY >= CraterTerrain.SEA_LEVEL - 1) {
                     if (CraterTerrain.isSurfaceIsland(x, z) && floorY > CraterTerrain.SEA_LEVEL) {
                         long islandRoll = Math.floorMod(hash(x, z, 0x151A4DL), 100);
-                        if (islandRoll == 0) {
+                        if (islandRoll == 0 && Math.floorMod(hash(x, z, 0x7AEE1L), 5) == 0) {
                             buildIslandTree(chunk, x, floorY + 1, z,
                                     5 + (int) Math.floorMod(hash(x, z, 0x7AEE1L), 5));
                         } else if (islandRoll < 7) {
@@ -346,12 +364,12 @@ public final class CraterWorldFeatures {
             case BLOOD_KELP -> BLOOD_KELP_FLORA;
             case LOST_RIVER -> LOST_RIVER_FLORA;
             case LAVA_ZONE -> LAVA_FLORA;
-            case BULB_ZONE -> new BlockState[]{Blocks.GLOWSTONE.defaultBlockState(), Blocks.SEA_PICKLE.defaultBlockState(), Blocks.KELP.defaultBlockState()};
-            case MOUNTAINS -> new BlockState[]{Blocks.STONE.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(), Blocks.SEA_PICKLE.defaultBlockState()};
-            case UNDERWATER_ISLANDS -> new BlockState[]{Blocks.KELP.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(), Blocks.GLOWSTONE.defaultBlockState()};
-            case SEA_TREADERS_PATH -> new BlockState[]{Blocks.CLAY.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(), Blocks.BRAIN_CORAL.defaultBlockState()};
-            case CRAG_FIELD -> new BlockState[]{Blocks.GRAVEL.defaultBlockState(), Blocks.DEAD_BRAIN_CORAL.defaultBlockState(), Blocks.SEA_PICKLE.defaultBlockState()};
-            case DEEP_GRAND_REEF -> new BlockState[]{Blocks.MOSS_BLOCK.defaultBlockState(), Blocks.GLOWSTONE.defaultBlockState(), Blocks.BROWN_MUSHROOM.defaultBlockState()};
+            case BULB_ZONE -> BULB_FLORA;
+            case MOUNTAINS -> MOUNTAIN_FLORA;
+            case UNDERWATER_ISLANDS -> UNDERWATER_ISLAND_FLORA;
+            case SEA_TREADERS_PATH -> SEA_TREADER_FLORA;
+            case CRAG_FIELD -> CRAG_FLORA;
+            case DEEP_GRAND_REEF -> DEEP_GRAND_REEF_FLORA;
             case DUNES, CRASH_ZONE -> GRASSY_FLORA;
         };
     }
