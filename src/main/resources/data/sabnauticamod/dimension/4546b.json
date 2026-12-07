@@ -22,7 +22,11 @@
         "sabnauticamod:underwater_islands",
         "sabnauticamod:sea_treaders_path",
         "sabnauticamod:crag_field",
-        "sabnauticamod:deep_grand_reef"
+        "sabnauticamod:deep_grand_reef",
+        "sabnauticamod:northern_blood_kelp",
+        "sabnauticamod:blood_kelp_trench",
+        "sabnauticamod:deep_sparse_reef",
+        "sabnauticamod:crash_zone_mesas"
       ]
     }
   }
