@@ -87,7 +87,6 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1050, -135, -470);
         expect(CraterBiomeLayout.Region.LAVA_LAKES, 190, -185, -386);
         expect(CraterBiomeLayout.Region.LAVA_LAKES, 433, -183, -623);
-        expect(CraterBiomeLayout.Region.LAVA_LAKES, 433, -183, -623);
 
         System.out.println("Crater biome-layout smoke test passed for all 37 regions.");
     }
@@ -115,10 +114,6 @@ public final class CraterTerrainSmokeTest {
                 "Lava Zone connecting tunnel is missing");
         require(CraterCaveGeometry.contains(-50, -85, 110),
                 "Lava Zone access shaft is missing");
-        require(CraterCaveGeometry.contains(433, -183, -623),
-                "Primary Containment Facility aquarium is missing");
-        require(CraterCaveGeometry.contains(310, -184, -505),
-                "Primary Containment Facility access passage is missing");
         require(CraterCaveGeometry.contains(433, -183, -623),
                 "Primary Containment Facility aquarium is missing");
         require(CraterCaveGeometry.contains(310, -184, -505),

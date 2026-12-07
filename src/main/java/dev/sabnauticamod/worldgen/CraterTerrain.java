@@ -21,28 +21,7 @@ public final class CraterTerrain {
         CraterBiomeLayout.Region region = CraterBiomeLayout.surfaceAt(x, z);
         double radius = Math.hypot((double) x, (double) z);
 
-        double base = switch (region) {
-            case SAFE_SHALLOWS -> 27.0;
-            case KELP_FOREST -> 8.0;
-            case GRASSY_PLATEAUS -> -19.0;
-            case MUSHROOM_FOREST -> -24.0;
-            case NORTHEASTERN_MUSHROOM_FOREST -> -31.0;
-            case SPARSE_REEF -> -34.0;
-            case GRAND_REEF -> -70.0;
-            case DUNES -> -52.0;
-            case CRASH_ZONE -> -48.0;
-            case CRASH_ZONE_MESAS -> -37.0;
-            case BULB_ZONE -> -68.0;
-            case MOUNTAINS -> -57.0;
-            case UNDERWATER_ISLANDS -> -56.0;
-            case SEA_TREADERS_PATH -> -65.0;
-            case CRAG_FIELD -> -51.0;
-            case NORTHERN_BLOOD_KELP -> -73.0;
-            case BLOOD_KELP_TRENCH -> -88.0;
-            case FLOATING_ISLAND, MOUNTAIN_ISLAND -> -20.0;
-            case CRATER_EDGE -> -150.0;
-            default -> -38.0;
-        };
+        double base = blendedBaseHeight(x, z, region);
 
         double detail = valueNoise(x, z, 420) * 7.0
                 + valueNoise(x, z, 160) * 4.0
@@ -100,6 +79,63 @@ public final class CraterTerrain {
         }
 
         return Math.max(MIN_Y + 2, Math.min(MAX_Y - 8, (int) Math.round(height)));
+    }
+
+    /**
+     * Blends neighbouring biome floor elevations only near region boundaries.
+     * The center sample dominates, so the interior of broad regions keeps its
+     * intended height while borders become sloped transitions instead of cliffs.
+     */
+    private static double blendedBaseHeight(int x, int z, CraterBiomeLayout.Region center) {
+        double centerHeight = baseHeight(center);
+        int[] offsets = {-40, 0, 40};
+        int[][] weights = {
+                {1, 2, 1},
+                {2, 4, 2},
+                {1, 2, 1}
+        };
+        double weightedHeight = 0.0;
+        int totalWeight = 0;
+        boolean edge = false;
+
+        for (int ix = 0; ix < offsets.length; ix++) {
+            for (int iz = 0; iz < offsets.length; iz++) {
+                int sampleX = x + offsets[ix];
+                int sampleZ = z + offsets[iz];
+                CraterBiomeLayout.Region sampledRegion = CraterBiomeLayout.surfaceAt(sampleX, sampleZ);
+                if (sampledRegion != center) edge = true;
+                int weight = weights[ix][iz];
+                weightedHeight += baseHeight(sampledRegion) * weight;
+                totalWeight += weight;
+            }
+        }
+
+        return edge ? weightedHeight / totalWeight : centerHeight;
+    }
+
+    private static double baseHeight(CraterBiomeLayout.Region region) {
+        return switch (region) {
+            case SAFE_SHALLOWS -> 27.0;
+            case KELP_FOREST -> 8.0;
+            case GRASSY_PLATEAUS -> -19.0;
+            case MUSHROOM_FOREST -> -24.0;
+            case NORTHEASTERN_MUSHROOM_FOREST -> -31.0;
+            case SPARSE_REEF -> -34.0;
+            case GRAND_REEF -> -70.0;
+            case DUNES -> -52.0;
+            case CRASH_ZONE -> -48.0;
+            case CRASH_ZONE_MESAS -> -37.0;
+            case BULB_ZONE -> -68.0;
+            case MOUNTAINS -> -57.0;
+            case UNDERWATER_ISLANDS -> -56.0;
+            case SEA_TREADERS_PATH -> -65.0;
+            case CRAG_FIELD -> -51.0;
+            case NORTHERN_BLOOD_KELP -> -73.0;
+            case BLOOD_KELP_TRENCH -> -88.0;
+            case FLOATING_ISLAND, MOUNTAIN_ISLAND -> -20.0;
+            case CRATER_EDGE -> -150.0;
+            default -> -38.0;
+        };
     }
 
     /** The underwater QEP access bay is cut into the east side of Mountain Island. */
