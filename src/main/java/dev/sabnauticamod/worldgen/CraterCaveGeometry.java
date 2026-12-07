@@ -61,12 +61,18 @@ public final class CraterCaveGeometry {
             new Ellipsoid(-900, -126, -760, 105, 22, 98),
             new Ellipsoid(-1_020, -135, -865, 78, 18, 72),
             new Tunnel(-930, -129, -790, -995, -133, -845, 12),
+            // Alien sanctuary chamber in the Sparse Reef.
+            new Ellipsoid(-896, -128, -838, 48, 16, 44),
+            new Tunnel(-896, -70, -838, -896, -119, -838, 8),
 
             // Blood Kelp trench and its lower side chambers.
             new Ellipsoid(-1_050, -135, -470, 86, 23, 175),
             new Ellipsoid(-1_145, -149, -620, 72, 18, 92),
             new Tunnel(-1_060, -139, -520, -1_130, -147, -600, 12),
             new Tunnel(-1_050, -55, -470, -1_050, -118, -470, 8),
+            // Deep northern Blood Kelp alien sanctuary.
+            new Ellipsoid(-643, -135, 1_486, 48, 16, 44),
+            new Tunnel(-643, -78, 1_486, -643, -126, 1_486, 8),
 
             // Kelp Forest caves.
             new Ellipsoid(-300, -92, 250, 54, 17, 48),
@@ -99,6 +105,9 @@ public final class CraterCaveGeometry {
             // Dunes sinkhole caves and Sea Treader's tunnel.
             new Ellipsoid(-1_400, -126, 100, 100, 22, 92),
             new Tunnel(-1_400, 45, 100, -1_400, -105, 100, 9),
+            // Dunes sanctuary chamber at the mapped Cappa site.
+            new Ellipsoid(-1_224, -132, 1_058, 46, 16, 42),
+            new Tunnel(-1_224, -58, 1_058, -1_224, -120, 1_058, 8),
             new Ellipsoid(-1_550, -145, -780, 120, 23, 105),
             new Tunnel(-1_550, -110, -780, -1_550, -137, -780, 11),
 
