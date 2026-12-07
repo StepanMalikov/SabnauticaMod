@@ -133,17 +133,17 @@ The Gradle `check` task runs smoke tests for:
 
 The Python validator checks JSON syntax, dimension references, biome-source registry references, the 25-entry supplemental biome list, all 50 flora assets, the per-biome block/item flora tags against the active Java palettes, and the presence/shape of all 37 biome resources.
 
-GitHub Actions run `47805762941` on `foundation/neoforge-1.21.1` completed successfully on 2026-12-07. Datapack validation, the Gradle build, dedicated-server verification and artifact upload all passed. It uploaded `sabnauticamod.zip` as artifact `16051949042`.
+GitHub Actions run [47825584588](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47825584588) on commit `f41183e` completed successfully on 2026-12-07. Datapack validation, the Gradle build, the dedicated-server dimension smoke test and artifact upload all passed. The server verified all 37 biome selections and substrate blocks, water in four cave chambers, four passages and three access shafts, 50 flora blocks/items, 53 fauna entity types and attributes, the representative lifepod/wreck/alien-structure/plant/Aurora checks, and scanner-ledger persistence. The uploaded archive is artifact `16061289123`.
 
 This verifies the server-side dimension registry, sampled biome selection and representative chamber/passage/shaft carving. It does **not** verify every tunnel voxel, actual block continuity at all chunk borders, client rendering, biome visuals, or exact Subnautica map fidelity.
 
 ## Next world-generation work
 
-1. Inspect cave entrances and passages visually in a NeoForge client.
-2. Add server-level block checks directly on both sides of cave chunk borders.
-3. Continue expanding cave geometry into the remaining named cave systems, then add custom cave materials.
-4. Replace approximate radii and cave coordinates with a documented map reference.
-5. Add major islands, Aurora, wrecks and other landmarks after terrain and cave shapes are stable.
+1. Inspect cave entrances, passages, biome boundaries and landmark silhouettes visually in a NeoForge client.
+2. Add server-level block checks directly on both sides of more cave chunk borders.
+3. Expand cave geometry into the remaining named cave systems and refine their floor/ceiling profiles.
+4. Replace approximate radii and cave coordinates with a documented surveyed map reference.
+5. Refine first-pass islands, Aurora, wrecks, alien facilities and Degasi habitats into detailed original structures.
 
 
 ## Dedicated biome substrate blocks

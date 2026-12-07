@@ -1,24 +1,38 @@
 # Subnautica Mod
 
-A large-scale underwater exploration mod for **Minecraft Java Edition 1.21.1**, built on **NeoForge** and **Java 21**.
+A large-scale underwater exploration mod for **Minecraft Java Edition 1.21.1**, built on **NeoForge 21.1.x** and **Java 21**.
 
-The goal is to create an exploration-focused adventure with a coherent ocean world, creatures, technology, submersibles, habitats and survival systems.
+The goal is to create an exploration-focused adventure with a coherent ocean world, fauna, technology, submersibles, habitats and survival systems.
 
-## Current development status
+## Current verified state
 
-The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator, a coordinate-based biome source with 12 data-driven biome definitions, the first water-filled cave chambers/passages/access shafts, and a working handheld scanner.
+The development branch contains a standalone **4546B** dimension with a deterministic crater terrain generator and **37 registered biome regions**. Each region has its own biome resource and dedicated seabed block, with per-biome flora palettes.
 
-The custom `sabnauticamod:4546b` dimension creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial approximation, **not a verified recreation of Subnautica's original map**.
+The current content foundation includes:
 
-The biome source maps the surface regions and reserves deep areas for Jellyshroom Caves, Lost River and Lava Zone. The cave generator carves deterministic chamber ellipsoids and capsule-shaped connecting passages during the AIR carver stage, replacing carved terrain blocks with source water.
+- **37 biomes/regions**, each with its own floor block, block model, item model, texture, loot table and localized names.
+- **50 flora blocks** with 32×32 pixel-art PNG textures, crossed cutout models and waterlogged placement.
+- **53 aquatic fauna species** registered as water-creature entity types, with per-species attributes and 53 unique 64×64 PNG skins.
+- Client renderers for all registered fauna, using 14 shared voxel body-shape families and first-pass fin, tail, limb, tentacle and segment animation.
+- Basic aquatic AI: floating, swimming, looking at nearby players and simple melee targeting for aggressive species.
+- A handheld scanner that records block/entity registry IDs in the player's persistent NBT discovery ledger.
+- First-pass placements for lifepods, wrecks, Degasi habitats, alien facilities, the Aurora hull, the QEP access bay and selected flora landmarks.
 
-The scanner can scan blocks and living creatures with right-click. It records their registry IDs in the player's persistent NBT, ignores duplicate discoveries and displays the total number of discoveries. It has a custom icon and a crafting recipe using copper, iron, redstone and glass.
+## Verification
 
-**Verified in CI:** a real NeoForge 1.21.1 dedicated server loaded the dimension, generated the central seabed, selected all 12 expected biome IDs, and confirmed water in three cave chambers, three connecting passages and three access shafts. The same server test verifies scanner ledger behavior for block/entity IDs, duplicate prevention, discovery counts and NBT copy/reload.
+The latest verified GitHub Actions run is [47825584588](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47825584588), on commit `f41183e`.
 
-This is still an early gameplay foundation. The PDA/discovery journal screen, scanner progress animations, blueprint unlock progression, visual client testing, accurate cave/map layout, fauna models/AI, Aurora/wreck structures, vehicles, oxygen/depth/pressure systems and base construction remain future work.
+It passed datapack validation, the Gradle build, and the NeoForge 1.21.1 dedicated-server smoke test. The server verified all 37 biome selections and substrate blocks, water in four cave chambers, four connecting passages and three access shafts, all 50 flora blocks/items, all 53 fauna entity types and attributes, representative structures and scanner-ledger persistence.
 
-See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
+The build artifact is available from the [sabnauticamod artifact](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47825584588/artifacts/16061289123).
+
+## Important limitations
+
+The crater is a **procedural reconstruction**, not a block-for-block import of the original Subnautica heightmap. Biome boundaries, cave routes and structure layouts remain approximations and still need visual comparison in a running client.
+
+The fauna models are first-pass shared rigs from 14 general shape families. Their textures are individual, but the project does **not** yet have original species-specific meshes, complete animations or a full predator/prey ecosystem. Water spawn-placement predicates are registered; per-biome weighted natural spawn tables and in-game population balancing still need work.
+
+The scanner currently records discoveries and displays a short message. The full PDA journal, scanning progress animation and blueprint unlock progression are not implemented. Vehicles, habitat construction, oxygen/depth/pressure survival systems, full crafting progression and multiplayer synchronization are also future work.
 
 ## Requirements
 
@@ -33,7 +47,7 @@ java -version
 .\gradlew.bat build
 ```
 
-The build validates datapack JSON and runs smoke tests for the crater's terrain, cave volumes, cave passages, chunk-edge geometry, biome regions and scanner ledger. GitHub Actions also launches a dedicated server and checks the dimension, all 12 biome IDs, water-filled cave chambers/passages/access shafts and persistent scanner data. The mod JAR is written to `build/libs/`.
+The build validates datapack JSON and runs smoke tests for the crater terrain, all 37 biome regions, cave geometry, cave connections, chunk-edge enumeration and the scanner ledger. GitHub Actions additionally launches a dedicated server and checks the custom dimension and representative world content. The mod JAR is written to `build/libs/`.
 
 ## Run a development client or server
 
@@ -60,14 +74,9 @@ Return to the Overworld with:
 
 ## Scanner
 
-Craft the scanner with a shaped recipe using copper ingot, iron ingots, redstone and a glass pane. Hold it and right-click a block or a living creature to record that registry ID in your personal discovery ledger. The action-bar message tells you whether it is a new discovery and shows your total.
+Craft the scanner with the shaped recipe using copper, iron, redstone and glass. Hold it and right-click a block or living creature to record that registry ID in your personal discovery ledger. Duplicate discoveries do not increase the count. The ledger is saved in the player's persistent entity data.
 
-The ledger is saved in the player's persistent entity data. The scanner records identifiers only; the full PDA interface, scan-time bar, unlock progression and detailed creature research are not implemented yet.
-
-## Latest verified build
-
-- [GitHub Actions build and dedicated-server tests](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47785142432)
-- [Download the built JAR artifact](https://github.com/StepanMalikov/SabnauticaMod/actions/runs/47785142432/artifacts/16044756434)
+The PDA interface, scan-time bar, unlock progression and detailed creature research remain future work.
 
 ## Project rules
 
@@ -81,7 +90,7 @@ The ledger is saved in the player's persistent entity data. The scanner records 
 
 ## Assets and licensing
 
-The project must not redistribute Subnautica game assets unless their use and redistribution are explicitly permitted. Models, textures, sounds and other assets should be original or separately licensed. Asset provenance and licenses must be recorded before they are added.
+The project must not redistribute Subnautica game assets unless their use and redistribution are explicitly permitted. Current flora, substrate and fauna textures are original procedural pixel-art assets. Models, sounds and other assets should be original or separately licensed. Asset provenance and licenses must be recorded before they are added.
 
 ## Documentation
 
