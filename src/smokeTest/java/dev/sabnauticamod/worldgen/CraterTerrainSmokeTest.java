@@ -60,11 +60,11 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.CRASH_ZONE, 1100, 40, 80);
         expect(CraterBiomeLayout.Region.CRASH_ZONE, 428, 40, -528);
         expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 110, -135, -370);
-        expect(CraterBiomeLayout.Region.LOST_RIVER, -1112, -155, -696);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, -1111, -150, -655);
         expect(CraterBiomeLayout.Region.LOST_RIVER, -775, -155, -350);
         expect(CraterBiomeLayout.Region.LOST_RIVER, 243, -145, 744);
         expect(CraterBiomeLayout.Region.LOST_RIVER, -885, -142, 861);
-        expect(CraterBiomeLayout.Region.INACTIVE_LAVA_ZONE, -50, -165, 110);
+        expect(CraterBiomeLayout.Region.INACTIVE_LAVA_ZONE, -75, -165, 5);
         expect(CraterBiomeLayout.Region.BULB_ZONE, 1180, 40, 760);
         expect(CraterBiomeLayout.Region.MOUNTAINS, 1050, 40, 1330);
         expect(CraterBiomeLayout.Region.UNDERWATER_ISLANDS, -100, 40, 850);
@@ -73,7 +73,7 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.DEEP_GRAND_REEF, -680, -120, -950);
         expect(CraterBiomeLayout.Region.NORTHERN_BLOOD_KELP, -570, 40, 1390);
         expect(CraterBiomeLayout.Region.BLOOD_KELP_TRENCH, -1050, 40, -470);
-        expect(CraterBiomeLayout.Region.DEEP_SPARSE_REEF, -900, -100, -760);
+        expect(CraterBiomeLayout.Region.DEEP_SPARSE_REEF, -929, -100, -760);
         expect(CraterBiomeLayout.Region.CRASH_ZONE_MESAS, 650, 40, -1000);
         expect(CraterBiomeLayout.Region.FLOATING_ISLAND, -732, 70, -1096);
         expect(CraterBiomeLayout.Region.MOUNTAIN_ISLAND, 359, 70, 1037);
@@ -89,8 +89,8 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.GRAND_REEF_CAVES, -800, -132, -1250);
         expect(CraterBiomeLayout.Region.DUNES_CAVES, -1400, -126, 100);
         expect(CraterBiomeLayout.Region.BLOOD_KELP_CAVES, -1050, -135, -470);
-        expect(CraterBiomeLayout.Region.LAVA_LAKES, 190, -185, -386);
-        expect(CraterBiomeLayout.Region.LAVA_LAKES, 433, -183, -623);
+        expect(CraterBiomeLayout.Region.LAVA_LAKES, 162, -184, -159);
+        expect(CraterBiomeLayout.Region.LAVA_LAKES, 200, -183, -222);
 
         System.out.println("Crater biome-layout smoke test passed for all 37 regions.");
     }
@@ -102,7 +102,7 @@ public final class CraterTerrainSmokeTest {
                 "Jellyshroom connecting tunnel is missing");
         require(CraterCaveGeometry.contains(110, -50, -370),
                 "Jellyshroom access shaft is missing");
-        require(CraterCaveGeometry.contains(-1_112, -155, -696),
+        require(CraterCaveGeometry.contains(-1_111, -150, -655),
                 "Lost River chamber is missing");
         require(CraterCaveGeometry.contains(-775, -152, -350),
                 "Lost River connecting tunnel is missing");
@@ -112,15 +112,15 @@ public final class CraterTerrainSmokeTest {
                 "Lost River northern branch is missing");
         require(CraterCaveGeometry.contains(-885, -142, 861),
                 "Lost River Ghost Forest branch is missing");
-        require(CraterCaveGeometry.contains(-50, -164, 110),
+        require(CraterCaveGeometry.contains(-75, -162, 5),
                 "Lava Zone chamber is missing");
         require(CraterCaveGeometry.contains(35, -168, 45),
                 "Lava Zone connecting tunnel is missing");
-        require(CraterCaveGeometry.contains(-50, -85, 110),
+        require(CraterCaveGeometry.contains(-75, -85, 5),
                 "Lava Zone access shaft is missing");
-        require(CraterCaveGeometry.contains(433, -183, -623),
+        require(CraterCaveGeometry.contains(200, -183, -222),
                 "Primary Containment Facility aquarium is missing");
-        require(CraterCaveGeometry.contains(310, -184, -505),
+        require(CraterCaveGeometry.contains(180, -184, -190),
                 "Primary Containment Facility access passage is missing");
         require(!CraterCaveGeometry.contains(0, -100, 0),
                 "Cave profile unexpectedly carves the crater center");

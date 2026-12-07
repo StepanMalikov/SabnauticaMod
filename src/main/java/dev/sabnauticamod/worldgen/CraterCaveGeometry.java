@@ -19,37 +19,37 @@ public final class CraterCaveGeometry {
 
             // Lost River: connected deep corridors from the northern junction
             // toward the western ghost canyon and the lower tree-cove branch.
-            new Ellipsoid(-264, -138, 281, 112, 25, 100),
+            new Ellipsoid(-252, -139, 316, 112, 25, 100),
             new Ellipsoid(-610, -148, -165, 128, 23, 112),
-            new Ellipsoid(-1_112, -155, -696, 150, 25, 128),
+            new Ellipsoid(-1_111, -150, -655, 150, 25, 128),
             new Ellipsoid(-900, -160, -1_020, 150, 23, 128),
             // Northern branches toward the Ghost Forest and Tree Cove.
             new Ellipsoid(243, -145, 744, 112, 23, 105),
             new Ellipsoid(-885, -142, 861, 100, 22, 105),
-            new Tunnel(-264, -138, 281, 243, -145, 744, 17),
+            new Tunnel(-252, -139, 316, 243, -145, 744, 17),
             new Tunnel(243, -145, 744, -885, -142, 861, 16),
             new Tunnel(-340, -140, 180, -560, -147, -85, 18),
             new Tunnel(-650, -150, -220, -900, -154, -480, 19),
             new Tunnel(-920, -154, -500, -1_080, -156, -660, 18),
             new Tunnel(-1_100, -157, -710, -980, -160, -920, 18),
-            new Tunnel(-264, 48, 281, -264, -116, 281, 9),
-            new Tunnel(-1_112, -76, -696, -1_112, -145, -696, 9),
+            new Tunnel(-252, 48, 316, -252, -116, 316, 9),
+            new Tunnel(-1_111, -76, -655, -1_111, -140, -655, 9),
 
             // Inactive Lava Zone beneath the central thermal-plant area.
-            new Ellipsoid(-50, -164, 110, 170, 24, 145),
+            new Ellipsoid(-75, -162, 5, 170, 24, 145),
             new Ellipsoid(110, -170, -90, 100, 18, 88),
             new Tunnel(-10, -166, 80, 75, -169, 5, 15),
-            new Tunnel(-50, 62, 110, -50, -148, 110, 10),
+            new Tunnel(-75, 62, 5, -75, -148, 5, 10),
             new Tunnel(110, -130, -90, 110, -160, -90, 8),
 
             // Lava Lakes below the Inactive Lava Zone, with two broad halls.
-            new Ellipsoid(190, -185, -386, 150, 10, 132),
-            new Ellipsoid(-15, -184, -315, 88, 9, 75),
-            new Tunnel(130, -184, -360, 45, -184, -330, 13),
-            new Tunnel(190, -165, -386, 190, -181, -386, 8),
+            new Ellipsoid(162, -184, -159, 150, 10, 132),
+            new Ellipsoid(65, -184, -190, 88, 9, 75),
+            new Tunnel(140, -184, -150, 70, -184, -100, 13),
+            new Tunnel(162, -165, -159, 162, -181, -159, 8),
             // Primary Containment Facility aquarium and its Lava Lakes approach.
-            new Ellipsoid(433, -183, -623, 95, 10, 90),
-            new Tunnel(190, -184, -386, 433, -183, -623, 24),
+            new Ellipsoid(200, -183, -222, 95, 10, 90),
+            new Tunnel(162, -184, -159, 200, -183, -222, 24),
 
             // Deep Grand Reef caverns and the approach beneath the Floating Island.
             new Ellipsoid(-680, -132, -950, 118, 24, 112),
@@ -62,8 +62,8 @@ public final class CraterCaveGeometry {
             new Ellipsoid(-1_020, -135, -865, 78, 18, 72),
             new Tunnel(-930, -129, -790, -995, -133, -845, 12),
             // Alien sanctuary chamber in the Sparse Reef.
-            new Ellipsoid(-896, -128, -838, 48, 16, 44),
-            new Tunnel(-896, -70, -838, -896, -119, -838, 8),
+            new Ellipsoid(-929, -128, -760, 48, 16, 44),
+            new Tunnel(-929, -70, -760, -929, -119, -760, 8),
 
             // Blood Kelp trench and its lower side chambers.
             new Ellipsoid(-1_050, -135, -470, 86, 23, 175),
@@ -71,8 +71,8 @@ public final class CraterCaveGeometry {
             new Tunnel(-1_060, -139, -520, -1_130, -147, -600, 12),
             new Tunnel(-1_050, -55, -470, -1_050, -118, -470, 8),
             // Deep northern Blood Kelp alien sanctuary.
-            new Ellipsoid(-643, -135, 1_486, 48, 16, 44),
-            new Tunnel(-643, -78, 1_486, -643, -126, 1_486, 8),
+            new Ellipsoid(-554, -135, 1_518, 48, 16, 44),
+            new Tunnel(-554, -78, 1_518, -554, -126, 1_518, 8),
 
             // Kelp Forest caves.
             new Ellipsoid(-300, -92, 250, 54, 17, 48),
@@ -106,8 +106,8 @@ public final class CraterCaveGeometry {
             new Ellipsoid(-1_400, -126, 100, 100, 22, 92),
             new Tunnel(-1_400, 45, 100, -1_400, -105, 100, 9),
             // Dunes sanctuary chamber at the mapped Cappa site.
-            new Ellipsoid(-1_224, -132, 1_058, 46, 16, 42),
-            new Tunnel(-1_224, -58, 1_058, -1_224, -120, 1_058, 8),
+            new Ellipsoid(-1_190, -132, 1_128, 46, 16, 42),
+            new Tunnel(-1_190, -58, 1_128, -1_190, -120, 1_128, 8),
             new Ellipsoid(-1_550, -145, -780, 120, 23, 105),
             new Tunnel(-1_550, -110, -780, -1_550, -137, -780, 11),
 

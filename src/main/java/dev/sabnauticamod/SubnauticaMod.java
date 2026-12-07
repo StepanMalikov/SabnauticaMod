@@ -151,14 +151,14 @@ public final class SubnauticaMod {
             BlockPos jellyshroom = new BlockPos(110, -132, -370);
             BlockPos jellyshroomPassage = new BlockPos(185, -136, -415);
             BlockPos jellyshroomShaft = new BlockPos(110, -50, -370);
-            BlockPos lostRiver = new BlockPos(-1_112, -155, -696);
+            BlockPos lostRiver = new BlockPos(-1_111, -150, -655);
             BlockPos lostRiverPassage = new BlockPos(-775, -152, -350);
-            BlockPos lostRiverShaft = new BlockPos(-1_112, -105, -696);
-            BlockPos lavaZone = new BlockPos(-50, -164, 110);
-            BlockPos lavaPassage = new BlockPos(35, -168, 45);
-            BlockPos lavaShaft = new BlockPos(-50, -85, 110);
-            BlockPos primaryContainmentAquarium = new BlockPos(433, -183, -623);
-            BlockPos primaryContainmentPassage = new BlockPos(310, -184, -505);
+            BlockPos lostRiverShaft = new BlockPos(-1_111, -105, -655);
+            BlockPos lavaZone = new BlockPos(-75, -162, 5);
+            BlockPos lavaPassage = new BlockPos(35, -168, -45);
+            BlockPos lavaShaft = new BlockPos(-75, -85, 5);
+            BlockPos primaryContainmentAquarium = new BlockPos(200, -183, -222);
+            BlockPos primaryContainmentPassage = new BlockPos(180, -184, -190);
 
             assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves chamber");
             assertCaveWater(subnautica, jellyshroomPassage, "Jellyshroom connecting passage");

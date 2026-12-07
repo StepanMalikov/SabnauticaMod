@@ -26,24 +26,24 @@ public final class CraterBiomeLayout {
     public static Region at(int x, int y, int z) {
         // Deep systems are tested before surface regions so their cave volumes
         // retain their own biome even when directly beneath another region.
-        if (y < -180 && (near(x, z, 190, -386, 190, 170)
-                || near(x, z, 433, -623, 105, 95))) {
+        if (y < -180 && (near(x, z, 200, -222, 130, 120)
+                || near(x, z, 162, -159, 180, 160))) {
             return Region.LAVA_LAKES;
         }
-        if (y < -145 && near(x, z, -50, 110, 340, 300)) {
+        if (y < -145 && near(x, z, -75, 5, 340, 300)) {
             return Region.INACTIVE_LAVA_ZONE;
         }
-        if (y < -115 && (near(x, z, -1_112, -696, 180, 180)
-                || near(x, z, -264, 281, 300, 280)
+        if (y < -115 && (near(x, z, -1_111, -655, 180, 180)
+                || near(x, z, -252, 316, 300, 280)
                 || near(x, z, -775, -350, 300, 240)
                 || near(x, z, 243, 744, 310, 300)
                 || near(x, z, -885, 861, 250, 260))) {
             return Region.LOST_RIVER;
         }
-        if (y < -90 && near(x, z, -680, -950, 250, 230)) {
+        if (y < -90 && near(x, z, -680, -941, 250, 230)) {
             return Region.DEEP_GRAND_REEF;
         }
-        if (y < -65 && near(x, z, -900, -760, 270, 250)) {
+        if (y < -65 && near(x, z, -929, -760, 270, 250)) {
             return Region.DEEP_SPARSE_REEF;
         }
 
@@ -77,7 +77,8 @@ public final class CraterBiomeLayout {
         if (y < -80 && near(x, z, -800, -1_250, 350, 300)) {
             return Region.GRAND_REEF_CAVES;
         }
-        if (y < -80 && near(x, z, -1_400, 100, 330, 330)) {
+        if (y < -80 && (near(x, z, -1_400, 100, 330, 330)
+                || near(x, z, -1_190, 1_128, 180, 180))) {
             return Region.DUNES_CAVES;
         }
         if (y < -80 && near(x, z, -1_050, -470, 280, 290)) {
