@@ -16,12 +16,10 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 | Chinese Potato Plant | Floating Island |
 | Creepvine | Kelp Forest |
 | Deep Shroom | Blood Kelp Zone, Lost River, Sea Treader's Path and Inactive Lava Zone |
-| Bloodroot | Blood Kelp Caves |
 | Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field and selected caves |
 | Membrain Tree | Grand Reef, Grand Reef Caves and Sea Treader's Path |
 | Writhing Weed | Safe Shallows, Grassy Plateaus, Mushroom Forest and caves |
 | Pygmy Fan | Bulb Zone and Mushroom Forest |
-| Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field and selected caves |
 | Fern Palm | Land/island environments |
 | Furled Papyrus | Land/island environments |
 | Gabe's Feather | Land/island environments |
@@ -32,11 +30,9 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 | Jellyshroom | Jellyshroom Cave |
 | Lantern Tree | Floating Island |
 | Marblemelon Plant | Floating Island |
-| Membrain Tree | Grand Reef, Grand Reef Caves and Sea Treader's Path |
 | Ming Plant | Floating Island |
 | Pink Cap | Floating Island, Mountain Island and Crag Field Cache |
 | Purple Pinecone | Northwestern Mushroom Forest |
-| Pygmy Fan | Bulb Zone and Mushroom Forest |
 | Redwort | Multiple crater environments |
 | Regress Shell | Crater environments |
 | Rouge Cradle | Crater environments |
@@ -48,7 +44,6 @@ This catalogue follows the flora entries in the Subnautica community wiki. It is
 | Veined Nettle | Crater environments |
 | Violet Beau | Crater environments |
 | Voxel Shrub | Floating Island and alien cache areas |
-| Writhing Weed | Safe Shallows, Grassy Plateaus, Mushroom Forest and caves |
 
 ## Non-harvestable flora
 
