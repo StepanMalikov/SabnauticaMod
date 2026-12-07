@@ -76,11 +76,11 @@ public final class CraterWorldFeatures {
     );
     private static final BlockState[] BULB_FLORA = states(
             ModBlocks.BULB_BUSH.get(), ModBlocks.BULB_BUSH.get(), ModBlocks.PYGMY_FAN.get(),
-            ModBlocks.SEA_CROWN.get(), Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
+            Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
     );
     private static final BlockState[] DUNES_FLORA = states(
-            Blocks.SAND, Blocks.DEAD_BRAIN_CORAL, ModBlocks.SEA_CROWN.get(),
-            ModBlocks.SEA_CROWN.get(), Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get()
+            Blocks.SAND, Blocks.DEAD_BRAIN_CORAL,
+            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get()
     );
     private static final BlockState[] MOUNTAIN_FLORA = states(
             Blocks.STONE, Blocks.GRAVEL, Blocks.SEA_PICKLE, Blocks.BRAIN_CORAL
