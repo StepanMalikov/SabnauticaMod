@@ -3,6 +3,7 @@ package dev.sabnauticamod.registry;
 import dev.sabnauticamod.SubnauticaMod;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import dev.sabnauticamod.block.WaterloggedPlantBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -39,12 +40,12 @@ public final class ModBlocks {
     }
 
     private static DeferredBlock<Block> plant(String name) {
-        return BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.of()
+        return BLOCKS.register(name, () -> new WaterloggedPlantBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.PLANT)
                 .noCollission()
                 .instabreak()
                 .sound(SoundType.GRASS)
-                .noOcclusion());
+                .noOcclusion()));
     }
 
     public static void register(IEventBus modEventBus) {
