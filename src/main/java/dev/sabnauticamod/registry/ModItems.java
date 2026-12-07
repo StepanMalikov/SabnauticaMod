@@ -29,6 +29,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GHOST_WEED = ITEMS.registerSimpleBlockItem("ghost_weed", ModBlocks.GHOST_WEED);
     public static final DeferredItem<BlockItem> SEA_CROWN = ITEMS.registerSimpleBlockItem("sea_crown", ModBlocks.SEA_CROWN);
     public static final DeferredItem<BlockItem> PURPLE_PINECONE = ITEMS.registerSimpleBlockItem("purple_pinecone", ModBlocks.PURPLE_PINECONE);
+    public static final DeferredItem<BlockItem> DEEP_SHROOM = ITEMS.registerSimpleBlockItem("deep_shroom", ModBlocks.DEEP_SHROOM);
+    public static final DeferredItem<BlockItem> BLOODROOT = ITEMS.registerSimpleBlockItem("bloodroot", ModBlocks.BLOODROOT);
+    public static final DeferredItem<BlockItem> EYE_STALK = ITEMS.registerSimpleBlockItem("eye_stalk", ModBlocks.EYE_STALK);
+    public static final DeferredItem<BlockItem> MEMBRAIN_TREE = ITEMS.registerSimpleBlockItem("membrain_tree", ModBlocks.MEMBRAIN_TREE);
+    public static final DeferredItem<BlockItem> WRITHING_WEED = ITEMS.registerSimpleBlockItem("writhing_weed", ModBlocks.WRITHING_WEED);
+    public static final DeferredItem<BlockItem> PYGMY_FAN = ITEMS.registerSimpleBlockItem("pygmy_fan", ModBlocks.PYGMY_FAN);
 
     private ModItems() {
     }
@@ -52,6 +58,12 @@ public final class ModItems {
             event.accept(GHOST_WEED.get());
             event.accept(SEA_CROWN.get());
             event.accept(PURPLE_PINECONE.get());
+            event.accept(DEEP_SHROOM.get());
+            event.accept(BLOODROOT.get());
+            event.accept(EYE_STALK.get());
+            event.accept(MEMBRAIN_TREE.get());
+            event.accept(WRITHING_WEED.get());
+            event.accept(PYGMY_FAN.get());
         }
     }
 }
