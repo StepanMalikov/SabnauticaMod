@@ -40,6 +40,7 @@ public final class AquaticFaunaEntity extends WaterAnimal {
     private int ambientActionCooldown;
     private int reaperAttackTicks;
     private int reaperRoarCooldown;
+    private int reaperWanderCooldown;
     private boolean reaperOrbitClockwise;
 
     public AquaticFaunaEntity(EntityType<? extends WaterAnimal> type, Level level, FaunaSpecies species) {
@@ -250,8 +251,21 @@ public final class AquaticFaunaEntity extends WaterAnimal {
         if (target == null || !target.isAlive()) {
             Player visibleTarget = level().getNearestPlayer(this, 75.0D);
             if (visibleTarget == null) {
+                // Keep patrolling even when no player is nearby.
                 entityData.set(REAPER_ANIMATION_STATE, (byte) 0);
                 reaperAttackTicks = 0;
+                if (reaperWanderCooldown > 0) reaperWanderCooldown--;
+                if (reaperWanderCooldown == 0
+                        && (getNavigation().isDone() || tickCount % 30 == 0)) {
+                    double angle = random.nextDouble() * Math.PI * 2.0D;
+                    double radius = 8.0D + random.nextDouble() * 18.0D;
+                    double x = getX() + Math.cos(angle) * radius;
+                    double z = getZ() + Math.sin(angle) * radius;
+                    double y = getY() + (random.nextDouble() - 0.5D) * 8.0D;
+                    getNavigation().moveTo(x, y, z,
+                            Math.max(1.0D, species.movementSpeed() * 1.8D));
+                    reaperWanderCooldown = 80 + random.nextInt(100);
+                }
                 return;
             }
             setTarget(visibleTarget);
