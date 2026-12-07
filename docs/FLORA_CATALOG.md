@@ -1,100 +1,114 @@
-# Crater flora catalogue
+# 4546B crater flora catalogue
 
-This catalogue follows the flora entries in the Subnautica community wiki. It is the reference list for the 4546B world-generation pass; implementation status is tracked separately from the reference catalogue.
+This catalogue uses the Subnautica community Flora reference and its habitat notes. The world-generation palettes are a first-pass translation of those habitats into the 37 registered Minecraft biome regions. The coordinates and density are approximate; the mod does not claim that every individual plant spawn is an exact copy of the original game.
 
-## Harvestable flora
+## Flora species and primary habitats
 
-| Species | Main habitat noted by the wiki |
+| Species | Main habitat / biome placement |
 |---|---|
-| Acid Mushroom | Safe Shallows, Grassy Plateaus, Mushroom Forest, Dunes and wreck/cave areas |
-| Bloodroot | Blood Kelp Caves |
-| Bloodvine | Blood Kelp Zone |
+| Acid Mushroom | Safe Shallows, Grassy Plateaus, Mushroom Forest, Dunes and selected caves |
+| Bloodroot | Blood Kelp Trench and Blood Kelp Caves |
+| Bloodvine | Northern Blood Kelp and Blood Kelp Trench |
 | Blue Palm | Safe Shallows, Mushroom Forest and Mountains Caves |
-| Bulb Bush | Bulb Zone |
-| Bulbo Tree | Floating Island, Mountain Island |
-| Cave Bush | Bulb Zone, Jellyshroom Cave, Lost River and cave systems |
+| Bulb Bush | Bulb Zone and Bulb Zone Caves |
+| Bulbo Tree | Floating Island and Mountain Island |
+| Cave Bush | Bulb Zone, Jellyshroom Caves, Lost River and other caves |
 | Chinese Potato Plant | Floating Island |
 | Creepvine | Kelp Forest |
-| Deep Shroom | Blood Kelp Zone, Lost River, Sea Treader's Path and Inactive Lava Zone |
+| Deep Shroom | Blood Kelp, Lost River, Sea Treader's Path and Inactive Lava Zone |
 | Eye Stalk | Kelp Forest Caves, Sparse Reef, Crag Field and selected caves |
-| Membrain Tree | Grand Reef, Grand Reef Caves and Sea Treader's Path |
-| Writhing Weed | Safe Shallows, Grassy Plateaus, Mushroom Forest and caves |
+| Membrain Tree | Grand Reef, Deep Grand Reef, Grand Reef Caves and Sea Treader's Path |
+| Writhing Weed | Safe Shallows, Grassy Plateaus and Mushroom Forest |
 | Pygmy Fan | Bulb Zone and Mushroom Forest |
-| Fern Palm | Land/island environments |
-| Furled Papyrus | Land/island environments |
-| Gabe's Feather | Land/island environments |
-| Gel Sack | Several deep-water biomes |
-| Ghost Weed | Lost River and deep biomes |
+| Fern Palm | Island and mountain biomes |
+| Furled Papyrus | Island and mountain biomes |
+| Gabe's Feather | Islands and Sea Treader's Path |
+| Gel Sack | Reef, Deep Grand Reef, Blood Kelp and other deep-water biomes |
+| Ghost Weed | Lost River, Deep Grand Reef and Blood Kelp caves |
 | Grub Basket | Floating Island |
 | Jaffa Cup | Floating Island |
-| Jellyshroom | Jellyshroom Cave |
+| Jellyshroom | Jellyshroom Caves |
 | Lantern Tree | Floating Island |
 | Marblemelon Plant | Floating Island |
 | Ming Plant | Floating Island |
-| Pink Cap | Floating Island, Mountain Island and Crag Field Cache |
+| Pink Cap | Floating Island, Mountain Island and Crag Field |
 | Purple Pinecone | Northwestern Mushroom Forest |
-| Redwort | Multiple crater environments |
-| Regress Shell | Crater environments |
-| Rouge Cradle | Crater environments |
-| Sea Crown | Bulb Zone, Dunes and Primary Containment Facility Aquarium; also documented in nearby cave systems |
-| Speckled Rattler | Crater environments |
-| Spiked Horn Grass | Crater environments |
-| Spotted Dockleaf | Crater environments |
-| Sulfur Plant | Cave environments |
-| Veined Nettle | Crater environments |
-| Violet Beau | Crater environments |
-| Voxel Shrub | Floating Island and alien cache areas |
+| Redwort | Safe Shallows, Grassy Plateaus, reefs and rocky areas |
+| Regress Shell | Crater environments, reefs and outer regions |
+| Rouge Cradle | Crater environments, reefs and outer regions |
+| Sea Crown | Bulb Zone, Dunes and Primary Containment Facility aquarium |
+| Speckled Rattler | Bulb Zone, rocky reefs and other crater regions |
+| Spiked Horn Grass | Dunes, Grassy Plateaus and Sea Treader's Path |
+| Spotted Dockleaf | Safe Shallows, Grassy Plateaus and open crater areas |
+| Sulfur Plant | Jellyshroom, Lost River and other cave systems |
+| Veined Nettle | Safe Shallows, Grassy Plateaus, Blood Kelp and outer regions |
+| Violet Beau | Safe Shallows, Bulb Zone, Crag Field and reefs |
+| Voxel Shrub | Floating Island, Mountain Island and alien-cache areas |
+| Anchor Pods | Grand Reef, Deep Grand Reef and underwater-island regions |
+| Blood Grass | Kelp Forest and Blood Kelp regions |
+| Brine Lily | Lost River, Deep Grand Reef and Sea Treader's Path |
+| Crab Claw Kelp | Kelp Forest, Grand Reef and deep reef caves |
+| Giant Cove Tree | Lost River |
+| Tree Leech | Lost River, Blood Kelp and cave systems |
+| Drooping Stingers | Jellyshroom, Bulb Zone caves and deep lava caves |
+| Tiger Plant | Grassy Plateaus, Crash Zone and selected caves |
+| Grue Cluster | Mushroom Forest and Mushroom Forest Caves |
+| Jordi's Tung | Mushroom Forest and Mushroom Forest Caves |
+| Spotted Reeds | Kelp Forest and Sea Treader's Path |
+| Treespawn | Floating Island and Lost River regions |
 
-## Non-harvestable flora
+## Non-harvestable, hazardous and minor flora
 
-- Anchor Pods
-- Blood Grass
-- Brine Lily
-- Crab Claw Kelp
-- Giant Cove Tree
-- Tree Leech
+The list includes plants that are not normally harvested, plus species with hazards or minor decorative roles:
 
-## Hazardous flora
+- **Non-harvestable:** Anchor Pods, Blood Grass, Brine Lily, Crab Claw Kelp, Giant Cove Tree and Tree Leech.
+- **Hazardous:** Acid Mushroom, Deep Shroom, Drooping Stingers and Tiger Plant.
+- **Minor flora:** Grue Cluster, Jordi's Tung, Spotted Reeds and Treespawn.
 
-- Acid Mushroom
-- Deep Shroom
-- Drooping Stingers
-- Tiger Plant
+These categories overlap with habitat groups above. They are all represented as separately registered blocks so the world generator and future interaction systems can distinguish each species.
 
-## Minor flora
+## Implemented block assets
 
-- Grue Cluster
-- Jordi's Tung
-- Spotted Reeds
-- Treespawn
+There are now **50 separately registered flora blocks and matching inventory items**. Every species has its own resource ID, blockstate with waterlogged variants, block model, 16×16 PNG texture, item model and loot table. All flora items are included in the Natural Blocks creative tab.
 
-## Implemented in this branch
+The first 15 textures were made in the earlier custom-flora pass. The additional 35 species now also have unique original pixel textures. All 50 currently use a simple crossed plant block model; these are distinct textured blocks, not detailed Subnautica meshes. Tree-like flora are still decorative single-block plants rather than multi-block trees.
 
-The first dedicated custom-flora batches now contain fifteen registered Minecraft blocks, each with an original 16×16 pixel texture, waterlogged crossed plant model, waterlogged state variants in the blockstate, item model, drop table and matching inventory item in the Natural Blocks creative tab:
+## Biome placement
 
-| Mod block | Intended habitat / placement |
+The generator selects species from habitat-specific palettes. Cave biomes have their own cave palettes rather than sharing a single generic cave list.
+
+| Biome | Main custom flora placed by the first-pass generator |
 |---|---|
-| Creepvine | Kelp Forest, including vertical frond-like growth |
-| Acid Mushroom | Safe Shallows, Grassy Plateaus and Mushroom Forest |
-| Jellyshroom | Jellyshroom Caves |
-| Bulb Bush | Bulb Zone |
-| Bloodvine | Blood Kelp Zone, including vertical growth |
-| Gel Sack | Reef and deep-water areas |
-| Ghost Weed | Lost River and Deep Grand Reef |
-| Sea Crown | Dedicated patch in the Primary Containment Facility aquarium |
-| Purple Pinecone | Mushroom Forest |
-| Deep Shroom | Blood Kelp, Lost River, Lava Zone and deep caves |
-| Bloodroot | Blood Kelp trench and cave floors |
-| Eye Stalk | Kelp Forest, Sparse Reef and selected rocky reefs |
-| Membrain Tree | Grand Reef, Deep Grand Reef and Sea Treader's Path |
-| Writhing Weed | Safe Shallows, Grassy Plateaus and Mushroom Forest |
-| Pygmy Fan | Bulb Zone and Mushroom Forest |
+| Safe Shallows | Acid Mushroom, Redwort, Regress Shell, Rouge Cradle, Speckled Rattler, Spotted Dockleaf, Veined Nettle, Violet Beau |
+| Kelp Forest | Creepvine, Eye Stalk, Blue Palm, Crab Claw Kelp, Blood Grass, Spotted Reeds |
+| Grassy Plateaus | Acid Mushroom, Writhing Weed, Redwort, Tiger Plant and crater grasses |
+| Mushroom Forests | Acid Mushroom, Purple Pinecone, Pygmy Fan, Blue Palm, Pink Cap, Cave Bush and minor flora |
+| Sparse Reef / Grand Reef | Gel Sack, Membrain Tree, Eye Stalk, Anchor Pods, Crab Claw Kelp and reef species |
+| Dunes | Acid Mushroom, Sea Crown, Spiked Horn Grass, Redwort, Spotted Dockleaf and shell flora |
+| Crash Zone / Mesas | Eye Stalk, Acid Mushroom, Tiger Plant and rocky flora |
+| Jellyshroom Caves | Jellyshroom, Cave Bush, Sulfur Plant, Drooping Stingers and Acid Mushroom |
+| Kelp Forest Caves | Eye Stalk, Cave Bush, Blue Palm, Sulfur Plant and Tree Leech |
+| Mushroom Forest Caves | Cave Bush, Pygmy Fan, Blue Palm, Grue Cluster and Jordi's Tung |
+| Safe Shallows Caves | Cave Bush, Sulfur Plant, Blue Palm, Acid Mushroom and Writhing Weed |
+| Grassy Plateaus Caves | Acid Mushroom, Writhing Weed, Eye Stalk, Cave Bush, Sulfur Plant and Tiger Plant |
+| Sea Treader's Path / Tunnel | Deep Shroom, Membrain Tree, Gabe's Feather, Brine Lily, Cave Bush and Spotted Reeds |
+| Underwater Islands / Caves | Cave Bush, Gel Sack, Eye Stalk, Anchor Pods and reef species |
+| Mountains / Caves | Blue Palm, Pink Cap, Fern Palm, Furled Papyrus, Sulfur Plant and Voxel Shrub |
+| Bulb Zone / Caves | Bulb Bush, Pygmy Fan, Cave Bush, Drooping Stingers and Speckled Rattler |
+| Grand Reef Caves | Membrain Tree, Anchor Pods, Gel Sack, Brine Lily, Crab Claw Kelp and Ghost Weed |
+| Dunes Caves | Acid Mushroom, Sea Crown, Speckled Rattler, Cave Bush and Spiked Horn Grass |
+| Blood Kelp / Caves | Bloodroot, Bloodvine, Deep Shroom, Ghost Weed, Gel Sack, Blood Grass and Tree Leech |
+| Lost River | Ghost Weed, Deep Shroom, Membrain Tree, Gel Sack, Brine Lily, Cave Bush, Sulfur Plant, Giant Cove Tree and Tree Leech |
+| Inactive Lava Zone / Lava Lakes | Deep Shroom, Bloodroot, Bloodvine, Sulfur Plant, Drooping Stingers and Tree Leech |
+| Deep Grand Reef / Deep Sparse Reef | Ghost Weed, Membrain Tree, Bloodroot, Gel Sack, Anchor Pods, Crab Claw Kelp and Brine Lily |
+| Floating Island / Mountain Island | Bulbo Tree, Chinese Potato Plant, Fern Palm, Furled Papyrus, Gabe's Feather, Grub Basket, Jaffa Cup, Lantern Tree, Marblemelon, Ming Plant, Pink Cap and Voxel Shrub |
+| Crater Edge | Regress Shell, Rouge Cradle, Speckled Rattler, Spotted Dockleaf, Veined Nettle, Violet Beau and Anchor Pods |
 
-The textures and models are original pixel art made for this mod. They are not extracted from Subnautica. These are first-pass decorative blocks: harvesting with a knife, species-specific growth, seed clusters, planter behavior, animations and hazard effects are not implemented yet.
+The table shows the placement palettes, not a guarantee that every listed species appears in every chunk. Some flora is intentionally sparse, and the Sea Crown also has a landmark-specific patch in the Primary Containment Facility aquarium.
 
-## Remaining catalogue work
+## Not implemented yet
 
-The full reference list above is not yet implemented. The next flora batches still need dedicated blocks/models/textures and placement rules, including island crops and trees, deep cave plants, aquatic shrubs, coral-like flora and hazardous species. Placement coverage and density also need to be checked in a rendered client world.
+The blocks are decorative first-pass assets. Knife harvesting, seed and fruit drops, planting, growth stages, planters, species-specific use, moving or animated meshes, and hazard effects are not implemented. Multi-block tree structures and accurate original game models remain future work.
 
 ## References
 
@@ -102,4 +116,4 @@ The full reference list above is not yet implemented. The next flora batches sti
 - [Subnautica Wiki: Seeds](https://subnautica.fandom.com/wiki/Seeds)
 - [Subnautica Interactive Map](https://subnauticainteractivemap.com/locations/)
 
-Species and habitat names are factual reference data. The mod's block art and behavior are original implementations.
+Species and habitat names follow the reference sources. All mod block textures and models are original assets and are not extracted from Subnautica.
