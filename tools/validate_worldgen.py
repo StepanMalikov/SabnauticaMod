@@ -83,6 +83,31 @@ FLORA_IDS = (
 )
 CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
 
+HARVESTABLE_FLORA_IDS = (
+    "acid_mushroom", "bloodroot", "bloodvine", "blue_palm", "bulb_bush",
+    "bulbo_tree", "cave_bush", "chinese_potato_plant", "creepvine", "deep_shroom",
+    "eye_stalk", "fern_palm", "furled_papyrus", "gabes_feather", "gel_sack",
+    "ghost_weed", "grub_basket", "jaffa_cup", "jellyshroom", "lantern_tree",
+    "marblemelon_plant", "membrain_tree", "ming_plant", "pink_cap", "purple_pinecone",
+    "pygmy_fan", "redwort", "regress_shell", "rouge_cradle", "sea_crown",
+    "speckled_rattler", "spiked_horn_grass", "spotted_dockleaf", "sulfur_plant",
+    "veined_nettle", "violet_beau", "voxel_shrub", "writhing_weed",
+)
+NON_HARVESTABLE_FLORA_IDS = (
+    "anchor_pods", "blood_grass", "brine_lily", "crab_claw_kelp",
+    "giant_cove_tree", "tree_leech",
+)
+HAZARDOUS_FLORA_IDS = ("acid_mushroom", "deep_shroom", "drooping_stingers", "tiger_plant")
+MINOR_FLORA_IDS = ("grue_cluster", "jordis_tung", "spotted_reeds", "treespawn")
+FLORA_TAG_GROUPS = {
+    "all_flora": FLORA_IDS,
+    "harvestable_flora": HARVESTABLE_FLORA_IDS,
+    "non_harvestable_flora": NON_HARVESTABLE_FLORA_IDS,
+    "hazardous_flora": HAZARDOUS_FLORA_IDS,
+    "minor_flora": MINOR_FLORA_IDS,
+}
+
+
 
 
 def fail(message: str) -> None:
@@ -203,6 +228,28 @@ def main() -> None:
             fail(f"{loot_path.name}: block loot table is missing its pool")
 
 
+    tag_root = DATA_ROOT / NAMESPACE / "tags"
+    for tag_name, plant_ids in FLORA_TAG_GROUPS.items():
+        expected_values = {f"{NAMESPACE}:{plant_id}" for plant_id in plant_ids}
+        for tag_kind in ("block", "item"):
+            tag_path = tag_root / tag_kind / f"{tag_name}.json"
+            if tag_path not in parsed:
+                fail(f"Missing {tag_kind} flora tag: {tag_path.relative_to(ROOT)}")
+            tag = parsed[tag_path]
+            actual_values = set(tag.get("values", []))
+            if tag.get("replace") is not False or actual_values != expected_values:
+                fail(f"{tag_path.relative_to(ROOT)}: tag values do not match {tag_name}")
+
+    known_flora = set(FLORA_IDS)
+    categorized_flora = (
+        set(HARVESTABLE_FLORA_IDS)
+        | set(NON_HARVESTABLE_FLORA_IDS)
+        | set(MINOR_FLORA_IDS)
+        | {"drooping_stingers", "tiger_plant"}
+    )
+    if known_flora != categorized_flora:
+        fail("Flora catalogue categories do not cover the complete 50-species registry")
+
     height = dimension_type.get("height")
     min_y = dimension_type.get("min_y")
     logical_height = dimension_type.get("logical_height")
@@ -222,7 +269,8 @@ def main() -> None:
     print(f"Generator: {GENERATOR_ID}")
     print(f"Biome source: {BIOME_SOURCE_ID}")
     print(f"Biome definitions: {len(BIOME_IDS) + len(ADDITIONAL_BIOME_IDS)}")
-    print(f"Dedicated flora blocks: {len(FLORA_IDS)} with blockstates, models, item models and loot tables; {len(CUSTOM_TEXTURE_FLORA_IDS)} have original 16x16 textures.")
+    print(f"Dedicated flora blocks: {len(FLORA_IDS)} with unique models, textures, item models and loot tables.")
+    print("Validated 5 matching block/item flora tag groups: all, harvestable, non-harvestable, hazardous and minor.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")
     print("Minecraft runtime registry loading is checked separately by the dedicated-server CI run.")
 
