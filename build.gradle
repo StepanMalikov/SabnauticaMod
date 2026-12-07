@@ -431,7 +431,7 @@ tasks.register('generateFloraTextures') {
 
         // Subnautica's water is bright and readable; keep regional hues but avoid dark Minecraft ocean tints.
         def biomeWaterPalette = [
-            safe_shallows:[0x67D6E5,0x3C92A7], kelp_forest:[0x579D69,0x28583E],
+            safe_shallows:[0x76E1EC,0x4CA3AF], kelp_forest:[0x579D69,0x28583E],
             grassy_plateaus:[0x55C6C9,0x347F99], jellyshroom_caves:[0x4DAAC6,0x286E8A],
             mushroom_forest:[0x50B4C9,0x2A728D], sparse_reef:[0x5AC2D1,0x347F9C],
             grand_reef:[0x399DBD,0x205F7B], northeastern_mushroom_forest:[0x4FB4CA,0x2C728A],
