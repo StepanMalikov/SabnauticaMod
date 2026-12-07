@@ -301,7 +301,7 @@ tasks.register('generateFaunaTextures') {
                     }
                     // Small amber-cyan glints along the cheek and tail.
                     g.setColor(new java.awt.Color(0xE8A76D))
-                    for (int i = 0; i < 6; i++) g.fillRect(104 + (i % 3) * 5, 8 + (i / 3) * 8, 2, 2)
+                    for (int i = 0; i < 6; i++) g.fillRect(104 + (i % 3) * 5, 8 + i.intdiv(3) * 8, 2, 2)
                     g.setColor(new java.awt.Color(0xD6F4ED))
                     for (int i = 0; i < 10; i++) g.fillRect(3 + i * 12, 82 + (i % 2) * 4, 2, 2)
                     break
