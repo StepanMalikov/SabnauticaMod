@@ -32,12 +32,11 @@ public final class CraterBiomeLayout {
         if (y < -145 && near(x, z, -50, 110, 340, 300)) {
             return Region.INACTIVE_LAVA_ZONE;
         }
-        if (y < -115 && (near(x, z, -1_112, -696, 420, 350)
-                || near(x, z, -264, 281, 300, 280)
-                || near(x, z, -900, -1_020, 300, 260))) {
+        if (y < -115 && (near(x, z, -1_112, -696, 180, 180)
+                || near(x, z, -264, 281, 300, 280))) {
             return Region.LOST_RIVER;
         }
-        if (y < -90 && near(x, z, -680, -950, 340, 320)) {
+        if (y < -90 && near(x, z, -680, -950, 330, 300)) {
             return Region.DEEP_GRAND_REEF;
         }
         if (y < -65 && near(x, z, -900, -760, 270, 250)) {
@@ -47,7 +46,7 @@ public final class CraterBiomeLayout {
         if (y < -85 && near(x, z, 110, -370, 310, 245)) {
             return Region.JELLYSHROOM_CAVES;
         }
-        if (y < -75 && near(x, z, -50, 10, 300, 290)) {
+        if (y < -45 && near(x, z, -50, 10, 280, 260)) {
             return Region.SAFE_SHALLOWS_CAVES;
         }
         if (y < -75 && near(x, z, -300, 250, 260, 260)) {
@@ -77,7 +76,7 @@ public final class CraterBiomeLayout {
         if (y < -80 && near(x, z, -1_400, 100, 330, 330)) {
             return Region.DUNES_CAVES;
         }
-        if (y < -80 && near(x, z, -1_050, -470, 300, 320)) {
+        if (y < -80 && near(x, z, -1_050, -470, 280, 290)) {
             return Region.BLOOD_KELP_CAVES;
         }
 
@@ -105,13 +104,13 @@ public final class CraterBiomeLayout {
         if (near(x, z, 1_050, 1_330, 520, 460)) return Region.MOUNTAINS;
         if (near(x, z, -100, 850, 330, 390)) return Region.UNDERWATER_ISLANDS;
         if (near(x, z, -570, 1_390, 540, 390)) return Region.NORTHERN_BLOOD_KELP;
-        if (near(x, z, -1_050, -470, 330, 500)) return Region.BLOOD_KELP_TRENCH;
+        if (near(x, z, -1_100, -470, 280, 390)) return Region.BLOOD_KELP_TRENCH;
         if (near(x, z, -1_150, -780, 480, 300)) return Region.SEA_TREADERS_PATH;
         if (near(x, z, -50, -1_300, 460, 310)) return Region.CRAG_FIELD;
         if (near(x, z, -800, -1_270, 570, 420)) return Region.GRAND_REEF;
         if (near(x, z, -800, -710, 370, 330)) return Region.SPARSE_REEF;
         if (near(x, z, -1_400, 100, 540, 620)) return Region.DUNES;
-        if (near(x, z, 1_100, 80, 760, 940)) return Region.CRASH_ZONE;
+        if (near(x, z, 1_100, 80, 650, 860)) return Region.CRASH_ZONE;
 
         // Four separated grassy plateaus and several kelp forest patches.
         if (near(x, z, 350, 80, 390, 300)

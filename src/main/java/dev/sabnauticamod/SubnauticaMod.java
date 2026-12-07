@@ -115,7 +115,7 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(350, 40, 80), "grassy_plateaus");
             assertBiome(subnautica, new BlockPos(-870, 40, 580), "mushroom_forest");
             assertBiome(subnautica, new BlockPos(650, 40, 480), "northeastern_mushroom_forest");
-            assertBiome(subnautica, new BlockPos(-800, 40, -710), "sparse_reef");
+            assertBiome(subnautica, new BlockPos(-730, 40, -770), "sparse_reef");
             assertBiome(subnautica, new BlockPos(-800, 40, -1270), "grand_reef");
             assertBiome(subnautica, new BlockPos(-1400, 40, 100), "dunes");
             assertBiome(subnautica, new BlockPos(1100, 40, 80), "crash_zone");
@@ -152,7 +152,7 @@ public final class SubnauticaMod {
             BlockPos jellyshroomPassage = new BlockPos(185, -136, -415);
             BlockPos jellyshroomShaft = new BlockPos(110, -50, -370);
             BlockPos lostRiver = new BlockPos(-1_112, -155, -696);
-            BlockPos lostRiverPassage = new BlockPos(-760, -151, -320);
+            BlockPos lostRiverPassage = new BlockPos(-775, -152, -350);
             BlockPos lostRiverShaft = new BlockPos(-1_112, -105, -696);
             BlockPos lavaZone = new BlockPos(-50, -164, 110);
             BlockPos lavaPassage = new BlockPos(35, -168, 45);
