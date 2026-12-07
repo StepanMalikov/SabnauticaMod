@@ -24,8 +24,9 @@ public final class CraterBiomeLayout {
 
     /** Selects a biome at a block coordinate, including deep and cave layers. */
     public static Region at(int x, int y, int z) {
-        // Deep systems are tested before surface regions so their cave volumes
-        // retain their own biome even when directly beneath another region.
+        // Special deep systems and named cave regions are evaluated before
+        // broad deep-water biomes, so mapped entrances do not get swallowed
+        // by a neighbouring region's larger footprint.
         if (y < -180 && (near(x, z, 200, -222, 130, 120)
                 || near(x, z, 162, -159, 180, 160))) {
             return Region.LAVA_LAKES;
@@ -33,18 +34,12 @@ public final class CraterBiomeLayout {
         if (y < -145 && near(x, z, -75, 5, 340, 300)) {
             return Region.INACTIVE_LAVA_ZONE;
         }
-        if (y < -115 && (near(x, z, -1_111, -655, 180, 180)
-                || near(x, z, -252, 316, 300, 280)
-                || near(x, z, -775, -350, 300, 240)
-                || near(x, z, 243, 744, 310, 300)
-                || near(x, z, -885, 861, 250, 260))) {
-            return Region.LOST_RIVER;
-        }
-        if (y < -90 && near(x, z, -680, -941, 250, 230)) {
-            return Region.DEEP_GRAND_REEF;
-        }
-        if (y < -65 && near(x, z, -929, -760, 270, 250)) {
-            return Region.DEEP_SPARSE_REEF;
+
+        // Caves on the Mountain Island connect the surface island to the
+        // Mountains Caves system and take priority over the adjacent Lost River.
+        if (y < -80 && (near(x, z, 335, 1_025, 115, 115)
+                || near(x, z, 240, 970, 130, 125))) {
+            return Region.MOUNTAINS_CAVES;
         }
 
         if (y < -85 && near(x, z, 110, -370, 310, 245)) {
@@ -53,16 +48,31 @@ public final class CraterBiomeLayout {
         if (y < -45 && near(x, z, -50, 10, 280, 260)) {
             return Region.SAFE_SHALLOWS_CAVES;
         }
-        if (y < -75 && near(x, z, -300, 250, 260, 260)) {
+        if (y < -75 && (
+                near(x, z, -300, 250, 260, 260)
+                || near(x, z, -40, 465, 120, 75)
+                || near(x, z, -5, 255, 140, 85)
+                || near(x, z, 230, 600, 145, 95))) {
             return Region.KELP_FOREST_CAVES;
         }
-        if (y < -75 && near(x, z, 330, 40, 320, 280)) {
+        if (y < -75 && (
+                near(x, z, 330, 40, 320, 280)
+                || near(x, z, 250, 290, 90, 90)
+                || near(x, z, -650, -150, 175, 115)
+                || near(x, z, 90, -660, 140, 100))) {
             return Region.GRASSY_PLATEAUS_CAVES;
         }
-        if (y < -80 && near(x, z, -950, 620, 280, 250)) {
+        if (y < -80 && (
+                near(x, z, -950, 620, 280, 250)
+                || near(x, z, 740, 580, 110, 110))) {
             return Region.MUSHROOM_FOREST_CAVES;
         }
-        if (y < -85 && near(x, z, -1_550, -780, 260, 220)) {
+        if (y < -135 && near(x, z, -990, 710, 90, 90)) {
+            return Region.MUSHROOM_FOREST_CAVES;
+        }
+        if (y < -85 && (
+                near(x, z, -1_550, -780, 260, 220)
+                || near(x, z, -1_230, -755, 180, 140))) {
             return Region.SEA_TREADERS_TUNNEL_CAVES;
         }
         if (y < -80 && near(x, z, -120, 850, 260, 280)) {
@@ -74,15 +84,39 @@ public final class CraterBiomeLayout {
         if (y < -80 && near(x, z, 1_150, 750, 360, 320)) {
             return Region.BULB_ZONE_CAVES;
         }
-        if (y < -80 && near(x, z, -800, -1_250, 350, 300)) {
-            return Region.GRAND_REEF_CAVES;
-        }
-        if (y < -80 && (near(x, z, -1_400, 100, 330, 330)
-                || near(x, z, -1_190, 1_128, 180, 180))) {
+        if (y < -80 && (
+                near(x, z, -1_400, 100, 330, 330)
+                || near(x, z, -1_190, 1_128, 180, 180)
+                || near(x, z, -1_530, 620, 210, 250))) {
             return Region.DUNES_CAVES;
         }
-        if (y < -80 && near(x, z, -1_050, -470, 280, 290)) {
+        if (y < -80 && (
+                near(x, z, -990, -580, 150, 110)
+                || near(x, z, -1_150, -520, 100, 95)
+                || near(x, z, -1_320, -260, 100, 110))) {
             return Region.BLOOD_KELP_CAVES;
+        }
+        if (y < -80 && near(x, z, -756, -1_444, 110, 110)) {
+            return Region.GRAND_REEF_CAVES;
+        }
+
+        if (y < -115 && (near(x, z, -1_111, -655, 180, 180)
+                || near(x, z, -252, 316, 300, 280)
+                || near(x, z, -775, -350, 300, 240)
+                || near(x, z, 243, 744, 310, 300)
+                || near(x, z, -885, 861, 250, 260))) {
+            return Region.LOST_RIVER;
+        }
+        if (y < -90 && (
+                near(x, z, -680, -941, 250, 230)
+                || near(x, z, -650, -1_200, 260, 260))) {
+            return Region.DEEP_GRAND_REEF;
+        }
+        if (y < -65 && near(x, z, -929, -760, 270, 250)) {
+            return Region.DEEP_SPARSE_REEF;
+        }
+        if (y < -80 && near(x, z, -800, -1_250, 350, 300)) {
+            return Region.GRAND_REEF_CAVES;
         }
 
         return surfaceAt(x, z);
