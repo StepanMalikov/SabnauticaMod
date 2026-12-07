@@ -41,6 +41,7 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
     private final List<ModelPart> segments = new ArrayList<>();
     private final List<ModelPart> hunterFeelers = new ArrayList<>();
     private final List<ModelPart> reaperMandibles = new ArrayList<>();
+    private final List<ModelPart> reaperVentralFins = new ArrayList<>();
     private final FaunaSpecies species;
 
     public AquaticFaunaModel(ModelPart root, FaunaSpecies species) {
@@ -64,6 +65,8 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
         if (species == FaunaSpecies.REAPER_LEVIATHAN) {
             for (int i = 0; i < 6; i++) hunterFeelers.add(body.getChild("reaper_sensor_" + i));
             for (int i = 0; i < 4; i++) reaperMandibles.add(head.getChild("reaper_mandible_" + i));
+            reaperVentralFins.add(body.getChild("reaper_ventral_fin_left"));
+            reaperVentralFins.add(body.getChild("reaper_ventral_fin_right"));
         }
     }
 
@@ -247,184 +250,258 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
      * tapered sections rather than one oversized cuboid; the head, jaw, fins,
      * dorsal ridge and four frontal appendages all have independent pivots.
      */
+    /**
+     * Dense voxel anatomy for the Reaper. Each torso cross-section is built
+     * from seven overlapping blocks; the head has over twenty shaping blocks,
+     * plus four independently animated red jaw horns and paired ventral fins.
+     */
     private static LayerDefinition createReaperBodyLayer(MeshDefinition mesh, float w, float h, float l) {
         PartDefinition root = mesh.getRoot();
         PartDefinition body = root.addOrReplaceChild("body",
                 CubeListBuilder.create(), PartPose.offset(0.0F, 16.0F, 0.0F));
 
-        // Front shoulder, barrel and narrowing rear trunk form a fish-like profile.
-        reaperBox(body, "reaper_front_trunk", 0, 0,
-                -w * 0.34F, -h * 0.32F, -l * 0.34F,
-                w * 0.68F, h * 0.64F, l * 0.60F, PartPose.ZERO);
-        reaperBox(body, "reaper_mid_trunk", 0, 20,
-                -w * 0.29F, -h * 0.27F, l * 0.18F,
-                w * 0.58F, h * 0.54F, l * 0.38F, PartPose.ZERO);
-        reaperBox(body, "reaper_rear_trunk", 0, 40,
-                -w * 0.19F, -h * 0.18F, l * 0.48F,
-                w * 0.38F, h * 0.36F, l * 0.34F, PartPose.ZERO);
-        reaperBox(body, "reaper_tail_root", 40, 0,
-                -w * 0.105F, -h * 0.105F, l * 0.72F,
-                w * 0.21F, h * 0.21F, l * 0.42F, PartPose.ZERO);
+        // Six stepped cross-sections, seven voxels each, give the torso
+        // width through the shoulders and chest and taper it into the tail.
+        float[] starts = {-0.43F, -0.19F, 0.05F, 0.29F, 0.53F, 0.75F};
+        float[] lengths = {0.30F, 0.30F, 0.30F, 0.29F, 0.25F, 0.22F};
+        float[] widths  = {0.62F, 0.82F, 0.86F, 0.72F, 0.52F, 0.29F};
+        float[] heights = {0.70F, 0.90F, 0.94F, 0.78F, 0.56F, 0.32F};
+        for (int i = 0; i < starts.length; i++) {
+            float sw = w * widths[i];
+            float sh = h * heights[i];
+            float z = l * starts[i];
+            float dz = l * lengths[i];
+            reaperBox(body, "torso_" + i + "_core", 0, 0,
+                    -sw * 0.40F, -sh * 0.36F, z, sw * 0.80F, sh * 0.72F, dz, PartPose.ZERO);
+            reaperBox(body, "torso_" + i + "_back", 32, 0,
+                    -sw * 0.31F, -sh * 0.50F, z + dz * 0.08F,
+                    sw * 0.62F, sh * 0.22F, dz * 0.78F, PartPose.ZERO);
+            reaperBox(body, "torso_" + i + "_belly", 0, 60,
+                    -sw * 0.30F, sh * 0.25F, z + dz * 0.12F,
+                    sw * 0.60F, sh * 0.25F, dz * 0.76F, PartPose.ZERO);
+            reaperBox(body, "torso_" + i + "_left_upper", 48, 0,
+                    -sw * 0.50F, -sh * 0.22F, z + dz * 0.12F,
+                    sw * 0.22F, sh * 0.36F, dz * 0.72F, PartPose.ZERO);
+            reaperBox(body, "torso_" + i + "_right_upper", 48, 0,
+                    sw * 0.28F, -sh * 0.22F, z + dz * 0.12F,
+                    sw * 0.22F, sh * 0.36F, dz * 0.72F, PartPose.ZERO);
+            reaperBox(body, "torso_" + i + "_left_lower", 0, 60,
+                    -sw * 0.43F, sh * 0.05F, z + dz * 0.18F,
+                    sw * 0.18F, sh * 0.30F, dz * 0.64F, PartPose.ZERO);
+            reaperBox(body, "torso_" + i + "_right_lower", 0, 60,
+                    sw * 0.25F, sh * 0.05F, z + dz * 0.18F,
+                    sw * 0.18F, sh * 0.30F, dz * 0.64F, PartPose.ZERO);
+        }
 
-        // A separate light ventral surface gives the body a clear two-tone read.
-        reaperBox(body, "reaper_ventral_keel", 0, 60,
-                -w * 0.235F, h * 0.19F, -l * 0.22F,
-                w * 0.47F, h * 0.11F, l * 0.73F, PartPose.ZERO);
-
+        // Wide, separately pivoted head. All these blocks overlap to make a
+        // sculpted skull rather than a single box attached to a thin body.
         PartDefinition head = body.addOrReplaceChild("head",
-                CubeListBuilder.create(), PartPose.offset(0.0F, -h * 0.025F, -l * 0.43F));
-        reaperBox(head, "reaper_skull", 64, 0,
-                -w * 0.285F, -h * 0.25F, -l * 0.14F,
-                w * 0.57F, h * 0.50F, l * 0.24F, PartPose.ZERO);
-        reaperBox(head, "reaper_upper_muzzle", 64, 24,
-                -w * 0.205F, -h * 0.145F, -l * 0.30F,
-                w * 0.41F, h * 0.25F, l * 0.20F, PartPose.ZERO);
-        reaperBox(head, "reaper_lower_muzzle", 64, 44,
-                -w * 0.18F, h * 0.055F, -l * 0.28F,
-                w * 0.36F, h * 0.16F, l * 0.18F, PartPose.ZERO);
+                CubeListBuilder.create(), PartPose.offset(0.0F, -h * 0.035F, -l * 0.43F));
+        reaperBox(head, "head_cranium_core", 64, 0,
+                -w * 0.30F, -h * 0.29F, -l * 0.12F,
+                w * 0.60F, h * 0.58F, l * 0.26F, PartPose.ZERO);
+        reaperBox(head, "head_forehead_top", 64, 20,
+                -w * 0.22F, -h * 0.40F, -l * 0.15F,
+                w * 0.44F, h * 0.18F, l * 0.22F, PartPose.ZERO);
+        reaperBox(head, "head_forehead_center", 64, 40,
+                -w * 0.15F, -h * 0.32F, -l * 0.26F,
+                w * 0.30F, h * 0.16F, l * 0.18F, PartPose.ZERO);
+        reaperBox(head, "head_brow_left", 88, 0,
+                -w * 0.33F, -h * 0.22F, -l * 0.13F,
+                w * 0.16F, h * 0.20F, l * 0.22F, PartPose.ZERO);
+        reaperBox(head, "head_brow_right", 88, 0,
+                w * 0.17F, -h * 0.22F, -l * 0.13F,
+                w * 0.16F, h * 0.20F, l * 0.22F, PartPose.ZERO);
+        reaperBox(head, "head_cheek_left", 88, 24,
+                -w * 0.34F, -h * 0.015F, -l * 0.07F,
+                w * 0.18F, h * 0.30F, l * 0.19F, PartPose.ZERO);
+        reaperBox(head, "head_cheek_right", 88, 24,
+                w * 0.16F, -h * 0.015F, -l * 0.07F,
+                w * 0.18F, h * 0.30F, l * 0.19F, PartPose.ZERO);
+        reaperBox(head, "head_temple_left", 88, 48,
+                -w * 0.31F, -h * 0.19F, -l * 0.02F,
+                w * 0.15F, h * 0.24F, l * 0.17F, PartPose.ZERO);
+        reaperBox(head, "head_temple_right", 88, 48,
+                w * 0.16F, -h * 0.19F, -l * 0.02F,
+                w * 0.15F, h * 0.24F, l * 0.17F, PartPose.ZERO);
 
-        // Dark eye sockets and bright irises sit on the two sides of the head.
+        // A clearly projecting snout: bridge, middle, pointed end and lower lip.
+        reaperBox(head, "head_rostrum_bridge", 64, 64,
+                -w * 0.20F, -h * 0.11F, -l * 0.30F,
+                w * 0.40F, h * 0.24F, l * 0.20F, PartPose.ZERO);
+        reaperBox(head, "head_rostrum_mid", 64, 84,
+                -w * 0.15F, -h * 0.075F, -l * 0.43F,
+                w * 0.30F, h * 0.16F, l * 0.17F, PartPose.ZERO);
+        reaperBox(head, "head_rostrum_tip", 88, 72,
+                -w * 0.09F, -h * 0.035F, -l * 0.51F,
+                w * 0.18F, h * 0.09F, l * 0.12F, PartPose.ZERO);
+        reaperBox(head, "head_lower_rostrum", 88, 88,
+                -w * 0.14F, h * 0.14F, -l * 0.32F,
+                w * 0.28F, h * 0.12F, l * 0.22F, PartPose.ZERO);
+
+        // Eye sockets, amber irises and tiny highlights.
         for (int side : new int[]{-1, 1}) {
-            float eyeX = side * w * 0.255F;
-            reaperBox(head, "reaper_eye_socket_" + side, 104, 0,
-                    eyeX - 1.0F, -h * 0.075F, -l * 0.105F,
-                    2.0F, 2.0F, 1.4F, PartPose.ZERO);
-            reaperBox(head, "reaper_eye_glint_" + side, 112, 0,
-                    eyeX - 0.38F, -h * 0.055F, -l * 0.112F,
-                    0.76F, 0.76F, 0.55F, PartPose.ZERO);
+            float eyeX = side * w * 0.245F;
+            reaperBox(head, "eye_socket_" + side, 104, 0,
+                    eyeX - 1.15F, -h * 0.12F, -l * 0.095F,
+                    2.3F, 2.3F, 1.2F, PartPose.ZERO);
+            reaperBox(head, "eye_iris_" + side, 112, 0,
+                    eyeX - 0.62F, -h * 0.095F, -l * 0.105F,
+                    1.25F, 1.25F, 0.7F, PartPose.ZERO);
+            reaperBox(head, "eye_glint_" + side, 120, 0,
+                    eyeX - 0.28F, -h * 0.075F, -l * 0.112F,
+                    0.55F, 0.55F, 0.4F, PartPose.ZERO);
         }
 
+        // Lower jaw is also segmented and independently animated.
         PartDefinition jaw = head.addOrReplaceChild("jaw",
-                CubeListBuilder.create().texOffs(88, 24)
-                        .addBox(-w * 0.18F, 0.0F, -l * 0.19F,
-                                w * 0.36F, h * 0.12F, l * 0.19F),
-                PartPose.offset(0.0F, h * 0.14F, -l * 0.055F));
-        for (int i = 0; i < 7; i++) {
-            float toothX = (i - 3) * w * 0.045F;
-            jaw.addOrReplaceChild("reaper_lower_tooth_" + i,
+                CubeListBuilder.create(), PartPose.offset(0.0F, h * 0.15F, -l * 0.075F));
+        reaperBox(jaw, "jaw_chin_core", 88, 24,
+                -w * 0.18F, -h * 0.005F, -l * 0.22F,
+                w * 0.36F, h * 0.13F, l * 0.21F, PartPose.ZERO);
+        reaperBox(jaw, "jaw_chin_front", 88, 48,
+                -w * 0.13F, -h * 0.02F, -l * 0.34F,
+                w * 0.26F, h * 0.10F, l * 0.14F, PartPose.ZERO);
+        reaperBox(jaw, "jaw_left_plate", 88, 64,
+                -w * 0.25F, -h * 0.005F, -l * 0.16F,
+                w * 0.12F, h * 0.16F, l * 0.19F, PartPose.ZERO);
+        reaperBox(jaw, "jaw_right_plate", 88, 64,
+                w * 0.13F, -h * 0.005F, -l * 0.16F,
+                w * 0.12F, h * 0.16F, l * 0.19F, PartPose.ZERO);
+        for (int i = 0; i < 9; i++) {
+            float toothX = (i - 4) * w * 0.035F;
+            jaw.addOrReplaceChild("lower_tooth_" + i,
                     CubeListBuilder.create().texOffs(112, 16)
-                            .addBox(-0.45F, -0.65F, -0.16F, 0.9F, 1.35F, 0.9F),
-                    PartPose.offset(toothX, 0.0F, -l * 0.13F));
-            head.addOrReplaceChild("reaper_upper_tooth_" + i,
+                            .addBox(-0.4F, -0.55F, -0.13F, 0.8F, 1.25F, 0.8F),
+                    PartPose.offset(toothX, -h * 0.015F, -l * 0.24F));
+            head.addOrReplaceChild("upper_tooth_" + i,
                     CubeListBuilder.create().texOffs(112, 16)
-                            .addBox(-0.45F, -0.65F, -0.16F, 0.9F, 1.35F, 0.9F),
-                    PartPose.offset(toothX, h * 0.105F, -l * 0.25F));
+                            .addBox(-0.4F, -0.65F, -0.13F, 0.8F, 1.25F, 0.8F),
+                    PartPose.offset(toothX, h * 0.095F, -l * 0.30F));
         }
 
-        // Four independent jaw tendrils flare outward from the front of the skull.
+        // Four large red forward horns / jaw tendrils, two upper and two lower.
         for (int i = 0; i < 4; i++) {
             int side = (i % 2 == 0) ? -1 : 1;
             int row = i / 2;
-            float y = row == 0 ? -h * 0.005F : h * 0.12F;
-            float length = l * (row == 0 ? 0.22F : 0.18F);
-            float roll = side * (row == 0 ? 0.28F : 0.48F);
-            float yaw = side * (row == 0 ? -0.24F : 0.32F);
-            PartDefinition mandible = head.addOrReplaceChild("reaper_mandible_" + i,
-                    CubeListBuilder.create().texOffs(0, 88)
-                            .addBox(-w * 0.055F, -0.9F, -length,
-                                    w * 0.11F, 1.8F, length),
-                    PartPose.offsetAndRotation(side * w * 0.17F, y, -l * 0.06F,
-                            0.0F, yaw, roll));
-            mandible.addOrReplaceChild("reaper_mandible_tip",
-                    CubeListBuilder.create().texOffs(24, 88)
-                            .addBox(-w * 0.035F, -0.65F, -length * 0.18F,
-                                    w * 0.07F, 1.3F, length * 0.20F),
-                    PartPose.offset(0.0F, 0.0F, -length * 0.82F));
+            float y = row == 0 ? -h * 0.055F : h * 0.16F;
+            float hornLength = l * (row == 0 ? 0.28F : 0.24F);
+            PartDefinition horn = head.addOrReplaceChild("reaper_mandible_" + i,
+                    CubeListBuilder.create(), PartPose.offsetAndRotation(
+                            side * w * 0.20F, y, -l * 0.10F,
+                            row == 0 ? -0.04F : 0.12F,
+                            side * (row == 0 ? -0.22F : 0.25F),
+                            side * (row == 0 ? 0.25F : 0.52F)));
+            reaperBox(horn, "horn_root_" + i, 0, 104,
+                    side < 0 ? -w * 0.045F : 0.0F, -0.85F, -hornLength * 0.24F,
+                    w * 0.09F, 1.7F, hornLength * 0.42F, PartPose.ZERO);
+            reaperBox(horn, "horn_middle_" + i, 32, 104,
+                    side < 0 ? -w * 0.032F : 0.0F, -0.62F, -hornLength * 0.58F,
+                    w * 0.064F, 1.24F, hornLength * 0.38F, PartPose.ZERO);
+            reaperBox(horn, "horn_tip_" + i, 48, 104,
+                    side < 0 ? -w * 0.018F : 0.0F, -0.40F, -hornLength * 0.88F,
+                    w * 0.036F, 0.8F, hornLength * 0.22F, PartPose.ZERO);
         }
 
-        // Long, narrow paired pectoral fins. Their broad bases taper into tips.
-        PartDefinition leftFin = body.addOrReplaceChild("left_fin",
-                CubeListBuilder.create(), PartPose.offset(w * 0.26F, h * 0.08F, -l * 0.10F));
-        reaperBox(leftFin, "reaper_pectoral_base_l", 32, 88,
-                0.0F, -0.7F, -l * 0.11F, w * 0.35F, 1.4F, l * 0.28F,
-                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.02F, 0.0F, 0.08F));
-        reaperBox(leftFin, "reaper_pectoral_tip_l", 48, 88,
-                w * 0.27F, -0.45F, -l * 0.01F, w * 0.18F, 0.9F, l * 0.18F,
-                PartPose.offsetAndRotation(w * 0.05F, 0.0F, 0.0F, 0.0F, 0.12F, 0.10F));
-        PartDefinition rightFin = body.addOrReplaceChild("right_fin",
-                CubeListBuilder.create(), PartPose.offset(-w * 0.26F, h * 0.08F, -l * 0.10F));
-        reaperBox(rightFin, "reaper_pectoral_base_r", 32, 88,
-                -w * 0.35F, -0.7F, -l * 0.11F, w * 0.35F, 1.4F, l * 0.28F,
-                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.02F, 0.0F, -0.08F));
-        reaperBox(rightFin, "reaper_pectoral_tip_r", 48, 88,
-                -w * 0.45F, -0.45F, -l * 0.01F, w * 0.18F, 0.9F, l * 0.18F,
-                PartPose.offsetAndRotation(-w * 0.05F, 0.0F, 0.0F, 0.0F, -0.12F, -0.10F));
+        // The red cranial crest sweeps back from the crown.
+        PartDefinition headCrest = head.addOrReplaceChild("reaper_head_crest",
+                CubeListBuilder.create(), PartPose.offset(0.0F, -h * 0.28F, -l * 0.02F));
+        reaperBox(headCrest, "head_crest_root", 0, 104,
+                -w * 0.055F, -h * 0.12F, -l * 0.05F,
+                w * 0.11F, h * 0.25F, l * 0.20F, PartPose.ZERO);
+        reaperBox(headCrest, "head_crest_middle", 32, 104,
+                -w * 0.038F, -h * 0.22F, l * 0.08F,
+                w * 0.076F, h * 0.22F, l * 0.23F, PartPose.offsetAndRotation(0, 0, 0, -0.08F, 0, 0.02F));
+        reaperBox(headCrest, "head_crest_tip", 48, 104,
+                -w * 0.018F, -h * 0.37F, l * 0.28F,
+                w * 0.036F, h * 0.18F, l * 0.18F, PartPose.ZERO);
 
-        // Rear stabilisers and tail fork are kept separate from the flexible tail.
-        PartDefinition tail = body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(56, 64)
-                        .addBox(-w * 0.085F, -h * 0.08F, 0.0F,
-                                w * 0.17F, h * 0.16F, l * 0.42F),
-                PartPose.offset(0.0F, 0.0F, l * 0.98F));
-        reaperBox(tail, "reaper_tail_fluke_upper", 80, 64,
-                -w * 0.07F, -h * 0.22F, l * 0.29F,
-                w * 0.14F, h * 0.38F, l * 0.13F, PartPose.ZERO);
-        reaperBox(tail, "reaper_tail_fluke_lower", 96, 64,
-                -w * 0.07F, -h * 0.16F, l * 0.29F,
-                w * 0.14F, h * 0.34F, l * 0.13F, PartPose.ZERO);
+        // Two long red fins on the underside, extending backward on each side.
+        PartDefinition ventralLeft = body.addOrReplaceChild("reaper_ventral_fin_left",
+                CubeListBuilder.create(), PartPose.offsetAndRotation(
+                        -w * 0.17F, h * 0.27F, -l * 0.01F, 0.10F, -0.08F, -0.20F));
+        PartDefinition ventralRight = body.addOrReplaceChild("reaper_ventral_fin_right",
+                CubeListBuilder.create(), PartPose.offsetAndRotation(
+                        w * 0.17F, h * 0.27F, -l * 0.01F, -0.10F, 0.08F, 0.20F));
+        for (int i = 0; i < 2; i++) {
+            PartDefinition fin = i == 0 ? ventralLeft : ventralRight;
+            float side = i == 0 ? -1.0F : 1.0F;
+            reaperBox(fin, "ventral_fin_root_" + i, 0, 104,
+                    side < 0 ? -w * 0.06F : 0.0F, -0.45F, 0.0F,
+                    w * 0.12F, 0.9F, l * 0.22F, PartPose.ZERO);
+            reaperBox(fin, "ventral_fin_mid_" + i, 32, 104,
+                    side < 0 ? -w * 0.045F : w * 0.015F, -0.34F, l * 0.17F,
+                    w * 0.09F, 0.68F, l * 0.27F, PartPose.ZERO);
+            reaperBox(fin, "ventral_fin_tip_" + i, 48, 104,
+                    side < 0 ? -w * 0.022F : w * 0.012F, -0.22F, l * 0.40F,
+                    w * 0.044F, 0.44F, l * 0.20F, PartPose.ZERO);
+        }
 
+        // Nine narrow dorsal blades form a red spine, tapering at both ends.
         PartDefinition dorsal = body.addOrReplaceChild("dorsal",
                 CubeListBuilder.create(), PartPose.ZERO);
-        for (int i = 0; i < 7; i++) {
-            float z = -l * 0.34F + i * l * 0.13F;
-            float height = h * (i < 2 ? 0.60F : i < 4 ? 0.40F : 0.18F);
-            float thickness = i < 2 ? 2.4F : 1.5F;
-            reaperBox(dorsal, "reaper_red_dorsal_" + i, 0, 108,
-                    -thickness * 0.5F, -h * 0.29F - height, z,
-                    thickness, height, l * 0.115F,
-                    PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F,
-                            (i - 3) * 0.018F, (i < 2 ? -0.10F : 0.04F)));
+        for (int i = 0; i < 9; i++) {
+            float z = -l * 0.32F + i * l * 0.135F;
+            float height = h * (i < 2 ? 0.42F : i < 5 ? 0.30F : 0.14F);
+            float thickness = i < 2 ? 1.35F : 0.95F;
+            PartDefinition blade = dorsal.addOrReplaceChild("reaper_red_dorsal_" + i,
+                    CubeListBuilder.create(), PartPose.offset(0.0F, -h * 0.34F, z));
+            reaperBox(blade, "dorsal_root_" + i, 0, 104,
+                    -thickness * 0.50F, -height * 0.15F, -l * 0.045F,
+                    thickness, height * 0.52F, l * 0.09F, PartPose.ZERO);
+            reaperBox(blade, "dorsal_mid_" + i, 32, 104,
+                    -thickness * 0.34F, -height * 0.62F, -l * 0.024F,
+                    thickness * 0.68F, height * 0.56F, l * 0.048F, PartPose.ZERO);
+            reaperBox(blade, "dorsal_tip_" + i, 48, 104,
+                    -thickness * 0.16F, -height, -l * 0.010F,
+                    thickness * 0.32F, height * 0.43F, l * 0.020F, PartPose.ZERO);
         }
 
-        // Secondary ventral and tail fins keep the silhouette from reading as a box.
-        PartDefinition crestLeft = body.addOrReplaceChild("crest_left",
-                CubeListBuilder.create().texOffs(32, 108)
-                        .addBox(0.0F, 0.0F, 0.0F, w * 0.17F, 1.2F, l * 0.12F),
-                PartPose.offset(w * 0.19F, h * 0.17F, l * 0.44F));
-        PartDefinition crestRight = body.addOrReplaceChild("crest_right",
-                CubeListBuilder.create().texOffs(32, 108).mirror()
-                        .addBox(-w * 0.17F, 0.0F, 0.0F, w * 0.17F, 1.2F, l * 0.12F).mirror(false),
-                PartPose.offset(-w * 0.19F, h * 0.17F, l * 0.44F));
-        PartDefinition gillLeft = body.addOrReplaceChild("gill_left",
-                CubeListBuilder.create().texOffs(80, 96)
-                        .addBox(0.0F, -h * 0.10F, -0.7F, w * 0.025F, h * 0.20F, 1.4F),
-                PartPose.offset(w * 0.30F, 0.0F, -l * 0.18F));
-        PartDefinition gillRight = body.addOrReplaceChild("gill_right",
-                CubeListBuilder.create().texOffs(80, 96).mirror()
-                        .addBox(-w * 0.025F, -h * 0.10F, -0.7F, w * 0.025F, h * 0.20F, 1.4F).mirror(false),
-                PartPose.offset(-w * 0.30F, 0.0F, -l * 0.18F));
-        PartDefinition clawLeft = body.addOrReplaceChild("claw_left",
-                CubeListBuilder.create().texOffs(88, 96)
-                        .addBox(0.0F, -0.5F, -l * 0.09F, w * 0.10F, 1.0F, l * 0.18F),
-                PartPose.offset(w * 0.19F, h * 0.22F, -l * 0.04F));
-        PartDefinition clawRight = body.addOrReplaceChild("claw_right",
-                CubeListBuilder.create().texOffs(88, 96).mirror()
-                        .addBox(-w * 0.10F, -0.5F, -l * 0.09F, w * 0.10F, 1.0F, l * 0.18F).mirror(false),
-                PartPose.offset(-w * 0.19F, h * 0.22F, -l * 0.04F));
+        // Long, narrow flexible tail.
+        PartDefinition tail = body.addOrReplaceChild("tail",
+                CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, l * 0.96F));
+        reaperBox(tail, "tail_peduncle_base", 0, 40,
+                -w * 0.12F, -h * 0.12F, 0.0F,
+                w * 0.24F, h * 0.24F, l * 0.32F, PartPose.ZERO);
+        reaperBox(tail, "tail_peduncle_mid", 32, 40,
+                -w * 0.075F, -h * 0.08F, l * 0.27F,
+                w * 0.15F, h * 0.16F, l * 0.34F, PartPose.ZERO);
+        reaperBox(tail, "tail_peduncle_tip", 48, 40,
+                -w * 0.04F, -h * 0.045F, l * 0.56F,
+                w * 0.08F, h * 0.09F, l * 0.30F, PartPose.ZERO);
+        reaperBox(tail, "tail_fluke_upper", 0, 104,
+                -w * 0.035F, -h * 0.26F, l * 0.75F,
+                w * 0.07F, h * 0.38F, l * 0.24F, PartPose.ZERO);
+        reaperBox(tail, "tail_fluke_lower", 32, 104,
+                -w * 0.035F, h * 0.04F, l * 0.75F,
+                w * 0.07F, h * 0.32F, l * 0.24F, PartPose.ZERO);
 
-        // Six subtle sensory ridges sit along the flanks, away from the jaw tendrils.
+        // Required model-part names for the common model class.
+        body.addOrReplaceChild("crest_left", CubeListBuilder.create(), PartPose.ZERO);
+        body.addOrReplaceChild("crest_right", CubeListBuilder.create(), PartPose.ZERO);
+        body.addOrReplaceChild("gill_left", CubeListBuilder.create(), PartPose.ZERO);
+        body.addOrReplaceChild("gill_right", CubeListBuilder.create(), PartPose.ZERO);
+        body.addOrReplaceChild("claw_left", CubeListBuilder.create(), PartPose.ZERO);
+        body.addOrReplaceChild("claw_right", CubeListBuilder.create(), PartPose.ZERO);
         for (int i = 0; i < 6; i++) {
-            int side = (i % 2 == 0) ? -1 : 1;
-            int row = i / 2;
             PartDefinition sensor = body.addOrReplaceChild("reaper_sensor_" + i,
-                    CubeListBuilder.create().texOffs(104, 88)
-                            .addBox(side > 0 ? 0.0F : -w * 0.09F, -0.45F, -l * 0.045F,
-                                    w * 0.09F, 0.9F, l * 0.09F),
-                    PartPose.offset(side * w * 0.285F, -h * 0.04F + row * h * 0.12F,
-                            -l * 0.02F + row * l * 0.17F));
-            sensor.addOrReplaceChild("reaper_sensor_tip",
-                    CubeListBuilder.create().texOffs(112, 88)
-                            .addBox(-0.4F, -0.35F, -l * 0.055F, 0.8F, 0.7F, l * 0.06F),
-                    PartPose.ZERO);
+                    CubeListBuilder.create(), PartPose.offset(
+                            (i % 2 == 0 ? -1.0F : 1.0F) * w * 0.32F,
+                            -h * 0.08F + (i / 2) * h * 0.13F,
+                            -l * 0.02F + (i / 2) * l * 0.15F));
+            reaperBox(sensor, "sensor_base_" + i, 104, 88,
+                    (i % 2 == 0 ? -w * 0.07F : 0.0F), -0.45F, -l * 0.035F,
+                    w * 0.07F, 0.9F, l * 0.07F, PartPose.ZERO);
+            reaperBox(sensor, "sensor_tip_" + i, 112, 88,
+                    (i % 2 == 0 ? -w * 0.035F : 0.0F), -0.30F, -l * 0.085F,
+                    w * 0.035F, 0.6F, l * 0.06F, PartPose.ZERO);
         }
-
-        // These are retained for the shared articulated-model constructor.
         for (int i = 0; i < 8; i++) {
             body.addOrReplaceChild("limb_" + i, CubeListBuilder.create(), PartPose.ZERO);
         }
         for (int i = 0; i < 3; i++) {
             body.addOrReplaceChild("segment_" + i, CubeListBuilder.create(),
-                    PartPose.offset(0.0F, 0.0F, l * (0.50F + i * 0.14F)));
+                    PartPose.offset(0.0F, 0.0F, l * (0.25F + i * 0.23F)));
         }
         return LayerDefinition.create(mesh, 128, 128);
     }
@@ -490,6 +567,13 @@ public final class AquaticFaunaModel extends HierarchicalModel<AquaticFaunaEntit
             leftFin.zRot = 0.08F + Mth.sin(phase * 0.72F) * 0.24F;
             rightFin.zRot = -leftFin.zRot;
             dorsal.zRot = Mth.sin(phase * 0.52F) * 0.035F;
+            for (int i = 0; i < reaperVentralFins.size(); i++) {
+                ModelPart ventralFin = reaperVentralFins.get(i);
+                float side = i == 0 ? -1.0F : 1.0F;
+                ventralFin.yRot = side * (0.06F + Mth.sin(phase * 0.65F + i) * 0.10F);
+                ventralFin.zRot = side * (0.18F + Mth.sin(phase * 0.90F + i) * 0.09F);
+                ventralFin.xRot = Mth.sin(phase * 0.55F + i) * 0.045F;
+            }
             for (int i = 0; i < reaperMandibles.size(); i++) {
                 ModelPart mandible = reaperMandibles.get(i);
                 float side = (i % 2 == 0) ? -1.0F : 1.0F;
