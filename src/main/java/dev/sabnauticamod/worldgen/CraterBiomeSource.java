@@ -19,6 +19,7 @@ public final class CraterBiomeSource extends BiomeSource {
                     Biome.CODEC.fieldOf("safe_shallows").forGetter(CraterBiomeSource::safeShallows),
                     Biome.CODEC.fieldOf("kelp_forest").forGetter(CraterBiomeSource::kelpForest),
                     Biome.CODEC.fieldOf("grassy_plateaus").forGetter(CraterBiomeSource::grassyPlateaus),
+                    Biome.CODEC.fieldOf("jellyshroom_caves").forGetter(CraterBiomeSource::jellyshroomCaves),
                     Biome.CODEC.fieldOf("mushroom_forest").forGetter(CraterBiomeSource::mushroomForest),
                     Biome.CODEC.fieldOf("sparse_reef").forGetter(CraterBiomeSource::sparseReef),
                     Biome.CODEC.fieldOf("grand_reef").forGetter(CraterBiomeSource::grandReef),
@@ -33,6 +34,7 @@ public final class CraterBiomeSource extends BiomeSource {
     private final Holder<Biome> safeShallows;
     private final Holder<Biome> kelpForest;
     private final Holder<Biome> grassyPlateaus;
+    private final Holder<Biome> jellyshroomCaves;
     private final Holder<Biome> mushroomForest;
     private final Holder<Biome> sparseReef;
     private final Holder<Biome> grandReef;
@@ -46,6 +48,7 @@ public final class CraterBiomeSource extends BiomeSource {
             Holder<Biome> safeShallows,
             Holder<Biome> kelpForest,
             Holder<Biome> grassyPlateaus,
+            Holder<Biome> jellyshroomCaves,
             Holder<Biome> mushroomForest,
             Holder<Biome> sparseReef,
             Holder<Biome> grandReef,
@@ -58,6 +61,7 @@ public final class CraterBiomeSource extends BiomeSource {
         this.safeShallows = safeShallows;
         this.kelpForest = kelpForest;
         this.grassyPlateaus = grassyPlateaus;
+        this.jellyshroomCaves = jellyshroomCaves;
         this.mushroomForest = mushroomForest;
         this.sparseReef = sparseReef;
         this.grandReef = grandReef;
@@ -71,6 +75,7 @@ public final class CraterBiomeSource extends BiomeSource {
     public Holder<Biome> safeShallows() { return safeShallows; }
     public Holder<Biome> kelpForest() { return kelpForest; }
     public Holder<Biome> grassyPlateaus() { return grassyPlateaus; }
+    public Holder<Biome> jellyshroomCaves() { return jellyshroomCaves; }
     public Holder<Biome> mushroomForest() { return mushroomForest; }
     public Holder<Biome> sparseReef() { return sparseReef; }
     public Holder<Biome> grandReef() { return grandReef; }
@@ -88,8 +93,8 @@ public final class CraterBiomeSource extends BiomeSource {
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
         return Stream.of(
-                safeShallows, kelpForest, grassyPlateaus, mushroomForest, sparseReef,
-                grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone
+                safeShallows, kelpForest, grassyPlateaus, jellyshroomCaves, mushroomForest,
+                sparseReef, grandReef, bloodKelp, dunes, crashZone, lostRiver, lavaZone
         );
     }
 
@@ -103,6 +108,7 @@ public final class CraterBiomeSource extends BiomeSource {
             case SAFE_SHALLOWS -> safeShallows;
             case KELP_FOREST -> kelpForest;
             case GRASSY_PLATEAUS -> grassyPlateaus;
+            case JELLYSHROOM_CAVES -> jellyshroomCaves;
             case MUSHROOM_FOREST -> mushroomForest;
             case SPARSE_REEF -> sparseReef;
             case GRAND_REEF -> grandReef;

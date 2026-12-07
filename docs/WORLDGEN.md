@@ -24,35 +24,46 @@ Three scales of deterministic value noise add small surface variation. These rad
 
 ## Coordinate-based biome map
 
-Minecraft quart coordinates are converted to block coordinates by `CraterBiomeSource`, which delegates region selection to `CraterBiomeLayout`.
+The biome source evaluates Minecraft quart coordinates as block coordinates, then selects a biome from this deterministic layout:
 
-The first-pass layout uses these deterministic rules:
-
-| Region | Coordinate rule | Biome |
+| Region | Approximate area | Biome |
 |---|---|---|
 | Central shelf | Radius below 520 | Safe Shallows |
 | Inner ring | Radius 520-950 | Kelp Forest |
 | Mid basin | Radius 950-1,320 | Grassy Plateaus |
-| Northwest mid ring | Radius 1,320-1,720, X negative, Z negative | Mushroom Forest |
-| Western mid ring | Radius 1,320-1,720, X negative, Z nonnegative | Sparse Reef |
-| Remaining mid ring | Radius 1,320-1,720 | Grassy Plateaus |
-| Outer quadrant X negative, Z nonnegative | Radius 1,720-2,200 | Grand Reef |
-| Outer quadrant X negative, Z negative | Radius 1,720-2,200 | Blood Kelp |
-| Outer quadrant X nonnegative, Z negative | Radius 1,720-2,200 | Dunes |
-| Outer quadrant X nonnegative, Z nonnegative | Radius 1,720-2,200 | Crash Zone |
-| Deep cave volume | Y below -100 and radius below 1,300, except the deeper lava core | Lost River |
-| Deep inner cave volume | Y below -150 and radius below 700 | Lava Zone |
+| Northwest mid ring | Radius 1,320-1,720 | Mushroom Forest |
+| Western mid ring | Radius 1,320-1,720 | Sparse Reef |
+| Southwest outer ring | Radius 1,720-2,200 | Grand Reef |
+| Northwest outer ring | Radius 1,720-2,200 | Blood Kelp |
+| Eastern outer ring | Radius 1,720-2,200 | Dunes |
+| Southeast outer ring | Radius 1,720-2,200 | Crash Zone |
+| Deep cave volume | Below Y=-85 and radius 700-1,400 | Jellyshroom Caves |
+| Deep outer caves | Below Y=-110 and radius 1,400-2,450 | Lost River |
+| Deep inner caves | Below Y=-150 and radius below 700 | Lava Zone |
 
-Outside the 2,200-block radius, the current selector falls back to Crash Zone in the nonnegative-X/nonnegative-Z quadrant and Dunes elsewhere. The region boundaries are a first layout, not a surveyed recreation of the original map.
+The region boundaries are a first layout, not a surveyed recreation of the original map. The cave-biome rules are aligned with the current cave chambers, but should later be replaced with a reference-coordinate map.
 
-Lost River and Lava Zone are selected by depth and horizontal radius. Their biome assignment does not mean the cave tunnels have already been carved; the current terrain is still solid below the main seabed.
+## First-pass cave volumes
+
+Caves are carved during the AIR carver stage after the generator has built the terrain columns. Their geometry is deterministic in absolute world coordinates; each chunk evaluates only the cave volumes whose horizontal bounds intersect it.
+
+The first cave pass contains:
+
+| System | Approximate chamber centers | Shape |
+|---|---|---|
+| Jellyshroom Caves | (1000,-100,0) and (1210,-115,160) | Two ellipsoid rooms, a connector and two seabed access shafts |
+| Lost River | (2050,-155,400) and (2080,-158,600) | Deep chambers, a connecting tunnel and an access shaft |
+| Lava Zone | (350,-165,-350) and (520,-172,-420) | Deep inner chambers, a connector and a long access shaft |
+
+The chamber and tunnel dimensions are first-pass gameplay geometry. Every carved cell is replaced with source water, while bedrock is protected. These are not yet a full cave network; branches, pillars, mineral deposits, river channels, lava pools and map-accurate shapes remain future work.
 
 ## Biome resources
 
-The data pack defines 11 biomes:
+The datapack defines 12 biomes:
 - Safe Shallows
 - Kelp Forest
 - Grassy Plateaus
+- Jellyshroom Caves
 - Mushroom Forest
 - Sparse Reef
 - Grand Reef
@@ -62,7 +73,7 @@ The data pack defines 11 biomes:
 - Lost River
 - Lava Zone
 
-The current definitions reuse vanilla underwater feature references and ambient cave sound, with region-specific fog, sky and water color values. They do not yet include custom flora, fauna, cave geometry, lava materials, structures or landmark placement.
+The current definitions reuse vanilla underwater feature references and ambient cave sound. They do not yet include custom flora, fauna, cave geometry decoration, lava materials, structures or landmark placement.
 
 ## Generated materials
 
@@ -71,20 +82,24 @@ The current definitions reuse vanilla underwater feature references and ambient 
 - Sandstone below underwater sand.
 - Sand at the exposed floor.
 - Water above underwater terrain through Y=63.
+- Water inside the initial cave chambers and tunnels.
 - Air above the sea surface.
 
 ## Verification
 
-The Gradle `check` task runs smoke tests for the crater height profile and all 11 pure coordinate-region classifications. The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all 11 biome resources.
+The Gradle `check` task runs smoke tests for:
+- The crater height profile and deterministic sampling.
+- All 12 biome-region classifications.
+- The representative Jellyshroom, Lost River and Lava cave volumes.
 
-GitHub Actions run `47782103476` launched a real NeoForge 1.21.1 dedicated server. It loaded `sabnauticamod:4546b`, generated the center chunk and verified sand at Y=27, water at Y=40 and air at Y=70. It then queried the actual biome returned by Minecraft at one representative position for each of the 11 biome IDs. All 11 runtime checks passed.
+The Python validator checks JSON syntax, dimension references, biome-source registry references and the presence/shape of all 12 biome resources.
 
-This validates dynamic dimension/biome registry loading and sampled biome selection. It does **not** validate the visual look of the regions, every biome border, cave geometry or exact Subnautica map fidelity.
+The dedicated-server CI test generates the central column and the three cave chambers, then checks the dimension/biome IDs and verifies that cave-center blocks are water. The new cave-generation test is pending its first CI run.
 
 ## Next world-generation work
 
-1. Inspect biome boundaries visually in a NeoForge client.
-2. Implement connected underwater cave networks so Lost River and Lava Zone occupy real open space.
-3. Add biome-specific seabed materials and decoration.
-4. Replace approximate radii and quadrants with a documented reference-coordinate map.
-5. Add large landmarks, wrecks and Aurora placement after the terrain foundation is stable.
+1. Confirm all 12 biome definitions and cave water carving on a dedicated server.
+2. Inspect cave entrances and chambers in a NeoForge client.
+3. Expand cave geometry into a continuous network and add custom cave materials.
+4. Replace approximate radii and cave coordinates with a documented map reference.
+5. Add major islands, Aurora, wrecks and other landmarks after terrain and cave shapes are stable.

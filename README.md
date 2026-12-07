@@ -6,15 +6,13 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 ## Current development status
 
-The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator and a coordinate-based biome source with 11 data-driven biome definitions.
+The development branch contains the NeoForge foundation, a deterministic first-pass crater terrain generator, a coordinate-based biome source with 12 data-driven biome definitions, and the first water-filled cave chambers.
 
 The custom `sabnauticamod:4546b` dimension creates a shallow central shelf, a deeper outer basin, a raised circular rim and a deep outer drop-off. Water fills low terrain to sea level 63. The exact radii and shape are an initial approximation, **not a verified recreation of Subnautica's original map**.
 
-A NeoForge 1.21.1 dedicated-server CI test loads the custom dimension, generates the center chunk, verifies its sand/water/air column and checks the actual biome returned by Minecraft at representative coordinates for all 11 biome regions. This confirms registry loading and the first coordinate selections, not client visuals or map fidelity.
+The biome source maps the surface regions and reserves deep areas for Jellyshroom Caves, Lost River and Lava Zone. The cave generator carves deterministic chamber ellipsoids and connecting tunnels into the seabed and replaces carved blocks with water. The current cave set is a first pass, not a complete recreation of the original cave network. The new cave tests are being checked by the next CI run.
 
-Biome regions currently cover Safe Shallows, Kelp Forest, Grassy Plateaus, Mushroom Forest, Sparse Reef, Grand Reef, Blood Kelp, Dunes and Crash Zone. Lost River and Lava Zone are reserved for deep cave positions. The biome source assigns those regions, but the cave tunnels themselves have not been generated yet.
-
-Accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
+The previous dedicated-server check passed for the dimension and all 11 prior biome selections. The new commit expands this to 12 biomes and adds runtime checks for water-filled cave chambers. Accurate landmark coordinates, Aurora/wreck structures, fauna, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md), [ROADMAP.md](ROADMAP.md) and [docs/WORLDGEN.md](docs/WORLDGEN.md).
 
 ## Requirements
 
@@ -29,7 +27,7 @@ java -version
 .\gradlew.bat build
 ```
 
-The build validates datapack JSON and runs smoke tests for the crater's terrain and all 11 biome-region classifications. The GitHub Actions workflow additionally launches a dedicated NeoForge server to verify dimension loading, chunk generation and actual biome selection. The mod JAR is written to `build/libs/`.
+The build validates datapack JSON and runs smoke tests for the crater's terrain, cave volumes and biome regions. The mod JAR is written to `build/libs/`.
 
 ## Run a development client or server
 
@@ -54,7 +52,7 @@ Return to the Overworld with:
 /execute in minecraft:overworld run tp @s 0 80 0
 ```
 
-The custom dimension currently contains the first radial terrain profile and biome map. Custom caves, structures, actual map landmarks and gameplay systems are not present yet.
+The custom dimension currently contains the first radial terrain profile, 12 coordinate-based biome regions and an initial cave pass. It does not yet contain the complete Subnautica map, major structures, fauna or gameplay systems.
 
 ## Project rules
 

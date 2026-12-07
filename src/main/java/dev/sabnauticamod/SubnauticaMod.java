@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -57,14 +56,13 @@ public final class SubnauticaMod {
         CHUNK_GENERATORS.register(modEventBus);
         BIOME_SOURCES.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
-        LOGGER.info("Subnautica Mod loaded: 4546B crater generator and coordinate biome source registered.");
+        LOGGER.info("Subnautica Mod loaded: 4546B crater, coordinate biome source and cave network registered.");
     }
 
     /**
-     * Optional headless integration check used by CI. It verifies that the
-     * custom dimension was loaded by Minecraft's datapack registries, that
-     * the center chunk has the expected seabed/water/air blocks, and that
-     * all 11 biome definitions are selected at representative coordinates.
+     * Optional headless integration check used by CI. It verifies the
+     * dimension, generated center column, biome selections and water-filled
+     * cave chambers on a real NeoForge dedicated server.
      */
     @SubscribeEvent
     public void onServerStarted(ServerStartedEvent event) {
@@ -111,11 +109,21 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(-1_900, 40, -500), "blood_kelp");
             assertBiome(subnautica, new BlockPos(1_900, 40, 500), "crash_zone");
             assertBiome(subnautica, new BlockPos(2_200, 40, -200), "dunes");
-            assertBiome(subnautica, new BlockPos(300, -120, 300), "lost_river");
-            assertBiome(subnautica, new BlockPos(300, -160, 300), "lava_zone");
 
-            result = "PASS: dimension loaded; center floor Y=" + floorY
-                    + "; sand, water and air checks passed; all 11 biome selections passed.";
+            BlockPos jellyshroom = new BlockPos(1_000, -100, 0);
+            BlockPos lostRiver = new BlockPos(2_050, -155, 400);
+            BlockPos lavaZone = new BlockPos(350, -165, -350);
+
+            assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves");
+            assertCaveWater(subnautica, lostRiver, "Lost River");
+            assertCaveWater(subnautica, lavaZone, "Lava Zone");
+
+            assertBiome(subnautica, jellyshroom, "jellyshroom_caves");
+            assertBiome(subnautica, lostRiver, "lost_river");
+            assertBiome(subnautica, lavaZone, "lava_zone");
+
+            result = "PASS: dimension and crater column loaded; all 12 biome selections and "
+                    + "Jellyshroom/Lost River/Lava water-filled cave checks passed.";
             LOGGER.info("{}", result);
         } catch (Exception exception) {
             result = "FAIL: " + exception.getClass().getSimpleName() + ": " + exception.getMessage();
@@ -133,6 +141,14 @@ public final class SubnauticaMod {
                 .getKey(level.getBiome(pos).value());
         if (!expected.equals(actual)) {
             throw new IllegalStateException("Expected biome " + expected + " at " + pos + ", found " + actual);
+        }
+    }
+
+    private static void assertCaveWater(ServerLevel level, BlockPos pos, String caveName) {
+        level.getChunkAt(pos);
+        if (!level.getBlockState(pos).is(Blocks.WATER)) {
+            throw new IllegalStateException(caveName + " chamber should contain water at " + pos
+                    + ", found " + level.getBlockState(pos));
         }
     }
 

@@ -1,7 +1,7 @@
 package dev.sabnauticamod.worldgen;
 
 /**
- * Dependency-free geometry and biome-layout smoke test run by Gradle.
+ * Dependency-free geometry, cave-volume and biome-layout smoke tests run by Gradle.
  */
 public final class CraterTerrainSmokeTest {
     private CraterTerrainSmokeTest() {
@@ -10,6 +10,7 @@ public final class CraterTerrainSmokeTest {
     public static void main(String[] args) {
         verifyTerrainProfile();
         verifyBiomeLayout();
+        verifyCaveVolumes();
     }
 
     private static void verifyTerrainProfile() {
@@ -41,10 +42,26 @@ public final class CraterTerrainSmokeTest {
         expect(CraterBiomeLayout.Region.BLOOD_KELP, -1_900, 40, -500);
         expect(CraterBiomeLayout.Region.CRASH_ZONE, 1_900, 40, 500);
         expect(CraterBiomeLayout.Region.DUNES, 2_200, 40, -200);
-        expect(CraterBiomeLayout.Region.LOST_RIVER, 300, -120, 300);
-        expect(CraterBiomeLayout.Region.LAVA_ZONE, 300, -160, 300);
+        expect(CraterBiomeLayout.Region.JELLYSHROOM_CAVES, 1_000, -100, 0);
+        expect(CraterBiomeLayout.Region.LOST_RIVER, 2_050, -155, 400);
+        expect(CraterBiomeLayout.Region.LAVA_ZONE, 350, -165, -350);
 
-        System.out.println("Crater biome-layout smoke test passed for all 11 regions.");
+        System.out.println("Crater biome-layout smoke test passed for all 12 regions.");
+    }
+
+    private static void verifyCaveVolumes() {
+        require(CraterCaveProfile.contains(1_000, -100, 0),
+                "Jellyshroom main chamber is missing");
+        require(CraterCaveProfile.contains(2_050, -155, 400),
+                "Lost River chamber is missing");
+        require(CraterCaveProfile.contains(350, -165, -350),
+                "Lava Zone chamber is missing");
+        require(!CraterCaveProfile.contains(0, -100, 0),
+                "Cave profile unexpectedly carves the crater center");
+        require(!CraterCaveProfile.contains(1_000, -100, 300),
+                "Jellyshroom chamber extends beyond its expected boundary");
+
+        System.out.println("Crater cave-volume smoke test passed.");
     }
 
     private static void expect(CraterBiomeLayout.Region expected, int x, int y, int z) {

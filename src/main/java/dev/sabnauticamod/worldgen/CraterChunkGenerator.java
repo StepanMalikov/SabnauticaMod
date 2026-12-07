@@ -24,8 +24,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Server-safe chunk generator that builds the initial 4546B crater floor,
- * raised rim and abyss using a deterministic X/Z height profile.
+ * Server-safe generator for the 4546B crater, seabed, ocean fill and cave network.
  */
 public final class CraterChunkGenerator extends ChunkGenerator {
     public static final MapCodec<CraterChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance ->
@@ -35,7 +34,6 @@ public final class CraterChunkGenerator extends ChunkGenerator {
             ).apply(instance, CraterChunkGenerator::new)
     );
 
-    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private static final BlockState WATER = Blocks.WATER.defaultBlockState();
     private static final BlockState BEDROCK = Blocks.BEDROCK.defaultBlockState();
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
@@ -103,7 +101,7 @@ public final class CraterChunkGenerator extends ChunkGenerator {
         if (floorY < CraterTerrain.SEA_LEVEL && y <= CraterTerrain.SEA_LEVEL) {
             return WATER;
         }
-        return AIR;
+        return Blocks.AIR.defaultBlockState();
     }
 
     @Override
@@ -151,7 +149,9 @@ public final class CraterChunkGenerator extends ChunkGenerator {
             ChunkAccess chunk,
             GenerationStep.Carving step
     ) {
-        // Custom caves are a separate roadmap item; do not carve vanilla overworld caves here.
+        if (step == GenerationStep.Carving.AIR) {
+            CraterCaveProfile.carveChunk(chunk, getMinY(), getGenDepth());
+        }
     }
 
     @Override

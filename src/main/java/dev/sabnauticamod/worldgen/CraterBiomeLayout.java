@@ -17,6 +17,7 @@ public final class CraterBiomeLayout {
         BLOOD_KELP,
         DUNES,
         CRASH_ZONE,
+        JELLYSHROOM_CAVES,
         LOST_RIVER,
         LAVA_ZONE
     }
@@ -27,13 +28,15 @@ public final class CraterBiomeLayout {
     public static Region at(int blockX, int blockY, int blockZ) {
         double radius = Math.hypot((double) blockX, (double) blockZ);
 
-        // These are reserved deep-cave regions. They become visible when the
-        // Lost River and lava cave networks are carved in the next worldgen pass.
+        // These deep regions align with the fixed cave chambers and tunnels.
         if (blockY < -150 && radius < 700.0) {
             return Region.LAVA_ZONE;
         }
-        if (blockY < -100 && radius < 1_300.0) {
+        if (blockY < -110 && radius >= 1_400.0 && radius < 2_450.0) {
             return Region.LOST_RIVER;
+        }
+        if (blockY < -85 && radius >= 700.0 && radius < 1_400.0) {
+            return Region.JELLYSHROOM_CAVES;
         }
 
         if (radius < 520.0) {

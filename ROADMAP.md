@@ -8,15 +8,13 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Add the mod entry point and Gradle wrapper.
 - [x] Pass the initial GitHub Actions Gradle build.
 - [x] Add the `sabnauticamod:4546b` dimension resource.
-- [x] Add the Subnautica dimension type and initial biome resource.
+- [x] Add the Subnautica dimension type and custom chunk generator.
 - [x] Add JSON validation for worldgen registry references.
-- [x] Register a custom server-safe chunk generator.
-- [x] Implement and smoke-test the first deterministic crater height profile.
 - [x] Verify dimension registry loading on a NeoForge dedicated server.
-- [x] Verify center-chunk generation and the seabed/water/air column.
-- [x] Verify the custom biome-source registry and 11 biome resources on a dedicated server.
-- [x] Verify runtime biome selection at representative coordinates for all 11 regions.
-- [ ] Verify dimension rendering and teleport flow in a NeoForge client.
+- [x] Verify the crater center-chunk generation and seabed/water/air column.
+- [x] Register a coordinate-based biome source and pass the initial 11-biome server test.
+- [ ] Verify the new Jellyshroom biome and three water-filled cave chambers in dedicated-server CI.
+- [ ] Verify dimension rendering, cave entrances and teleport flow in a NeoForge client.
 - [ ] Define world/save migration policy.
 - [ ] Replace the approximate crater profile with a reference-coordinate map.
 
@@ -24,9 +22,12 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 - [x] Implement a first-pass central basin, raised rim and outer abyss.
 - [x] Fill low terrain with water to a fixed sea level.
+- [x] Add first deterministic Jellyshroom, Lost River and Lava Zone cave chambers.
+- [x] Add connecting cave passages and seabed access shafts to the initial cave volumes.
+- [ ] Verify cave carving across chunk boundaries and on a dedicated server.
 - [ ] Establish verified reference coordinate system and scale.
 - [ ] Implement more detailed shelves, ridges and trenches from reference geography.
-- [ ] Implement underwater caves and vertical shafts.
+- [ ] Expand cave geometry into a continuous, map-accurate network.
 - [ ] Implement biome-dependent seabed materials and decoration.
 - [ ] Place major landmarks and wreck sites through deterministic world features.
 - [ ] Add chunk-boundary and seed-repeatability tests.
@@ -34,14 +35,12 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 ## 3. Biomes and environment
 
-- [x] Add 11 data-driven biome definitions.
-- [x] Implement and register the coordinate-based biome source.
-- [x] Validate all biome resources and source references.
-- [x] Verify runtime biome selection on a dedicated server.
+- [x] Add 12 data-driven biome definitions.
+- [x] Implement coordinate-based biome classification for surface and deep regions.
+- [ ] Verify the 12th biome and cave-region classifications in dedicated-server CI.
 - [ ] Verify visual biome boundaries in a client.
-- [ ] Add biome-specific terrain materials and decoration.
-- [ ] Add Jellyshroom Caves and other cave systems.
-- [ ] Add Lost River, inactive/lava zones and Lava Lakes cave geometry.
+- [ ] Add biome-specific seabed materials and decoration.
+- [ ] Add cave flora, crystals, river vegetation and lava-zone materials.
 - [ ] Add temperature, visibility, ambient effects and biome audio.
 
 ## 4. Creatures

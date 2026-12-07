@@ -13,9 +13,8 @@ This file records verified functionality only. A planned feature is not an imple
 | Mod entry point | Added | `SubnauticaMod.java` |
 | Mod metadata | Added | Generated from the template TOML |
 | Gradle wrapper | Added | Gradle 9.2.1 wrapper files |
-| Gradle build | Passed | GitHub Actions run `47782103476`, commit `8a2bc1e` |
-| Datapack JSON validation | Passed | Same CI run |
-| Dedicated-server smoke test | Passed | Same CI run |
+| Previous dimension/biome build | Passed | GitHub Actions run `47781670431` |
+| Previous 11-biome server check | Passed | Dedicated server selected all 11 prior biome regions |
 
 ## World checkpoint
 
@@ -27,31 +26,21 @@ This file records verified functionality only. A planned feature is not an imple
 | Crater terrain profile | Implemented | Central shelf, basin, raised rim and abyss |
 | Water fill | Implemented | Low terrain filled to Y=63 |
 | Stable chunk-border sampling | Implemented in profile | Height is a pure function of world X/Z |
-| Geometry smoke test | Passed | Checks central shelf, basin, rim, abyss and determinism |
-| Coordinate-based biome source | Runtime-loaded | Registered as `sabnauticamod:crater` |
-| Data-driven biome definitions | Runtime-loaded | 11 biome JSON resources decoded by the dimension |
-| Biome layout smoke test | Passed | Checks all 11 coordinate regions in `CraterBiomeLayout` |
-| Runtime biome selection test | Passed | Dedicated server checked all 11 expected biome IDs through `ServerLevel.getBiome` |
-| Center seabed/water/air checks | Passed | Sand Y=27, water Y=40, air Y=70 |
+| Geometry smoke test | Passed in prior build | Checks central shelf, basin, rim, abyss and determinism |
+| Coordinate biome source | Runtime-loaded | Custom codec with data-driven biome holders |
+| Surface/deep biome definitions | Added | 12 biome JSON resources, including Jellyshroom Caves |
+| Previous biome mapping test | Passed | Run `47782103476` checks all 11 biome regions before Jellyshroom was added |
+| Cave geometry profile | Added, runtime test pending | Ellipsoid chambers and capsule-shaped connecting tunnels |
+| Cave water carving | Added, runtime test pending | Runs during the AIR carving pass and fills cave cells with source water |
+| Jellyshroom chamber and entrance | Added, runtime test pending | First chamber system around radius 1,000 |
+| Lost River chamber and branch | Added, runtime test pending | Deep outer cave around radius 2,050 |
+| Lava Zone chamber and shaft | Added, runtime test pending | Deep inner cave around radius 350-520 |
+| Cave volume smoke tests | Added, build pending | Checks representative points and non-cave space |
+| Dedicated-server cave tests | Added, CI pending | Generates three cave chunks and checks biome plus water |
 | Client visual test | Pending | Needs in-game inspection |
 | Full game-map fidelity | Not implemented | Current radial profile is an approximation |
-| Multiple cave networks | Not implemented | Lost River/Lava regions are assigned below ground; caves are not carved |
+| Complete cave networks | Not implemented | Only first chambers and access shafts exist |
 | Aurora, islands and wreck structures | Not implemented | Landmark generation is planned |
-
-### Biome selection samples
-
-The dedicated-server smoke test checks:
-- Safe Shallows at (0, 40, 0)
-- Kelp Forest at (800, 40, 0)
-- Grassy Plateaus at (1100, 40, 0)
-- Mushroom Forest at (-1450, 40, -300)
-- Sparse Reef at (-1450, 40, 300)
-- Grand Reef at (-1900, 40, 500)
-- Blood Kelp at (-1900, 40, -500)
-- Crash Zone at (1900, 40, 500)
-- Dunes at (2200, 40, -200)
-- Lost River at (300, -120, 300)
-- Lava Zone at (300, -160, 300)
 
 ## Gameplay
 

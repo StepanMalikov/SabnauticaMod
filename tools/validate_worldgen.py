@@ -18,6 +18,7 @@ BIOME_IDS = (
     "safe_shallows",
     "kelp_forest",
     "grassy_plateaus",
+    "jellyshroom_caves",
     "mushroom_forest",
     "sparse_reef",
     "grand_reef",

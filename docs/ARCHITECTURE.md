@@ -2,7 +2,7 @@
 
 ## Current state
 
-The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, and datapack resources for 4546B with 11 regional biomes.
+The codebase has a NeoForge entry point, a registered custom chunk generator, a coordinate-based biome source, and deterministic cave volumes for the first 4546B world-generation pass.
 
 ## Runtime boundaries
 
@@ -12,12 +12,10 @@ Common code may be loaded by both logical sides. It owns registries, shared data
 
 Current implementation:
 - `worldgen.CraterTerrain`: deterministic X/Z terrain profile.
-- `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height and base-column implementation.
-- `worldgen.CraterBiomeLayout`: deterministic block-coordinate-to-region mapping.
+- `worldgen.CraterChunkGenerator`: server-safe chunk fill, base-height/base-column lookup and cave-carver integration.
+- `worldgen.CraterBiomeLayout`: deterministic coordinate-to-region mapping.
 - `worldgen.CraterBiomeSource`: registry-codec-backed biome source using datapack biome holders.
-- `SubnauticaMod`: registers the generator and biome-source codecs; optionally runs a dedicated-server smoke test.
-
-The dedicated-server smoke test is enabled only by a Gradle run property used in CI. It verifies dimension lookup, central chunk generation, center sand/water/air blocks, and actual biome selection at representative coordinates for all 11 biome IDs. It then writes a result marker and shuts down the test server.
+- `worldgen.CraterCaveProfile`: fixed world-coordinate ellipsoids and tunnel capsules for the first underwater cave chambers.
 
 Planned packages:
 
@@ -39,7 +37,7 @@ Planned package: `client`.
 
 ## Authority and synchronization
 
-- The logical server is authoritative for terrain generation, oxygen, damage, resource extraction, creature AI, vehicle state, habitat placement and persistent progression.
+- The logical server is authoritative for terrain, cave carving, oxygen, damage, resource extraction, creature AI, vehicle state, habitat placement and persistent progression.
 - Clients send intent, not trusted results. The server validates range, permissions, inventory, cooldowns and world state.
 - Synchronize only the state needed for rendering and interaction.
 - Keep packet payloads bounded and versioned.
@@ -52,8 +50,9 @@ Planned package: `client`.
 - Keep expensive terrain sampling out of per-tick entity logic.
 - Important landmarks need stable placement rules and chunk-safe structure placement.
 - Preserve dimension and generator settings in world data to protect save compatibility.
-- The current crater profile and biome regions are coordinate-deterministic approximations; they are not yet a reference-accurate map.
-- Lost River/Lava biome selections are reserved for cave volumes that still need to be carved.
+- The current crater profile, biome regions and cave volumes are coordinate-deterministic approximations; they are not yet a reference-accurate map.
+- Cave carving runs during the AIR carver stage and replaces cave cells with source water. Bedrock is preserved.
+- Lost River and Lava biome selection is tied to the current deep cave volumes; expanding those areas requires coordinated changes to the cave geometry and biome layout.
 
 ## Data and persistence
 
@@ -72,6 +71,7 @@ Planned package: `client`.
 ## Performance targets
 
 - Profile before optimizing.
+- Cave carving checks only fixed cave primitive bounds intersecting the current chunk.
 - Avoid unbounded entity scans and per-tick allocations.
 - Use chunk-aware and distance-aware AI updates.
 - Cache expensive static world samples.
