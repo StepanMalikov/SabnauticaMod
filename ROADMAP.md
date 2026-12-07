@@ -12,8 +12,8 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 - [x] Add JSON validation for worldgen registry references.
 - [x] Verify dimension registry loading on a NeoForge dedicated server.
 - [x] Verify the crater center-chunk generation and seabed/water/air column.
-- [x] Register a coordinate-based biome source and add 12 biome definitions.
-- [x] Verify all 12 biome IDs through the dedicated server.
+- [x] Register a coordinate-based biome source and add 18 biome definitions.
+- [x] Verify all 18 biome IDs through the dedicated server.
 - [x] Verify water in three cave chambers, three connecting passages and three access shafts.
 - [ ] Verify dimension rendering, cave entrances and teleport flow in a NeoForge client.
 - [ ] Define world/save migration policy.
@@ -42,9 +42,9 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 ## 3. Biomes and environment
 
-- [x] Add 12 data-driven biome definitions.
-- [x] Implement coordinate-based biome classification for surface and deep regions.
-- [x] Verify all 12 biome IDs through the dedicated server.
+- [x] Add 18 data-driven biome definitions.
+- [x] Implement coordinate-based biome classification for 18 surface and deep regions.
+- [x] Verify all 18 biome IDs through the dedicated server.
 - [ ] Verify visual biome boundaries in a client.
 - [ ] Add biome-specific seabed materials and decoration.
 - [ ] Add cave flora, crystals, river vegetation and lava-zone materials.
