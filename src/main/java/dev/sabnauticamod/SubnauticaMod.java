@@ -260,7 +260,7 @@ public final class SubnauticaMod {
                 throw new IllegalStateException("Spotted Dockleaf patch must remain waterlogged at " + dockleafPos);
             }
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
-            assertGeneratedBlock(subnautica, new BlockPos(1_155, auroraBase, 86),
+            assertGeneratedBlock(subnautica, new BlockPos(1_040, auroraBase, -160),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
 
             verifyScanLedger();
