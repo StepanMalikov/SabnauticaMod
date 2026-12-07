@@ -393,6 +393,8 @@ def main() -> None:
                 fail(f"{blockstate_path.name}: missing {state_name} model mapping")
         if model.get("parent") != "minecraft:block/cross":
             fail(f"{block_model_path.name}: flora model must use the crossed plant parent")
+        if model.get("render_type") != "minecraft:cutout":
+            fail(f"{block_model_path.name}: transparent flora model must use minecraft:cutout")
 
         validate_texture(texture_path, 32, require_transparency=True)
         cross_texture = model.get("textures", {}).get("cross")
