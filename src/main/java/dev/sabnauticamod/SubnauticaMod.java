@@ -157,6 +157,8 @@ public final class SubnauticaMod {
             BlockPos lavaZone = new BlockPos(-50, -164, 110);
             BlockPos lavaPassage = new BlockPos(35, -168, 45);
             BlockPos lavaShaft = new BlockPos(-50, -85, 110);
+            BlockPos primaryContainmentAquarium = new BlockPos(433, -183, -623);
+            BlockPos primaryContainmentPassage = new BlockPos(310, -184, -505);
 
             assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves chamber");
             assertCaveWater(subnautica, jellyshroomPassage, "Jellyshroom connecting passage");
@@ -167,10 +169,13 @@ public final class SubnauticaMod {
             assertCaveWater(subnautica, lavaZone, "Lava Zone chamber");
             assertCaveWater(subnautica, lavaPassage, "Lava Zone connecting passage");
             assertCaveWater(subnautica, lavaShaft, "Lava Zone access shaft");
+            assertCaveWater(subnautica, primaryContainmentAquarium, "Primary Containment Facility aquarium");
+            assertCaveWater(subnautica, primaryContainmentPassage, "Primary Containment Facility passage");
 
             assertBiome(subnautica, jellyshroom, "jellyshroom_caves");
             assertBiome(subnautica, lostRiver, "lost_river");
             assertBiome(subnautica, lavaZone, "inactive_lava_zone");
+            assertBiome(subnautica, primaryContainmentAquarium, "lava_lakes");
 
             int lifepodBase = CraterTerrain.floorHeight(0, 0) + 1;
             assertGeneratedBlock(subnautica, new BlockPos(0, lifepodBase + 7, 0),
@@ -210,7 +215,7 @@ public final class SubnauticaMod {
             verifyScanLedger();
 
             result = "PASS: dimension and crater column loaded; all 37 biome selections and 37 custom substrate blocks; "
-                    + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
+                    + "water checks in 4 cave chambers, 4 connecting passages and 3 access shafts; "
                     + "50 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
             LOGGER.info("{}", result);
