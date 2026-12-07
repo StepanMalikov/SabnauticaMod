@@ -27,7 +27,37 @@ public final class CraterCaveGeometry {
             new Ellipsoid(350, -165, -350, 138, 23, 118),
             new Ellipsoid(520, -172, -420, 88, 16, 72),
             new Tunnel(435, -168, -382, 500, -171, -410, 13),
-            new Tunnel(520, 7, -420, 520, -151, -420, 9)
+            new Tunnel(520, 7, -420, 520, -151, -420, 9),
+
+            // Additional Jellyshroom branches and side chambers.
+            new Ellipsoid(1_095, -118, -72, 58, 24, 64),
+            new Ellipsoid(1_275, -126, 238, 66, 27, 58),
+            new Tunnel(1_120, -113, 24, 1_230, -122, 205, 13),
+            new Tunnel(1_205, -120, 176, 1_275, -126, 238, 11),
+
+            // Lost River branches, side caverns and a longer river corridor.
+            new Ellipsoid(1_920, -150, 300, 82, 20, 74),
+            new Ellipsoid(2_210, -160, 530, 105, 22, 96),
+            new Ellipsoid(2_250, -158, 690, 70, 18, 68),
+            new Tunnel(1_980, -151, 340, 2_040, -154, 410, 13),
+            new Tunnel(2_120, -157, 465, 2_205, -160, 565, 14),
+            new Tunnel(2_210, -160, 610, 2_250, -158, 690, 12),
+
+            // Lava Castle perimeter caverns and connecting magma galleries.
+            new Ellipsoid(250, -166, -470, 76, 20, 68),
+            new Ellipsoid(650, -174, -500, 94, 17, 82),
+            new Ellipsoid(455, -170, -620, 66, 15, 72),
+            new Tunnel(310, -167, -455, 390, -169, -390, 12),
+            new Tunnel(520, -172, -440, 625, -174, -490, 14),
+            new Tunnel(490, -170, -500, 460, -170, -605, 11),
+
+            // Deep Grand Reef cave pockets and blood-kelp trench chambers.
+            new Ellipsoid(-760, -132, -1_030, 92, 26, 88),
+            new Ellipsoid(-900, -145, -1_260, 74, 22, 78),
+            new Tunnel(-800, -136, -1_090, -875, -143, -1_205, 13),
+            new Ellipsoid(-1_260, -145, 760, 82, 24, 70),
+            new Ellipsoid(-1_390, -154, 930, 68, 20, 62),
+            new Tunnel(-1_290, -148, 805, -1_370, -153, 900, 12)
     );
 
     private CraterCaveGeometry() {
