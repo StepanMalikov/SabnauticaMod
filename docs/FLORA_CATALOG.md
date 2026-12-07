@@ -80,7 +80,7 @@ This table mirrors the current `CraterWorldFeatures.floraFor` mapping. Placement
 | Biome | Flora palette |
 |---|---|
 | Safe Shallows | Acid Mushroom, Blue Palm, Redwort, Veined Nettle, Violet Beau, Spotted Reeds, Writhing Weed |
-| Kelp Forest | Creepvine, Spotted Reeds, Jordi's Tung, Redwort, Veined Nettle |
+| Kelp Forest | Creepvine |
 | Grassy Plateaus | Acid Mushroom, Blood Grass, Tiger Plant, Veined Nettle, Furled Papyrus, Jordi's Tung, Treespawn, Tree Leech, Redwort, Violet Beau |
 | Northwestern Mushroom Forest | Acid Mushroom, Blue Palm, Gel Sack, Purple Pinecone, Pygmy Fan, Writhing Weed, Tree Leech, Grue Cluster, Jordi's Tung, Spotted Reeds, Treespawn |
 | Northeastern Mushroom Forest | Acid Mushroom, Blue Palm, Pygmy Fan, Writhing Weed, Tree Leech, Grue Cluster, Jordi's Tung, Spotted Reeds, Treespawn |
