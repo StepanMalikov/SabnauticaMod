@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -164,8 +165,12 @@ public final class SubnauticaMod {
             assertGeneratedBlock(subnautica, new BlockPos(-870, mushroomBase + 39, 580),
                     Blocks.BROWN_MUSHROOM_BLOCK, "Northwestern Giant Tree Mushroom cap");
             int seaCrownBase = CraterTerrain.floorHeight(433, -623) + 1;
-            assertGeneratedBlock(subnautica, new BlockPos(433, seaCrownBase, -623),
+            BlockPos seaCrownPos = new BlockPos(433, seaCrownBase, -623);
+            assertGeneratedBlock(subnautica, seaCrownPos,
                     ModBlocks.SEA_CROWN.get(), "Primary Containment Facility Sea Crown patch");
+            if (!subnautica.getBlockState(seaCrownPos).getFluidState().is(Fluids.WATER)) {
+                throw new IllegalStateException("Sea Crown patch must remain waterlogged at " + seaCrownPos);
+            }
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
             assertGeneratedBlock(subnautica, new BlockPos(1_038, auroraBase, -163),
                     Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
