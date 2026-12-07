@@ -24,10 +24,10 @@ public final class CraterTerrain {
         BoundaryBlend boundaryBlend = nearestBoundaryBlend(x, z, region);
         double base = boundaryBlend.apply(baseHeight(region));
 
-        double detail = valueNoise(x, z, 520) * 10.0
-                + valueNoise(x, z, 200) * 6.0
-                + valueNoise(x, z, 64) * 2.4
-                + valueNoise(x, z, 20) * 0.8;
+        double detail = valueNoise(x, z, 420) * 7.0
+                + valueNoise(x, z, 160) * 4.0
+                + valueNoise(x, z, 48) * 1.8
+                + valueNoise(x, z, 16) * 0.65;
 
         double centerRelief = reliefFor(region, x, z);
         double neighborRelief = boundaryBlend.neighbor() == null
@@ -165,6 +165,8 @@ public final class CraterTerrain {
 
     private static double reliefFor(CraterBiomeLayout.Region region, int x, int z) {
         if (region == CraterBiomeLayout.Region.SAFE_SHALLOWS) {
+            // Keep the Lifepod approach as a shallow, navigable basin; hills rise around its outer shelf.
+            if (Math.hypot((double) x, (double) z) < 170.0) return 0.0;
             return 7.0 * ridgeMask(x, z, 310, 260)
                     + 3.0 * Math.abs(Math.sin(x * 0.009 + z * 0.006));
         }
