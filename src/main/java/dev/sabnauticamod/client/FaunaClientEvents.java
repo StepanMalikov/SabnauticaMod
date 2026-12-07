@@ -10,5 +10,5 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class FaunaClientEvents{
     private FaunaClientEvents(){}
     @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){for(FaunaSpecies s:FaunaSpecies.values())e.registerLayerDefinition(AquaticFaunaModel.layer(s),()->AquaticFaunaModel.createBodyLayer(s));}
-    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){for(FaunaSpecies s:FaunaSpecies.values())e.registerEntityRenderer(ModEntities.get(s).get(),c->new AquaticFaunaRenderer(c,s));}
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){for(FaunaSpecies s:FaunaSpecies.values())e.registerEntityRenderer(ModEntities.entityType(s),c->new AquaticFaunaRenderer(c,s));}
 }
