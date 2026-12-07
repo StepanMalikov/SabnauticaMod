@@ -76,6 +76,7 @@ The current pass creates:
 - Coordinate-anchored block reconstructions for 10 lifepods, 37 wreck sites, 5 Degasi habitats and 35 alien structures/caches/vents.
 - A large Aurora hull silhouette reconstructed from Minecraft blocks.
 - A dedicated giant mushroom landmark at the north-western Mushroom Forest reference position.
+- A small Sea Crown patch anchored to the Primary Containment Facility aquarium landmark.
 
 The horizontal landmark catalogue follows the game-coordinate convention used by the Subnautica community map/wiki. The Quarantine Enforcement Platform surface structure is anchored at X=375, Z=1106, with its separate underwater section at X=430, Z=1190; the Disease Research Facility at X=-380, Z=410; the north-western Mushroom Forest alien arch at X=-750, Z=435; and the Giant Tree Mushroom top landmark at X=-870, Z=580. These named reference points are individually corrected, while most other placement and all vertical anchoring remain first-pass approximations. The first-pass implementation anchors most structures to the generated local seabed or island surface because the current dimension compresses vertical scale. It does not yet reproduce every structure interior or original game mesh.
 
@@ -117,7 +118,7 @@ The current definitions reuse vanilla underwater feature references and ambient 
 
 ## Verification
 
-The dedicated-server smoke test also confirms that all nine custom flora block and item registry entries are present, and checks the Giant Tree Mushroom landmark. The Python validator verifies that each custom flora block has its blockstate, model, texture, item model and loot table.
+The dedicated-server smoke test also confirms that all nine custom flora block and item registry entries are present, and checks both the Giant Tree Mushroom cap and the Primary Containment Facility Sea Crown patch. The Python validator verifies that each custom flora block has its blockstate, model, texture, item model and loot table.
 
 The Gradle `check` task runs smoke tests for:
 - The crater height profile and deterministic sampling.
