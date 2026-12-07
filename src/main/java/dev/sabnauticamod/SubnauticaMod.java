@@ -146,7 +146,7 @@ public final class SubnauticaMod {
             assertBiome(subnautica, new BlockPos(-800, -132, -1250), "grand_reef_caves");
             assertBiome(subnautica, new BlockPos(-1400, -126, 100), "dunes_caves");
             assertBiome(subnautica, new BlockPos(-1050, -135, -470), "blood_kelp_caves");
-            assertBiome(subnautica, new BlockPos(190, -185, -386), "lava_lakes");
+            assertBiome(subnautica, new BlockPos(190, -185, -386), "jellyshroom_caves");
 
             BlockPos jellyshroom = new BlockPos(110, -132, -370);
             BlockPos jellyshroomPassage = new BlockPos(185, -136, -415);
