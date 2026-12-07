@@ -263,8 +263,9 @@ public final class SubnauticaMod {
                 throw new IllegalStateException("Spotted Dockleaf patch must remain waterlogged at " + dockleafPos);
             }
             int auroraBase = CraterTerrain.SEA_LEVEL - 9;
-            assertGeneratedBlock(subnautica, new BlockPos(1_040, auroraBase, -160),
-                    Blocks.LIGHT_GRAY_CONCRETE, "Aurora hull");
+            // Sample the outer starboard hull, not the corridor floor beneath the ship centre.
+            assertGeneratedBlock(subnautica, new BlockPos(1_040, auroraBase, -142),
+                    Blocks.LIGHT_GRAY_CONCRETE, "Aurora outer hull");
 
             // Check the interior medium of major structures, not only their outer shells.
             assertInteriorAir(subnautica, new BlockPos(0, lifepodBase + 2, 0), "Lifepod 5 cabin");
