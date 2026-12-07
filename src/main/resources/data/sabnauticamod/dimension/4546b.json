@@ -15,7 +15,13 @@
       "dunes": "sabnauticamod:dunes",
       "crash_zone": "sabnauticamod:crash_zone",
       "lost_river": "sabnauticamod:lost_river",
-      "lava_zone": "sabnauticamod:lava_zone"
+      "lava_zone": "sabnauticamod:lava_zone",
+      "bulb_zone": "sabnauticamod:bulb_zone",
+      "mountains": "sabnauticamod:mountains",
+      "underwater_islands": "sabnauticamod:underwater_islands",
+      "sea_treaders_path": "sabnauticamod:sea_treaders_path",
+      "crag_field": "sabnauticamod:crag_field",
+      "deep_grand_reef": "sabnauticamod:deep_grand_reef"
     }
   }
 }
