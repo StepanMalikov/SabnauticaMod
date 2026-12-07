@@ -39,6 +39,7 @@ ADDITIONAL_BIOME_IDS = (
 FLORA_IDS = (
     "creepvine", "acid_mushroom", "jellyshroom", "bulb_bush", "bloodvine",
     "gel_sack", "ghost_weed", "sea_crown", "purple_pinecone",
+    "deep_shroom", "bloodroot", "eye_stalk", "membrain_tree", "writhing_weed", "pygmy_fan",
 )
 
 
