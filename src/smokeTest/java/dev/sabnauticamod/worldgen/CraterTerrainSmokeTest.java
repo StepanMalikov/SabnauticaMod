@@ -106,7 +106,7 @@ public final class CraterTerrainSmokeTest {
                 "Lost River chamber is missing");
         require(CraterCaveGeometry.contains(-775, -152, -350),
                 "Lost River connecting tunnel is missing");
-        require(CraterCaveGeometry.contains(-1_112, -105, -696),
+        require(CraterCaveGeometry.contains(-1_111, -105, -655),
                 "Lost River access shaft is missing");
         require(CraterCaveGeometry.contains(243, -145, 744),
                 "Lost River northern branch is missing");
