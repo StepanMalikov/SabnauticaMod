@@ -303,6 +303,12 @@ public final class CraterWorldFeatures {
             case GRAND_REEF, BLOOD_KELP -> CLAY;
             case LOST_RIVER -> MOSS;
             case LAVA_ZONE -> Blocks.BLACKSTONE.defaultBlockState();
+            case BULB_ZONE -> Blocks.PODZOL.defaultBlockState();
+            case MOUNTAINS -> Blocks.STONE.defaultBlockState();
+            case UNDERWATER_ISLANDS -> GRAVEL;
+            case SEA_TREADERS_PATH -> CLAY;
+            case CRAG_FIELD -> GRAVEL;
+            case DEEP_GRAND_REEF -> MOSS;
             default -> SAND;
         };
     }
@@ -321,6 +327,12 @@ public final class CraterWorldFeatures {
             case JELLYSHROOM_CAVES -> 25;
             case LOST_RIVER -> 21;
             case LAVA_ZONE -> 10;
+            case BULB_ZONE -> 27;
+            case MOUNTAINS -> 12;
+            case UNDERWATER_ISLANDS -> 15;
+            case SEA_TREADERS_PATH -> 18;
+            case CRAG_FIELD -> 11;
+            case DEEP_GRAND_REEF -> 23;
         };
     }
 
@@ -334,6 +346,12 @@ public final class CraterWorldFeatures {
             case BLOOD_KELP -> BLOOD_KELP_FLORA;
             case LOST_RIVER -> LOST_RIVER_FLORA;
             case LAVA_ZONE -> LAVA_FLORA;
+            case BULB_ZONE -> new BlockState[]{Blocks.GLOWSTONE.defaultBlockState(), Blocks.SEA_PICKLE.defaultBlockState(), Blocks.KELP.defaultBlockState()};
+            case MOUNTAINS -> new BlockState[]{Blocks.STONE.defaultBlockState(), Blocks.GRAVEL.defaultBlockState(), Blocks.SEA_PICKLE.defaultBlockState()};
+            case UNDERWATER_ISLANDS -> new BlockState[]{Blocks.KELP.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(), Blocks.GLOWSTONE.defaultBlockState()};
+            case SEA_TREADERS_PATH -> new BlockState[]{Blocks.CLAY.defaultBlockState(), Blocks.SEAGRASS.defaultBlockState(), Blocks.BRAIN_CORAL.defaultBlockState()};
+            case CRAG_FIELD -> new BlockState[]{Blocks.GRAVEL.defaultBlockState(), Blocks.DEAD_BRAIN_CORAL.defaultBlockState(), Blocks.SEA_PICKLE.defaultBlockState()};
+            case DEEP_GRAND_REEF -> new BlockState[]{Blocks.MOSS_BLOCK.defaultBlockState(), Blocks.GLOWSTONE.defaultBlockState(), Blocks.BROWN_MUSHROOM.defaultBlockState()};
             case DUNES, CRASH_ZONE -> GRASSY_FLORA;
         };
     }
