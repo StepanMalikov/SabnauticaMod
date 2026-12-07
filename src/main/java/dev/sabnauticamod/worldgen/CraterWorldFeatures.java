@@ -101,6 +101,26 @@ public final class CraterWorldFeatures {
             ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE,
             Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
+    private static final BlockState[] NORTHERN_BLOOD_KELP_FLORA = states(
+            ModBlocks.BLOODVINE.get(), ModBlocks.BLOODVINE.get(),
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.GEL_SACK.get(),
+            ModBlocks.BLOODROOT.get(), Blocks.KELP, Blocks.SHROOMLIGHT
+    );
+    private static final BlockState[] BLOOD_KELP_TRENCH_FLORA = states(
+            ModBlocks.BLOODVINE.get(), ModBlocks.DEEP_SHROOM.get(),
+            ModBlocks.BLOODROOT.get(), ModBlocks.GHOST_WEED.get(),
+            ModBlocks.GEL_SACK.get(), Blocks.MOSS_BLOCK, Blocks.CLAY
+    );
+    private static final BlockState[] DEEP_SPARSE_REEF_FLORA = states(
+            ModBlocks.EYE_STALK.get(), ModBlocks.GEL_SACK.get(),
+            ModBlocks.BLOODROOT.get(), ModBlocks.DEEP_SHROOM.get(),
+            Blocks.GRAVEL, Blocks.CLAY, Blocks.DEAD_BRAIN_CORAL
+    );
+    private static final BlockState[] CRASH_ZONE_MESAS_FLORA = states(
+            Blocks.SEAGRASS, Blocks.BRAIN_CORAL, Blocks.TUBE_CORAL,
+            Blocks.HORN_CORAL, ModBlocks.EYE_STALK.get(),
+            ModBlocks.ACID_MUSHROOM.get(), Blocks.SAND
+    );
 
     private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE, SEA_CROWN_PATCH }
     private record Site(String id, int x, int z, SiteKind kind) {}
@@ -334,7 +354,8 @@ public final class CraterWorldFeatures {
         BlockState caveFlora = switch (region) {
             case JELLYSHROOM_CAVES -> ModBlocks.JELLYSHROOM.get().defaultBlockState();
             case LOST_RIVER -> ModBlocks.DEEP_SHROOM.get().defaultBlockState();
-            case BLOOD_KELP -> ModBlocks.BLOODROOT.get().defaultBlockState();
+            case BLOOD_KELP, NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH -> ModBlocks.BLOODROOT.get().defaultBlockState();
+            case DEEP_SPARSE_REEF -> ModBlocks.EYE_STALK.get().defaultBlockState();
             case LAVA_ZONE -> Blocks.MAGMA_BLOCK.defaultBlockState();
             default -> Blocks.MOSS_BLOCK.defaultBlockState();
         };
