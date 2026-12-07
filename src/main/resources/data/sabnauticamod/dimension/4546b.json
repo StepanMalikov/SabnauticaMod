@@ -11,11 +11,11 @@
       "mushroom_forest": "sabnauticamod:mushroom_forest",
       "sparse_reef": "sabnauticamod:sparse_reef",
       "grand_reef": "sabnauticamod:grand_reef",
-      "blood_kelp": "sabnauticamod:blood_kelp",
+      "northeastern_mushroom_forest": "sabnauticamod:northeastern_mushroom_forest",
       "dunes": "sabnauticamod:dunes",
       "crash_zone": "sabnauticamod:crash_zone",
       "lost_river": "sabnauticamod:lost_river",
-      "lava_zone": "sabnauticamod:lava_zone",
+      "inactive_lava_zone": "sabnauticamod:inactive_lava_zone",
       "additional_biomes": [
         "sabnauticamod:bulb_zone",
         "sabnauticamod:mountains",
@@ -26,7 +26,22 @@
         "sabnauticamod:northern_blood_kelp",
         "sabnauticamod:blood_kelp_trench",
         "sabnauticamod:deep_sparse_reef",
-        "sabnauticamod:crash_zone_mesas"
+        "sabnauticamod:crash_zone_mesas",
+        "sabnauticamod:floating_island",
+        "sabnauticamod:mountain_island",
+        "sabnauticamod:crater_edge",
+        "sabnauticamod:kelp_forest_caves",
+        "sabnauticamod:mushroom_forest_caves",
+        "sabnauticamod:safe_shallows_caves",
+        "sabnauticamod:grassy_plateaus_caves",
+        "sabnauticamod:sea_treaders_tunnel_caves",
+        "sabnauticamod:underwater_islands_caves",
+        "sabnauticamod:mountains_caves",
+        "sabnauticamod:bulb_zone_caves",
+        "sabnauticamod:grand_reef_caves",
+        "sabnauticamod:dunes_caves",
+        "sabnauticamod:blood_kelp_caves",
+        "sabnauticamod:lava_lakes"
       ]
     }
   }
