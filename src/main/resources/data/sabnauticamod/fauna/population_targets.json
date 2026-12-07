@@ -1,0 +1,31 @@
+{
+  "reaper_leviathan": {
+    "distribution": {
+      "crash_zone": 10,
+      "dunes": 8,
+      "mountains": 7
+    },
+    "total_target": 25,
+    "enforcement": "Reference population target only; the random biome spawner does not enforce fixed totals."
+  },
+  "ghost_leviathan": {
+    "crater_edge": {
+      "adult_count": 3,
+      "active_at_once": 1,
+      "behavior": "Sequentially activate and retreat after the player returns inside the crater."
+    },
+    "enforcement": "A scripted population controller is still required."
+  },
+  "sea_emperor_leviathan": {
+    "natural_spawn": false,
+    "location": "Primary Containment Facility"
+  },
+  "sea_emperor_baby": {
+    "natural_spawn": false,
+    "origin": "Facility eggs"
+  },
+  "cuddlefish": {
+    "natural_spawn": false,
+    "origin": "Eggs placed in multiple biomes"
+  }
+}
