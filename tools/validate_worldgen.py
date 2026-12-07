@@ -612,7 +612,7 @@ def main() -> None:
         fail("CraterBiomeSource does not map every declared biome region exactly once")
 
     additional_index_pairs = re.findall(
-        r"case\\s+([A-Z_]+)\\s*->\\s*additionalBiomes\\.get\\((\\d+)\\)",
+        r"case\s+([A-Z_]+)\s*->\s*additionalBiomes\.get\((\d+)\)",
         biome_source_text,
     )
     if len(additional_index_pairs) != len(ADDITIONAL_BIOME_IDS):
