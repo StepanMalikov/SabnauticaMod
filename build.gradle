@@ -153,7 +153,7 @@ idea {
 }
 
 
-// Build original 64x64 pixel-art creature atlases instead of shipping checkerboard placeholders.
+// Build original 128x128 pixel-art creature atlases instead of shipping checkerboard placeholders.
 // The palettes are deliberately stylized for Minecraft's voxel rendering and are unique per species.
 def faunaTextureIds = [
     'amoeboid','ampeel','ancient_floater','biter','bladderfish','bleeder','blighter',
@@ -170,7 +170,7 @@ def faunaTextureIds = [
 
 tasks.register('generateFaunaTextures') {
     group = 'subnautica'
-    description = 'Generates distinct 64x64 pixel-art atlases for all registered fauna.'
+    description = 'Generates distinct 128x128 pixel-art atlases for all registered fauna.'
     outputs.upToDateWhen { false }
     doLast {
         def outDir = file('src/main/resources/assets/sabnauticamod/textures/entity')
