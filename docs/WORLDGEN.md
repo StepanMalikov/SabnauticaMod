@@ -6,7 +6,7 @@ The dimension `sabnauticamod:4546b` uses the registered `sabnauticamod:crater` c
 
 The generator creates each column from a deterministic function of world X/Z coordinates. The same coordinate always has the same floor height, so neighboring chunks share exact edge heights.
 
-The current vertical range is Y=-192 through Y=191. Sea level is Y=63. Low terrain is filled with water; elevated rim terrain remains above the waterline.
+The current vertical build range is Y=-192 through Y=255 (448 blocks). Sea level is Y=63. Low terrain is filled with water; elevated rim terrain remains above the waterline. The additional headroom allows Mountain Island to reach its mapped 155 m peak above sea level without being clipped by the dimension ceiling.
 
 ## First-pass radial terrain profile
 

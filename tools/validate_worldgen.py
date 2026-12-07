@@ -618,8 +618,21 @@ def main() -> None:
         fail("Dimension type min_y must be divisible by 16")
     if logical_height <= 0 or logical_height > height:
         fail("Dimension type logical_height must be in the range 1..height")
-    if min_y != -192 or height != 384:
-        fail("Dimension type height must match the crater generator bounds (-192..191)")
+    terrain_source_path = (
+        ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "worldgen" / "CraterTerrain.java"
+    )
+    terrain_source = terrain_source_path.read_text(encoding="utf-8")
+    min_y_match = re.search(r"public static final int MIN_Y = (-?\\d+);", terrain_source)
+    max_y_match = re.search(r"public static final int MAX_Y = (-?\\d+);", terrain_source)
+    if min_y_match is None or max_y_match is None:
+        fail("CraterTerrain MIN_Y/MAX_Y constants are missing or invalid")
+    generator_min_y = int(min_y_match.group(1))
+    generator_max_y = int(max_y_match.group(1))
+    if min_y != generator_min_y or height != generator_max_y - generator_min_y:
+        fail(
+            "Dimension type height must match the crater generator bounds "
+            f"({generator_min_y}..{generator_max_y - 1})"
+        )
 
     print(f"Validated {len(json_files)} datapack JSON file(s).")
     print(f"Dimension: {NAMESPACE}:{DIMENSION_ID}")

@@ -11,7 +11,7 @@ package dev.sabnauticamod.worldgen;
 public final class CraterTerrain {
     public static final int SEA_LEVEL = 63;
     public static final int MIN_Y = -192;
-    public static final int MAX_Y = 192;
+    public static final int MAX_Y = 256;
 
     private CraterTerrain() {
     }
