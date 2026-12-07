@@ -60,6 +60,11 @@ public final class CraterBiomeLayout {
         )) {
             return Region.LOST_RIVER;
         }
+        // The mapped Grand Reef cave pocket has its own biome identity
+        // inside the broader Deep Grand Reef basin.
+        if (y < -80 && near(x, z, -800, -1_250, 95, 85)) {
+            return Region.GRAND_REEF_CAVES;
+        }
         if (y < -90 && (
                 near(x, z, -680, -941, 250, 230)
                 || near(x, z, -650, -1_200, 260, 260)
