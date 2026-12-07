@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/speckled_rattler"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/speckled_rattler"
+    }
+  }
+}

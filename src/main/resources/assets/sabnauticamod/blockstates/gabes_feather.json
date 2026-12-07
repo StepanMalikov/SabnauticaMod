@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/gabes_feather"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/gabes_feather"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/violet_beau"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/violet_beau"
+    }
+  }
+}

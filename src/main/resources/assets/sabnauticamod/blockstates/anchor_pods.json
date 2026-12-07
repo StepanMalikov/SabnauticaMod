@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/anchor_pods"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/anchor_pods"
+    }
+  }
+}

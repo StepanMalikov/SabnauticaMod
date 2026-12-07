@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/spotted_dockleaf"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/spotted_dockleaf"
+    }
+  }
+}

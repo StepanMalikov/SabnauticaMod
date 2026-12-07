@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/voxel_shrub"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/voxel_shrub"
+    }
+  }
+}

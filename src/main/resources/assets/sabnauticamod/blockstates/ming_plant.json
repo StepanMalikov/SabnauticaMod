@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/ming_plant"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/ming_plant"
+    }
+  }
+}

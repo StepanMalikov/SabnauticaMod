@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/spotted_reeds"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/spotted_reeds"
+    }
+  }
+}

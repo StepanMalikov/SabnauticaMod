@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/sulfur_plant"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/sulfur_plant"
+    }
+  }
+}

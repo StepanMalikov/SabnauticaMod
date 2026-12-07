@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/drooping_stingers"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/drooping_stingers"
+    }
+  }
+}

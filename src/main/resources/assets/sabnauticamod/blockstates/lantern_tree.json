@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/lantern_tree"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/lantern_tree"
+    }
+  }
+}

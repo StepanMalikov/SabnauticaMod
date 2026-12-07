@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/grue_cluster"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/grue_cluster"
+    }
+  }
+}

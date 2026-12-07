@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/cave_bush"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/cave_bush"
+    }
+  }
+}

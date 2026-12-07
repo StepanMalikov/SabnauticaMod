@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/jordis_tung"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/jordis_tung"
+    }
+  }
+}

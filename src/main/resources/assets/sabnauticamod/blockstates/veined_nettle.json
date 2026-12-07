@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/veined_nettle"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/veined_nettle"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/spiked_horn_grass"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/spiked_horn_grass"
+    }
+  }
+}

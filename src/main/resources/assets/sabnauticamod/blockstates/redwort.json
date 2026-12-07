@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/redwort"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/redwort"
+    }
+  }
+}

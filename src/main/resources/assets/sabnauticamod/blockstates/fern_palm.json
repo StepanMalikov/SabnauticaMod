@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/fern_palm"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/fern_palm"
+    }
+  }
+}

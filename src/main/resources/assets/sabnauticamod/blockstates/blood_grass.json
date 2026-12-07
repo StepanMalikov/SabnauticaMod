@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/blood_grass"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/blood_grass"
+    }
+  }
+}

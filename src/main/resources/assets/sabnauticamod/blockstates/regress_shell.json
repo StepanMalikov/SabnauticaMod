@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/regress_shell"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/regress_shell"
+    }
+  }
+}

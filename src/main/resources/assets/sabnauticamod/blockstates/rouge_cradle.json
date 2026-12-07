@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/rouge_cradle"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/rouge_cradle"
+    }
+  }
+}

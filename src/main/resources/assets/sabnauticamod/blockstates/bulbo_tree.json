@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/bulbo_tree"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/bulbo_tree"
+    }
+  }
+}

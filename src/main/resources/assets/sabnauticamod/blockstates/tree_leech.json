@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/tree_leech"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/tree_leech"
+    }
+  }
+}

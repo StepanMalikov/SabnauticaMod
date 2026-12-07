@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/treespawn"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/treespawn"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/giant_cove_tree"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/giant_cove_tree"
+    }
+  }
+}

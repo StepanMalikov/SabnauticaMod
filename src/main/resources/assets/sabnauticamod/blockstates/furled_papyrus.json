@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/furled_papyrus"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/furled_papyrus"
+    }
+  }
+}

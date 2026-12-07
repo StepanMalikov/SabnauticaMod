@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/grub_basket"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/grub_basket"
+    }
+  }
+}

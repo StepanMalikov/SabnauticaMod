@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/brine_lily"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/brine_lily"
+    }
+  }
+}

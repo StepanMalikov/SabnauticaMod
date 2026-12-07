@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "sabnauticamod:block/crab_claw_kelp"
+    },
+    "waterlogged=true": {
+      "model": "sabnauticamod:block/crab_claw_kelp"
+    }
+  }
+}
