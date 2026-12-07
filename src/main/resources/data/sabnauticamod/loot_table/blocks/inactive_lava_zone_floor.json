@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sabnauticamod:inactive_lava_zone_floor"
+        }
+      ]
+    }
+  ]
+}

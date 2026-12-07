@@ -64,7 +64,51 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> SPOTTED_REEDS = plant("spotted_reeds");
     public static final DeferredBlock<Block> TREESPAWN = plant("treespawn");
 
+    public static final DeferredBlock<Block> SAFE_SHALLOWS_FLOOR = substrate("safe_shallows_floor");
+    public static final DeferredBlock<Block> KELP_FOREST_FLOOR = substrate("kelp_forest_floor");
+    public static final DeferredBlock<Block> GRASSY_PLATEAUS_FLOOR = substrate("grassy_plateaus_floor");
+    public static final DeferredBlock<Block> MUSHROOM_FOREST_FLOOR = substrate("mushroom_forest_floor");
+    public static final DeferredBlock<Block> NORTHEASTERN_MUSHROOM_FOREST_FLOOR = substrate("northeastern_mushroom_forest_floor");
+    public static final DeferredBlock<Block> SPARSE_REEF_FLOOR = substrate("sparse_reef_floor");
+    public static final DeferredBlock<Block> GRAND_REEF_FLOOR = substrate("grand_reef_floor");
+    public static final DeferredBlock<Block> DUNES_FLOOR = substrate("dunes_floor");
+    public static final DeferredBlock<Block> CRASH_ZONE_FLOOR = substrate("crash_zone_floor");
+    public static final DeferredBlock<Block> JELLYSHROOM_CAVES_FLOOR = substrate("jellyshroom_caves_floor");
+    public static final DeferredBlock<Block> LOST_RIVER_FLOOR = substrate("lost_river_floor");
+    public static final DeferredBlock<Block> INACTIVE_LAVA_ZONE_FLOOR = substrate("inactive_lava_zone_floor");
+    public static final DeferredBlock<Block> BULB_ZONE_FLOOR = substrate("bulb_zone_floor");
+    public static final DeferredBlock<Block> MOUNTAINS_FLOOR = substrate("mountains_floor");
+    public static final DeferredBlock<Block> UNDERWATER_ISLANDS_FLOOR = substrate("underwater_islands_floor");
+    public static final DeferredBlock<Block> SEA_TREADERS_PATH_FLOOR = substrate("sea_treaders_path_floor");
+    public static final DeferredBlock<Block> CRAG_FIELD_FLOOR = substrate("crag_field_floor");
+    public static final DeferredBlock<Block> DEEP_GRAND_REEF_FLOOR = substrate("deep_grand_reef_floor");
+    public static final DeferredBlock<Block> NORTHERN_BLOOD_KELP_FLOOR = substrate("northern_blood_kelp_floor");
+    public static final DeferredBlock<Block> BLOOD_KELP_TRENCH_FLOOR = substrate("blood_kelp_trench_floor");
+    public static final DeferredBlock<Block> DEEP_SPARSE_REEF_FLOOR = substrate("deep_sparse_reef_floor");
+    public static final DeferredBlock<Block> CRASH_ZONE_MESAS_FLOOR = substrate("crash_zone_mesas_floor");
+    public static final DeferredBlock<Block> FLOATING_ISLAND_SOIL = substrate("floating_island_soil");
+    public static final DeferredBlock<Block> MOUNTAIN_ISLAND_SOIL = substrate("mountain_island_soil");
+    public static final DeferredBlock<Block> CRATER_EDGE_FLOOR = substrate("crater_edge_floor");
+    public static final DeferredBlock<Block> KELP_FOREST_CAVES_FLOOR = substrate("kelp_forest_caves_floor");
+    public static final DeferredBlock<Block> MUSHROOM_FOREST_CAVES_FLOOR = substrate("mushroom_forest_caves_floor");
+    public static final DeferredBlock<Block> SAFE_SHALLOWS_CAVES_FLOOR = substrate("safe_shallows_caves_floor");
+    public static final DeferredBlock<Block> GRASSY_PLATEAUS_CAVES_FLOOR = substrate("grassy_plateaus_caves_floor");
+    public static final DeferredBlock<Block> SEA_TREADERS_TUNNEL_CAVES_FLOOR = substrate("sea_treaders_tunnel_caves_floor");
+    public static final DeferredBlock<Block> UNDERWATER_ISLANDS_CAVES_FLOOR = substrate("underwater_islands_caves_floor");
+    public static final DeferredBlock<Block> MOUNTAINS_CAVES_FLOOR = substrate("mountains_caves_floor");
+    public static final DeferredBlock<Block> BULB_ZONE_CAVES_FLOOR = substrate("bulb_zone_caves_floor");
+    public static final DeferredBlock<Block> GRAND_REEF_CAVES_FLOOR = substrate("grand_reef_caves_floor");
+    public static final DeferredBlock<Block> DUNES_CAVES_FLOOR = substrate("dunes_caves_floor");
+    public static final DeferredBlock<Block> BLOOD_KELP_CAVES_FLOOR = substrate("blood_kelp_caves_floor");
+    public static final DeferredBlock<Block> LAVA_LAKES_FLOOR = substrate("lava_lakes_floor");
+
     private ModBlocks() {}
+    private static DeferredBlock<Block> substrate(String name) {
+        return BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE).strength(1.8F, 6.0F)
+                .sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    }
+
     private static DeferredBlock<Block> plant(String name) {
         return BLOCKS.register(name, () -> new WaterloggedPlantBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.PLANT).noCollission().instabreak()

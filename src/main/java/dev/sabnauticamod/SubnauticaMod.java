@@ -82,6 +82,7 @@ public final class SubnauticaMod {
 
         try {
             assertFloraRegistrations();
+            assertBiomeSubstrateRegistrations();
 
             ServerLevel subnautica = server.getLevel(SUBNAUTICA_LEVEL);
             if (subnautica == null) {
@@ -92,8 +93,8 @@ public final class SubnauticaMod {
             BlockPos floorPos = new BlockPos(0, floorY, 0);
             subnautica.getChunkAt(floorPos);
 
-            if (!subnautica.getBlockState(floorPos).is(Blocks.SAND)) {
-                throw new IllegalStateException("Expected sand at crater center floor Y=" + floorY
+            if (!subnautica.getBlockState(floorPos).is(ModBlocks.SAFE_SHALLOWS_FLOOR.get())) {
+                throw new IllegalStateException("Expected the Safe Shallows substrate at crater center floor Y=" + floorY
                         + ", found " + subnautica.getBlockState(floorPos));
             }
 
@@ -208,7 +209,7 @@ public final class SubnauticaMod {
 
             verifyScanLedger();
 
-            result = "PASS: dimension and crater column loaded; all 37 biome selections; "
+            result = "PASS: dimension and crater column loaded; all 37 biome selections and 37 custom substrate blocks; "
                     + "water checks in 3 cave chambers, 3 connecting passages and 3 access shafts; "
                     + "50 custom flora blocks and items; Lifepod 5, wreck, alien arch, QEP tower, Giant Tree Mushroom, Sea Crown and Spotted Dockleaf PCF flora checks, and Aurora block checks; "
                     + "persistent scanner-ledger checks passed.";
@@ -282,6 +283,56 @@ public final class SubnauticaMod {
             }
             if (!BuiltInRegistries.ITEM.containsKey(key)) {
                 throw new IllegalStateException("Missing registered flora item " + key);
+            }
+        }
+    }
+
+    private static void assertBiomeSubstrateRegistrations() {
+        for (String substrateId : java.util.List.of(
+                "safe_shallows_floor",
+                "kelp_forest_floor",
+                "grassy_plateaus_floor",
+                "mushroom_forest_floor",
+                "northeastern_mushroom_forest_floor",
+                "sparse_reef_floor",
+                "grand_reef_floor",
+                "dunes_floor",
+                "crash_zone_floor",
+                "jellyshroom_caves_floor",
+                "lost_river_floor",
+                "inactive_lava_zone_floor",
+                "bulb_zone_floor",
+                "mountains_floor",
+                "underwater_islands_floor",
+                "sea_treaders_path_floor",
+                "crag_field_floor",
+                "deep_grand_reef_floor",
+                "northern_blood_kelp_floor",
+                "blood_kelp_trench_floor",
+                "deep_sparse_reef_floor",
+                "crash_zone_mesas_floor",
+                "floating_island_soil",
+                "mountain_island_soil",
+                "crater_edge_floor",
+                "kelp_forest_caves_floor",
+                "mushroom_forest_caves_floor",
+                "safe_shallows_caves_floor",
+                "grassy_plateaus_caves_floor",
+                "sea_treaders_tunnel_caves_floor",
+                "underwater_islands_caves_floor",
+                "mountains_caves_floor",
+                "bulb_zone_caves_floor",
+                "grand_reef_caves_floor",
+                "dunes_caves_floor",
+                "blood_kelp_caves_floor",
+                "lava_lakes_floor"
+        )) {
+            ResourceLocation key = ResourceLocation.fromNamespaceAndPath(MOD_ID, substrateId);
+            if (!BuiltInRegistries.BLOCK.containsKey(key)) {
+                throw new IllegalStateException("Missing registered biome substrate block " + key);
+            }
+            if (!BuiltInRegistries.ITEM.containsKey(key)) {
+                throw new IllegalStateException("Missing registered biome substrate item " + key);
             }
         }
     }

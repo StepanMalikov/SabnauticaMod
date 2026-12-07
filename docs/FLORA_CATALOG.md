@@ -130,3 +130,8 @@ The blocks are decorative first-pass assets. Knife harvesting, seed and fruit dr
 - [Subnautica Interactive Map](https://subnauticainteractivemap.com/locations/)
 
 Species and habitat names follow the reference sources. All mod block textures and models are original assets and are not extracted from Subnautica.
+
+
+## Dedicated biome floor blocks
+
+In addition to the 50 custom flora blocks, the mod now registers 37 distinct biome substrate blocks: one for each surface, island, deep-water, and cave region. They have separate textures and inventory items, and are placed by the terrain pass on seabeds, island surfaces, and cave floors. Global and per-biome block/item tags expose the material catalogue.

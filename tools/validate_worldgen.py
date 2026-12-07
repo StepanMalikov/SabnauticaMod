@@ -84,6 +84,46 @@ FLORA_IDS = (
 )
 CUSTOM_TEXTURE_FLORA_IDS = frozenset(FLORA_IDS)
 
+BIOME_SUBSTRATE_IDS = (
+    "safe_shallows_floor",
+    "kelp_forest_floor",
+    "grassy_plateaus_floor",
+    "mushroom_forest_floor",
+    "northeastern_mushroom_forest_floor",
+    "sparse_reef_floor",
+    "grand_reef_floor",
+    "dunes_floor",
+    "crash_zone_floor",
+    "jellyshroom_caves_floor",
+    "lost_river_floor",
+    "inactive_lava_zone_floor",
+    "bulb_zone_floor",
+    "mountains_floor",
+    "underwater_islands_floor",
+    "sea_treaders_path_floor",
+    "crag_field_floor",
+    "deep_grand_reef_floor",
+    "northern_blood_kelp_floor",
+    "blood_kelp_trench_floor",
+    "deep_sparse_reef_floor",
+    "crash_zone_mesas_floor",
+    "floating_island_soil",
+    "mountain_island_soil",
+    "crater_edge_floor",
+    "kelp_forest_caves_floor",
+    "mushroom_forest_caves_floor",
+    "safe_shallows_caves_floor",
+    "grassy_plateaus_caves_floor",
+    "sea_treaders_tunnel_caves_floor",
+    "underwater_islands_caves_floor",
+    "mountains_caves_floor",
+    "bulb_zone_caves_floor",
+    "grand_reef_caves_floor",
+    "dunes_caves_floor",
+    "blood_kelp_caves_floor",
+    "lava_lakes_floor",
+)
+
 HARVESTABLE_FLORA_IDS = (
     "bloodroot", "bloodvine", "blue_palm", "bulb_bush",
     "bulbo_tree", "cave_bush", "chinese_potato_plant", "creepvine", "eye_stalk", "fern_palm", "furled_papyrus", "gabes_feather", "gel_sack",
@@ -147,6 +187,46 @@ BIOME_REGION_MAP = {
     "dunes_caves": "DUNES_CAVES",
     "blood_kelp_caves": "BLOOD_KELP_CAVES",
     "lava_lakes": "LAVA_LAKES",
+}
+
+SUBSTRATE_BY_REGION = {
+    "SAFE_SHALLOWS": "safe_shallows_floor",
+    "KELP_FOREST": "kelp_forest_floor",
+    "GRASSY_PLATEAUS": "grassy_plateaus_floor",
+    "MUSHROOM_FOREST": "mushroom_forest_floor",
+    "NORTHEASTERN_MUSHROOM_FOREST": "northeastern_mushroom_forest_floor",
+    "SPARSE_REEF": "sparse_reef_floor",
+    "GRAND_REEF": "grand_reef_floor",
+    "DUNES": "dunes_floor",
+    "CRASH_ZONE": "crash_zone_floor",
+    "JELLYSHROOM_CAVES": "jellyshroom_caves_floor",
+    "LOST_RIVER": "lost_river_floor",
+    "INACTIVE_LAVA_ZONE": "inactive_lava_zone_floor",
+    "BULB_ZONE": "bulb_zone_floor",
+    "MOUNTAINS": "mountains_floor",
+    "UNDERWATER_ISLANDS": "underwater_islands_floor",
+    "SEA_TREADERS_PATH": "sea_treaders_path_floor",
+    "CRAG_FIELD": "crag_field_floor",
+    "DEEP_GRAND_REEF": "deep_grand_reef_floor",
+    "NORTHERN_BLOOD_KELP": "northern_blood_kelp_floor",
+    "BLOOD_KELP_TRENCH": "blood_kelp_trench_floor",
+    "DEEP_SPARSE_REEF": "deep_sparse_reef_floor",
+    "CRASH_ZONE_MESAS": "crash_zone_mesas_floor",
+    "FLOATING_ISLAND": "floating_island_soil",
+    "MOUNTAIN_ISLAND": "mountain_island_soil",
+    "CRATER_EDGE": "crater_edge_floor",
+    "KELP_FOREST_CAVES": "kelp_forest_caves_floor",
+    "MUSHROOM_FOREST_CAVES": "mushroom_forest_caves_floor",
+    "SAFE_SHALLOWS_CAVES": "safe_shallows_caves_floor",
+    "GRASSY_PLATEAUS_CAVES": "grassy_plateaus_caves_floor",
+    "SEA_TREADERS_TUNNEL_CAVES": "sea_treaders_tunnel_caves_floor",
+    "UNDERWATER_ISLANDS_CAVES": "underwater_islands_caves_floor",
+    "MOUNTAINS_CAVES": "mountains_caves_floor",
+    "BULB_ZONE_CAVES": "bulb_zone_caves_floor",
+    "GRAND_REEF_CAVES": "grand_reef_caves_floor",
+    "DUNES_CAVES": "dunes_caves_floor",
+    "BLOOD_KELP_CAVES": "blood_kelp_caves_floor",
+    "LAVA_LAKES": "lava_lakes_floor",
 }
 
 
@@ -282,10 +362,48 @@ def main() -> None:
             fail(f"{loot_path.name}: block loot table is missing its pool")
 
 
+
+    for substrate_id in BIOME_SUBSTRATE_IDS:
+        blockstate_path = asset_root / "blockstates" / f"{substrate_id}.json"
+        block_model_path = asset_root / "models" / "block" / f"{substrate_id}.json"
+        item_model_path = asset_root / "models" / "item" / f"{substrate_id}.json"
+        texture_path = asset_root / "textures" / "block" / f"{substrate_id}.png"
+        loot_path = loot_root / f"{substrate_id}.json"
+        for required in (blockstate_path, block_model_path, item_model_path, texture_path, loot_path):
+            if not required.is_file():
+                fail(f"Missing biome substrate resource: {required.relative_to(ROOT)}")
+
+        blockstate = load_json(blockstate_path)
+        model = load_json(block_model_path)
+        item_model = load_json(item_model_path)
+        loot = load_json(loot_path)
+        variants = blockstate.get("variants", {})
+        expected_model = f"{NAMESPACE}:block/{substrate_id}"
+        if variants.get("", {}).get("model") != expected_model:
+            fail(f"{blockstate_path.name}: missing full-block model mapping")
+        if model.get("parent") != "minecraft:block/cube_all":
+            fail(f"{block_model_path.name}: biome substrate must use a cube_all model")
+        if model.get("textures", {}).get("all") != f"{NAMESPACE}:block/{substrate_id}":
+            fail(f"{block_model_path.name}: unique substrate texture reference is invalid")
+        if item_model.get("parent") != expected_model:
+            fail(f"{item_model_path.name}: item model must inherit its block model")
+        if loot.get("type") != "minecraft:block" or not loot.get("pools"):
+            fail(f"{loot_path.name}: biome substrate block loot table is missing its pool")
+
+        texture_bytes = texture_path.read_bytes()
+        if len(texture_bytes) < 24 or texture_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+            fail(f"{texture_path.name}: substrate texture is not a valid PNG file")
+        texture_width, texture_height = struct.unpack(">II", texture_bytes[16:24])
+        if (texture_width, texture_height) != (16, 16):
+            fail(f"{texture_path.name}: biome substrate textures must be 16x16 pixels")
+
     language_root = asset_root / "lang"
     expected_translation_keys = {f"block.{NAMESPACE}.{plant_id}" for plant_id in FLORA_IDS}
     expected_translation_keys.update(
         f"biome.{NAMESPACE}.{biome_id}" for biome_id in BIOME_IDS + ADDITIONAL_BIOME_IDS
+    )
+    expected_translation_keys.update(
+        f"block.{NAMESPACE}.{substrate_id}" for substrate_id in BIOME_SUBSTRATE_IDS
     )
     for locale in ("en_us", "ru_ru"):
         language_path = language_root / f"{locale}.json"
@@ -308,6 +426,16 @@ def main() -> None:
             if tag.get("replace") is not False or actual_values != expected_values:
                 fail(f"{tag_path.relative_to(ROOT)}: tag values do not match {tag_name}")
 
+
+    expected_substrate_values = {f"{NAMESPACE}:{substrate_id}" for substrate_id in BIOME_SUBSTRATE_IDS}
+    for tag_kind in ("block", "item"):
+        tag_path = tag_root / tag_kind / "biome_substrates.json"
+        if tag_path not in parsed:
+            fail(f"Missing {tag_kind} biome substrate tag: {tag_path.relative_to(ROOT)}")
+        tag = parsed[tag_path]
+        if tag.get("replace") is not False or set(tag.get("values", [])) != expected_substrate_values:
+            fail(f"{tag_path.relative_to(ROOT)} does not match the complete biome substrate catalogue")
+
     known_flora = set(FLORA_IDS)
     features_source_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "worldgen" / "CraterWorldFeatures.java"
     blocks_source_path = ROOT / "src" / "main" / "java" / "dev" / "sabnauticamod" / "registry" / "ModBlocks.java"
@@ -317,8 +445,8 @@ def main() -> None:
         constant.lower()
         for constant in re.findall(r"DeferredBlock<Block>\s+([A-Z_]+)\s*=", blocks_source)
     }
-    if set(FLORA_IDS) != registered_block_ids:
-        fail("Flora catalogue IDs do not exactly match the registered flora blocks")
+    if registered_block_ids != set(FLORA_IDS) | set(BIOME_SUBSTRATE_IDS):
+        fail("Registered blocks must exactly match the 50 flora and 37 biome substrate IDs")
 
     palette_arrays = {}
     for match in re.finditer(
@@ -368,6 +496,27 @@ def main() -> None:
         fail("CraterBiomeSource does not map every declared biome region exactly once")
     if switch_cases(flora_switch_match.group(1)) != region_names:
         fail("CraterWorldFeatures.floraFor does not map every declared biome region exactly once")
+    substrate_switch_match = re.search(
+        r"private static BlockState\s+substrateFor\([\s\S]*?return switch\s*\(region\)\s*\{([\s\S]*?)\n\s*\};",
+        features_source,
+    )
+    if substrate_switch_match is None:
+        fail("CraterWorldFeatures.substrateFor switch is missing")
+    if switch_cases(substrate_switch_match.group(1)) != region_names:
+        fail("CraterWorldFeatures.substrateFor does not map every declared biome region exactly once")
+    if set(SUBSTRATE_BY_REGION) != region_names or set(SUBSTRATE_BY_REGION.values()) != set(BIOME_SUBSTRATE_IDS):
+        fail("Biome substrate map must cover all 37 regions with 37 unique blocks")
+    region_to_substrate = {}
+    for region_group, block_constant in re.findall(
+        r"case ([A-Z_,\s]+) -> ModBlocks\.([A-Z_]+)\.get\(\)\.defaultBlockState\(\);",
+        substrate_switch_match.group(1),
+    ):
+        for region_name in region_group.split(","):
+            region_to_substrate[region_name.strip()] = block_constant.lower()
+    for region_name, substrate_id in SUBSTRATE_BY_REGION.items():
+        if region_to_substrate.get(region_name) != substrate_id:
+            fail(f"Biome region {region_name} is not connected to its dedicated substrate block")
+
 
     flora_region_to_palette = {}
     for region_group, palette_name in re.findall(
@@ -394,6 +543,20 @@ def main() -> None:
             tag = parsed[tag_path]
             if tag.get("replace") is not False or sorted(tag.get("values", [])) != expected_flora:
                 fail(f"{tag_path.relative_to(ROOT)} does not match the active {palette_name} palette")
+
+
+    for biome_id, region_name in BIOME_REGION_MAP.items():
+        substrate_id = SUBSTRATE_BY_REGION.get(region_name)
+        if substrate_id is None:
+            fail(f"Biome {biome_id} has no dedicated substrate mapping")
+        expected_values = [f"{NAMESPACE}:{substrate_id}"]
+        for tag_kind in ("block", "item"):
+            tag_path = tag_root / tag_kind / "biomes" / f"{biome_id}_substrate.json"
+            if tag_path not in parsed:
+                fail(f"Missing per-biome {tag_kind} substrate tag: {tag_path.relative_to(ROOT)}")
+            tag = parsed[tag_path]
+            if tag.get("replace") is not False or tag.get("values", []) != expected_values:
+                fail(f"{tag_path.relative_to(ROOT)} does not contain its one dedicated substrate block")
 
     categorized_flora = (
         set(HARVESTABLE_FLORA_IDS)
@@ -426,7 +589,8 @@ def main() -> None:
     print(f"Dedicated flora blocks: {len(FLORA_IDS)} with unique models, textures, item models and loot tables.")
     print("Validated 5 global block/item flora tag groups.")
     print("Validated per-biome block/item flora tags against the active palettes for all 37 biomes.")
-    print("Validated English and Russian names for all 50 flora blocks and 37 biomes.")
+    print("Validated all 37 dedicated substrate blocks, models, textures, loot tables and per-biome tags.")
+    print("Validated English and Russian names for all 50 flora blocks, 37 biome substrate blocks and 37 biomes.")
     print("Validated that generic vanilla seagrass/kelp generation is disabled in all 37 biomes.")
     print("Validated that every registered flora block is assigned to at least one biome palette.")
     print("JSON syntax and dimension/generator/biome/flora references are valid.")

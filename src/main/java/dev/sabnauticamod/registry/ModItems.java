@@ -65,6 +65,84 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SPOTTED_REEDS = ITEMS.registerSimpleBlockItem("spotted_reeds", ModBlocks.SPOTTED_REEDS);
     public static final DeferredItem<BlockItem> TREESPAWN = ITEMS.registerSimpleBlockItem("treespawn", ModBlocks.TREESPAWN);
 
+    public static final DeferredItem<BlockItem> SAFE_SHALLOWS_FLOOR = ITEMS.registerSimpleBlockItem("safe_shallows_floor", ModBlocks.SAFE_SHALLOWS_FLOOR);
+    public static final DeferredItem<BlockItem> KELP_FOREST_FLOOR = ITEMS.registerSimpleBlockItem("kelp_forest_floor", ModBlocks.KELP_FOREST_FLOOR);
+    public static final DeferredItem<BlockItem> GRASSY_PLATEAUS_FLOOR = ITEMS.registerSimpleBlockItem("grassy_plateaus_floor", ModBlocks.GRASSY_PLATEAUS_FLOOR);
+    public static final DeferredItem<BlockItem> MUSHROOM_FOREST_FLOOR = ITEMS.registerSimpleBlockItem("mushroom_forest_floor", ModBlocks.MUSHROOM_FOREST_FLOOR);
+    public static final DeferredItem<BlockItem> NORTHEASTERN_MUSHROOM_FOREST_FLOOR = ITEMS.registerSimpleBlockItem("northeastern_mushroom_forest_floor", ModBlocks.NORTHEASTERN_MUSHROOM_FOREST_FLOOR);
+    public static final DeferredItem<BlockItem> SPARSE_REEF_FLOOR = ITEMS.registerSimpleBlockItem("sparse_reef_floor", ModBlocks.SPARSE_REEF_FLOOR);
+    public static final DeferredItem<BlockItem> GRAND_REEF_FLOOR = ITEMS.registerSimpleBlockItem("grand_reef_floor", ModBlocks.GRAND_REEF_FLOOR);
+    public static final DeferredItem<BlockItem> DUNES_FLOOR = ITEMS.registerSimpleBlockItem("dunes_floor", ModBlocks.DUNES_FLOOR);
+    public static final DeferredItem<BlockItem> CRASH_ZONE_FLOOR = ITEMS.registerSimpleBlockItem("crash_zone_floor", ModBlocks.CRASH_ZONE_FLOOR);
+    public static final DeferredItem<BlockItem> JELLYSHROOM_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("jellyshroom_caves_floor", ModBlocks.JELLYSHROOM_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> LOST_RIVER_FLOOR = ITEMS.registerSimpleBlockItem("lost_river_floor", ModBlocks.LOST_RIVER_FLOOR);
+    public static final DeferredItem<BlockItem> INACTIVE_LAVA_ZONE_FLOOR = ITEMS.registerSimpleBlockItem("inactive_lava_zone_floor", ModBlocks.INACTIVE_LAVA_ZONE_FLOOR);
+    public static final DeferredItem<BlockItem> BULB_ZONE_FLOOR = ITEMS.registerSimpleBlockItem("bulb_zone_floor", ModBlocks.BULB_ZONE_FLOOR);
+    public static final DeferredItem<BlockItem> MOUNTAINS_FLOOR = ITEMS.registerSimpleBlockItem("mountains_floor", ModBlocks.MOUNTAINS_FLOOR);
+    public static final DeferredItem<BlockItem> UNDERWATER_ISLANDS_FLOOR = ITEMS.registerSimpleBlockItem("underwater_islands_floor", ModBlocks.UNDERWATER_ISLANDS_FLOOR);
+    public static final DeferredItem<BlockItem> SEA_TREADERS_PATH_FLOOR = ITEMS.registerSimpleBlockItem("sea_treaders_path_floor", ModBlocks.SEA_TREADERS_PATH_FLOOR);
+    public static final DeferredItem<BlockItem> CRAG_FIELD_FLOOR = ITEMS.registerSimpleBlockItem("crag_field_floor", ModBlocks.CRAG_FIELD_FLOOR);
+    public static final DeferredItem<BlockItem> DEEP_GRAND_REEF_FLOOR = ITEMS.registerSimpleBlockItem("deep_grand_reef_floor", ModBlocks.DEEP_GRAND_REEF_FLOOR);
+    public static final DeferredItem<BlockItem> NORTHERN_BLOOD_KELP_FLOOR = ITEMS.registerSimpleBlockItem("northern_blood_kelp_floor", ModBlocks.NORTHERN_BLOOD_KELP_FLOOR);
+    public static final DeferredItem<BlockItem> BLOOD_KELP_TRENCH_FLOOR = ITEMS.registerSimpleBlockItem("blood_kelp_trench_floor", ModBlocks.BLOOD_KELP_TRENCH_FLOOR);
+    public static final DeferredItem<BlockItem> DEEP_SPARSE_REEF_FLOOR = ITEMS.registerSimpleBlockItem("deep_sparse_reef_floor", ModBlocks.DEEP_SPARSE_REEF_FLOOR);
+    public static final DeferredItem<BlockItem> CRASH_ZONE_MESAS_FLOOR = ITEMS.registerSimpleBlockItem("crash_zone_mesas_floor", ModBlocks.CRASH_ZONE_MESAS_FLOOR);
+    public static final DeferredItem<BlockItem> FLOATING_ISLAND_SOIL = ITEMS.registerSimpleBlockItem("floating_island_soil", ModBlocks.FLOATING_ISLAND_SOIL);
+    public static final DeferredItem<BlockItem> MOUNTAIN_ISLAND_SOIL = ITEMS.registerSimpleBlockItem("mountain_island_soil", ModBlocks.MOUNTAIN_ISLAND_SOIL);
+    public static final DeferredItem<BlockItem> CRATER_EDGE_FLOOR = ITEMS.registerSimpleBlockItem("crater_edge_floor", ModBlocks.CRATER_EDGE_FLOOR);
+    public static final DeferredItem<BlockItem> KELP_FOREST_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("kelp_forest_caves_floor", ModBlocks.KELP_FOREST_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> MUSHROOM_FOREST_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("mushroom_forest_caves_floor", ModBlocks.MUSHROOM_FOREST_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> SAFE_SHALLOWS_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("safe_shallows_caves_floor", ModBlocks.SAFE_SHALLOWS_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> GRASSY_PLATEAUS_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("grassy_plateaus_caves_floor", ModBlocks.GRASSY_PLATEAUS_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> SEA_TREADERS_TUNNEL_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("sea_treaders_tunnel_caves_floor", ModBlocks.SEA_TREADERS_TUNNEL_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> UNDERWATER_ISLANDS_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("underwater_islands_caves_floor", ModBlocks.UNDERWATER_ISLANDS_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> MOUNTAINS_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("mountains_caves_floor", ModBlocks.MOUNTAINS_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> BULB_ZONE_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("bulb_zone_caves_floor", ModBlocks.BULB_ZONE_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> GRAND_REEF_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("grand_reef_caves_floor", ModBlocks.GRAND_REEF_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> DUNES_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("dunes_caves_floor", ModBlocks.DUNES_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> BLOOD_KELP_CAVES_FLOOR = ITEMS.registerSimpleBlockItem("blood_kelp_caves_floor", ModBlocks.BLOOD_KELP_CAVES_FLOOR);
+    public static final DeferredItem<BlockItem> LAVA_LAKES_FLOOR = ITEMS.registerSimpleBlockItem("lava_lakes_floor", ModBlocks.LAVA_LAKES_FLOOR);
+
+    private static final java.util.List<DeferredItem<BlockItem>> BIOME_SUBSTRATE_ITEMS = java.util.List.of(
+            SAFE_SHALLOWS_FLOOR,
+            KELP_FOREST_FLOOR,
+            GRASSY_PLATEAUS_FLOOR,
+            MUSHROOM_FOREST_FLOOR,
+            NORTHEASTERN_MUSHROOM_FOREST_FLOOR,
+            SPARSE_REEF_FLOOR,
+            GRAND_REEF_FLOOR,
+            DUNES_FLOOR,
+            CRASH_ZONE_FLOOR,
+            JELLYSHROOM_CAVES_FLOOR,
+            LOST_RIVER_FLOOR,
+            INACTIVE_LAVA_ZONE_FLOOR,
+            BULB_ZONE_FLOOR,
+            MOUNTAINS_FLOOR,
+            UNDERWATER_ISLANDS_FLOOR,
+            SEA_TREADERS_PATH_FLOOR,
+            CRAG_FIELD_FLOOR,
+            DEEP_GRAND_REEF_FLOOR,
+            NORTHERN_BLOOD_KELP_FLOOR,
+            BLOOD_KELP_TRENCH_FLOOR,
+            DEEP_SPARSE_REEF_FLOOR,
+            CRASH_ZONE_MESAS_FLOOR,
+            FLOATING_ISLAND_SOIL,
+            MOUNTAIN_ISLAND_SOIL,
+            CRATER_EDGE_FLOOR,
+            KELP_FOREST_CAVES_FLOOR,
+            MUSHROOM_FOREST_CAVES_FLOOR,
+            SAFE_SHALLOWS_CAVES_FLOOR,
+            GRASSY_PLATEAUS_CAVES_FLOOR,
+            SEA_TREADERS_TUNNEL_CAVES_FLOOR,
+            UNDERWATER_ISLANDS_CAVES_FLOOR,
+            MOUNTAINS_CAVES_FLOOR,
+            BULB_ZONE_CAVES_FLOOR,
+            GRAND_REEF_CAVES_FLOOR,
+            DUNES_CAVES_FLOOR,
+            BLOOD_KELP_CAVES_FLOOR,
+            LAVA_LAKES_FLOOR
+    );
+
     private ModItems() {}
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
@@ -72,6 +150,9 @@ public final class ModItems {
     }
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SCANNER.get());
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            for (DeferredItem<BlockItem> item : BIOME_SUBSTRATE_ITEMS) event.accept(item.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(CREEPVINE.get());
             event.accept(ACID_MUSHROOM.get());

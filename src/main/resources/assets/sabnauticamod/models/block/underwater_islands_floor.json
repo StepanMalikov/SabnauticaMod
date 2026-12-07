@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sabnauticamod:block/underwater_islands_floor"
+  }
+}

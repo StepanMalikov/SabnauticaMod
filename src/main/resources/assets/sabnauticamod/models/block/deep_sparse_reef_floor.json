@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sabnauticamod:block/deep_sparse_reef_floor"
+  }
+}

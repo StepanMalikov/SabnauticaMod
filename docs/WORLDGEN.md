@@ -130,3 +130,10 @@ This verifies the server-side dimension registry, sampled biome selection and re
 3. Continue expanding cave geometry into the remaining named cave systems, then add custom cave materials.
 4. Replace approximate radii and cave coordinates with a documented map reference.
 5. Add major islands, Aurora, wrecks and other landmarks after terrain and cave shapes are stable.
+
+
+## Dedicated biome substrate blocks
+
+Every one of the 37 registered regions now has its own full-cube floor block and inventory item. The block IDs are mapped one-to-one from `CraterBiomeLayout.Region` through `CraterWorldFeatures.substrateFor`; each has a unique original 16×16 pixel texture, blockstate, cube model, item model, loot table, English/Russian name, and block/item tags.
+
+The generator replaces the exposed floor in underwater regions, island tops, and the floor surface of carved cave volumes with the region's matching material. These are separate decorative/gameplay materials, not a claim that the crater's geology is already a 1:1 copy of Subnautica. The server smoke test checks the complete substrate registry, while the datapack validator checks every resource and the region-to-block mapping.

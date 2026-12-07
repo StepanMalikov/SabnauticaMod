@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sabnauticamod:block/sea_treaders_tunnel_caves_floor"
+  }
+}

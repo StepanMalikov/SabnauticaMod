@@ -459,6 +459,7 @@ public final class CraterWorldFeatures {
                 if (floorY >= CraterTerrain.SEA_LEVEL - 1) {
                     if (CraterTerrain.isSurfaceIsland(x, z) && floorY > CraterTerrain.SEA_LEVEL) {
                         CraterBiomeLayout.Region islandRegion = CraterBiomeLayout.at(x, floorY, z);
+                        putHard(chunk, x, floorY, z, substrateFor(islandRegion));
                         long islandRoll = Math.floorMod(hash(x, z, 0x151A4DL), 100);
                         if (islandRoll < floraDensity(islandRegion)) {
                             BlockState[] islandPalette = floraFor(islandRegion);
@@ -516,16 +517,21 @@ public final class CraterWorldFeatures {
         if (y <= CraterTerrain.MIN_Y + 2 || !chunk.getBlockState(new BlockPos(x, y, z)).is(Blocks.WATER)) {
             return;
         }
-        // Decorate a sparse sample of cave-floor cells. The test against the
-        // cell below prevents decoration from floating in the cave water.
+        // Only decorate the cave floor, not the ceiling or open water volume.
         if (CraterCaveGeometry.contains(x, y - 1, z)) {
-            return;
-        }
-        if (Math.floorMod(hash(x, z, y * 31L + 0xCA7EL), 113) != 0) {
             return;
         }
 
         CraterBiomeLayout.Region region = CraterBiomeLayout.at(x, y, z);
+        BlockPos floorPos = new BlockPos(x, y - 1, z);
+        BlockState floorState = chunk.getBlockState(floorPos);
+        if (!floorState.isAir() && !floorState.is(Blocks.WATER) && !floorState.is(Blocks.BEDROCK)) {
+            putHard(chunk, x, y - 1, z, substrateFor(region));
+        }
+
+        if (Math.floorMod(hash(x, z, y * 31L + 0xCA7EL), 113) != 0) {
+            return;
+        }
         BlockState[] palette = floraFor(region);
         if (palette.length == 0) return;
         int choice = (int) Math.floorMod(hash(x, z, y * 31L + 0xC4AEL), palette.length);
@@ -535,18 +541,43 @@ public final class CraterWorldFeatures {
 
     private static BlockState substrateFor(CraterBiomeLayout.Region region) {
         return switch (region) {
-            case GRASSY_PLATEAUS, DUNES, CRASH_ZONE -> SAND;
-            case SPARSE_REEF -> GRAVEL;
-            case GRAND_REEF, NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH, BLOOD_KELP_CAVES -> CLAY;
-            case LOST_RIVER -> MOSS;
-            case INACTIVE_LAVA_ZONE, LAVA_LAKES -> Blocks.BLACKSTONE.defaultBlockState();
-            case BULB_ZONE, NORTHEASTERN_MUSHROOM_FOREST -> Blocks.PODZOL.defaultBlockState();
-            case MOUNTAINS, MOUNTAIN_ISLAND, CRATER_EDGE -> Blocks.STONE.defaultBlockState();
-            case UNDERWATER_ISLANDS, FLOATING_ISLAND -> GRAVEL;
-            case SEA_TREADERS_PATH -> CLAY;
-            case CRAG_FIELD -> GRAVEL;
-            case DEEP_GRAND_REEF -> MOSS;
-            default -> SAND;
+            case SAFE_SHALLOWS -> ModBlocks.SAFE_SHALLOWS_FLOOR.get().defaultBlockState();
+            case KELP_FOREST -> ModBlocks.KELP_FOREST_FLOOR.get().defaultBlockState();
+            case GRASSY_PLATEAUS -> ModBlocks.GRASSY_PLATEAUS_FLOOR.get().defaultBlockState();
+            case MUSHROOM_FOREST -> ModBlocks.MUSHROOM_FOREST_FLOOR.get().defaultBlockState();
+            case NORTHEASTERN_MUSHROOM_FOREST -> ModBlocks.NORTHEASTERN_MUSHROOM_FOREST_FLOOR.get().defaultBlockState();
+            case SPARSE_REEF -> ModBlocks.SPARSE_REEF_FLOOR.get().defaultBlockState();
+            case GRAND_REEF -> ModBlocks.GRAND_REEF_FLOOR.get().defaultBlockState();
+            case DUNES -> ModBlocks.DUNES_FLOOR.get().defaultBlockState();
+            case CRASH_ZONE -> ModBlocks.CRASH_ZONE_FLOOR.get().defaultBlockState();
+            case JELLYSHROOM_CAVES -> ModBlocks.JELLYSHROOM_CAVES_FLOOR.get().defaultBlockState();
+            case LOST_RIVER -> ModBlocks.LOST_RIVER_FLOOR.get().defaultBlockState();
+            case INACTIVE_LAVA_ZONE -> ModBlocks.INACTIVE_LAVA_ZONE_FLOOR.get().defaultBlockState();
+            case BULB_ZONE -> ModBlocks.BULB_ZONE_FLOOR.get().defaultBlockState();
+            case MOUNTAINS -> ModBlocks.MOUNTAINS_FLOOR.get().defaultBlockState();
+            case UNDERWATER_ISLANDS -> ModBlocks.UNDERWATER_ISLANDS_FLOOR.get().defaultBlockState();
+            case SEA_TREADERS_PATH -> ModBlocks.SEA_TREADERS_PATH_FLOOR.get().defaultBlockState();
+            case CRAG_FIELD -> ModBlocks.CRAG_FIELD_FLOOR.get().defaultBlockState();
+            case DEEP_GRAND_REEF -> ModBlocks.DEEP_GRAND_REEF_FLOOR.get().defaultBlockState();
+            case NORTHERN_BLOOD_KELP -> ModBlocks.NORTHERN_BLOOD_KELP_FLOOR.get().defaultBlockState();
+            case BLOOD_KELP_TRENCH -> ModBlocks.BLOOD_KELP_TRENCH_FLOOR.get().defaultBlockState();
+            case DEEP_SPARSE_REEF -> ModBlocks.DEEP_SPARSE_REEF_FLOOR.get().defaultBlockState();
+            case CRASH_ZONE_MESAS -> ModBlocks.CRASH_ZONE_MESAS_FLOOR.get().defaultBlockState();
+            case FLOATING_ISLAND -> ModBlocks.FLOATING_ISLAND_SOIL.get().defaultBlockState();
+            case MOUNTAIN_ISLAND -> ModBlocks.MOUNTAIN_ISLAND_SOIL.get().defaultBlockState();
+            case CRATER_EDGE -> ModBlocks.CRATER_EDGE_FLOOR.get().defaultBlockState();
+            case KELP_FOREST_CAVES -> ModBlocks.KELP_FOREST_CAVES_FLOOR.get().defaultBlockState();
+            case MUSHROOM_FOREST_CAVES -> ModBlocks.MUSHROOM_FOREST_CAVES_FLOOR.get().defaultBlockState();
+            case SAFE_SHALLOWS_CAVES -> ModBlocks.SAFE_SHALLOWS_CAVES_FLOOR.get().defaultBlockState();
+            case GRASSY_PLATEAUS_CAVES -> ModBlocks.GRASSY_PLATEAUS_CAVES_FLOOR.get().defaultBlockState();
+            case SEA_TREADERS_TUNNEL_CAVES -> ModBlocks.SEA_TREADERS_TUNNEL_CAVES_FLOOR.get().defaultBlockState();
+            case UNDERWATER_ISLANDS_CAVES -> ModBlocks.UNDERWATER_ISLANDS_CAVES_FLOOR.get().defaultBlockState();
+            case MOUNTAINS_CAVES -> ModBlocks.MOUNTAINS_CAVES_FLOOR.get().defaultBlockState();
+            case BULB_ZONE_CAVES -> ModBlocks.BULB_ZONE_CAVES_FLOOR.get().defaultBlockState();
+            case GRAND_REEF_CAVES -> ModBlocks.GRAND_REEF_CAVES_FLOOR.get().defaultBlockState();
+            case DUNES_CAVES -> ModBlocks.DUNES_CAVES_FLOOR.get().defaultBlockState();
+            case BLOOD_KELP_CAVES -> ModBlocks.BLOOD_KELP_CAVES_FLOOR.get().defaultBlockState();
+            case LAVA_LAKES -> ModBlocks.LAVA_LAKES_FLOOR.get().defaultBlockState();
         };
     }
 

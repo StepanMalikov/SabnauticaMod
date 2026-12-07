@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sabnauticamod:block/floating_island_soil"
+  }
+}

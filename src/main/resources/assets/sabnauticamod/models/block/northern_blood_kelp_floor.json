@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sabnauticamod:block/northern_blood_kelp_floor"
+  }
+}
