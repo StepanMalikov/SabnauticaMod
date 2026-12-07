@@ -43,7 +43,20 @@
     "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
-    "water_creature": []
+    "water_creature": [
+      {
+        "type": "sabnauticamod:crabsquid",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "sabnauticamod:ghost_leviathan",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
   },
   "temperature": 0.2
 }
