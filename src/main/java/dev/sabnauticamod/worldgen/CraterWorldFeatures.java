@@ -44,11 +44,7 @@ public final class CraterWorldFeatures {
             ModBlocks.WRITHING_WEED.get()
     );
     private static final BlockState[] KELP_FLORA = states(
-            ModBlocks.CREEPVINE.get(),
-            ModBlocks.SPOTTED_REEDS.get(),
-            ModBlocks.JORDIS_TUNG.get(),
-            ModBlocks.REDWORT.get(),
-            ModBlocks.VEINED_NETTLE.get()
+            ModBlocks.CREEPVINE.get()
     );
     private static final BlockState[] GRASSY_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(),
@@ -547,14 +543,6 @@ public final class CraterWorldFeatures {
                 long roll = Math.floorMod(hash(x, z, 0xC4EE9L), 100);
                 if (roll < floraDensity(CraterBiomeLayout.Region.KELP_FOREST)) {
                     buildCreepvineForestPlant(chunk, x, baseY, z, hash(x, z, 0x51A7L));
-                } else if (roll < 35) {
-                    int choice = 1 + (int) Math.floorMod(hash(x, z, 0xF10AFL), KELP_FLORA.length - 1);
-                    putReplaceable(chunk, x, baseY, z, KELP_FLORA[choice]);
-                    if (Math.floorMod(hash(x, z, 0xA11EEL), 5) == 0) {
-                        int dx = (int) Math.floorMod(hash(x, z, 0xD1A6L), 3) - 1;
-                        int dz = dx == 0 ? (int) Math.floorMod(hash(x, z, 0xD1A7L), 2) * 2 - 1 : 0;
-                        putReplaceable(chunk, x + dx, baseY, z + dz, KELP_FLORA[choice]);
-                    }
                 }
             }
         }
