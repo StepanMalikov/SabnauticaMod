@@ -33,93 +33,134 @@ public final class CraterWorldFeatures {
     private static final BlockState STONE = Blocks.STONE.defaultBlockState();
 
     private static final BlockState[] SAFE_FLORA = states(
-            Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL, Blocks.FIRE_CORAL,
-            Blocks.HORN_CORAL, Blocks.BUBBLE_CORAL, Blocks.SEA_PICKLE,
-            Blocks.SEAGRASS, Blocks.KELP,
-            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get()
+            Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL, Blocks.FIRE_CORAL, Blocks.HORN_CORAL,
+            Blocks.BUBBLE_CORAL, Blocks.SEA_PICKLE, Blocks.SEAGRASS, Blocks.KELP,
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get(),
+            ModBlocks.REDWORT.get(), ModBlocks.REGRESS_SHELL.get(), ModBlocks.ROUGE_CRADLE.get(),
+            ModBlocks.SPECKLED_RATTLER.get(), ModBlocks.SPIKED_HORN_GRASS.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get(), ModBlocks.VEINED_NETTLE.get(),
+            ModBlocks.VIOLET_BEAU.get(), ModBlocks.ANCHOR_PODS.get(), ModBlocks.BRINE_LILY.get()
     );
     private static final BlockState[] KELP_FLORA = states(
             ModBlocks.CREEPVINE.get(), ModBlocks.CREEPVINE.get(), ModBlocks.EYE_STALK.get(),
-            Blocks.KELP, Blocks.SEAGRASS, Blocks.SEA_PICKLE
+            ModBlocks.BLUE_PALM.get(), ModBlocks.CRAB_CLAW_KELP.get(), ModBlocks.BLOOD_GRASS.get(),
+            ModBlocks.SPOTTED_REEDS.get(), Blocks.KELP, Blocks.SEAGRASS
     );
     private static final BlockState[] GRASSY_FLORA = states(
-            Blocks.SEAGRASS, Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL,
-            Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE,
-            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get()
+            Blocks.SEAGRASS, Blocks.TUBE_CORAL, Blocks.BRAIN_CORAL, Blocks.DEAD_BRAIN_CORAL,
+            ModBlocks.ACID_MUSHROOM.get(), ModBlocks.WRITHING_WEED.get(),
+            ModBlocks.REDWORT.get(), ModBlocks.SPECKLED_RATTLER.get(),
+            ModBlocks.SPOTTED_DOCKLEAF.get(), ModBlocks.VEINED_NETTLE.get(),
+            ModBlocks.VIOLET_BEAU.get(), ModBlocks.TIGER_PLANT.get()
     );
     private static final BlockState[] MUSHROOM_FLORA = states(
             ModBlocks.ACID_MUSHROOM.get(), ModBlocks.PURPLE_PINECONE.get(),
             ModBlocks.WRITHING_WEED.get(), ModBlocks.PYGMY_FAN.get(),
-            Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM,
-            Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK
+            ModBlocks.BLUE_PALM.get(), ModBlocks.PINK_CAP.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.GRUE_CLUSTER.get(), ModBlocks.JORDIS_TUNG.get(),
+            Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM, Blocks.BROWN_MUSHROOM_BLOCK
     );
     private static final BlockState[] REEF_FLORA = states(
-            Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.HORN_CORAL,
-            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get(),
-            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.EYE_STALK.get()
+            Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.HORN_CORAL, Blocks.SEA_PICKLE,
+            ModBlocks.GEL_SACK.get(), ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.EYE_STALK.get(),
+            ModBlocks.ANCHOR_PODS.get(), ModBlocks.CRAB_CLAW_KELP.get(),
+            ModBlocks.REDWORT.get(), ModBlocks.REGRESS_SHELL.get(), ModBlocks.ROUGE_CRADLE.get()
     );
     private static final BlockState[] BLOOD_KELP_FLORA = states(
-            Blocks.KELP, ModBlocks.BLOODVINE.get(), ModBlocks.BLOODVINE.get(),
-            ModBlocks.BLOODROOT.get(), ModBlocks.DEEP_SHROOM.get(),
-            Blocks.GLOWSTONE, Blocks.CRIMSON_ROOTS
+            Blocks.KELP, ModBlocks.BLOODVINE.get(), ModBlocks.BLOODROOT.get(),
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.GHOST_WEED.get(), ModBlocks.GEL_SACK.get(),
+            ModBlocks.BLOOD_GRASS.get(), ModBlocks.TREE_LEECH.get(), ModBlocks.VEINED_NETTLE.get()
     );
     private static final BlockState[] LOST_RIVER_FLORA = states(
-            Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
-            ModBlocks.DEEP_SHROOM.get(), ModBlocks.MEMBRAIN_TREE.get(),
-            ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE, Blocks.CLAY,
-            Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
+            Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(), ModBlocks.DEEP_SHROOM.get(),
+            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.GEL_SACK.get(), ModBlocks.BRINE_LILY.get(),
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.SULFUR_PLANT.get(), ModBlocks.GIANT_COVE_TREE.get(),
+            ModBlocks.TREE_LEECH.get(), ModBlocks.TREESPAWN.get()
     );
     private static final BlockState[] LAVA_FLORA = states(
             Blocks.MAGMA_BLOCK, Blocks.BLACKSTONE, Blocks.GLOWSTONE,
-            ModBlocks.DEEP_SHROOM.get(), ModBlocks.BLOODROOT.get(),
-            ModBlocks.BLOODVINE.get(), Blocks.CRIMSON_ROOTS, Blocks.OBSIDIAN
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.BLOODROOT.get(), ModBlocks.BLOODVINE.get(),
+            ModBlocks.SULFUR_PLANT.get(), ModBlocks.DROOPING_STINGERS.get(),
+            ModBlocks.TREE_LEECH.get(), Blocks.CRIMSON_ROOTS, Blocks.OBSIDIAN
     );
     private static final BlockState[] BULB_FLORA = states(
-            ModBlocks.BULB_BUSH.get(), ModBlocks.BULB_BUSH.get(), ModBlocks.PYGMY_FAN.get(),
+            ModBlocks.BULB_BUSH.get(), ModBlocks.PYGMY_FAN.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.VIOLET_BEAU.get(), ModBlocks.SPECKLED_RATTLER.get(),
             Blocks.GLOWSTONE, Blocks.SEA_PICKLE, Blocks.KELP, Blocks.SHROOMLIGHT
     );
     private static final BlockState[] DUNES_FLORA = states(
-            Blocks.SAND, Blocks.DEAD_BRAIN_CORAL,
-            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get()
+            Blocks.SAND, Blocks.DEAD_BRAIN_CORAL, ModBlocks.ACID_MUSHROOM.get(),
+            ModBlocks.SEA_CROWN.get(), ModBlocks.SPIKED_HORN_GRASS.get(),
+            ModBlocks.REDWORT.get(), ModBlocks.SPOTTED_DOCKLEAF.get(), ModBlocks.REGRESS_SHELL.get()
     );
     private static final BlockState[] MOUNTAIN_FLORA = states(
-            Blocks.STONE, Blocks.GRAVEL, Blocks.SEA_PICKLE, Blocks.BRAIN_CORAL
+            Blocks.STONE, Blocks.GRAVEL, ModBlocks.BLUE_PALM.get(), ModBlocks.PINK_CAP.get(),
+            ModBlocks.FERN_PALM.get(), ModBlocks.FURLED_PAPYRUS.get(),
+            ModBlocks.SPECKLED_RATTLER.get(), ModBlocks.VOXEL_SHRUB.get()
     );
     private static final BlockState[] UNDERWATER_ISLAND_FLORA = states(
-            Blocks.KELP, Blocks.SEAGRASS, Blocks.GLOWSTONE, Blocks.TUBE_CORAL
+            Blocks.KELP, Blocks.SEAGRASS, ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.GEL_SACK.get(), ModBlocks.ANCHOR_PODS.get(), Blocks.TUBE_CORAL
     );
     private static final BlockState[] SEA_TREADER_FLORA = states(
-            Blocks.CLAY, Blocks.SEAGRASS, Blocks.BRAIN_CORAL,
-            ModBlocks.DEEP_SHROOM.get(), ModBlocks.MEMBRAIN_TREE.get(), Blocks.SEA_PICKLE
+            Blocks.CLAY, Blocks.SEAGRASS, ModBlocks.DEEP_SHROOM.get(),
+            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.GABES_FEATHER.get(),
+            ModBlocks.SPIKED_HORN_GRASS.get(), ModBlocks.EYE_STALK.get(),
+            ModBlocks.BRINE_LILY.get(), ModBlocks.SPOTTED_REEDS.get()
     );
     private static final BlockState[] CRAG_FLORA = states(
-            Blocks.GRAVEL, Blocks.DEAD_BRAIN_CORAL, Blocks.SEA_PICKLE, Blocks.HORN_CORAL
+            Blocks.GRAVEL, Blocks.DEAD_BRAIN_CORAL, ModBlocks.PINK_CAP.get(),
+            ModBlocks.EYE_STALK.get(), ModBlocks.CAVE_BUSH.get(),
+            ModBlocks.REDWORT.get(), ModBlocks.VIOLET_BEAU.get(),
+            ModBlocks.SPECKLED_RATTLER.get()
     );
     private static final BlockState[] DEEP_GRAND_REEF_FLORA = states(
-            Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
-            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.BLOODROOT.get(),
-            ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE,
+            Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(), ModBlocks.MEMBRAIN_TREE.get(),
+            ModBlocks.BLOODROOT.get(), ModBlocks.GEL_SACK.get(), ModBlocks.ANCHOR_PODS.get(),
+            ModBlocks.CRAB_CLAW_KELP.get(), ModBlocks.BRINE_LILY.get(),
             Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
     private static final BlockState[] NORTHERN_BLOOD_KELP_FLORA = states(
-            ModBlocks.BLOODVINE.get(), ModBlocks.BLOODVINE.get(),
-            ModBlocks.DEEP_SHROOM.get(), ModBlocks.GEL_SACK.get(),
-            ModBlocks.BLOODROOT.get(), Blocks.KELP, Blocks.SHROOMLIGHT
+            ModBlocks.BLOODVINE.get(), ModBlocks.DEEP_SHROOM.get(), ModBlocks.GEL_SACK.get(),
+            ModBlocks.BLOODROOT.get(), ModBlocks.BLOOD_GRASS.get(), ModBlocks.TREE_LEECH.get(),
+            Blocks.KELP, Blocks.SHROOMLIGHT
     );
     private static final BlockState[] BLOOD_KELP_TRENCH_FLORA = states(
-            ModBlocks.BLOODVINE.get(), ModBlocks.DEEP_SHROOM.get(),
-            ModBlocks.BLOODROOT.get(), ModBlocks.GHOST_WEED.get(),
-            ModBlocks.GEL_SACK.get(), Blocks.MOSS_BLOCK, Blocks.CLAY
+            ModBlocks.BLOODVINE.get(), ModBlocks.DEEP_SHROOM.get(), ModBlocks.BLOODROOT.get(),
+            ModBlocks.GHOST_WEED.get(), ModBlocks.GEL_SACK.get(), ModBlocks.TREE_LEECH.get(),
+            ModBlocks.SULFUR_PLANT.get(), Blocks.MOSS_BLOCK, Blocks.CLAY
     );
     private static final BlockState[] DEEP_SPARSE_REEF_FLORA = states(
-            ModBlocks.EYE_STALK.get(), ModBlocks.GEL_SACK.get(),
-            ModBlocks.BLOODROOT.get(), ModBlocks.DEEP_SHROOM.get(),
+            ModBlocks.EYE_STALK.get(), ModBlocks.GEL_SACK.get(), ModBlocks.BLOODROOT.get(),
+            ModBlocks.DEEP_SHROOM.get(), ModBlocks.ANCHOR_PODS.get(),
+            ModBlocks.MEMBRAIN_TREE.get(), ModBlocks.BRINE_LILY.get(),
             Blocks.GRAVEL, Blocks.CLAY, Blocks.DEAD_BRAIN_CORAL
     );
     private static final BlockState[] CRASH_ZONE_MESAS_FLORA = states(
-            Blocks.SEAGRASS, Blocks.BRAIN_CORAL, Blocks.TUBE_CORAL,
-            Blocks.HORN_CORAL, ModBlocks.EYE_STALK.get(),
-            ModBlocks.ACID_MUSHROOM.get(), Blocks.SAND
+            Blocks.SEAGRASS, Blocks.BRAIN_CORAL, Blocks.TUBE_CORAL, Blocks.HORN_CORAL,
+            ModBlocks.EYE_STALK.get(), ModBlocks.ACID_MUSHROOM.get(),
+            ModBlocks.TIGER_PLANT.get(), ModBlocks.SPECKLED_RATTLER.get(), Blocks.SAND
+    );
+    private static final BlockState[] ISLAND_FLORA = states(
+            ModBlocks.BULBO_TREE.get(), ModBlocks.CHINESE_POTATO_PLANT.get(),
+            ModBlocks.FERN_PALM.get(), ModBlocks.FURLED_PAPYRUS.get(),
+            ModBlocks.GABES_FEATHER.get(), ModBlocks.GRUB_BASKET.get(),
+            ModBlocks.JAFFA_CUP.get(), ModBlocks.LANTERN_TREE.get(),
+            ModBlocks.MARBLEMELON_PLANT.get(), ModBlocks.MING_PLANT.get(),
+            ModBlocks.PINK_CAP.get(), ModBlocks.VOXEL_SHRUB.get(),
+            ModBlocks.BLUE_PALM.get(), ModBlocks.TREESPAWN.get()
+    );
+    private static final BlockState[] CAVE_FLORA = states(
+            ModBlocks.CAVE_BUSH.get(), ModBlocks.SULFUR_PLANT.get(),
+            ModBlocks.DROOPING_STINGERS.get(), ModBlocks.TREE_LEECH.get(),
+            ModBlocks.EYE_STALK.get(), ModBlocks.JELLYSHROOM.get(),
+            ModBlocks.BLUE_PALM.get(), ModBlocks.GRUE_CLUSTER.get()
+    );
+    private static final BlockState[] CRATER_EDGE_FLORA = states(
+            ModBlocks.REGRESS_SHELL.get(), ModBlocks.ROUGE_CRADLE.get(),
+            ModBlocks.SPECKLED_RATTLER.get(), ModBlocks.SPOTTED_DOCKLEAF.get(),
+            ModBlocks.VEINED_NETTLE.get(), ModBlocks.VIOLET_BEAU.get(),
+            ModBlocks.ANCHOR_PODS.get(), ModBlocks.CRAB_CLAW_KELP.get()
     );
 
     private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE, SEA_CROWN_PATCH }
@@ -396,12 +437,13 @@ public final class CraterWorldFeatures {
             case SEA_TREADERS_PATH -> 18;
             case CRAG_FIELD -> 11;
             case DEEP_GRAND_REEF -> 23;
-            case NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH, BLOOD_KELP_CAVES -> 23;
+            case NORTHERN_BLOOD_KELP, BLOOD_KELP_TRENCH -> 23;
             case DEEP_SPARSE_REEF -> 10;
             case CRASH_ZONE_MESAS -> 16;
             case FLOATING_ISLAND -> 35;
             case MOUNTAIN_ISLAND -> 25;
-            case CRATER_EDGE, LAVA_LAKES -> 0;
+            case CRATER_EDGE -> 4;
+            case LAVA_LAKES -> 9;
             case KELP_FOREST_CAVES, MOUNTAINS_CAVES, GRAND_REEF_CAVES -> 16;
             case MUSHROOM_FOREST_CAVES, GRASSY_PLATEAUS_CAVES, BULB_ZONE_CAVES -> 20;
             case SAFE_SHALLOWS_CAVES, UNDERWATER_ISLANDS_CAVES -> 14;
@@ -415,24 +457,27 @@ public final class CraterWorldFeatures {
             case SAFE_SHALLOWS -> SAFE_FLORA;
             case KELP_FOREST -> KELP_FLORA;
             case GRASSY_PLATEAUS -> GRASSY_FLORA;
-            case MUSHROOM_FOREST, NORTHEASTERN_MUSHROOM_FOREST, MUSHROOM_FOREST_CAVES -> MUSHROOM_FLORA;
-            case SPARSE_REEF, GRAND_REEF, GRAND_REEF_CAVES -> REEF_FLORA;
-            case DUNES, DUNES_CAVES, CRATER_EDGE -> DUNES_FLORA;
-            case CRASH_ZONE, CRASH_ZONE_MESAS -> GRASSY_FLORA;
-            case JELLYSHROOM_CAVES, KELP_FOREST_CAVES, SAFE_SHALLOWS_CAVES -> KELP_FLORA;
+            case MUSHROOM_FOREST, NORTHEASTERN_MUSHROOM_FOREST -> MUSHROOM_FLORA;
+            case SPARSE_REEF, GRAND_REEF -> REEF_FLORA;
+            case DUNES -> DUNES_FLORA;
+            case CRASH_ZONE, CRASH_ZONE_MESAS -> CRASH_ZONE_MESAS_FLORA;
+            case JELLYSHROOM_CAVES, KELP_FOREST_CAVES, MUSHROOM_FOREST_CAVES,
+                    SAFE_SHALLOWS_CAVES, GRASSY_PLATEAUS_CAVES, SEA_TREADERS_TUNNEL_CAVES,
+                    UNDERWATER_ISLANDS_CAVES, MOUNTAINS_CAVES, BULB_ZONE_CAVES,
+                    GRAND_REEF_CAVES, DUNES_CAVES, BLOOD_KELP_CAVES -> CAVE_FLORA;
             case LOST_RIVER -> LOST_RIVER_FLORA;
             case INACTIVE_LAVA_ZONE, LAVA_LAKES -> LAVA_FLORA;
-            case BULB_ZONE, BULB_ZONE_CAVES -> BULB_FLORA;
-            case MOUNTAINS, MOUNTAINS_CAVES, MOUNTAIN_ISLAND -> MOUNTAIN_FLORA;
-            case UNDERWATER_ISLANDS, UNDERWATER_ISLANDS_CAVES -> UNDERWATER_ISLAND_FLORA;
-            case SEA_TREADERS_PATH, SEA_TREADERS_TUNNEL_CAVES -> SEA_TREADER_FLORA;
+            case BULB_ZONE -> BULB_FLORA;
+            case MOUNTAINS -> MOUNTAIN_FLORA;
+            case UNDERWATER_ISLANDS -> UNDERWATER_ISLAND_FLORA;
+            case SEA_TREADERS_PATH -> SEA_TREADER_FLORA;
             case CRAG_FIELD -> CRAG_FLORA;
             case DEEP_GRAND_REEF -> DEEP_GRAND_REEF_FLORA;
             case NORTHERN_BLOOD_KELP -> NORTHERN_BLOOD_KELP_FLORA;
-            case BLOOD_KELP_TRENCH, BLOOD_KELP_CAVES -> BLOOD_KELP_TRENCH_FLORA;
+            case BLOOD_KELP_TRENCH -> BLOOD_KELP_TRENCH_FLORA;
             case DEEP_SPARSE_REEF -> DEEP_SPARSE_REEF_FLORA;
-            case FLOATING_ISLAND -> SAFE_FLORA;
-            case GRASSY_PLATEAUS_CAVES -> GRASSY_FLORA;
+            case FLOATING_ISLAND, MOUNTAIN_ISLAND -> ISLAND_FLORA;
+            case CRATER_EDGE -> CRATER_EDGE_FLORA;
         };
     }
 
