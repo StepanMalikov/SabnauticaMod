@@ -162,7 +162,10 @@ public final class SubnauticaMod {
             BlockPos lavaZone = new BlockPos(-220, -162, 40);
             BlockPos lavaPassage = new BlockPos(35, -168, 45);
             BlockPos lavaShaft = new BlockPos(-75, -85, 5);
-            BlockPos primaryContainmentAquarium = new BlockPos(200, -183, -222);
+            // The structure core is intentionally solid; sample water in the
+            // surrounding aquarium volume rather than inside its central column.
+            BlockPos primaryContainmentCore = new BlockPos(200, -183, -222);
+            BlockPos primaryContainmentAquarium = new BlockPos(225, -183, -222);
             BlockPos primaryContainmentPassage = new BlockPos(180, -184, -190);
 
             assertCaveWater(subnautica, jellyshroom, "Jellyshroom Caves chamber");
@@ -174,7 +177,9 @@ public final class SubnauticaMod {
             assertCaveWater(subnautica, lavaZone, "Lava Zone chamber");
             assertCaveWater(subnautica, lavaPassage, "Lava Zone connecting passage");
             assertCaveWater(subnautica, lavaShaft, "Lava Zone access shaft");
-            assertCaveWater(subnautica, primaryContainmentAquarium, "Primary Containment Facility aquarium");
+            assertGeneratedBlock(subnautica, primaryContainmentCore,
+                    Blocks.DARK_PRISMARINE, "Primary Containment Facility central structure");
+            assertCaveWater(subnautica, primaryContainmentAquarium, "Primary Containment Facility aquarium water");
             assertCaveWater(subnautica, primaryContainmentPassage, "Primary Containment Facility passage");
 
             assertBiome(subnautica, jellyshroom, "jellyshroom_caves");
