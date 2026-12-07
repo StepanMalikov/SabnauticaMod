@@ -4,26 +4,34 @@ The roadmap tracks the intended full project. Checkboxes represent completed wor
 
 ## 1. Foundation and dimension architecture
 
-- [ ] Verify clean Gradle build on Java 21.
-- [ ] Verify mod loading in a NeoForge 1.21.1 client.
-- [ ] Verify dedicated-server startup.
-- [ ] Define world/dimension identity, save compatibility and migration policy.
-- [ ] Implement the custom dimension and stable world coordinate model.
-- [ ] Add automated tests for common code and serialization.
+- [x] Configure Minecraft 1.21.1, Java 21 and NeoForge 21.1.x.
+- [x] Add the mod entry point and Gradle wrapper.
+- [x] Pass the initial GitHub Actions Gradle build.
+- [x] Add the `sabnauticamod:4546b` dimension resource.
+- [x] Add the Subnautica dimension type and Safe Shallows biome resource.
+- [x] Add JSON validation for the dimension/biome resource links.
+- [ ] Verify dimension registry loading in a NeoForge 1.21.1 client.
+- [ ] Verify dedicated-server startup and dimension loading.
+- [ ] Define world/save migration policy.
+- [ ] Implement crater-specific terrain and a stable world coordinate model.
 
 ## 2. Crater world generation
 
 - [ ] Establish reference coordinate system and scale.
-- [ ] Implement terrain height/depth representation.
-- [ ] Generate the main crater geography.
-- [ ] Implement islands, shelves, trenches and underwater caves.
+- [ ] Implement crater floor, rim and island shelf height profile.
+- [ ] Implement deterministic undersea terrain sampling.
+- [ ] Generate underwater caves and vertical shafts.
+- [ ] Implement islands, shelves, trenches and cave connections.
 - [ ] Place major landmarks and wreck sites through deterministic world features.
-- [ ] Test chunk boundaries, server performance and world saving.
+- [ ] Add chunk-boundary and seed-repeatability tests.
+- [ ] Profile chunk generation and server performance.
 
 ## 3. Biomes and environment
 
-- [ ] Safe Shallows and Kelp Forest.
-- [ ] Grassy Plateaus, Mushroom Forest and Sparse Reef.
+- [ ] Safe Shallows gameplay biome and decoration pass.
+- [ ] Kelp Forest.
+- [ ] Grassy Plateaus.
+- [ ] Mushroom Forest and Sparse Reef.
 - [ ] Jellyshroom Caves and other cave systems.
 - [ ] Grand Reef, Deep Grand Reef and Blood Kelp zones.
 - [ ] Crash Zone and Dunes.

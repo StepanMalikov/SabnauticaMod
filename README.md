@@ -6,7 +6,9 @@ The goal is to create an exploration-focused adventure with a coherent ocean wor
 
 ## Current development status
 
-The repository started as an empty project containing only this README. The current branch establishes the build and documentation foundation. **Gameplay systems, world generation, creatures, models, items, vehicles and survival mechanics are not implemented yet.** See [IMPLEMENTED.md](IMPLEMENTED.md) and [ROADMAP.md](ROADMAP.md).
+The repository began as an empty project containing only this README. The current development branch establishes the build, documentation and first custom-dimension datapack resources.
+
+**Important limitation:** the `sabnauticamod:4546b` dimension currently uses Minecraft's vanilla Overworld noise settings and a single fixed Safe Shallows biome. It is a resource/registry checkpoint, not yet the Subnautica crater map. Crater-shaped terrain, region-specific biomes, landmarks, creatures, items, vehicles and survival mechanics remain future work. See [IMPLEMENTED.md](IMPLEMENTED.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -31,6 +33,22 @@ The mod JAR is written to `build/libs/`.
 ```
 
 The first Gradle setup downloads Minecraft and NeoForge development dependencies, so the first run needs an internet connection.
+
+## Enter the current dimension checkpoint
+
+After loading a world with the mod installed and cheats enabled (or as an operator), use:
+
+```mcfunction
+/execute in sabnauticamod:4546b run tp @s 0 70 0
+```
+
+Return to the Overworld with:
+
+```mcfunction
+/execute in minecraft:overworld run tp @s 0 80 0
+```
+
+The current terrain is still vanilla Overworld terrain. Do not treat this test dimension as the finished crater world.
 
 ## Project rules
 
