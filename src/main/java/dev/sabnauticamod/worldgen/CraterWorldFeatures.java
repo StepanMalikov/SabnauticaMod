@@ -50,7 +50,7 @@ public final class CraterWorldFeatures {
     );
     private static final BlockState[] REEF_FLORA = states(
             Blocks.BRAIN_CORAL, Blocks.BUBBLE_CORAL, Blocks.HORN_CORAL,
-            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get(), ModBlocks.SEA_CROWN.get()
+            Blocks.SEA_PICKLE, ModBlocks.GEL_SACK.get()
     );
     private static final BlockState[] BLOOD_KELP_FLORA = states(
             Blocks.KELP, ModBlocks.BLOODVINE.get(), ModBlocks.BLOODVINE.get(),
@@ -83,11 +83,11 @@ public final class CraterWorldFeatures {
     );
     private static final BlockState[] DEEP_GRAND_REEF_FLORA = states(
             Blocks.MOSS_BLOCK, ModBlocks.GHOST_WEED.get(),
-            ModBlocks.GEL_SACK.get(), ModBlocks.SEA_CROWN.get(),
-            Blocks.GLOWSTONE, Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
+            ModBlocks.GEL_SACK.get(), Blocks.GLOWSTONE,
+            Blocks.BROWN_MUSHROOM, Blocks.MUSHROOM_STEM
     );
 
-    private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE }
+    private enum SiteKind { POD, WRECK, DEGASI, ARCH, FACILITY, VENT, MUSHROOM_TREE, SEA_CROWN_PATCH }
     private record Site(String id, int x, int z, SiteKind kind) {}
 
     /*
@@ -230,6 +230,7 @@ public final class CraterWorldFeatures {
                 case ARCH -> buildAlienArch(chunk, site, baseY);
                 case FACILITY -> buildAlienFacility(chunk, site, baseY);
                 case VENT -> buildThermalVent(chunk, site, baseY);\n                case MUSHROOM_TREE -> buildMushroomTree(chunk, site.x(), baseY, site.z(), 38);
+                case SEA_CROWN_PATCH -> buildSeaCrownPatch(chunk, site.x(), site.z());
             }
         }
 
@@ -378,6 +379,17 @@ public final class CraterWorldFeatures {
             case DEEP_GRAND_REEF -> DEEP_GRAND_REEF_FLORA;
             case DUNES, CRASH_ZONE -> GRASSY_FLORA;
         };
+    }
+
+    private static void buildSeaCrownPatch(ChunkAccess chunk, int cx, int cz) {
+        int[][] offsets = {{0, 0}, {2, 1}, {-2, 2}, {1, -3}, {-3, -1}, {3, -2}};
+        BlockState crown = ModBlocks.SEA_CROWN.get().defaultBlockState();
+        for (int[] offset : offsets) {
+            int x = cx + offset[0];
+            int z = cz + offset[1];
+            int y = CraterTerrain.floorHeight(x, z) + 1;
+            putReplaceable(chunk, x, y, z, crown);
+        }
     }
 
     private static void buildIslandTree(ChunkAccess chunk, int x, int groundY, int z, int height) {
@@ -655,6 +667,7 @@ public final class CraterWorldFeatures {
             case ARCH -> 10;
             case FACILITY -> 15;
             case VENT -> 6;\n            case MUSHROOM_TREE -> 12;
+            case SEA_CROWN_PATCH -> 8;
         };
     }
 
