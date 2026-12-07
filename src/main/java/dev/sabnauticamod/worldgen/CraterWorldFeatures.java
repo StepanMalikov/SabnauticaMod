@@ -1026,7 +1026,7 @@ public final class CraterWorldFeatures {
             for (int dx = -4; dx <= 4; dx++) {
                 putHard(chunk, cx + dx, baseY + 7, cz - 7, frame);
             }
-            putAir(chunk, cx + 2, baseY + 3, cz, Blocks.AIR.defaultBlockState());
+            putAir(chunk, cx + 2, baseY + 3, cz);
             putHard(chunk, cx - 3, baseY + 1, cz - 2, Blocks.BARREL.defaultBlockState());
             putHard(chunk, cx - 2, baseY + 1, cz - 2, Blocks.CRAFTING_TABLE.defaultBlockState());
             putHard(chunk, cx + 3, baseY + 1, cz + 2, Blocks.COMPOSTER.defaultBlockState());
@@ -1145,6 +1145,7 @@ public final class CraterWorldFeatures {
             putHard(chunk, cx - 1, baseY + dy, cz - 1, light);
             putHard(chunk, cx + 1, baseY + dy, cz + 1, light);
         }
+        putHard(chunk, cx, baseY + 12, cz, light);
         putHard(chunk, cx, baseY + height + 1, cz, light);
         putHard(chunk, cx, baseY + height + 2, cz, accent);
         putHard(chunk, cx, baseY - 1, cz, dark);
@@ -1636,9 +1637,9 @@ public final class CraterWorldFeatures {
         BlockState trim = Blocks.IRON_BLOCK.defaultBlockState();
 
         // Long connecting hallways on both decks.
-        buildRotatedRoom(chunk, cx, cz, cos, sin, -70, 76, -2, 2,
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -70, 76, -4, 4,
                 baseY, baseY + 4, wall, floor, ceiling, true, false);
-        buildRotatedRoom(chunk, cx, cz, cos, sin, -64, 72, -2, 2,
+        buildRotatedRoom(chunk, cx, cz, cos, sin, -64, 72, -4, 4,
                 baseY + 5, baseY + 9, wall, floor, ceiling, true, false);
 
         // Lower deck: crew cabins, canteen, locker block, Prawn bay and cargo bay.
