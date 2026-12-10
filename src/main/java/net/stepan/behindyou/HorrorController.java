@@ -154,14 +154,11 @@ public final class HorrorController {
             boolean sleeping = player.isSleeping();
             boolean wasSleeping = WAS_SLEEPING.getOrDefault(id, false);
 
-            if (sleeping && !wasSleeping && level.getRandom().nextFloat() < 0.20F
-                    && !hasActiveShadow(level, player)) {
-                Vec3 frontOfBed = player.position().add(player.getViewVector(1.0F).scale(2.2));
-                ShadowEntity shadow = createShadow(level, player, ShadowEntity.Mode.BED,
-                        frontOfBed.x, frontOfBed.y, frontOfBed.z);
+            if (sleeping && !wasSleeping && !hasActiveShadow(level, player)) {
+                ShadowEntity shadow = createBedShadow(level, player);
                 if (shadow != null) {
                     faceEntityToward(shadow, player);
-                    shadow.playSound(BehindYouMod.BREATH, 0.45F, 0.72F);
+                    shadow.playSound(BehindYouMod.BREATH, 0.65F, 0.72F);
                 }
             }
             WAS_SLEEPING.put(id, sleeping);
@@ -173,6 +170,41 @@ public final class HorrorController {
                 }
             }
         }
+    }
+
+    private static ShadowEntity createBedShadow(ServerLevel level, ServerPlayer player) {
+        ShadowEntity shadow = ModEntityTypes.SHADOW.create(level, EntitySpawnReason.TRIGGERED);
+        if (shadow == null) return null;
+        shadow.setTarget(player, ShadowEntity.Mode.BED);
+
+        Vec3 view = player.getViewVector(1.0F);
+        Vec3 forward = new Vec3(view.x, 0.0, view.z);
+        if (forward.lengthSqr() < 0.001) forward = new Vec3(0.0, 0.0, 1.0);
+        forward = forward.normalize();
+        Vec3 right = new Vec3(-forward.z, 0.0, forward.x);
+        Vec3 base = player.position().add(0.0, 0.05, 0.0);
+        Vec3[] offsets = {
+                forward.scale(1.6),
+                forward.scale(-1.6),
+                right.scale(1.6),
+                right.scale(-1.6),
+                forward.add(right).normalize().scale(1.8),
+                forward.subtract(right).normalize().scale(1.8)
+        };
+
+        for (Vec3 offset : offsets) {
+            Vec3 candidate = base.add(offset);
+            shadow.setPos(candidate.x, candidate.y, candidate.z);
+            if (level.noCollision(shadow)) {
+                level.addFreshEntity(shadow);
+                return shadow;
+            }
+        }
+
+        Vec3 fallback = base.add(forward.scale(1.6));
+        shadow.setPos(fallback.x, fallback.y, fallback.z);
+        level.addFreshEntity(shadow);
+        return shadow;
     }
 
     private static void trySpawnAtWindow(ServerLevel level, ServerPlayer player) {
