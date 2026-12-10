@@ -13,7 +13,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-import net.stepan.behindyou.BehindYouMod;
 import net.stepan.behindyou.HorrorController;
 
 public final class ShadowEntity extends PathfinderMob {
@@ -101,11 +100,7 @@ public final class ShadowEntity extends PathfinderMob {
         switch (mode) {
             case FOLLOW -> tickFollowing(target);
             case BED -> {
-                if (!target.isSleeping()) {
-                    discard();
-                } else if (tickCount % 60 == 0) {
-                    playSound(BehindYouMod.BREATH, 0.45F, 0.72F + random.nextFloat() * 0.12F);
-                }
+                if (!target.isSleeping()) discard();
             }
             case WINDOW -> {
                 if (isInView(target, 0.955)) discard();
@@ -133,10 +128,6 @@ public final class ShadowEntity extends PathfinderMob {
             setPos(getX() + dx * speed, getY() + dy * speed, getZ() + dz * speed);
         }
         faceTarget(target);
-
-        if (tickCount % 48 == 0) {
-            playSound(BehindYouMod.BREATH, 0.8F, 0.82F + random.nextFloat() * 0.16F);
-        }
     }
 
     private void faceTarget(Player target) {
