@@ -25,7 +25,7 @@ public final class BehindYouClient implements ClientModInitializer {
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             if (!level.isClientSide() || hand != InteractionHand.MAIN_HAND
-                    || !(entity instanceof Player) || !player.getMainHandItem().is(ModItems.SUMMONING_STAFF)) {
+                    || !(entity instanceof Player) || !player.getMainHandItem().is(ModItems.SUMMONING_CHARM)) {
                 return InteractionResult.PASS;
             }
             ClientPlayNetworking.send(new SummonBehindPayload(entity.getId()));

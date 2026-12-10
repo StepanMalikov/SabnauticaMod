@@ -4,12 +4,12 @@ A Fabric horror mod for **Minecraft 26.3**. The Double is a harmless stalker: it
 
 ## Features
 
-- After a player places enough blocks in a tall, spread-out pattern resembling house walls, the Double can begin following them.
+- After enough block placements form the outline of a small house, the Double can begin following the builder.
 - It walks close behind the player and breathes. Looking directly at it triggers a short fullscreen scare and a scream sound.
-- The first scare awards one rare, one-use Summoning Staff. Right-clicking another nearby player with it summons the Double behind that player; the staff is consumed.
+- The first scare awards one rare, one-use Summoning Charm. Right-clicking another nearby player with it summons the harmless Double behind that player; the charm is consumed.
 - When a player starts sleeping, there is a 20% chance for the Double to appear in front of the bed. It disappears when the player wakes or the sleep ends.
-- At night, the Double may appear outside a nearby glass window. It vanishes when the player looks directly at it.
-- The Double is invulnerable and does not attack, damage, or obstruct players.
+- At intervals, the Double may appear outside a nearby glass window. It vanishes when the player looks directly at it.
+- The Double is invulnerable, cannot push players, and never attacks or deals damage.
 
 ## Build
 

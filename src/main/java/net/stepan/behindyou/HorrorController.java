@@ -13,8 +13,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -25,13 +27,16 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.stepan.behindyou.entity.ModEntityTypes;
 import net.stepan.behindyou.entity.ShadowEntity;
+import net.stepan.behindyou.item.ModItems;
 import net.stepan.behindyou.network.ScreamerPayload;
+import net.stepan.behindyou.network.SummonBehindPayload;
 
 public final class HorrorController {
     private static final int BUILD_THRESHOLD = 24;
     private static final long BUILD_COOLDOWN_TICKS = 12_000L;
     private static final long BUILD_RESET_AFTER_TICKS = 6_000L;
     private static final long WINDOW_CHECK_INTERVAL = 600L;
+    private static final String CHARM_REWARD_TAG = "behindyou_charm_awarded";
 
     private static final Map<UUID, Set<Long>> BUILD_PLACEMENTS = new HashMap<>();
     private static final Map<UUID, Long> LAST_PLACEMENT_TICK = new HashMap<>();
@@ -63,26 +68,48 @@ public final class HorrorController {
             LAST_PLACEMENT_TICK.put(id, now);
 
             BlockPos placed = hit.getBlockPos().relative(hit.getDirection());
-            if (serverPlayer.blockPosition().distManhattan(placed) <= 12) {
-                Set<Long> positions = BUILD_PLACEMENTS.computeIfAbsent(id, ignored -> new HashSet<>());
-                positions.add(placed.asLong());
-
-                if (positions.size() >= BUILD_THRESHOLD && looksLikeHouse(positions)
-                        && !hasActiveShadow(level, serverPlayer)) {
-                    BUILD_PLACEMENTS.remove(id);
-                    LAST_BUILD_SCARE.put(id, now + BUILD_COOLDOWN_TICKS);
-                    spawnBehind(level, serverPlayer);
-                } else if (positions.size() > 512) {
-                    BUILD_PLACEMENTS.remove(id);
-                }
+            if (!level.getBlockState(placed).canBeReplaced()
+                    || serverPlayer.blockPosition().distManhattan(placed) > 12) {
+                return InteractionResult.PASS;
             }
+
+            Set<Long> positions = BUILD_PLACEMENTS.computeIfAbsent(id, ignored -> new HashSet<>());
+            positions.add(placed.asLong());
+
+            if (positions.size() >= BUILD_THRESHOLD && looksLikeHouse(positions)
+                    && !hasActiveShadow(level, serverPlayer)) {
+                BUILD_PLACEMENTS.remove(id);
+                LAST_BUILD_SCARE.put(id, now + BUILD_COOLDOWN_TICKS);
+                spawnBehind(level, serverPlayer);
+            } else if (positions.size() > 512) {
+                BUILD_PLACEMENTS.remove(id);
+            }
+
             return InteractionResult.PASS;
+        });
+
+        ServerPlayNetworking.registerGlobalReceiver(SummonBehindPayload.TYPE, (payload, context) -> {
+            ServerPlayer user = context.player();
+            if (!(user.level() instanceof ServerLevel level)) return;
+
+            ItemStack held = user.getMainHandItem();
+            if (!held.is(ModItems.SUMMONING_CHARM)) return;
+            if (!(level.getEntity(payload.targetEntityId()) instanceof ServerPlayer target)) return;
+            if (target == user || !target.isAlive() || target.isSpectator()
+                    || target.distanceToSqr(user) > 64.0 || hasActiveShadow(level, target)) {
+                return;
+            }
+
+            spawnBehind(level, target);
+            held.shrink(1);
         });
 
         ServerTickEvents.END_LEVEL_TICK.register(HorrorController::tickWorld);
     }
 
     private static boolean looksLikeHouse(Set<Long> packedPositions) {
+        if (packedPositions.size() < BUILD_THRESHOLD) return false;
+
         int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         List<BlockPos> positions = new ArrayList<>(packedPositions.size());
@@ -101,6 +128,7 @@ public final class HorrorController {
         if (maxX - minX < 3 || maxZ - minZ < 3 || maxY - minY < 2) return false;
 
         int[] sideCounts = new int[4];
+        @SuppressWarnings("unchecked")
         Set<Integer>[] sideHeights = new Set[] {
                 new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>()
         };
@@ -140,7 +168,7 @@ public final class HorrorController {
 
             if (now >= NEXT_WINDOW_CHECK.getOrDefault(id, 0L)) {
                 NEXT_WINDOW_CHECK.put(id, now + WINDOW_CHECK_INTERVAL);
-                if (level.getRandom().nextFloat() < 0.28F && !hasActiveShadow(level, player)) {
+                if (level.getRandom().nextFloat() < 0.18F && !hasActiveShadow(level, player)) {
                     trySpawnAtWindow(level, player);
                 }
             }
@@ -210,5 +238,12 @@ public final class HorrorController {
 
     public static void triggerScreamer(ServerPlayer player) {
         ServerPlayNetworking.send(player, new ScreamerPayload());
+        if (player.addTag(CHARM_REWARD_TAG)) {
+            ItemStack charm = new ItemStack(ModItems.SUMMONING_CHARM);
+            if (!player.getInventory().add(charm)) {
+                ItemEntity dropped = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), charm);
+                player.level().addFreshEntity(dropped);
+            }
+        }
     }
 }

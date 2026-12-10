@@ -7,8 +7,8 @@ import net.minecraft.world.item.Item;
 import net.stepan.behindyou.BehindYouMod;
 
 public final class ModItemIds {
-    public static final ResourceKey<Item> SUMMONING_STAFF =
-            ResourceKey.create(Registries.ITEM, BehindYouMod.id("summoning_staff"));
+    public static final ResourceKey<Item> SUMMONING_CHARM =
+            ResourceKey.create(Registries.ITEM, BehindYouMod.id("summoning_charm"));
 
     private ModItemIds() {}
 }

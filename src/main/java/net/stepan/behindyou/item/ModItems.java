@@ -6,15 +6,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
 public final class ModItems {
-    public static final Item SUMMONING_STAFF = Registry.register(
+    public static final Item SUMMONING_CHARM = Registry.register(
             BuiltInRegistries.ITEM,
-            ModItemIds.SUMMONING_STAFF,
-            new Item(new Item.Properties().setId(ModItemIds.SUMMONING_STAFF).stacksTo(1).rarity(Rarity.EPIC))
+            ModItemIds.SUMMONING_CHARM,
+            new Item(new Item.Properties().setId(ModItemIds.SUMMONING_CHARM).stacksTo(1).rarity(Rarity.EPIC))
     );
 
     private ModItems() {}
 
     public static void initialize() {
-        // Static initialization registers the staff.
+        // Static initialization registers the charm.
     }
 }
