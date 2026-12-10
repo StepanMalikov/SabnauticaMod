@@ -2,6 +2,8 @@ package net.stepan.behindyou.entity;
 
 import java.util.UUID;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
@@ -33,8 +35,22 @@ public final class ShadowEntity extends PathfinderMob {
         super(entityType, level);
         setNoAi(true);
         setNoGravity(true);
-        setInvulnerable(true);
         setPersistenceRequired();
+    }
+
+    @Override
+    protected void registerGoals() {
+        // The entity is scripted by the mod and deliberately has no autonomous combat AI.
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return true;
     }
 
     public void setTarget(Player target, Mode mode) {
@@ -64,16 +80,27 @@ public final class ShadowEntity extends PathfinderMob {
         switch (mode) {
             case FOLLOW -> tickFollowing(target);
             case BED -> {
-                if (!target.isSleeping()) discard();
+                if (!target.isSleeping()) {
+                    discard();
+                } else if (tickCount % 60 == 0) {
+                    playSound(BehindYouMod.BREATH, 0.45F, 0.72F + random.nextFloat() * 0.12F);
+                }
             }
             case WINDOW -> {
-                faceTarget(target);
-                if (isInView(target, 0.965)) discard();
+                if (isInView(target, 0.955)) discard();
             }
         }
     }
 
     private void tickFollowing(Player target) {
+        if (isInView(target, 0.90)) {
+            if (target instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                HorrorController.triggerScreamer(serverPlayer);
+            }
+            discard();
+            return;
+        }
+
         Vec3 behind = target.position().subtract(target.getViewVector(1.0F).scale(1.45));
         double dx = behind.x - getX();
         double dy = target.getY() - getY();
@@ -81,19 +108,13 @@ public final class ShadowEntity extends PathfinderMob {
         double distanceSqr = dx * dx + dy * dy + dz * dz;
 
         if (distanceSqr > 0.45) {
-            double speed = distanceSqr > 16.0 ? 0.18 : 0.11;
+            double speed = distanceSqr > 16.0 ? 0.16 : 0.085;
             setPos(getX() + dx * speed, getY() + dy * speed, getZ() + dz * speed);
         }
-        // Face in the same direction as the player, as if it were standing right behind them.
-        setYRot(target.getYRot());
+        faceTarget(target);
 
         if (tickCount % 48 == 0) {
             playSound(BehindYouMod.BREATH, 0.8F, 0.82F + random.nextFloat() * 0.16F);
-        }
-
-        if (isInView(target, 0.94) && target instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-            HorrorController.triggerScreamer(serverPlayer);
-            discard();
         }
     }
 
