@@ -12,7 +12,9 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
 import net.stepan.behindyou.entity.ModEntityTypes;
+import net.stepan.behindyou.item.ModItems;
 import net.stepan.behindyou.network.ScreamerPayload;
+import net.stepan.behindyou.network.SummonBehindPayload;
 
 public final class BehindYouMod implements ModInitializer {
     public static final String MOD_ID = "behindyou";
@@ -25,7 +27,9 @@ public final class BehindYouMod implements ModInitializer {
         Registry.register(BuiltInRegistries.SOUND_EVENT, id("breath"), BREATH);
         Registry.register(BuiltInRegistries.SOUND_EVENT, id("scream"), SCREAM);
         PayloadTypeRegistry.clientboundPlay().register(ScreamerPayload.TYPE, ScreamerPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SummonBehindPayload.TYPE, SummonBehindPayload.CODEC);
         ModEntityTypes.initialize();
+        ModItems.initialize();
         HorrorController.initialize();
         LOGGER.info("Behind You loaded. Keep building. Something is watching.");
     }

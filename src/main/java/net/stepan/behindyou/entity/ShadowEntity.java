@@ -84,7 +84,8 @@ public final class ShadowEntity extends PathfinderMob {
             double speed = distanceSqr > 16.0 ? 0.18 : 0.11;
             setPos(getX() + dx * speed, getY() + dy * speed, getZ() + dz * speed);
         }
-        setYRot(target.getYRot() + 180.0F);
+        // Face in the same direction as the player, as if it were standing right behind them.
+        setYRot(target.getYRot());
 
         if (tickCount % 48 == 0) {
             playSound(BehindYouMod.BREATH, 0.8F, 0.82F + random.nextFloat() * 0.16F);
