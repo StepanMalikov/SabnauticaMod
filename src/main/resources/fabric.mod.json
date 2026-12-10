@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "behindyou",
+  "version": "${version}",
+  "name": "BEHIND YOU",
+  "description": "A lightweight ambient horror mod with a stalking shadow and random encounters.",
+  "authors": ["StepanMalikov"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.stepan.behindyou.BehindYouMod"],
+    "client": ["ru.stepan.behindyou.BehindYouClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
