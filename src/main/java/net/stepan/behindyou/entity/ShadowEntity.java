@@ -3,6 +3,7 @@ package net.stepan.behindyou.entity;
 import java.util.UUID;
 
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -71,10 +72,30 @@ public final class ShadowEntity extends PathfinderMob {
         super.tick();
         if (level().isClientSide()) return;
 
-        Player target = targetUuid == null ? null : level().getPlayerByUUID(targetUuid);
-        if (target == null || !target.isAlive()) {
-            discard();
-            return;
+        Player target;
+        if (targetUuid == null) {
+            // Vanilla /summon creates the entity without its saved target.
+            // Bind it to the nearest nearby player instead of deleting it immediately.
+            if (!(level() instanceof ServerLevel serverLevel)) return;
+            ServerPlayer nearest = null;
+            double nearestDistance = 256.0;
+            for (ServerPlayer candidate : serverLevel.players()) {
+                if (!candidate.isAlive() || candidate.isSpectator()) continue;
+                double distance = distanceToSqr(candidate);
+                if (distance < nearestDistance) {
+                    nearest = candidate;
+                    nearestDistance = distance;
+                }
+            }
+            if (nearest == null) return;
+            setTarget(nearest, Mode.FOLLOW);
+            target = nearest;
+        } else {
+            target = level().getPlayerByUUID(targetUuid);
+            if (target == null || !target.isAlive()) {
+                discard();
+                return;
+            }
         }
 
         switch (mode) {
