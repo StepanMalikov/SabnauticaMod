@@ -4,8 +4,9 @@ A Fabric horror mod for **Minecraft 26.3**. The Double is a harmless stalker: it
 
 ## Features
 
-- After 24 nearby block placements, the Double can begin following the builder.
+- After a player places enough blocks in a tall, spread-out pattern resembling house walls, the Double can begin following them.
 - It walks close behind the player and breathes. Looking directly at it triggers a short fullscreen scare and a scream sound.
+- The first scare awards one rare, one-use Summoning Staff. Right-clicking another nearby player with it summons the Double behind that player; the staff is consumed.
 - When a player starts sleeping, there is a 20% chance for the Double to appear in front of the bed. It disappears when the player wakes or the sleep ends.
 - At night, the Double may appear outside a nearby glass window. It vanishes when the player looks directly at it.
 - The Double is invulnerable and does not attack, damage, or obstruct players.
@@ -22,4 +23,4 @@ Run `gradlew.bat build` on Windows or `./gradlew build` on macOS/Linux. The jar 
 
 ## Compatibility notes
 
-The mod uses Fabric lifecycle/player callbacks, a regular registered entity renderer, and the normal HUD texture pipeline. It does not modify chunk rendering, shader passes, Sodium internals, or Distant Horizons internals. That design avoids hard dependencies on those mods. Actual compatibility still depends on the exact versions in a modpack and should be confirmed in-game.
+The mod uses a registered vanilla humanoid entity renderer and the normal HUD texture pipeline. It does not modify chunk rendering, shader passes, Sodium internals, or Distant Horizons internals. That design avoids hard dependencies on those mods. Actual compatibility still depends on the exact versions in a modpack and should be confirmed in-game.
