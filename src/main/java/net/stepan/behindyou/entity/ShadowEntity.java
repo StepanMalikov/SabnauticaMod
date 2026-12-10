@@ -37,6 +37,16 @@ public final class ShadowEntity extends PathfinderMob {
         setPersistenceRequired();
     }
 
+    @Override
+    protected void registerGoals() {
+        // The entity is scripted by the mod and deliberately has no autonomous combat AI.
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
     public void setTarget(Player target, Mode mode) {
         this.targetUuid = target.getUUID();
         this.mode = mode;
@@ -64,16 +74,29 @@ public final class ShadowEntity extends PathfinderMob {
         switch (mode) {
             case FOLLOW -> tickFollowing(target);
             case BED -> {
-                if (!target.isSleeping()) discard();
+                if (!target.isSleeping()) {
+                    discard();
+                } else if (tickCount % 60 == 0) {
+                    playSound(BehindYouMod.BREATH, 0.45F, 0.72F + random.nextFloat() * 0.12F);
+                }
             }
             case WINDOW -> {
-                faceTarget(target);
-                if (isInView(target, 0.965)) discard();
+                if (isInView(target, 0.955)) discard();
             }
         }
     }
 
     private void tickFollowing(Player target) {
+        // Check the old position before moving. This gives the player a fair moment to catch it
+        // when they turn around instead of letting it instantly teleport behind the camera.
+        if (isInView(target, 0.90)) {
+            if (target instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                HorrorController.triggerScreamer(serverPlayer);
+            }
+            discard();
+            return;
+        }
+
         Vec3 behind = target.position().subtract(target.getViewVector(1.0F).scale(1.45));
         double dx = behind.x - getX();
         double dy = target.getY() - getY();
@@ -81,18 +104,13 @@ public final class ShadowEntity extends PathfinderMob {
         double distanceSqr = dx * dx + dy * dy + dz * dz;
 
         if (distanceSqr > 0.45) {
-            double speed = distanceSqr > 16.0 ? 0.18 : 0.11;
+            double speed = distanceSqr > 16.0 ? 0.16 : 0.085;
             setPos(getX() + dx * speed, getY() + dy * speed, getZ() + dz * speed);
         }
-        setYRot(target.getYRot() + 180.0F);
+        faceTarget(target);
 
         if (tickCount % 48 == 0) {
             playSound(BehindYouMod.BREATH, 0.8F, 0.82F + random.nextFloat() * 0.16F);
-        }
-
-        if (isInView(target, 0.94) && target instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-            HorrorController.triggerScreamer(serverPlayer);
-            discard();
         }
     }
 

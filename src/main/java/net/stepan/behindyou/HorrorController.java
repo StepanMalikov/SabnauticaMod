@@ -21,17 +21,20 @@ import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import net.stepan.behindyou.entity.ModEntityTypes;
 import net.stepan.behindyou.entity.ShadowEntity;
 import net.stepan.behindyou.network.ScreamerPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 public final class HorrorController {
     private static final int BUILD_THRESHOLD = 24;
     private static final long BUILD_COOLDOWN_TICKS = 12_000L;
+    private static final long BUILD_RESET_AFTER_TICKS = 6_000L;
     private static final long WINDOW_CHECK_INTERVAL = 600L;
+
     private static final Map<UUID, Set<Long>> BUILD_PLACEMENTS = new HashMap<>();
+    private static final Map<UUID, Long> LAST_PLACEMENT_TICK = new HashMap<>();
     private static final Map<UUID, Long> LAST_BUILD_SCARE = new HashMap<>();
     private static final Map<UUID, Boolean> WAS_SLEEPING = new HashMap<>();
     private static final Map<UUID, Long> NEXT_WINDOW_CHECK = new HashMap<>();
@@ -48,25 +51,72 @@ public final class HorrorController {
                 return InteractionResult.PASS;
             }
 
+            UUID id = serverPlayer.getUUID();
             long now = level.getGameTime();
-            if (now < LAST_BUILD_SCARE.getOrDefault(serverPlayer.getUUID(), 0L)) {
+            if (now < LAST_BUILD_SCARE.getOrDefault(id, 0L)) {
                 return InteractionResult.PASS;
             }
 
+            if (now - LAST_PLACEMENT_TICK.getOrDefault(id, now) > BUILD_RESET_AFTER_TICKS) {
+                BUILD_PLACEMENTS.remove(id);
+            }
+            LAST_PLACEMENT_TICK.put(id, now);
+
             BlockPos placed = hit.getBlockPos().relative(hit.getDirection());
             if (serverPlayer.blockPosition().distManhattan(placed) <= 12) {
-                Set<Long> positions = BUILD_PLACEMENTS.computeIfAbsent(serverPlayer.getUUID(), ignored -> new HashSet<>());
+                Set<Long> positions = BUILD_PLACEMENTS.computeIfAbsent(id, ignored -> new HashSet<>());
                 positions.add(placed.asLong());
-                if (positions.size() >= BUILD_THRESHOLD && !hasActiveShadow(level, serverPlayer)) {
-                    BUILD_PLACEMENTS.remove(serverPlayer.getUUID());
-                    LAST_BUILD_SCARE.put(serverPlayer.getUUID(), now + BUILD_COOLDOWN_TICKS);
-                    spawnBehind(level, serverPlayer, ShadowEntity.Mode.FOLLOW);
+
+                if (positions.size() >= BUILD_THRESHOLD && looksLikeHouse(positions)
+                        && !hasActiveShadow(level, serverPlayer)) {
+                    BUILD_PLACEMENTS.remove(id);
+                    LAST_BUILD_SCARE.put(id, now + BUILD_COOLDOWN_TICKS);
+                    spawnBehind(level, serverPlayer);
+                } else if (positions.size() > 512) {
+                    BUILD_PLACEMENTS.remove(id);
                 }
             }
             return InteractionResult.PASS;
         });
 
-        ServerTickEvents.END_WORLD_TICK.register(HorrorController::tickWorld);
+        ServerTickEvents.END_LEVEL_TICK.register(HorrorController::tickWorld);
+    }
+
+    private static boolean looksLikeHouse(Set<Long> packedPositions) {
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        List<BlockPos> positions = new ArrayList<>(packedPositions.size());
+
+        for (long packed : packedPositions) {
+            BlockPos pos = BlockPos.of(packed);
+            positions.add(pos);
+            minX = Math.min(minX, pos.getX());
+            minY = Math.min(minY, pos.getY());
+            minZ = Math.min(minZ, pos.getZ());
+            maxX = Math.max(maxX, pos.getX());
+            maxY = Math.max(maxY, pos.getY());
+            maxZ = Math.max(maxZ, pos.getZ());
+        }
+
+        if (maxX - minX < 3 || maxZ - minZ < 3 || maxY - minY < 2) return false;
+
+        int[] sideCounts = new int[4];
+        Set<Integer>[] sideHeights = new Set[] {
+                new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>()
+        };
+
+        for (BlockPos pos : positions) {
+            if (pos.getX() == minX) { sideCounts[0]++; sideHeights[0].add(pos.getY()); }
+            if (pos.getX() == maxX) { sideCounts[1]++; sideHeights[1].add(pos.getY()); }
+            if (pos.getZ() == minZ) { sideCounts[2]++; sideHeights[2].add(pos.getY()); }
+            if (pos.getZ() == maxZ) { sideCounts[3]++; sideHeights[3].add(pos.getY()); }
+        }
+
+        int completedSides = 0;
+        for (int i = 0; i < sideCounts.length; i++) {
+            if (sideCounts[i] >= 4 && sideHeights[i].size() >= 2) completedSides++;
+        }
+        return completedSides >= 3;
     }
 
     private static void tickWorld(ServerLevel level) {
@@ -81,7 +131,10 @@ public final class HorrorController {
                 Vec3 frontOfBed = player.position().add(player.getViewVector(1.0F).scale(2.2));
                 ShadowEntity shadow = createShadow(level, player, ShadowEntity.Mode.BED,
                         frontOfBed.x, frontOfBed.y, frontOfBed.z);
-                if (shadow != null) shadow.playSound(BehindYouMod.BREATH, 0.45F, 0.72F);
+                if (shadow != null) {
+                    faceEntityToward(shadow, player);
+                    shadow.playSound(BehindYouMod.BREATH, 0.45F, 0.72F);
+                }
             }
             WAS_SLEEPING.put(id, sleeping);
 
@@ -98,14 +151,15 @@ public final class HorrorController {
     private static void trySpawnAtWindow(ServerLevel level, ServerPlayer player) {
         BlockPos origin = player.blockPosition();
         List<BlockPos> windows = new ArrayList<>();
+
         for (int x = -8; x <= 8; x++) {
             for (int y = -3; y <= 4; y++) {
                 for (int z = -8; z <= 8; z++) {
                     BlockPos pos = origin.offset(x, y, z);
+                    if (!level.hasChunkAt(pos)) continue;
                     BlockState state = level.getBlockState(pos);
-                    if (state.is(Blocks.GLASS) || state.is(Blocks.GLASS_PANE)
-                            || state.is(Blocks.TINTED_GLASS)) {
-                        windows.add(pos.immutable());
+                    if (state.is(Blocks.GLASS) || state.is(Blocks.GLASS_PANE)) {
+                        windows.add(pos);
                     }
                 }
             }
@@ -118,7 +172,10 @@ public final class HorrorController {
         Vec3 outside = center.subtract(towardPlayer.scale(1.7)).add(0.0, -0.55, 0.0);
         ShadowEntity shadow = createShadow(level, player, ShadowEntity.Mode.WINDOW,
                 outside.x, outside.y, outside.z);
-        if (shadow != null) shadow.playSound(BehindYouMod.BREATH, 0.65F, 0.78F);
+        if (shadow != null) {
+            faceEntityToward(shadow, player);
+            shadow.playSound(BehindYouMod.BREATH, 0.65F, 0.78F);
+        }
     }
 
     private static boolean hasActiveShadow(ServerLevel level, Player player) {
@@ -126,9 +183,14 @@ public final class HorrorController {
                 entity -> player.getUUID().equals(entity.getTargetUuid())).isEmpty();
     }
 
-    private static void spawnBehind(ServerLevel level, Player target, ShadowEntity.Mode mode) {
+    private static void spawnBehind(ServerLevel level, Player target) {
         Vec3 behind = target.position().subtract(target.getViewVector(1.0F).scale(1.65));
-        createShadow(level, target, mode, behind.x, behind.y, behind.z);
+        ShadowEntity shadow = createShadow(level, target, ShadowEntity.Mode.FOLLOW,
+                behind.x, behind.y, behind.z);
+        if (shadow != null) {
+            faceEntityToward(shadow, target);
+            shadow.playSound(BehindYouMod.BREATH, 0.85F, 0.78F);
+        }
     }
 
     private static ShadowEntity createShadow(ServerLevel level, Player target, ShadowEntity.Mode mode,
@@ -137,9 +199,14 @@ public final class HorrorController {
         if (shadow == null) return null;
         shadow.setTarget(target, mode);
         shadow.setPos(x, y, z);
-        shadow.setYRot(target.getYRot() + 180.0F);
         level.addFreshEntity(shadow);
         return shadow;
+    }
+
+    private static void faceEntityToward(ShadowEntity shadow, Player target) {
+        double dx = target.getX() - shadow.getX();
+        double dz = target.getZ() - shadow.getZ();
+        shadow.setYRot((float) (Math.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F);
     }
 
     public static void triggerScreamer(ServerPlayer player) {
