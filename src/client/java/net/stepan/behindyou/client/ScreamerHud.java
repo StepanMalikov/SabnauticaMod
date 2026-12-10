@@ -12,8 +12,8 @@ import net.stepan.behindyou.BehindYouMod;
 
 public final class ScreamerHud {
     private static final Identifier IMAGE = BehindYouMod.id("textures/gui/screamer.png");
-    private static final int IMAGE_WIDTH = 735;
-    private static final int IMAGE_HEIGHT = 733;
+    private static final int IMAGE_WIDTH = 1470;
+    private static final int IMAGE_HEIGHT = 1466;
     private static final long SCREAMER_DURATION_MS = 1350L;
     private static final long REPLAY_COOLDOWN_MS = 4500L;
 
