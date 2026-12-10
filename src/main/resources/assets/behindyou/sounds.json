@@ -1,0 +1,10 @@
+{
+  "breath": {
+    "subtitle": "subtitles.behindyou.breath",
+    "sounds": [ { "name": "behindyou:breath", "volume": 0.8 } ]
+  },
+  "scream": {
+    "subtitle": "subtitles.behindyou.scream",
+    "sounds": [ { "name": "behindyou:scream", "volume": 1.0 } ]
+  }
+}

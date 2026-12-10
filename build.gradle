@@ -3,12 +3,12 @@ plugins {
     id 'maven-publish'
 }
 
+version = project.mod_version
+group = project.maven_group
+
 base {
     archivesName = project.archives_base_name
 }
-
-version = project.version
-group = project.maven_group
 
 loom {
     splitEnvironmentSourceSets()
@@ -29,22 +29,23 @@ dependencies {
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") {
-        expand "version": version
+        expand "version": project.version
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 25
+    options.encoding = 'UTF-8'
 }
 
 java {
-    withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
 }
 
 jar {
     from("LICENSE") {
-        rename { "${it}_${project.name}" }
+        rename { "${it}_${project.archives_base_name}" }
     }
 }

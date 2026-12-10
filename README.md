@@ -1,35 +1,25 @@
 # BEHIND YOU
 
-Хоррор-мод для Minecraft Java 26.3 + Fabric.
+A Fabric horror mod for **Minecraft 26.3**. The Double is a harmless stalker: it follows, watches, and vanishes. It never attacks or deals damage.
 
-## Первая версия
+## Features
 
-- Мод отслеживает размещение блоков. Когда игрок действительно начинает строить объёмную постройку, позади него появляется Двойник.
-- Двойник медленно держится за спиной и издаёт низкий жуткий звук.
-- Если игрок поворачивается и смотрит прямо на Двойника, на весь экран появляется скример и звучит рёв. После этого существо исчезает.
-- При начале сна есть 20% шанс увидеть силуэт перед кроватью. Он исчезает после пробуждения.
-- После постройки дома иногда появляется силуэт снаружи у стеклянного окна или стеклянной панели. Если игрок смотрит на него, он исчезает без скримера.
-- Двойник не атакует, не наносит урон и не меняет блоки.
+- After 24 nearby block placements, the Double can begin following the builder.
+- It walks close behind the player and breathes. Looking directly at it triggers a short fullscreen scare and a scream sound.
+- When a player starts sleeping, there is a 20% chance for the Double to appear in front of the bed. It disappears when the player wakes or the sleep ends.
+- At night, the Double may appear outside a nearby glass window. It vanishes when the player looks directly at it.
+- The Double is invulnerable and does not attack, damage, or obstruct players.
 
-## Совместимость и рендер
+## Build
 
-Мод не содержит Mixins, не вмешивается в OpenGL/RenderSystem, не меняет шейдерные пайплайны и не заменяет рендереры сущностей. Для Двойника используется обычный Armor Stand с тёмной экипировкой, а картинка скримера добавляется отдельным слоем Fabric HUD.
+- Minecraft: 26.3
+- Fabric Loader: 0.20.1+
+- Fabric API: 0.169.0+26.3
+- Java: 25+
+- Gradle: 9.8.2
 
-Такой подход рассчитан на совместную работу с Sodium, Iris и Distant Horizons. Двойник является обычной близкой сущностью и не должен появляться в дальних LOD Distant Horizons. Совместимость с конкретной сборкой модов всё равно требует запуска и проверки на ней.
+Run `gradlew.bat build` on Windows or `./gradlew build` on macOS/Linux. The jar is created in `build/libs/`.
 
-## Требования
+## Compatibility notes
 
-- Minecraft Java 26.3
-- Java 25+
-- Fabric Loader 0.20.1+
-- Fabric API 0.169.0+26.3
-
-## Сборка
-
-Windows: `gradlew.bat build`
-
-Готовый JAR появится в `build/libs/`.
-
-## Установка
-
-Скопируй JAR в папку `.minecraft/mods`. Fabric API должен быть установлен отдельно.
+The mod uses Fabric lifecycle/player callbacks, a regular registered entity renderer, and the normal HUD texture pipeline. It does not modify chunk rendering, shader passes, Sodium internals, or Distant Horizons internals. That design avoids hard dependencies on those mods. Actual compatibility still depends on the exact versions in a modpack and should be confirmed in-game.

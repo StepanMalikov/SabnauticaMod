@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "behindyou",
   "version": "${version}",
-  "name": "BEHIND YOU",
-  "description": "A lightweight ambient horror mod with a stalking shadow and random encounters.",
+  "name": "Behind You",
+  "description": "A Minecraft horror mod about a shadow that follows builders, watches through windows and waits by beds.",
   "authors": ["StepanMalikov"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["ru.stepan.behindyou.BehindYouMod"],
-    "client": ["ru.stepan.behindyou.BehindYouClient"]
+    "main": ["net.stepan.behindyou.BehindYouMod"],
+    "client": ["net.stepan.behindyou.client.BehindYouClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",

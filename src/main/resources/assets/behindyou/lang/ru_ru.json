@@ -1,4 +1,5 @@
 {
-  "modmenu.nameTranslation.behindyou": "BEHIND YOU",
-  "modmenu.descriptionTranslation.behindyou": "Хоррор-мод с Двойником, который появляется при строительстве, у кровати и за окнами."
+  "entity.behindyou.shadow": "Двойник",
+  "subtitles.behindyou.breath": "За спиной слышно тяжёлое дыхание",
+  "subtitles.behindyou.scream": "Крик"
 }

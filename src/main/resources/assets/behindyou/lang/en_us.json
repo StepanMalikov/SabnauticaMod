@@ -1,4 +1,5 @@
 {
-  "modmenu.nameTranslation.behindyou": "BEHIND YOU",
-  "modmenu.descriptionTranslation.behindyou": "Ambient horror mod with a stalking shadow and random encounters."
+  "entity.behindyou.shadow": "The Double",
+  "subtitles.behindyou.breath": "Something breathes behind you",
+  "subtitles.behindyou.scream": "Scream"
 }
