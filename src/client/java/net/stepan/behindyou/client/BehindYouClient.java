@@ -21,7 +21,8 @@ public final class BehindYouClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRenderers.register(ModEntityTypes.SHADOW, ShadowRenderer::new);
-        ClientPlayNetworking.registerGlobalReceiver(ScreamerPayload.TYPE, (payload, context) -> ScreamerHud.trigger());
+        ClientPlayNetworking.registerGlobalReceiver(ScreamerPayload.TYPE,
+                (payload, context) -> context.client().execute(ScreamerHud::trigger));
         HudElementRegistry.addLast(BehindYouMod.id("screamer_overlay"), ScreamerHud::render);
 
         // Right-clicking a block with the charm summons the Double behind the user,
