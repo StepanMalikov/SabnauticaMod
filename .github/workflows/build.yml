@@ -21,6 +21,6 @@ jobs:
         run: ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: behindyou-1.0.4
+          name: behindyou-1.0.5
           path: build/libs/*.jar
           if-no-files-found: error
