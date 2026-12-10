@@ -19,12 +19,10 @@ import net.stepan.behindyou.network.SummonBehindPayload;
 public final class BehindYouMod implements ModInitializer {
     public static final String MOD_ID = "behindyou";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    public static final SoundEvent BREATH = SoundEvent.createVariableRangeEvent(id("breath"));
     public static final SoundEvent SCREAM = SoundEvent.createVariableRangeEvent(id("scream"));
 
     @Override
     public void onInitialize() {
-        Registry.register(BuiltInRegistries.SOUND_EVENT, id("breath"), BREATH);
         Registry.register(BuiltInRegistries.SOUND_EVENT, id("scream"), SCREAM);
         PayloadTypeRegistry.clientboundPlay().register(ScreamerPayload.TYPE, ScreamerPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SummonBehindPayload.TYPE, SummonBehindPayload.CODEC);
