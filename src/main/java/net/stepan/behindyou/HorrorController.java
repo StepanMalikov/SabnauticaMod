@@ -95,7 +95,7 @@ public final class HorrorController {
             ItemStack held = user.getMainHandItem();
             if (!held.is(ModItems.SUMMONING_CHARM)) return;
             if (!(level.getEntity(payload.targetEntityId()) instanceof ServerPlayer target)) return;
-            if (target == user || !target.isAlive() || target.isSpectator()
+            if (!target.isAlive() || target.isSpectator()
                     || target.distanceToSqr(user) > 64.0 || hasActiveShadow(level, target)) {
                 return;
             }
