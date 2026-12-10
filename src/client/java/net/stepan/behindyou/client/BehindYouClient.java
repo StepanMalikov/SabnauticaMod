@@ -9,6 +9,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 
 import net.stepan.behindyou.BehindYouMod;
 import net.stepan.behindyou.entity.ModEntityTypes;
@@ -22,6 +23,17 @@ public final class BehindYouClient implements ClientModInitializer {
         EntityRenderers.register(ModEntityTypes.SHADOW, ShadowRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(ScreamerPayload.TYPE, (payload, context) -> ScreamerHud.trigger());
         HudElementRegistry.addLast(BehindYouMod.id("screamer_overlay"), ScreamerHud::render);
+
+        // Right-clicking a block with the charm summons the Double behind the user,
+        // so the item is usable in singleplayer as well as multiplayer.
+        UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
+            if (!level.isClientSide() || hand != InteractionHand.MAIN_HAND
+                    || !player.getItemInHand(hand).is(ModItems.SUMMONING_CHARM)) {
+                return InteractionResult.PASS;
+            }
+            ClientPlayNetworking.send(new SummonBehindPayload(player.getId()));
+            return InteractionResult.SUCCESS;
+        });
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             if (!level.isClientSide() || hand != InteractionHand.MAIN_HAND
