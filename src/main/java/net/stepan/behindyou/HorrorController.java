@@ -36,6 +36,7 @@ public final class HorrorController {
     private static final long BUILD_COOLDOWN_TICKS = 12_000L;
     private static final long BUILD_RESET_AFTER_TICKS = 6_000L;
     private static final long WINDOW_CHECK_INTERVAL = 600L;
+    private static final long SCREAMER_COOLDOWN_TICKS = 100L;
     private static final String CHARM_REWARD_TAG = "behindyou_charm_awarded";
 
     private static final Map<UUID, Set<Long>> BUILD_PLACEMENTS = new HashMap<>();
@@ -43,6 +44,7 @@ public final class HorrorController {
     private static final Map<UUID, Long> LAST_BUILD_SCARE = new HashMap<>();
     private static final Map<UUID, Boolean> WAS_SLEEPING = new HashMap<>();
     private static final Map<UUID, Long> NEXT_WINDOW_CHECK = new HashMap<>();
+    private static final Map<UUID, Long> NEXT_SCREAMER_TICK = new HashMap<>();
 
     private HorrorController() {}
 
@@ -156,10 +158,7 @@ public final class HorrorController {
 
             if (sleeping && !wasSleeping && !hasActiveShadow(level, player)) {
                 ShadowEntity shadow = createBedShadow(level, player);
-                if (shadow != null) {
-                    faceEntityToward(shadow, player);
-                    shadow.playSound(BehindYouMod.BREATH, 0.65F, 0.72F);
-                }
+                if (shadow != null) faceEntityToward(shadow, player);
             }
             WAS_SLEEPING.put(id, sleeping);
 
@@ -231,10 +230,7 @@ public final class HorrorController {
         Vec3 outside = center.subtract(towardPlayer.scale(1.7)).add(0.0, -0.55, 0.0);
         ShadowEntity shadow = createShadow(level, player, ShadowEntity.Mode.WINDOW,
                 outside.x, outside.y, outside.z);
-        if (shadow != null) {
-            faceEntityToward(shadow, player);
-            shadow.playSound(BehindYouMod.BREATH, 0.65F, 0.78F);
-        }
+        if (shadow != null) faceEntityToward(shadow, player);
     }
 
     private static boolean hasActiveShadow(ServerLevel level, Player player) {
@@ -246,10 +242,7 @@ public final class HorrorController {
         Vec3 behind = target.position().subtract(target.getViewVector(1.0F).scale(1.65));
         ShadowEntity shadow = createShadow(level, target, ShadowEntity.Mode.FOLLOW,
                 behind.x, behind.y, behind.z);
-        if (shadow != null) {
-            faceEntityToward(shadow, target);
-            shadow.playSound(BehindYouMod.BREATH, 0.85F, 0.78F);
-        }
+        if (shadow != null) faceEntityToward(shadow, target);
     }
 
     private static ShadowEntity createShadow(ServerLevel level, Player target, ShadowEntity.Mode mode,
@@ -269,6 +262,11 @@ public final class HorrorController {
     }
 
     public static void triggerScreamer(ServerPlayer player) {
+        long now = player.level().getGameTime();
+        UUID playerId = player.getUUID();
+        if (now < NEXT_SCREAMER_TICK.getOrDefault(playerId, 0L)) return;
+        NEXT_SCREAMER_TICK.put(playerId, now + SCREAMER_COOLDOWN_TICKS);
+
         ServerPlayNetworking.send(player, new ScreamerPayload());
         if (player.addTag(CHARM_REWARD_TAG)) {
             ItemStack charm = new ItemStack(ModItems.SUMMONING_CHARM);
