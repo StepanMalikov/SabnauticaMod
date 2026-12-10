@@ -1,6 +1,6 @@
 {
-  "scream": {
+  "screamer_hit": {
     "subtitle": "subtitles.behindyou.scream",
-    "sounds": [ { "name": "behindyou:scream", "volume": 1.0 } ]
+    "sounds": [ { "name": "behindyou:screamer_hit", "volume": 1.0 } ]
   }
 }
